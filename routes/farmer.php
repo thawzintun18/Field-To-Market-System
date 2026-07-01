@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Farmer\CropController;
+use App\Http\Controllers\Farmer\CropExpenseController;
 use App\Http\Controllers\Farmer\FarmerController;
 use App\Http\Controllers\Farmer\FarmerCropController;
 use Illuminate\Support\Facades\Route;
@@ -16,7 +17,7 @@ Route::group(['prefix' => 'farmer'], function () {
         Route::get('delete/{id}', [FarmerCropController::class, 'delete'])->name('farmer#delete');
         Route::get('edit/{id}', [FarmerCropController::class, 'edit'])->name('farmer#edit');
         Route::post('update/{id}', [FarmerCropController::class, 'update'])->name('farmer#update');
-        Route::get('detail/{id}' , [FarmerCropController::class , 'detail'])->name('farmer#detail');
+        Route::get('detail/{id}', [FarmerCropController::class, 'detail'])->name('farmer#detail');
     });
     Route::group(['prefix' => 'crop'], function () {
         // Route::get('list', [CropController::class, 'list'])->name('farmer#list');
@@ -25,7 +26,13 @@ Route::group(['prefix' => 'farmer'], function () {
         Route::get('edit/{id}', [CropController::class, 'edit'])->name('farmer#editCrop');
         Route::post('edition', [CropController::class, 'edition'])->name('farmer#editionCrop');
         Route::delete('delete/{id}', [CropController::class, 'deleteCrop'])->name('farmer#deleteCrop');
-    Route::get('farmerDashboard' , [FarmerController::class , 'farmerDashboard'])->name('farmer#dashboard');
+        Route::get('farmerDashboard', [FarmerController::class, 'farmerDashboard'])->name('farmer#dashboard');
+    });
+    Route::group(['prefix' => 'cropExpense'], function() {
+        Route::get('create', [CropExpenseController::class, 'create'])->name('farmer#addCropExpense');
+        Route::post('creation', [CropExpenseController::class, 'creation'])->name('farmer#createCropExpense');
+        Route::get('edit/{id}', [CropExpenseController::class, 'edit'])->name('farmer#editCropExpense');
+        Route::post('update', [CropExpenseController::class, 'update'])->name('farmer#updateCropExpense');
     });
 
 });

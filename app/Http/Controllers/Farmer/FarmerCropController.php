@@ -121,7 +121,7 @@ class FarmerCropController extends Controller
         return view('farmer.farmer.list', compact('farmer', 'crops'));
     }
 
-    //delete
+    // delete
     public function delete($id)
     {
         $image_name = Farmer::where('id', $id)->value('image');
