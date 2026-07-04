@@ -100,7 +100,17 @@
                                                 <h5 class=" text-md-start text-center">စုစုပေါင်းသီးနှံအထွက်ပမာဏ</h5>
                                             </div>
                                             <div class="col-md-8">
-                                                <p class=" text-md-start text-center mt-md-0 fs-5 mt-3 fw-bold"> {{ $farmer_crop[0]->total_quantity == null ? 'မရှိသေးပါ' : $farmer_crop[0]->total_quantity }} </p>
+                                                <p class=" text-md-start text-center mt-md-0 fs-5 mt-3 fw-bold"> {{ $farmer_crop[0]->total_quantity == null ? 'မရှိသေးပါ' : $farmer_crop[0]->total_quantity }}
+                                                    @if ( $farmer_crop[0]->unit == 'basket')
+                                                        တင်း
+                                                    @elseif ( $farmer_crop[0]->unit == 'viss')
+                                                        ပိဿာ
+                                                    @elseif ( $farmer_crop[0]->unit == 'kg')
+                                                        ကီလိုဂရမ်
+                                                    @elseif ( $farmer_crop[0]->unit == 'ton')
+                                                        တန်
+                                                    @endif
+                                                </p>
                                             </div>
                                         </div>
                                         <hr>

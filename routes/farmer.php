@@ -4,6 +4,7 @@ use App\Http\Controllers\Farmer\CropController;
 use App\Http\Controllers\Farmer\FarmerAndCropController;
 use App\Http\Controllers\Farmer\FarmerController;
 use App\Http\Controllers\Farmer\FarmerCropController;
+use App\Http\Controllers\Farmer\HarvestController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'farmer'], function () {
@@ -39,6 +40,15 @@ Route::group(['prefix' => 'farmer'], function () {
         Route::get('detail/{id}' , [FarmerAndCropController::class , 'detail'])->name('farmer-crop#detail');
         Route::get('edit/{id}' , [FarmerAndCropController::class , 'edit'])->name('farmer-crop#edit');
         Route::post('update/{id}' , [FarmerAndCropController::class , 'update'])->name('farmer-crop#update');
+    });
+
+    Route::group(['prefix' => 'harvest'] , function(){
+        Route::get('directPage/{id}' , [HarvestController::class , 'directPage'])->name('harvest#directPage');
+        Route::post('create/{id}' , [HarvestController::class , 'create'])->name('harvest#create');
+        Route::get('list/{id}' , [HarvestController::class , 'list'])->name('harvest#list');
+        Route::get('delete/{id}' , [HarvestController::class , 'delete'])->name('harvest#delete');
+        Route::get('edit/{id}' , [HarvestController::class , 'edit'])->name('harvest#edit');
+        Route::post('update/{id}' , [HarvestController::class , 'update'])->name('harvest#update');
     });
 
 });
