@@ -29,8 +29,8 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
 
         $request->validate([
-            'email' => 'required',
-            'password' => 'required'
+            'email'    => 'required',
+            'password' => 'required',
         ]);
 
         $roles = User_Role::leftJoin('roles', 'user__roles.role_id', 'roles.id')
@@ -39,16 +39,17 @@ class AuthenticatedSessionController extends Controller
 
         // dd($roles->count());
 
-        if($roles->count() == 1 && $roles->contains('Farmer')){
+        if ($roles->count() == 1 && $roles->contains('Farmer')) {
 
             return redirect()->intended(route('farmer#dashboard', absolute: false));
 
-        }else{
+        } elseif ($roles->count() == 1 && $roles->contains('ProcurementStaff')) {
+            return redirect()->intended(route('broker#brokerDashboard', absolute: false));
+        } else {
 
             return redirect()->intended(route('authentication#driectPage', absolute: false));
 
         }
-
 
     }
 

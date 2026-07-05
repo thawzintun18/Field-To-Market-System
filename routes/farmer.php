@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Farmer\BuyingStationController;
 use App\Http\Controllers\Farmer\CropController;
 use App\Http\Controllers\Farmer\FarmerAndCropController;
 use App\Http\Controllers\Farmer\FarmerController;
@@ -49,6 +50,11 @@ Route::group(['prefix' => 'farmer'], function () {
         Route::get('delete/{id}' , [HarvestController::class , 'delete'])->name('harvest#delete');
         Route::get('edit/{id}' , [HarvestController::class , 'edit'])->name('harvest#edit');
         Route::post('update/{id}' , [HarvestController::class , 'update'])->name('harvest#update');
+    });
+
+    Route::group(['prefix' => 'buying_station'] , function(){
+        Route::get('directPage' , [BuyingStationController::class , 'directPage'])->name('buying_station#directPage');
+        Route::post('create' , [BuyingStationController::class , 'create'])->name('buying_station#create');
     });
 
 });
