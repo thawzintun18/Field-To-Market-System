@@ -86,13 +86,11 @@ class FarmerCropController extends Controller
         $checkData['image'] = $action == 'create' ? 'required|file|mimes:jpg,jpeg,png,svg' : 'file|mimes:jpg,jpeg,png,svg';
 
         $request->validate($checkData);
-
     }
 
     // GetData
     private function GetData($request)
     {
-
         return [
             'user_id'        => Auth::user()->id,
             'latitude'       => $request->lat,
@@ -102,7 +100,6 @@ class FarmerCropController extends Controller
             'farm_size_acre' => $request->acre,
             'image'          => $request->image,
         ];
-
     }
 
     //list

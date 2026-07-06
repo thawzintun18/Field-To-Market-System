@@ -31,7 +31,7 @@ Route::group(['prefix' => 'farmer'], function () {
         Route::get('farmerDashboard', [FarmerController::class, 'farmerDashboard'])->name('farmer#dashboard');
     });
     Route::group(['prefix' => 'cropExpense'], function() {
-        Route::get('create', [CropExpenseController::class, 'create'])->name('farmer#addCropExpense');
+        Route::get('create/{id}', [CropExpenseController::class, 'create'])->name('farmer#addCropExpense');
         Route::post('creation', [CropExpenseController::class, 'creation'])->name('farmer#createCropExpense');
         Route::get('edit/{id}', [CropExpenseController::class, 'edit'])->name('farmer#editCropExpense');
         Route::post('update', [CropExpenseController::class, 'update'])->name('farmer#updateCropExpense');
@@ -43,7 +43,10 @@ Route::group(['prefix' => 'farmer'], function () {
         Route::post('create' , [FarmerAndCropController::class , 'create'])->name('farmer-crop#create');
         Route::get('list' , [FarmerAndCropController::class , 'list'])->name('farmer-crop#list');
         Route::post('select' , [FarmerAndCropController::class , 'select'])->name('farmer-crop#select');
-
+        Route::get('delete/{id}' , [FarmerAndCropController::class , 'delete'])->name('farmer-crop#delete');
+        Route::get('detail/{id}' , [FarmerAndCropController::class , 'detail'])->name('farmer-crop#detail');
+        Route::get('edit/{id}' , [FarmerAndCropController::class , 'edit'])->name('farmer-crop#edit');
+        Route::post('update/{id}' , [FarmerAndCropController::class , 'update'])->name('farmer-crop#update');
     });
 
 });

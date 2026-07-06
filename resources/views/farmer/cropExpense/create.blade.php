@@ -3,9 +3,9 @@
 @section('content')
     <div class="container">
         <div class="d-md-flex justify-content-between my-5">
-            <h3 class=" fw-bold ">သီးနှံများ ထပ်ထည့်နိုင်ပါသည်</h3>
+            <h3 class=" fw-bold ">{{ $farmerCrop->name }}စိုက်ခင်း အတွက်ကုန်ကျစရိတ်ထည့်နိုင်ပါသည်</h3>
             <div class=" d-flex justify-content-end mt-1">
-                <a href="{{ route('farmer#list') }}" class=" btn btn-success rounded-5 px-5">နောက်သို့</a>
+                <a href="{{ route('farmer-crop#list') }}" class=" btn btn-success rounded-5 px-5">နောက်သို့</a>
             </div>
         </div>
 
@@ -17,19 +17,29 @@
                         <form action="{{ route('farmer#createCropExpense') }}" method="POST" enctype="multipart/form-data">
                             @csrf
 
-                            {{-- <div class="row ">
+                            <input type="hidden" name="farmer_crop_id" value="{{ $farmerCrop->id }}">
+
+                            <div class="row ">
                                 <div class="col my-3">
                                     <label for="" class=" mb-2">စိုက်ခင်းအမည်</label>
-                                    <input type="text" name="cropName" value="{{ old('cropName') }}"
-                                        placeholder="သီနှံအမည်ထည့်ပါ"
-                                        class="form-control @error('cropName')
+                                    <input type="text" name="cropName" value="{{ $farmerCrop->name }}" readonly
+                                        class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="row ">
+                                <div class="col my-3">
+                                    <label for="" class=" mb-2">ကုန်ကျသည့်နေ့</label>
+                                    <input type="date" name="date" value="{{ old('date') }}"
+                                        placeholder="ကုန်ကျသည့်နေ့ထည့်ရန်"
+                                        class="form-control @error('date')
                                     is-invalid
                                 @enderror">
-                                    @error('cropName')
+                                    @error('date')
                                         <div class="invalid-feedback"> {{ $message }} </div>
                                     @enderror
                                 </div>
-                            </div> --}}
+                            </div>
 
                             <div class="row ">
                                 <div class="col my-3">
@@ -72,19 +82,7 @@
                                     @enderror
                                 </div>
                             </div>
-                            <div class="row ">
-                                <div class="col my-3">
-                                    <label for="" class=" mb-2">ကုန်ကျသည့်နေ့</label>
-                                    <input type="date" name="date" value="{{ old('date') }}"
-                                        placeholder="ကုန်ကျသည့်နေ့ထည့်ရန်"
-                                        class="form-control @error('date')
-                                    is-invalid
-                                @enderror">
-                                    @error('date')
-                                        <div class="invalid-feedback"> {{ $message }} </div>
-                                    @enderror
-                                </div>
-                            </div>
+
 
                             <div class="row">
                                 <div class="col my-3">
