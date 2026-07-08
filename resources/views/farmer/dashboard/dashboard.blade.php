@@ -15,7 +15,8 @@
                                 ပိုမိုထိရောက်စေရန် ရည်ရွယ်ဖန်တီးထားပါသည်။ သင့်လယ်ယာအချက်အလက်များကို ဖြည့်သွင်းပြီး
                                 တည်တံ့ခိုင်မြဲသော စိုက်ပျိုးရေးဆီသို့ အတူတကွ လျှောက်လှမ်းကြပါစို့။</p>
                             <div class="cta-group">
-                                <a href="#about" class="btn-primary">သင်၏ စိုက်ပျိုးရေးခရီးစဉ်ကို <br> ယနေ့ပင် စတင်လိုက်ပါ။</a>
+                                <a href="#about" class="btn-primary">သင်၏ စိုက်ပျိုးရေးခရီးစဉ်ကို <br> ယနေ့ပင်
+                                    စတင်လိုက်ပါ။</a>
                                 <a href="https://youtu.be/N9HQB7RCdB0?si=gDNJku0UAc9YZMSs" class="btn-secondary glightbox">
                                     <i class="bi bi-play-circle"></i>
                                     <span>Watch Our Story</span>
@@ -43,26 +44,30 @@
                 </div>
             </div>
 
-            <div class=" my-3">
+            <div class=" d-flex justify-content-center my-3 ">
                 <div class="container">
                     <div class="row">
-                        <div class="col-md-4 my-2">
-                            <div class="card shadow-sm">
-                                <div class="card-body ">
-                                    <div class="d-flex">
-                                        <div class="">
-                                            <img src=" {{ asset('Image/Broker.jpg') }} " class=" rounded-3" width="130px"
-                                                height="100px" alt="">
-                                        </div>
-                                        <div class="">
-                                            <h5 class=" fw-bold m-2">အ၀ယ်ဒိုင် လုပ်ရန်</h5>
-                                            <a href="" class=" btn btn-outline-primary m-2 ">Register form
-                                                ဖြည့်ပါ</a>
+                        @if (!$station)
+                            <div class="col-md-4 my-2">
+                                <div class="card shadow-sm">
+                                    <div class="card-body ">
+                                        <div class="d-flex">
+                                            <div class="">
+                                                <img src=" {{ asset('Image/Broker.jpg') }} " class=" rounded-3"
+                                                    width="130px" height="100px" alt="">
+                                            </div>
+                                            <div class="">
+                                                <h5 class=" fw-bold m-2">အ၀ယ်ဒိုင် လုပ်ရန်</h5>
+                                                <a href="{{ route('buying_station#directPage') }}"
+                                                    class=" btn btn-outline-primary m-2 ">Register form
+                                                    ဖြည့်ပါ</a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        @endif
+
                         <div class="col-md-4 my-2">
                             <div class="card shadow-sm">
                                 <div class="card-body ">

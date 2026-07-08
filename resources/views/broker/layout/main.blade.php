@@ -15,7 +15,9 @@
     <link href=" {{ asset('broker/assets/css/jsvectormap.min.css') }} " rel="stylesheet" />
     <link href=" {{ asset('broker/assets/css/style.css') }} " rel="stylesheet" />
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+        integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <!-- Favicon -->
     {{-- <link href=" {{ asset('broker/assets/images/favicon.png') }} " rel="icon" type="image/png" />
@@ -559,7 +561,18 @@
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a class="dropdown-item admin-item-link d-flex align-items-center text-body"
+                                                    <form action=" {{ route('logout') }} " method="post">
+                                                        @csrf
+                                                        <button
+                                                            class=" dropdown-item admin-item-link d-flex align-items-center text-body"><i
+                                                                class="material-symbols-outlined">
+                                                                logout
+                                                            </i>
+                                                            <span class="ms-2">
+                                                                ထွက်မည်
+                                                            </span></button>
+                                                    </form>
+                                                    {{-- <a class="dropdown-item admin-item-link d-flex align-items-center text-body"
                                                         href="logout.html">
                                                         <i class="material-symbols-outlined">
                                                             logout
@@ -567,7 +580,7 @@
                                                         <span class="ms-2">
                                                             Logout
                                                         </span>
-                                                    </a>
+                                                    </a> --}}
                                                 </li>
                                             </ul>
                                         </div>
