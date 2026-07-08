@@ -110,6 +110,15 @@
                                             <div class="col-md-8">
                                                 <p class=" text-md-start text-center mt-md-0 fs-5 mt-3 fw-bold">
                                                     {{ $farmer_crop[0]->total_quantity == null ? 'မရှိသေးပါ' : $farmer_crop[0]->total_quantity }}
+                                                    @if ($farmer_crop[0]->unit == 'basket')
+                                                        တင်း
+                                                    @elseif ($farmer_crop[0]->unit == 'viss')
+                                                        ပိဿာ
+                                                    @elseif ($farmer_crop[0]->unit == 'kg')
+                                                        ကီလိုဂရမ်
+                                                    @elseif ($farmer_crop[0]->unit == 'ton')
+                                                        တန်
+                                                    @endif
                                                 </p>
                                             </div>
                                         </div>
@@ -142,26 +151,34 @@
 
                 <div class="card  mt-3">
                     <div class="row">
-                        <div class="col">
+                        <div class="d-flex justify-content-center my-3">
+                            <h3>စိုက်ပျိုးမြေအတွက်ကုန်ကျစရိတ်မှတ်တမ်း</h3>
+                        </div>
+                        <div class="table-responsive">
                             <table class="table table-hover shadow-sm text-center">
-                                <thead class="bg-danger text-danger ">
-                                    <tr class="bg-danger">
-                                        <th>Expense Type</th>
-                                        <th>Description</th>
-                                        <th>Amount</th>
-                                        <th>Expense Date</th>
-                                        <th>Receipt Image</th>
+                                <thead class="table-dark">
+                                    <tr class="text-center py-3">
+                                        <th>အမျိုးအစား</th>
+                                        <th>အသေးစိတ်</th>
+                                        <th>ကုန်ကျငွေ</th>
+                                        <th>ကုန်ကျသည့်ရက်</th>
+                                        <th>ပြေစာပုံ</th>
                                         <th></th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody class="table-light">
 
-                                    @foreach ($cropExpense as $item)
+                                    @if ($cropExpense->isEmpty())
+                                        <tr>
+                                            <td colspan="6"><p class="text-center">ကုန်ကျစရိတ် မရှိသေးပါ။</p></td>
+                                        </tr>
+                                    @else
+                                        @foreach ($cropExpense as $item)
                                         <tr>
                                             <td>{!! $item->expense_type != null ? $item->expense_type : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</td>
                                             <td>{!! $item->description != null ? $item->description : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</td>
                                             <td>{!! $item->amount != null ? $item->amount : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</td>
-                                            <td><small>{{ $item->expense_date }}</small></td>
+                                            <td><small>{!! $item->expense_date != null ? $item->expense_date : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</small></td>
 
                                             <td>
                                                 <img class="img-profile img-thumbnail w-25" id="output"
@@ -169,13 +186,21 @@
                                             </td>
 
                                             <td>
-                                                {{-- <button type="button" onclick="deleteProcess({{ $item->id }})"
-                                                        class="btn btn-sm btn-outline-danger"><i
-                                                            class="fa-solid fa-trash"></i></button> --}}
+                                                @if ($item->id)
+                                                    <a href="{{ route('farmer#editCropExpense', $item->id) }}"
+                                                        class="btn btn-outline-secondary">
+                                                        <i class="fa-solid fa-pen-to-square"></i>
+                                                    </a>
+
+                                                    <button class="btn btn-outline-danger"
+                                                        onclick="DeleteData({{ $item->id }})">
+                                                        <i class="fa-solid fa-trash"></i>
+                                                    </button>
+                                                @endif
                                             </td>
                                         </tr>
                                     @endforeach
-
+@endif
                                 </tbody>
                             </table>
 
@@ -188,4 +213,34 @@
         </div>
 
     </div>
+@endsection
+@section('DeleteData')
+    <script>
+        function DeleteData(id) {
+            Swal.fire({
+                title: "သေချာပါသလား?",
+                text: "ဖျက်ပြီးပါက ပြန်လည်ရယူ၍ မရနိုင်ပါ။",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "ဖျက်မည်",
+                cancelButtonText: "မဖျက်တော့ပါ"
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+
+                    Swal.fire({
+                        title: "ဖျက်ပြီးပါပြီ!",
+                        text: "ကုန်ကျစရိတ် အချက်အလက်ကို အောင်မြင်စွာ ဖျက်ပြီးပါပြီ။",
+                        icon: "success"
+                    }).then(() => {
+                        location.href = '/farmer/cropExpense/delete/' + id;
+                    });
+
+                }
+
+            });
+        }
+    </script>
 @endsection

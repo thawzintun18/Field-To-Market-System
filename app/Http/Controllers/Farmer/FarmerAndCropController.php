@@ -5,6 +5,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Crop;
 use App\Models\Farmer;
 use App\Models\Farmer_Crop;
+use App\Models\Crop_Expense;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -138,7 +139,7 @@ class FarmerAndCropController extends Controller
                 $item->farm_size_acre = $this->enToMmNumber($item->farm_size_acre);
                 return $item;
             });
-        // dd($FarmerCrop->toArray());
+
         return view('farmer.farmer_crop.list', compact('FarmerCrop', 'farmer'));
     }
 
@@ -148,7 +149,8 @@ class FarmerAndCropController extends Controller
 
         $farmer_crop = Farmer_Crop::leftJoin('farmers', 'farmer__crops.farmer_id', 'farmers.id')
             ->leftJoin('crops', 'farmer__crops.crop', 'crops.id')
-            ->select('farmer__crops.*', 'farmers.farm_size_acre', 'farmers.image', 'farmers.latitude', 'farmers.longitude', 'farmers.address', 'farmers.region', 'crops.name')
+            ->leftJoin('harvests', 'farmer__crops.id', 'harvests.farmer_crop_id')
+            ->select('farmer__crops.*', 'farmers.farm_size_acre', 'farmers.image', 'farmers.latitude', 'farmers.longitude', 'farmers.address', 'farmers.region', 'crops.name', 'harvests.unit')
             ->where('farmer__crops.id', $id)
             ->get()
             ->map(function ($item) {
@@ -161,14 +163,7 @@ class FarmerAndCropController extends Controller
                 return $item;
             });
 
-        $cropExpense = Farmer_Crop::leftJoin(
-            'crop_expenses',
-            'farmer__crops.id',
-            '=',
-            'crop_expenses.farmer_crop_id'
-        )
-            ->select('crop_expenses.*')
-            ->where('farmer__crops.id', $id)
+        $cropExpense = Crop_Expense::where('farmer_crop_id', $id)
             ->get()
             ->map(function ($item) {
                 $item->amount       = $this->enToMmNumber($item->amount);
@@ -195,7 +190,7 @@ class FarmerAndCropController extends Controller
         $farmer_crop->save();
 
         return response()->json([
-            'success' => true,
+            'success' => 'changesuccess',
             'message' => 'သီးနှံအခြေအနေကို အောင်မြင်စွာ ပြောင်းလဲပြီးပါပြီ။',
         ]);
 

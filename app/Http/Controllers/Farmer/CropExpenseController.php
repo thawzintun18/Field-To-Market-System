@@ -43,6 +43,73 @@ class CropExpenseController extends Controller
         return to_route('farmer-crop#list');
     }
 
+    public function edit($id)
+    {
+        $cropExpense = Farmer_Crop::leftJoin('crop_expenses', 'farmer__crops.id', '=', 'crop_expenses.farmer_crop_id')
+            ->leftJoin('farmers', 'farmer__crops.farmer_id', '=', 'farmers.id')
+            ->leftJoin('crops', 'farmer__crops.crop', '=', 'crops.id')
+            ->select(
+                'farmer__crops.id as farmer_crop_id',
+                'crops.name',
+                'farmers.farm_size_acre',
+                'crop_expenses.id',
+                'crop_expenses.expense_date',
+                'crop_expenses.expense_type',
+                'crop_expenses.description',
+                'crop_expenses.amount',
+                'crop_expenses.receipt_image'
+            )
+            ->where('crop_expenses.id', $id)
+            ->first();
+
+        // dd($cropExpense->toArray());
+
+        return view('farmer.cropExpense.edit', compact('cropExpense'));
+    }
+
+    public function update(Request $request)
+    {
+        $this->checkData($request);
+
+        $data = $this->getData($request);
+
+        if ($request->hasFile('receiptImage')) {
+            $fileName = uniqid() . $request->file('receiptImage')->getClientOriginalName();
+            $request->file('receiptImage')->move(public_path() . '/CropExpenseReceiptImages/', $fileName);
+            $data['receipt_image'] = $fileName;
+        }
+
+        // dd($data['id']);
+        Crop_Expense::where('id', $request->cropExpenseId)->update($data);
+
+        Alert::success('Success Title', 'အချက်အလက်များကို အောင်မြင်စွာ ပြင်ဆင်ပြီးပါပြီ။');
+
+        return to_route('farmer-crop#list');
+    }
+
+    public function delete($id)
+    {
+        $cropExpense = Crop_Expense::find($id);
+
+        if (! $cropExpense) {
+            return back()->with('error', 'အချက်အလက်မရှိပါ။');
+        }
+
+        // Delete receipt image
+        if ($cropExpense->receipt_image) {
+            $imagePath = public_path('CropExpenseReceiptImages/' . $cropExpense->receipt_image);
+
+            if (file_exists($imagePath)) {
+                unlink($imagePath);
+            }
+        }
+
+        // Delete database record
+        $cropExpense->delete();
+
+        return back()->with('success', 'Crop expense deleted successfully.');
+    }
+
     private function getData($request)
     {
         return [
@@ -64,6 +131,5 @@ class CropExpenseController extends Controller
             'date'           => 'required|date',
         ]);
     }
-
 
 }

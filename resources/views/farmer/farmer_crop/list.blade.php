@@ -55,14 +55,14 @@
                                     <ul class="dropdown-menu dropdown-menu-end">
 
                                         <li>
-                                            <a class="dropdown-item" href="{{ route('farmer-crop#detail' , $item->id) }}">
+                                            <a class="dropdown-item" href="{{ route('farmer-crop#detail', $item->id) }}">
                                                 <i class="fa-solid fa-eye text-primary me-2"></i>
                                                 အသေးစိတ်ကြည့်ရန်
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a class="dropdown-item" href="{{ route('farmer-crop#edit' , $item->id) }}">
+                                            <a class="dropdown-item" href="{{ route('farmer-crop#edit', $item->id) }}">
                                                 <i class="fa-solid fa-pen-to-square me-2"></i>
                                                 ပြင်ရန်
                                             </a>
@@ -124,7 +124,7 @@
                                 </div>
 
                                 <div class="row my-3">
-                                    <div class="col-6">
+                                    <div class="col-5">
                                         <select class=" form-select status-change border border-2 border-success rounded-5"
                                             data-id="{{ $item->id }}">
                                             <option value="PLANTED" {{ $item->status == 'PLANTED' ? 'selected' : '' }}>
@@ -144,10 +144,11 @@
                                                 ပျက်စီး</option>
                                         </select>
                                     </div>
-                                    <div class="col-6">
+                                    <div class="col-7">
                                         @if ($item->status == 'HARVESTED')
-                                            <a href="#" class="btn btn-success rounded-5 px-3 w-100">
-                                                ရိတ်သိမ်းမှု ဖြည့်ရန်
+                                            <a href="{{ route('harvest#list', $item->id) }}"
+                                                class="btn btn-success rounded-5 px-3 w-100">
+                                                ရိတ်သိမ်းမှုစာရင်း ကြည့်ရန်
                                             </a>
                                         @endif
                                     </div>
@@ -221,6 +222,7 @@
                         status: status
                     },
                     success: function(response) {
+
                         if (response.success) {
                             Swal.fire({
                                 icon: 'success',
@@ -230,6 +232,7 @@
                                 location.reload();
                             });
                         }
+
                     },
                     error: function(xhr) {
                         alert('Something went wrong');

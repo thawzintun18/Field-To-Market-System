@@ -1,0 +1,52 @@
+.table-section{
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    width: 100%;
+}
+
+table{
+    width: 600px;
+    min-width: 1000px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+thead th{
+    position: sticky;
+    top: 0;
+    background-color: #e2e5e8;
+    color: #8493a5;
+    font-size: 18px;
+}
+
+th,
+td{
+    border-bottom: 1px solid #dddddd;
+    padding: 10px;
+    word-break: break-word;
+    text-align: center;
+}
+
+tbody td{
+    font-size: 18px;
+    color: black;
+}
+
+@media (max-width: 768px){
+
+    .table-section{
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    th,
+    td{
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    td .btn{
+        padding: .25rem .5rem;
+    }
+}

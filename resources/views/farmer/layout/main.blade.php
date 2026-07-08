@@ -42,6 +42,8 @@
     <!-- Main CSS File -->
     <link href=" {{ asset('farmer/assets/css/main.css') }} " rel="stylesheet">
 
+    <link href=" {{ asset('farmer/assets/css/table.css') }} " rel="stylesheet">
+
     <!-- =======================================================
   * Template Name: CoreBiz
   * Template URL: https://bootstrapmade.com/corebiz-bootstrap-business-template/
@@ -179,6 +181,8 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="{{ asset('js/sweetalert2.all.min.js') }}"></script>
 
     <script>
         function loadFile(event) {
