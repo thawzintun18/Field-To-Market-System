@@ -36,7 +36,7 @@
                                     <option value="">စိုက်ပျိုးထားသောသီးနှံ ရွေးချယ်ပါ</option>
                                     @foreach ($crop as $item)
                                         <option value="{{ $item->id }}"
-                                            {{ old('farmer_id', $farmer_crop[0]->crop) == $item->id ? 'selected' : '' }}>
+                                            {{ old('farmer_id', $farmer_crop[0]->crop_id) == $item->id ? 'selected' : '' }}>
                                             {{ $item->name }} </option>
                                     @endforeach
                                 </select>

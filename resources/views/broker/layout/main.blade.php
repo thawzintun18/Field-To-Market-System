@@ -19,6 +19,10 @@
         integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
     <!-- Favicon -->
     {{-- <link href=" {{ asset('broker/assets/images/favicon.png') }} " rel="icon" type="image/png" />
     <!-- Title --> --}}
@@ -69,32 +73,31 @@
                     </span>
                 </li>
                 <li class="menu-item open">
-                    <a class="menu-link menu-toggle active" href="javascript:void(0);">
+                    <a class="menu-link {{ request()->routeIs('broker#brokerDashboard') ? 'active' : '' }}"
+                        href="{{ route('broker#brokerDashboard') }}">
                         <span class="material-symbols-outlined menu-icon">
                             dashboard
                         </span>
                         <span class="title">
-                            Dashboard
+                            ပင်မစာမျက်နှာ
                         </span>
                     </a>
                 </li>
                 <li class="menu-item">
-                    <a class="menu-link" href="to-do-list.html">
-                        <span class="material-symbols-outlined menu-icon">
-                            ballot
-                        </span>
+                    <a class="menu-link {{ request()->routeIs('purchase_request#farmer_crop_list') ? 'text-primary' : '' }}"
+                        href="{{ route('purchase_request#farmer_crop_list') }}">
+                        <i class="ri-plant-line fs-4"></i>
                         <span class="title">
-                            To Do List
+                            စိုက်ပျိုးသီးနှံစာရင်း
                         </span>
                     </a>
                 </li>
                 <li class="menu-item">
-                    <a class="menu-link" href="calendar.html">
-                        <span class="material-symbols-outlined menu-icon">
-                            calendar_today
-                        </span>
+                    <a class="menu-link {{ request()->routeIs('purchase_request#list') ? 'text-primary' : '' }}"
+                         href="{{ route('purchase_request#list') }}">
+                        <i class="ri-file-list-3-line menu-icon fs-4"></i>
                         <span class="title">
-                            Calendar
+                            ဝယ်ယူတောင်းဆိုချက်များ
                         </span>
                     </a>
                 </li>
@@ -596,6 +599,8 @@
 
                 @yield('content')
 
+                @include('sweetalert::alert')
+
             </div>
         </div>
     </div>
@@ -709,6 +714,9 @@
     <script src=" {{ asset('broker/assets/js/custom/echarts.js') }} "></script>
     <script src=" {{ asset('broker/assets/js/custom/maps.js') }} "></script>
     <script src=" {{ asset('broker/assets/js/custom/custom.js') }} "></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="{{ asset('js/sweetalert2.all.min.js') }}"></script>
     <script>
         (function() {
             function c() {
@@ -743,5 +751,5 @@
         })();
     </script>
 </body>
-
+@yield('DeleteData')
 </html>

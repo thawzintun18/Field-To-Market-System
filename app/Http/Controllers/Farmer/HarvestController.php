@@ -134,7 +134,7 @@ class HarvestController extends Controller
         });
 
         $farmer_crop = Farmer_Crop::leftJoin('farmers', 'farmer__crops.farmer_id', 'farmers.id')
-            ->leftJoin('crops', 'farmer__crops.crop', 'crops.id')
+            ->leftJoin('crops', 'farmer__crops.crop_id', 'crops.id')
             ->leftJoin('harvests', 'farmer__crops.id', 'harvests.farmer_crop_id')
             ->select('farmer__crops.*', 'farmers.farm_size_acre', 'crops.name', 'harvests.unit')
             ->where('farmer__crops.id', $farmer_crop_id)

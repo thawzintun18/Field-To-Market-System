@@ -39,7 +39,7 @@
                                                 ဖျက်ရန်
                                             </button>
                                         </div>
-                                        <a href="{{ route('farmer#dashboard') }}"
+                                        <a href="{{ route('switch.farmer') }}"
                                             class="btn btn-outline-primary text-white mx-3 mt-3">
                                             တောင်သူအဖြစ် ဝင်ရောက်ရန်
                                         </a>
@@ -73,7 +73,7 @@
                                             </button>
                                         </div>
                                         @if ($station->status == 'active')
-                                            <a href="{{ route('broker#brokerDashboard') }}"
+                                            <a href="{{ route('switch.broker') }}"
                                                 class="btn btn-outline-primary text-white mx-3 mt-3">
                                                 အဝယ်ဒိုင်အဖြစ် ဝင်ရောက်ရန်
                                             </a>

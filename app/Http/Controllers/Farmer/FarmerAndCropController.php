@@ -49,7 +49,7 @@ class FarmerAndCropController extends Controller
     }
 
     //update
-    public function update(Request $request , $id)
+    public function update(Request $request, $id)
     {
         // dd($request->toArray());
 
@@ -80,7 +80,8 @@ class FarmerAndCropController extends Controller
     }
 
     //UpdateCheckData
-    private function UpdateCheckData($request){
+    private function UpdateCheckData($request)
+    {
         $request->validate([
             'crop_id'       => 'required',
             'planting_date' => 'required',
@@ -93,7 +94,7 @@ class FarmerAndCropController extends Controller
     {
         return [
             'farmer_id'              => $request->farmer_id,
-            'crop'                   => $request->crop_id,
+            'crop_id'                => $request->crop_id,
             'planting_date'          => $request->planting_date,
             'estimated_harvest_date' => $request->harvest_date,
             'status'                 => 'PLANTED',
@@ -104,7 +105,7 @@ class FarmerAndCropController extends Controller
     private function UpdateGetData($request)
     {
         return [
-            'crop'                   => $request->crop_id,
+            'crop_id'                => $request->crop_id,
             'planting_date'          => $request->planting_date,
             'estimated_harvest_date' => $request->harvest_date,
         ];
@@ -113,10 +114,13 @@ class FarmerAndCropController extends Controller
     //list
     public function list(Request $request)
     {
+        $farmer_id = Farmer::where('user_id', Auth::user()->id)
+            ->value('id');
 
         $query = Farmer_Crop::leftJoin('farmers', 'farmer__crops.farmer_id', 'farmers.id')
-            ->leftJoin('crops', 'farmer__crops.crop', 'crops.id')
-            ->select('farmer__crops.*', 'farmers.farm_size_acre', 'farmers.image', 'crops.name');
+            ->leftJoin('crops', 'farmer__crops.crop_id', 'crops.id')
+            ->select('farmer__crops.*', 'farmers.user_id', 'farmers.farm_size_acre', 'farmers.image', 'crops.name')
+            ->where('farmers.user_id', Auth::user()->id);
 
         if ($request->filled('farmer_id')) {
             $query->where('farmer__crops.farmer_id', $request->farmer_id);
@@ -138,7 +142,6 @@ class FarmerAndCropController extends Controller
                 return $item;
             });
 
-
         return view('farmer.farmer_crop.list', compact('FarmerCrop', 'farmer'));
     }
 
@@ -147,9 +150,9 @@ class FarmerAndCropController extends Controller
     {
 
         $farmer_crop = Farmer_Crop::leftJoin('farmers', 'farmer__crops.farmer_id', 'farmers.id')
-            ->leftJoin('crops', 'farmer__crops.crop', 'crops.id')
-            ->leftJoin('harvests' , 'farmer__crops.id' , 'harvests.farmer_crop_id')
-            ->select('farmer__crops.*', 'farmers.farm_size_acre', 'farmers.image', 'farmers.latitude', 'farmers.longitude', 'farmers.address', 'farmers.region', 'crops.name' , 'harvests.unit')
+            ->leftJoin('crops', 'farmer__crops.crop_id', 'crops.id')
+            ->leftJoin('harvests', 'farmer__crops.id', 'harvests.farmer_crop_id')
+            ->select('farmer__crops.*', 'farmers.farm_size_acre', 'farmers.image', 'farmers.latitude', 'farmers.longitude', 'farmers.address', 'farmers.region', 'crops.name', 'harvests.unit')
             ->where('farmer__crops.id', $id)
             ->get()
             ->map(function ($item) {
@@ -207,7 +210,7 @@ class FarmerAndCropController extends Controller
     {
 
         $farmer_crop = Farmer_Crop::where('id', $id)
-            ->select('id', 'crop', 'planting_date', 'estimated_harvest_date')
+            ->select('id', 'crop_id', 'planting_date', 'estimated_harvest_date')
             ->get();
 
         $crop = Crop::select('id', 'name')->get();
