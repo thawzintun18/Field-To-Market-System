@@ -56,6 +56,6 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        return redirect(route('farmer#dashboard', absolute: false));
+        return redirect(route('switch.farmer', absolute: false));
     }
 }

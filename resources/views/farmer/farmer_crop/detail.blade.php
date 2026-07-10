@@ -170,42 +170,53 @@
 
                                     @if ($cropExpense->isEmpty())
                                         <tr>
-                                            <td colspan="6"><p class="text-center">ကုန်ကျစရိတ် မရှိသေးပါ။</p></td>
+                                            <td colspan="6">
+                                                <p class="text-center text-primary">ကုန်ကျစရိတ် မရှိသေးပါ။</p>
+                                            </td>
                                         </tr>
                                     @else
                                         @foreach ($cropExpense as $item)
-                                        <tr>
-                                            <td>{!! $item->expense_type != null ? $item->expense_type : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</td>
-                                            <td>{!! $item->description != null ? $item->description : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</td>
-                                            <td>{!! $item->amount != null ? $item->amount : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</td>
-                                            <td><small>{!! $item->expense_date != null ? $item->expense_date : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</small></td>
+                                            <tr>
+                                                <td>{!! $item->expense_type != null ? $item->expense_type : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</td>
+                                                <td>{!! $item->description != null ? $item->description : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</td>
+                                                <td>{!! $item->amount != null ? $item->amount : '<i class="fa-solid fa-x text-danger text-center"></i>' !!} ကျပ်</td>
+                                                <td><small>{!! $item->expense_date != null ? $item->expense_date : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</small></td>
 
-                                            <td>
-                                                <img class="img-profile img-thumbnail w-25" id="output"
-                                                    src="{{ asset($item->receipt_image != null ? '/CropExpenseReceiptImages/' . $item->receipt_image : '/default/receiptdefault.png') }}">
-                                            </td>
+                                                <td>
+                                                    <img class="img-profile img-thumbnail w-25" id="output"
+                                                        src="{{ asset($item->receipt_image != null ? '/CropExpenseReceiptImages/' . $item->receipt_image : '/default/receiptdefault.png') }}">
+                                                </td>
 
-                                            <td>
-                                                @if ($item->id)
-                                                    <a href="{{ route('farmer#editCropExpense', $item->id) }}"
-                                                        class="btn btn-outline-secondary">
-                                                        <i class="fa-solid fa-pen-to-square"></i>
-                                                    </a>
+                                                <td>
+                                                    @if ($item->id)
+                                                        <a href="{{ route('farmer#editCropExpense', $item->id) }}"
+                                                            class="btn btn-outline-secondary">
+                                                            <i class="fa-solid fa-pen-to-square"></i>
+                                                        </a>
 
-                                                    <button class="btn btn-outline-danger"
-                                                        onclick="DeleteData({{ $item->id }})">
-                                                        <i class="fa-solid fa-trash"></i>
-                                                    </button>
-                                                @endif
-                                            </td>
-                                        </tr>
-                                    @endforeach
-@endif
+                                                        <button class="btn btn-outline-danger"
+                                                            onclick="DeleteData({{ $item->id }})">
+                                                            <i class="fa-solid fa-trash"></i>
+                                                        </button>
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    @endif
                                 </tbody>
                             </table>
-
-                            {{-- <span class=" d-flex justify-content-end">{{ $cropExpense->links() }}</span> --}}
-
+                            <div class="d-flex justify-content-end">
+                                <div class="">
+                                    <p class=" bg-primary text-white px-3 py-1 rounded-5 fs-5">စုစုပေါင်းကုန်ကျစရိတ်-
+                                        @if ($totalExpense == 0)
+                                            မရှိသေးပါ
+                                        @else
+                                            {{ $totalExpense }} ကျပ်
+                                        @endif
+                                    </p>
+                                </div>
+                                <span>{{ $cropExpense->links() }}</span>
+                            </div>
                         </div>
                     </div>
                 </div>

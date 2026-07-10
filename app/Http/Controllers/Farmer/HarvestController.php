@@ -55,11 +55,22 @@ class HarvestController extends Controller
 
         $farmer_crop_id = Harvest::where('id', $id)->value('farmer_crop_id');
 
-        $this->CheckData($request);
+        $this->UpdateCheckData($request);
 
         $data = $this->GetData($request);
 
+        if (empty($request->unit)) {
+            unset($data['unit']);
+        }
+
         Harvest::where('id', $id)->update($data);
+
+        if (! empty($request->unit)) {
+            Harvest::where('farmer_crop_id', $farmer_crop_id)
+                ->update([
+                    'unit' => $request->unit,
+                ]);
+        }
 
         $totalQuantity = Harvest::where('farmer_crop_id', $farmer_crop_id)
             ->sum('quantity');
@@ -86,6 +97,17 @@ class HarvestController extends Controller
             'note'         => 'required',
         ]);
 
+    }
+
+    //UpdateCheckData
+    private function UpdateCheckData($request)
+    {
+        $request->validate([
+            'harvest_date' => 'required',
+            'qty'          => 'required',
+            'unit'         => 'nullable|in:basket,viss,kg,ton',
+            'note'         => 'required',
+        ]);
     }
 
     //GetData
@@ -134,7 +156,7 @@ class HarvestController extends Controller
         });
 
         $farmer_crop = Farmer_Crop::leftJoin('farmers', 'farmer__crops.farmer_id', 'farmers.id')
-            ->leftJoin('crops', 'farmer__crops.crop', 'crops.id')
+            ->leftJoin('crops', 'farmer__crops.crop_id', 'crops.id')
             ->leftJoin('harvests', 'farmer__crops.id', 'harvests.farmer_crop_id')
             ->select('farmer__crops.*', 'farmers.farm_size_acre', 'crops.name', 'harvests.unit')
             ->where('farmer__crops.id', $farmer_crop_id)

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('farmer__crops', function (Blueprint $table) {
             $table->id();
             $table->integer('farmer_id')->nullable();
-            $table->string('crop')->nullable();
+            $table->integer('crop_id')->nullable();
             $table->date('planting_date')->nullable();
             $table->date('estimated_harvest_date')->nullable();
             $table->integer('total_quantity')->nullable();

@@ -7,9 +7,10 @@ use App\Http\Controllers\Farmer\FarmerAndCropController;
 use App\Http\Controllers\Farmer\FarmerController;
 use App\Http\Controllers\Farmer\FarmerCropController;
 use App\Http\Controllers\Farmer\HarvestController;
+use App\Http\Controllers\Farmer\PurchaseRequestController;
 use Illuminate\Support\Facades\Route;
 
-Route::group(['prefix' => 'farmer'], function () {
+Route::group(['prefix' => 'farmer' , 'middleware' => 'FarmerMiddleware'], function () {
 
     Route::get('farmerDashboard', [FarmerController::class, 'farmerDashboard'])->name('farmer#dashboard');
 
@@ -64,6 +65,12 @@ Route::group(['prefix' => 'farmer'], function () {
     Route::group(['prefix' => 'buying_station'] , function(){
         Route::get('directPage' , [BuyingStationController::class , 'directPage'])->name('buying_station#directPage');
         Route::post('create' , [BuyingStationController::class , 'create'])->name('buying_station#create');
+    });
+
+    Route::group(['prefix' => 'purchase_request'] , function(){
+        Route::get('farmer_list' , [PurchaseRequestController::class , 'list'])->name('farmer_purchase_request#list');
+        Route::post('select' , [PurchaseRequestController::class , 'select'])->name('purchase_request#select');
+        Route::get('detail/{id}' , [PurchaseRequestController::class , 'detail'])->name('purchase_request#detail');
     });
 
 });

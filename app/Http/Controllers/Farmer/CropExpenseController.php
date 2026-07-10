@@ -13,7 +13,7 @@ class CropExpenseController extends Controller
     public function create($id)
     {
         $farmerCrop = Farmer_Crop::leftJoin('farmers', 'farmer__crops.farmer_id', 'farmers.id')
-            ->leftJoin('crops', 'farmer__crops.crop', 'crops.id')
+            ->leftJoin('crops', 'farmer__crops.crop_id', 'crops.id')
             ->select('farmer__crops.id', 'farmers.farm_size_acre', 'crops.name')
             ->where('farmer__crops.id', $id)
             ->first();
@@ -47,7 +47,7 @@ class CropExpenseController extends Controller
     {
         $cropExpense = Farmer_Crop::leftJoin('crop_expenses', 'farmer__crops.id', '=', 'crop_expenses.farmer_crop_id')
             ->leftJoin('farmers', 'farmer__crops.farmer_id', '=', 'farmers.id')
-            ->leftJoin('crops', 'farmer__crops.crop', '=', 'crops.id')
+            ->leftJoin('crops', 'farmer__crops.crop_id', '=', 'crops.id')
             ->select(
                 'farmer__crops.id as farmer_crop_id',
                 'crops.name',
@@ -74,9 +74,19 @@ class CropExpenseController extends Controller
         $data = $this->getData($request);
 
         if ($request->hasFile('receiptImage')) {
+
+            $image_name = Crop_Expense::where('id', $request->cropExpenseId)->value('receipt_image');
+
+            unlink(public_path('CropExpenseReceiptImages/' . $image_name));
+
             $fileName = uniqid() . $request->file('receiptImage')->getClientOriginalName();
             $request->file('receiptImage')->move(public_path() . '/CropExpenseReceiptImages/', $fileName);
             $data['receipt_image'] = $fileName;
+
+        }else{
+           $image_name = Crop_Expense::where('id', $request->cropExpenseId)->value('receipt_image');
+
+            $data['receipt_image'] = $image_name;
         }
 
         // dd($data['id']);

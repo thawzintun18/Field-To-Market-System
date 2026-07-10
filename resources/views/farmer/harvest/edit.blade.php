@@ -63,14 +63,14 @@
                                         is-invalid
                                     @enderror"
                                     id="">
-                                    <option value="">ယူနစ် ရွေးချယ်ပါ</option>
-                                    <option value="basket"
-                                        {{ old('unit', $harvest->unit) == 'basket' ? 'selected' : '' }}>တင်း</option>
-                                    <option value="viss" {{ old('unit', $harvest->unit) == 'viss' ? 'selected' : '' }}>
+                                    <option value="">ယူနစ် မပြောင်းပါ</option>
+                                    <option value="basket" {{ old('unit') == 'basket' ? 'selected' : '' }}>
+                                        တင်း</option>
+                                    <option value="viss" {{ old('unit') == 'viss' ? 'selected' : '' }}>
                                         ပိဿာ</option>
-                                    <option value="kg" {{ old('unit', $harvest->unit) == 'kg' ? 'selected' : '' }}>
+                                    <option value="kg" {{ old('unit') == 'kg' ? 'selected' : '' }}>
                                         ကီလိုဂရမ်</option>
-                                    <option value="ton" {{ old('unit', $harvest->unit) == 'ton' ? 'selected' : '' }}>
+                                    <option value="ton" {{ old('unit') == 'ton' ? 'selected' : '' }}>
                                         တန်</option>
                                 </select>
                                 @error('unit')
@@ -84,7 +84,7 @@
                                     class=" form-control w-100 @error('note')
                                     is-invalid
                                 @enderror"
-                                    rows="5" placeholder="မှတ်ချက်ထည့်ရန်">{{ old('note' , $harvest->notes) }}</textarea>
+                                    rows="5" placeholder="မှတ်ချက်ထည့်ရန်">{{ old('note', $harvest->notes) }}</textarea>
                                 @error('note')
                                     <div class="invalid-feedback"> {{ $message }} </div>
                                 @enderror

@@ -41,10 +41,12 @@ class AuthenticatedSessionController extends Controller
 
         if ($roles->count() == 1 && $roles->contains('Farmer')) {
 
-            return redirect()->intended(route('farmer#dashboard', absolute: false));
+            return redirect()->intended(route('switch.farmer', absolute: false));
 
         } elseif ($roles->count() == 1 && $roles->contains('ProcurementStaff')) {
-            return redirect()->intended(route('broker#brokerDashboard', absolute: false));
+
+            return redirect()->intended(route('switch.broker', absolute: false));
+
         } else {
 
             return redirect()->intended(route('authentication#driectPage', absolute: false));

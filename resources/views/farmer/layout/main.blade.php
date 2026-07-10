@@ -121,7 +121,8 @@
                         <li><a href="{{ route('farmer-crop#list') }}"
                                 class="{{ request()->routeIs('farmer-crop#list') ? 'active' : '' }}">သီးနှံစိုက်ပျိုးမှု</a>
                         </li>
-                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="{{ route('farmer_purchase_request#list') }}"
+                                class="{{ request()->routeIs('farmer_purchase_request#list') ? 'active' : '' }}">အဝယ်ဒိုင်တောင်းဆိုချက်များ</a></li>
                         <li><a href="#team">ငွေပေးချေမှုစနစ်များ</a></li>
                         <li>
                             <form action=" {{ route('logout') }} " method="post">
