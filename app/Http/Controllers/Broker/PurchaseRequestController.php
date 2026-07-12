@@ -5,6 +5,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Buying_Station;
 use App\Models\Farmer_Crop;
 use App\Models\Harvest;
+use App\Models\Purchase;
 use App\Models\Purchase_Request;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -34,8 +35,12 @@ class PurchaseRequestController extends Controller
             ->paginate(5);
 
         $farmer_crop->getCollection()->transform(function ($item) {
-            $item->farm_size_acre = $this->enToMmNumber($item->farm_size_acre);
-            $item->total_quantity = $this->enToMmNumber($item->total_quantity);
+            $item->farm_size_acre    = $this->enToMmNumber($item->farm_size_acre);
+            $item->total_quantity    = $this->enToMmNumber($item->total_quantity);
+            $item->already_requested = Purchase_Request::where(
+                'farmer_crop_id',
+                $item->id
+            )->exists();
             return $item;
         });
 
@@ -133,7 +138,7 @@ class PurchaseRequestController extends Controller
 
         Alert::success('Success Title', 'ဝယ်ယူရန် တောင်းဆိုချက်ကို အောင်မြင်စွာ တင်သွင်းပြီးပါပြီ။');
 
-        return back();
+        return to_route('purchase_request#list');
 
     }
 
@@ -196,6 +201,7 @@ class PurchaseRequestController extends Controller
             ->select(
                 'users.name',
                 'crops.name as crop_name',
+                'farmer__crops.id as farmer_crop_id',
                 'purchase__requests.id',
                 'purchase__requests.status',
                 'purchase__requests.offered_price',
@@ -214,6 +220,10 @@ class PurchaseRequestController extends Controller
         $purchaseRequests->getCollection()->transform(function ($item) {
             $item->offered_price      = $this->enToMmNumber($item->offered_price);
             $item->requested_quantity = $this->enToMmNumber($item->requested_quantity);
+            $item->already_purchase = Purchase::where(
+                'purchase_request_id',
+                $item->id
+            )->exists();
             return $item;
         });
 

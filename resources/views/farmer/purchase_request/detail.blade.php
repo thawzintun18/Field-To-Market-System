@@ -15,7 +15,7 @@
                 </div>
             </div>
             <div class=" d-flex justify-content-end mt-1">
-                <div class=""><a href="{{ route('purchase_request#list') }}"
+                <div class=""><a href="{{ route('farmer_purchase_request#list') }}"
                         class=" btn btn-success rounded-5 px-3">နောက်သို့</a></div>
             </div>
         </div>
@@ -144,6 +144,15 @@
                                         <div class="row my-3">
                                             <div class="col-6">
                                                 <h5>ကမ်းလှမ်းဈေး-</h5>
+                                                <span style="font-size: 15px;">(တစ် @if ($purchaseRequests[0]->unit == 'basket')
+                                                        တင်း
+                                                    @elseif ($purchaseRequests[0]->unit == 'viss')
+                                                        ပိဿာ
+                                                    @elseif ($purchaseRequests[0]->unit == 'kg')
+                                                        ကီလိုဂရမ်
+                                                    @elseif ($purchaseRequests[0]->unit == 'ton')
+                                                        တန်
+                                                    @endif ဈေးနှုန်း)</span>
                                             </div>
                                             <div class="col-6">
                                                 <p class=" text-md-start text-center mt-md-0 fs-5 fw-bold">

@@ -21,7 +21,7 @@ class FarmerMiddleware
         }
 
         if (session('active_role') !== 'Farmer') {
-            abort(403);
+            return back();
         }
 
         return $next($request);

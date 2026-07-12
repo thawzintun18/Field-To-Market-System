@@ -38,7 +38,17 @@
                                         <td> {{ $item->station_name }} </td>
                                         <td> {{ $item->farm_size_acre }} ဧက</td>
                                         <td> {{ $item->crop_name }} </td>
-                                        <td> {{ $item->offered_price }} ကျပ်</td>
+                                        <td> {{ $item->offered_price }} ကျပ် <br>
+                                            <span style="font-size: 15px;">(တစ် @if ($item->unit == 'basket')
+                                                    တင်း
+                                                @elseif ($item->unit == 'viss')
+                                                    ပိဿာ
+                                                @elseif ($item->unit == 'kg')
+                                                    ကီလိုဂရမ်
+                                                @elseif ($item->unit == 'ton')
+                                                    တန်
+                                                @endif ဈေးနှုန်း)</span>
+                                        </td>
                                         <td> {{ $item->total_quantity }}
                                             @if ($item->unit == 'basket')
                                                 တင်း
@@ -85,7 +95,8 @@
                                 @endforeach
                             @else
                                 <tr>
-                                    <td colspan="9" class=" text-primary text-center">အဝယ်ဒိုင်၏ ဝယ်ယူတောင်းဆိုချက်များ မရှိသေးပါ
+                                    <td colspan="9" class=" text-primary text-center">အဝယ်ဒိုင်၏ ဝယ်ယူတောင်းဆိုချက်များ
+                                        မရှိသေးပါ
                                     </td>
                                 </tr>
                             @endif
@@ -101,37 +112,6 @@
             </div>
         </div>
     </div>
-@endsection
-
-@section('DeleteData')
-    <script>
-        function DeleteData(id) {
-            Swal.fire({
-                title: "သေချာပါသလား?",
-                text: "ဖျက်ပြီးပါက ပြန်လည်ရယူ၍ မရနိုင်ပါ။",
-                icon: "warning",
-                showCancelButton: true,
-                confirmButtonColor: "#3085d6",
-                cancelButtonColor: "#d33",
-                confirmButtonText: "ဖျက်မည်",
-                cancelButtonText: "မဖျက်တော့ပါ"
-            }).then((result) => {
-
-                if (result.isConfirmed) {
-
-                    Swal.fire({
-                        title: "ဖျက်ပြီးပါပြီ!",
-                        text: "ရိတ်သိမ်းမှု အချက်အလက်ကို အောင်မြင်စွာ ဖျက်ပြီးပါပြီ။",
-                        icon: "success"
-                    }).then(() => {
-                        location.href = '/farmer/harvest/delete/' + id;
-                    });
-
-                }
-
-            });
-        }
-    </script>
 @endsection
 
 @section('JS-content')

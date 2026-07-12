@@ -32,16 +32,16 @@ class PurchaseRequestController extends Controller
                 'crops.id'
             )
             ->leftJoin(
-                'users',
-                'farmers.user_id',
-                '=',
-                'users.id'
-            )
-            ->leftJoin(
                 'buying__stations',
                 'purchase__requests.broker_id',
                 '=',
                 'buying__stations.owner_user_id'
+            )
+            ->leftJoin(
+                'users',
+                'buying__stations.owner_user_id',
+                '=',
+                'users.id'
             )
             ->where('farmers.user_id', Auth::id())
             ->select(
@@ -118,16 +118,16 @@ class PurchaseRequestController extends Controller
                 'crops.id'
             )
             ->leftJoin(
-                'users',
-                'farmers.user_id',
-                '=',
-                'users.id'
-            )
-            ->leftJoin(
                 'buying__stations',
                 'purchase__requests.broker_id',
                 '=',
                 'buying__stations.owner_user_id'
+            )
+            ->leftJoin(
+                'users',
+                'buying__stations.owner_user_id',
+                '=',
+                'users.id'
             )
             ->where('farmers.user_id', Auth::id())
             ->where('purchase__requests.id', $id)

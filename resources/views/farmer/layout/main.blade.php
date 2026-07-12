@@ -44,6 +44,8 @@
 
     <link href=" {{ asset('farmer/assets/css/table.css') }} " rel="stylesheet">
 
+    <link href=" {{ asset('farmer/assets/css/voucher.css') }} " rel="stylesheet">
+
     <!-- =======================================================
   * Template Name: CoreBiz
   * Template URL: https://bootstrapmade.com/corebiz-bootstrap-business-template/
@@ -122,8 +124,11 @@
                                 class="{{ request()->routeIs('farmer-crop#list') ? 'active' : '' }}">သီးနှံစိုက်ပျိုးမှု</a>
                         </li>
                         <li><a href="{{ route('farmer_purchase_request#list') }}"
-                                class="{{ request()->routeIs('farmer_purchase_request#list') ? 'active' : '' }}">အဝယ်ဒိုင်တောင်းဆိုချက်များ</a></li>
-                        <li><a href="#team">ငွေပေးချေမှုစနစ်များ</a></li>
+                                class="{{ request()->routeIs('farmer_purchase_request#list') ? 'active' : '' }}">အဝယ်ဒိုင်တောင်းဆိုချက်များ</a>
+                        </li>
+                        <li><a href="{{ route('farmer_purchase#list') }}"
+                                class="{{ request()->routeIs('farmer_purchase#list') ? 'active' : '' }}">ရောင်းချမှုမှတ်တမ်းများ</a>
+                        </li>
                         <li>
                             <form action=" {{ route('logout') }} " method="post">
                                 @csrf

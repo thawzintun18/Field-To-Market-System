@@ -14,6 +14,7 @@
     <link href=" {{ asset('broker/assets/css/swiper-bundle.min.css') }} " rel="stylesheet" />
     <link href=" {{ asset('broker/assets/css/jsvectormap.min.css') }} " rel="stylesheet" />
     <link href=" {{ asset('broker/assets/css/style.css') }} " rel="stylesheet" />
+    <link href=" {{ asset('broker/assets/css/voucher.css') }} " rel="stylesheet" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
         integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA=="
@@ -102,12 +103,11 @@
                     </a>
                 </li>
                 <li class="menu-item">
-                    <a class="menu-link" href="contacts.html">
-                        <span class="material-symbols-outlined menu-icon">
-                            perm_contact_calendar
-                        </span>
+                    <a class="menu-link {{ request()->routeIs('purchase#list') ? 'text-primary' : '' }}"
+                         href="{{ route('purchase#list') }}">
+                        <i class="ri-shopping-bag-3-line menu-icon fs-4"></i>
                         <span class="title">
-                            Contacts
+                            ဝယ်ယူမှုမှတ်တမ်းများ
                         </span>
                     </a>
                 </li>

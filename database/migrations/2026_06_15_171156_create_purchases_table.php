@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('purchases', function (Blueprint $table) {
             $table->id();
             $table->integer('farmer_crops_id')->nullable();
+            $table->integer('purchase_request_id')->nullable();
             $table->decimal('total_gross_weight')->nullable();
             $table->decimal('total_deduction')->nullable();
             $table->decimal('net_weight')->nullable();

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Broker\BrokerController;
+use App\Http\Controllers\Broker\PurchaseController;
 use App\Http\Controllers\Broker\PurchaseRequestController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,6 +20,14 @@ Route::group(['prefix' => 'broker' , 'middleware' => 'BrokerMiddleware'] , funct
         Route::get('delete/{id}' , [PurchaseRequestController::class , 'delete'])->name('purchase_request#delete');
         Route::get('edit/{id}' , [PurchaseRequestController::class , 'edit'])->name('purchase_request#edit');
         Route::post('update/{id}' , [PurchaseRequestController::class , 'update'])->name('purchase_request#update');
+    });
+
+    Route::group(['prefix' => 'purchase'] , function(){
+        Route::get('directPage/{id}' , [PurchaseController::class , 'directPage'])->name('purchase#directPage');
+        Route::post('create' , [PurchaseController::class , 'create'])->name('purchase#create');
+        Route::get('list' , [PurchaseController::class , 'list'])->name('purchase#list');
+        Route::get('delete/{id}' , [PurchaseController::class , 'delete'])->name('purchase#delete');
+        Route::get('detail/{id}' , [PurchaseController::class , 'detail'])->name('purchase#detail');
     });
 
 });
