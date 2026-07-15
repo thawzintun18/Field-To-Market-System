@@ -7,8 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Quality_Grade extends Model
 {
     protected $fillable = [
-        'crop',
+        'crop_id',
         'grade_name',
-        'description',
+        'max_moisture',
+        'max_impurity',
     ];
 }

@@ -64,7 +64,7 @@ class PurchaseController extends Controller
 
         }
 
-        Alert::success('Success Title', 'ဝယ်ယူမှုမှတ်တမ်းကို အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ။');
+        Alert::success('အောင်မြင်ပါသည်', 'ဝယ်ယူမှုမှတ်တမ်းကို အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ။');
 
         return back();
 

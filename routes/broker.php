@@ -3,6 +3,7 @@
 use App\Http\Controllers\Broker\BrokerController;
 use App\Http\Controllers\Broker\PurchaseController;
 use App\Http\Controllers\Broker\PurchaseRequestController;
+use App\Http\Controllers\Broker\QualityGradeController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -28,6 +29,16 @@ Route::group(['prefix' => 'broker' , 'middleware' => 'BrokerMiddleware'] , funct
         Route::get('list' , [PurchaseController::class , 'list'])->name('purchase#list');
         Route::get('delete/{id}' , [PurchaseController::class , 'delete'])->name('purchase#delete');
         Route::get('detail/{id}' , [PurchaseController::class , 'detail'])->name('purchase#detail');
+    });
+
+    Route::group(['prefix' => 'quality_grade'] , function(){
+        Route::get('directPage' , [QualityGradeController::class , 'directPage'])->name('quality_grade#directPage');
+        Route::post('create' , [QualityGradeController::class , 'create'])->name('quality_grade#create');
+        Route::get('checkGrade' , [QualityGradeController::class , 'checkGrade'])->name('quality_grade#checkGrade');
+        Route::get('list' , [QualityGradeController::class , 'list'])->name('quality_grade#list');
+        Route::get('delete/{id}' , [QualityGradeController::class , 'delete'])->name('quality_grade#delete');
+        Route::get('edit/{id}' , [QualityGradeController::class , 'edit'])->name('quality_grade#edit');
+        Route::post('update/{id}' , [QualityGradeController::class , 'update'])->name('quality_grade#update');
     });
 
 });

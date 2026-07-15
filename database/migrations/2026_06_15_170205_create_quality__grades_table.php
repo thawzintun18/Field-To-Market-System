@@ -13,9 +13,10 @@ return new class extends Migration
     {
         Schema::create('quality__grades', function (Blueprint $table) {
             $table->id();
-            $table->string('crop')->nullable();
+            $table->integer('crop_id')->nullable();
             $table->string('grade_name')->nullable();
-            $table->text('description')->nullable();
+            $table->decimal('max_moisture', 5, 2)->nullable();
+            $table->decimal('max_impurity', 5, 2)->nullable();
             $table->timestamps();
         });
     }
