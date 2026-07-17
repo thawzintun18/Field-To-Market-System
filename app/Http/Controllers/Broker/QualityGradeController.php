@@ -90,8 +90,8 @@ class QualityGradeController extends Controller
         $request->validate([
             'crop_id'      => 'required',
             'grade_name'   => 'required',
-            'max_moisture' => 'required',
-            'max_impurity' => 'required',
+            'max_moisture' => 'required|numeric|min:0',
+            'max_impurity' => 'required|numeric|min:0',
         ]);
     }
 
@@ -118,7 +118,10 @@ class QualityGradeController extends Controller
     //UpdateGetData
     private function UpdateGetData($request)
     {
+
         return [
+            'crop_id'      => $request->crop_id,
+            'grade_name'   => $request->grade_name,
             'max_moisture' => $request->max_moisture,
             'max_impurity' => $request->max_impurity,
         ];
@@ -157,6 +160,7 @@ class QualityGradeController extends Controller
     {
 
         $qualityGrade = Quality_Grade::leftJoin('crops', 'quality__grades.crop_id', 'crops.id')
+            ->select('quality__grades.*' , 'crops.name')
             ->where('quality__grades.id', $id)
             ->first();
 

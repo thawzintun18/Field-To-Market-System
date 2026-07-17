@@ -95,7 +95,7 @@
                 </li>
                 <li class="menu-item">
                     <a class="menu-link {{ request()->routeIs('purchase_request#list') ? 'text-primary' : '' }}"
-                         href="{{ route('purchase_request#list') }}">
+                        href="{{ route('purchase_request#list') }}">
                         <i class="ri-file-list-3-line menu-icon fs-4"></i>
                         <span class="title">
                             ဝယ်ယူတောင်းဆိုချက်များ
@@ -104,10 +104,19 @@
                 </li>
                 <li class="menu-item">
                     <a class="menu-link {{ request()->routeIs('purchase#list') ? 'text-primary' : '' }}"
-                         href="{{ route('purchase#list') }}">
+                        href="{{ route('purchase#list') }}">
                         <i class="ri-shopping-bag-3-line menu-icon fs-4"></i>
                         <span class="title">
                             ဝယ်ယူမှုမှတ်တမ်းများ
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('quality_check#list') ? 'text-primary' : '' }}"
+                        href="{{ route('quality_check#list') }}">
+                        <i class="ri-task-line menu-icon fs-4"></i>
+                        <span class="title">
+                            ၀ယ်ယူထားသောသီးနှံအရည်အသွေးစစ်ဆေးပြီးစာရင်း
                         </span>
                     </a>
                 </li>
@@ -752,4 +761,5 @@
 </body>
 @yield('DeleteData')
 @yield('CheckGrade')
+
 </html>

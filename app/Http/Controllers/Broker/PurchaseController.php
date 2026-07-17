@@ -5,6 +5,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Farmer_Crop;
 use App\Models\Purchase;
 use App\Models\Purchase_Request;
+use App\Models\Quality_Check;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -158,6 +159,10 @@ class PurchaseController extends Controller
             $item->net_weight   = $this->enToMmNumber($item->net_weight);
             $item->total_amount = $this->enToMmNumber($item->total_amount);
             $item->purchased_at = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
+            $item->already_qualityCheck = Quality_Check::where(
+                'purchase_id',
+                $item->purchase_id
+            )->exists();
             return $item;
         });
 
