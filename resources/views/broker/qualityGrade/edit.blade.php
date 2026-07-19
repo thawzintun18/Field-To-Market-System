@@ -53,6 +53,10 @@
                             </div>
                         </div>
 
+                        <input type="hidden" name="crop_id" value="{{ $qualityGrade->crop_id }}">
+
+                        <input type="hidden" name="grade_name" value="{{ $qualityGrade->grade_name }}">
+
                         <div class="mb-20">
                             <label class="label fs-16 mb-2">
                                 အရည်အသွေးအဆင့်

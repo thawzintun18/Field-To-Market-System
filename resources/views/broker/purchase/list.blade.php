@@ -105,21 +105,18 @@
                                         <td>
                                             <div class="d-flex justify-content-end" style="gap: 12px;">
                                                 <div class=" d-flex justify-content-center">
-                                                    <a href="{{ route('purchase#detail', $item->id) }}"
-                                                        class="mx-1"><i
-                                                                class="fa-solid fa-eye text-primary fs-4"></i></a>
+                                                    <a href="{{ route('purchase#detail', $item->id) }}" class="mx-1"><i
+                                                            class="fa-solid fa-eye text-primary fs-4"></i></a>
                                                     <button class="mx-1 border-0 bg-transparent"
                                                         onclick="DeleteData({{ $item->id }})"><i
                                                             class="fa-solid fa-trash text-danger fs-4"></i></button>
-                                                    {{-- @if ($item->status == 'ACCEPTED')
-                                                        @if ($item->already_purchase)
-                                                            <p class=" text-success">ဝယ်ယူမှု ပြုလုပ်ပြီးပါပြီ</p>
-                                                        @else
-                                                            <a href="{{ route('purchase#directPage', $item->farmer_crop_id) }}"
-                                                                class=" text-primary text-decoration-none">ဝယ်ယူမှု
-                                                                ပြုလုပ်ရန်</a>
-                                                        @endif
-                                                    @endif --}}
+
+                                                    @if ($item->already_qualityCheck)
+                                                        <p class=" text-success">သီးနှံအရည်အသွေးစစ်ဆေးပြီးပါပြီ</p>
+                                                    @else
+                                                        <a href="{{ route('quality_check#directPage', $item->id) }}"
+                                                            class=" text-primary text-decoration-none">အရည်အသွေးစစ်ဆေးရန်</a>
+                                                    @endif
                                                 </div>
                                             </div>
                                         </td>
