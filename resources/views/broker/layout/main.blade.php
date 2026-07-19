@@ -131,6 +131,16 @@
                 </li>
 
                 <li class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('warehouse#directPage') ? 'text-primary' : '' }}"
+                        href="{{ route('warehouse#directPage') }}">
+                        <i class="ri-building-line fs-4"></i>
+                        <span class="title">
+                            ဂိုဒေါင်စာရင်း
+                        </span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
                     <a class="menu-link" href="logout.html">
                         <span class="material-symbols-outlined menu-icon">
                             logout

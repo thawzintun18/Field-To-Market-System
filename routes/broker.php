@@ -5,6 +5,7 @@ use App\Http\Controllers\Broker\PurchaseController;
 use App\Http\Controllers\Broker\PurchaseRequestController;
 use App\Http\Controllers\Broker\QualityCheckController;
 use App\Http\Controllers\Broker\QualityGradeController;
+use App\Http\Controllers\Broker\WarehouseController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -49,6 +50,15 @@ Route::group(['prefix' => 'broker' , 'middleware' => 'BrokerMiddleware'] , funct
         Route::get('delete/{id}' , [QualityCheckController::class , 'delete'])->name('quality_check#delete');
         Route::get('edit/{id}' , [QualityCheckController::class , 'edit'])->name('quality_check#edit');
         Route::post('update/{id}' , [QualityCheckController::class , 'update'])->name('quality_check#update');
+    });
+
+    Route::group(['prefix' => 'warehouse'] , function(){
+        Route::get('directPage' , [WarehouseController::class , 'directPage'])->name('warehouse#directPage');
+        Route::post('create' , [WarehouseController::class , 'create'])->name('warehouse#create');
+        Route::get('delete/{id}' , [WarehouseController::class , 'delete'])->name('warehouse#delete');
+        Route::get('edit/{id}' , [WarehouseController::class , 'edit'])->name('warehouse#edit');
+        Route::post('update/{id}' , [WarehouseController::class , 'update'])->name('warehouse#update');
+        Route::get('detail/{id}' , [WarehouseController::class , 'detail'])->name('warehouse#detail');
     });
 
 });
