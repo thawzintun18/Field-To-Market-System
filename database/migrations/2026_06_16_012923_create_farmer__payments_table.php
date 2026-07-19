@@ -16,9 +16,9 @@ return new class extends Migration
             $table->integer('farmer_payment_method_id')->nullable();
             $table->integer('purchase_id')->nullable();
             $table->string('amount_paid')->nullable();
-            $table->string('payment_method')->nullable();
+            // $table->string('payment_method')->nullable();
             $table->string('status')->nullable();
-            $table->date('paid_at')->nullable();
+            // $table->date('paid_at')->nullable();
             $table->timestamps();
         });
     }

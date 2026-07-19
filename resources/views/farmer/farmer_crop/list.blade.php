@@ -12,22 +12,28 @@
             </div>
         </div>
 
-        <div class=" d-flex justify-content-end my-3">
-            <div class="">
-                <form action="{{ route('farmer-crop#list') }}" method="GET">
-                    <select name="farmer_id" class="form-select border border-2 border-secondary rounded-5 px-4"
-                        onchange="this.form.submit()">
+        <div class="d-flex justify-content-end my-4">
+            <div class="bg-white shadow-sm rounded-pill px-3 py-2 border">
 
-                        <option value="">အားလုံးအတွက် ကြည့်ရန်</option>
+                <form action="{{ route('farmer-crop#list') }}" method="GET" class="d-flex align-items-center">
+
+                    <i class="bi bi-funnel-fill text-success fs-5 me-2"></i>
+
+                    <select name="farmer_id" class="form-select border-0 shadow-none fw-semibold"
+                        style="min-width: 260px; cursor: pointer;" onchange="this.form.submit()">
+
+                        <option value="">🌾 အားလုံးအတွက် ကြည့်ရန်</option>
 
                         @foreach ($farmer as $item)
                             <option value="{{ $item->id }}" {{ request('farmer_id') == $item->id ? 'selected' : '' }}>
-                                {{ $item->farm_size_acre }} ဧကအတွက် ကြည့်ရန်
+                                🌱 {{ $item->farm_size_acre }} ဧကအတွက် ကြည့်ရန်
                             </option>
                         @endforeach
 
                     </select>
+
                 </form>
+
             </div>
         </div>
 
@@ -154,7 +160,8 @@
                                     </div>
                                 </div>
 
-                                <a href="{{ route('farmer#addCropExpense', $item->id) }}" class="btn btn-info rounded-5 px-3 w-100">
+                                <a href="{{ route('farmer#addCropExpense', $item->id) }}"
+                                    class="btn btn-info rounded-5 px-3 w-100">
                                     ကုန်ကျစရိတ် ထည့်သွင်းရန်
                                 </a>
 

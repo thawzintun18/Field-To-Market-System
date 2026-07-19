@@ -7,6 +7,7 @@ use App\Http\Controllers\Farmer\FarmerAndCropController;
 use App\Http\Controllers\Farmer\FarmerController;
 use App\Http\Controllers\Farmer\FarmerCropController;
 use App\Http\Controllers\Farmer\HarvestController;
+use App\Http\Controllers\Farmer\PaymentMethodController;
 use App\Http\Controllers\Farmer\PurchaseRequestController;
 use Illuminate\Support\Facades\Route;
 
@@ -31,7 +32,7 @@ Route::group(['prefix' => 'farmer' , 'middleware' => 'FarmerMiddleware'], functi
         Route::get('edit/{id}', [CropController::class, 'edit'])->name('farmer#editCrop');
         Route::post('edition', [CropController::class, 'edition'])->name('farmer#editionCrop');
         Route::delete('delete/{id}', [CropController::class, 'deleteCrop'])->name('farmer#deleteCrop');
-        Route::get('farmerDashboard', [FarmerController::class, 'farmerDashboard'])->name('farmer#dashboard');
+        // Route::get('farmerDashboard', [FarmerController::class, 'farmerDashboard'])->name('farmer#dashboard');
     });
     Route::group(['prefix' => 'cropExpense'], function() {
         Route::get('create/{id}', [CropExpenseController::class, 'create'])->name('farmer#addCropExpense');
@@ -39,7 +40,7 @@ Route::group(['prefix' => 'farmer' , 'middleware' => 'FarmerMiddleware'], functi
         Route::get('edit/{id}', [CropExpenseController::class, 'edit'])->name('farmer#editCropExpense');
         Route::post('update', [CropExpenseController::class, 'update'])->name('farmer#updateCropExpense');
         Route::get('delete/{id}', [CropExpenseController::class, 'delete'])->name('farmer#deleteCropExpense');
-        Route::get('farmerDashboard' , [FarmerController::class , 'farmerDashboard'])->name('farmer#dashboard');
+        // Route::get('farmerDashboard' , [FarmerController::class , 'farmerDashboard'])->name('farmer#dashboard');
     });
 
     Route::group(['prefix' => 'farmer-crop'] , function(){
@@ -51,6 +52,15 @@ Route::group(['prefix' => 'farmer' , 'middleware' => 'FarmerMiddleware'], functi
         Route::get('detail/{id}' , [FarmerAndCropController::class , 'detail'])->name('farmer-crop#detail');
         Route::get('edit/{id}' , [FarmerAndCropController::class , 'edit'])->name('farmer-crop#edit');
         Route::post('update/{id}' , [FarmerAndCropController::class , 'update'])->name('farmer-crop#update');
+    });
+
+    Route::group(['prefix' => 'payment'], function(){
+        Route::get('list', [PaymentMethodController::class, 'list'])->name('farmer#paymentList');
+        Route::get('directPage', [PaymentMethodController::class, 'directPage'])->name('farmer#paymentPage');
+        Route::post('create', [PaymentMethodController::class, 'create'])->name('farmer#createPayment');
+        Route::get('edit/{id}', [PaymentMethodController::class, 'edit'])->name('farmer#editPayment');
+        Route::post('update', [PaymentMethodController::class, 'update'])->name('farmer#updatePayment');
+        Route::get('delete/{id}', [PaymentMethodController::class, 'delete'])->name('farmer#deletePayment');
     });
 
     Route::group(['prefix' => 'harvest'] , function(){
