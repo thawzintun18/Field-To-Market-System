@@ -136,7 +136,7 @@ class PurchaseRequestController extends Controller
 
         Purchase_Request::create($data);
 
-        Alert::success('Success Title', 'ဝယ်ယူရန် တောင်းဆိုချက်ကို အောင်မြင်စွာ တင်သွင်းပြီးပါပြီ။');
+        Alert::success('အောင်မြင်ပါသည်', 'ဝယ်ယူရန် တောင်းဆိုချက်ကို အောင်မြင်စွာ တင်သွင်းပြီးပါပြီ။');
 
         return to_route('purchase_request#list');
 
@@ -226,6 +226,8 @@ class PurchaseRequestController extends Controller
             )->exists();
             return $item;
         });
+
+        // dd($purchaseRequests->toarray());
 
         return view('broker.purchase_request.list', compact('purchaseRequests'));
     }

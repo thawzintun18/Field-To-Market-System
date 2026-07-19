@@ -112,12 +112,11 @@
                     </a>
                 </li>
                 <li class="menu-item">
-                    <a class="menu-link" href="chat.html">
-                        <span class="material-symbols-outlined menu-icon">
-                            chat
-                        </span>
+                    <a class="menu-link {{ request()->routeIs('quality_grade#list') ? 'text-primary' : '' }}"
+                        href="{{ route('quality_grade#list') }}">
+                        <i class="ri-award-line menu-icon fs-4"></i>
                         <span class="title">
-                            Chat
+                            သီးနှံအရည်အသွေးအဆင့်သတ်မှတ်ချက်
                         </span>
                     </a>
                 </li>
@@ -752,4 +751,5 @@
     </script>
 </body>
 @yield('DeleteData')
+@yield('CheckGrade')
 </html>

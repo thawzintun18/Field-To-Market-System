@@ -54,13 +54,13 @@
                                 </th>
                                 <th class="fw-medium" scope="col">
                                     ကမ်းလှမ်းဈေး(တစ်
-                                @if ($purchaseRequests[0]->unit == 'basket')
+                                @if ($purchaseRequests['unit'] == 'basket')
                                     တင်း
-                                @elseif ($purchaseRequests[0]->unit == 'viss')
+                                @elseif ($purchaseRequests['unit'] == 'viss')
                                     ပိဿာ
-                                @elseif ($purchaseRequests[0]->unit == 'kg')
+                                @elseif ($purchaseRequests['unit'] == 'kg')
                                     ကီလိုဂရမ်
-                                @elseif ($purchaseRequests[0]->unit == 'ton')
+                                @elseif ($purchaseRequests['unit'] == 'ton')
                                     တန်
                                 @endif
                                 လျှင်)

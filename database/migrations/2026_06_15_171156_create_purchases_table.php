@@ -18,8 +18,8 @@ return new class extends Migration
             $table->decimal('total_gross_weight')->nullable();
             $table->decimal('total_deduction')->nullable();
             $table->decimal('net_weight')->nullable();
-            $table->decimal('price_per_unit')->nullable();
-            $table->decimal('total_amount')->nullable();
+            $table->decimal('price_per_unit' , 15 , 2)->nullable();
+            $table->decimal('total_amount' , 15 , 2)->nullable();
             $table->date('purchased_at')->nullable();
             $table->timestamps();
         });
