@@ -122,11 +122,18 @@
                                             <div class="d-flex justify-content-end" style="gap: 12px;">
                                                 <div class=" d-flex justify-content-center">
                                                     <a href="{{ route('purchase_request#edit', $item->id) }}"
-                                                        class="mx-1 btn btn-outline-secondary"><i
-                                                            class="fa-solid fa-pen-to-square"></i></a>
-                                                    <button class="mx-1 btn btn-outline-danger"
+                                                        class="mx-1"><i
+                                                            class="fa-solid fa-pen-to-square text-primary fs-4"></i></a>
+                                                    <button class="mx-1 border-0 bg-transparent"
                                                         onclick="DeleteData({{ $item->id }})"><i
-                                                            class="fa-solid fa-trash"></i></button>
+                                                            class="fa-solid fa-trash text-danger fs-4"></i></button>
+                                                    @if ($item->status == 'ACCEPTED')
+                                                        @if ($item->already_purchase)
+                                                            <p class=" text-success">ဝယ်ယူမှု ပြုလုပ်ပြီးပါပြီ</p>
+                                                        @else
+                                                            <a href="{{ route('purchase#directPage' , $item->farmer_crop_id) }}" class=" text-primary text-decoration-none">ဝယ်ယူမှု ပြုလုပ်ရန်</a>
+                                                        @endif
+                                                    @endif
                                                 </div>
                                             </div>
                                         </td>

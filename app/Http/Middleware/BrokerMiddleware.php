@@ -21,7 +21,7 @@ class BrokerMiddleware
         }
 
         if (session('active_role') !== 'ProcurementStaff') {
-            abort(403);
+            return back();
         }
 
         return $next($request);

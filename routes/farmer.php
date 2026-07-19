@@ -8,6 +8,7 @@ use App\Http\Controllers\Farmer\FarmerController;
 use App\Http\Controllers\Farmer\FarmerCropController;
 use App\Http\Controllers\Farmer\HarvestController;
 use App\Http\Controllers\Farmer\PaymentMethodController;
+use App\Http\Controllers\Farmer\PurchaseController;
 use App\Http\Controllers\Farmer\PurchaseRequestController;
 use Illuminate\Support\Facades\Route;
 
@@ -81,6 +82,11 @@ Route::group(['prefix' => 'farmer' , 'middleware' => 'FarmerMiddleware'], functi
         Route::get('farmer_list' , [PurchaseRequestController::class , 'list'])->name('farmer_purchase_request#list');
         Route::post('select' , [PurchaseRequestController::class , 'select'])->name('purchase_request#select');
         Route::get('detail/{id}' , [PurchaseRequestController::class , 'detail'])->name('purchase_request#detail');
+    });
+
+    Route::group(['prefix' => 'purchase'] , function(){
+        Route::get('farmer-list' , [PurchaseController::class , 'list'])->name('farmer_purchase#list');
+        Route::get('farmer-detail/{id}' , [PurchaseController::class , 'detail'])->name('farmer-purchase#detail');
     });
 
 });

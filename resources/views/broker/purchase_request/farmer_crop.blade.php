@@ -125,18 +125,22 @@
                                         </td>
                                         <td>
                                             <div class="d-flex justify-content-end" style="gap: 12px;">
-                                                <div class=" d-flex justify-content-between">
+                                                <div class=" d-flex justify-content-between gap-2">
                                                     <div class="">
                                                         <a href="{{ route('purchase_request#farmer_crop_detail', $item->id) }}"
                                                             class=" mx-1 btn btn-outline-primary w-100 border-0"><i
                                                                 class="fa-solid fa-eye"></i></a>
                                                     </div>
                                                     @if ($item->status == 'READY_TO_SELL')
-                                                        <div class="">
-                                                            <a href="{{ route('purchase_request#directPage', $item->id) }}"
-                                                                class=" btn btn-outline-secondary">ဝယ်ယူခွင့်တောင်းခံချက်
-                                                                ထည့်ရန်</a>
-                                                        </div>
+                                                        @if ($item->already_requested)
+                                                            <p class=" mt-2 text-success">ဝယ်ယူခွင့်တင်ပြီးပြီ</p>
+                                                        @else
+                                                            <div class="">
+                                                                <a href="{{ route('purchase_request#directPage', $item->id) }}"
+                                                                    class=" btn btn-outline-secondary">ဝယ်ယူခွင့်တောင်းခံချက်
+                                                                    ထည့်ရန်</a>
+                                                            </div>
+                                                        @endif
                                                     @endif
                                                 </div>
                                             </div>
