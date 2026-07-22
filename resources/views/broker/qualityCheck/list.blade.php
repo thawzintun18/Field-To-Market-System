@@ -78,7 +78,7 @@
                                             {{ $item->crop_name }}
                                         </td>
                                         <td class="text-secondary">
-                                            {{ $item->total_gross_weight }}
+                                            {{ $item->net_weight }}
                                             @if ($item->unit == 'basket')
                                                 တင်း
                                             @elseif ($item->unit == 'viss')

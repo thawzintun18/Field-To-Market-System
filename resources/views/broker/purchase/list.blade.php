@@ -105,16 +105,16 @@
                                         <td>
                                             <div class="d-flex justify-content-end" style="gap: 12px;">
                                                 <div class=" d-flex justify-content-center">
-                                                    <a href="{{ route('purchase#detail', $item->id) }}" class="mx-1"><i
+                                                    <a href="{{ route('purchase#detail', $item->purchase_id) }}" class="mx-1"><i
                                                             class="fa-solid fa-eye text-primary fs-4"></i></a>
                                                     <button class="mx-1 border-0 bg-transparent"
-                                                        onclick="DeleteData({{ $item->id }})"><i
+                                                        onclick="DeleteData({{ $item->purchase_id }})"><i
                                                             class="fa-solid fa-trash text-danger fs-4"></i></button>
 
                                                     @if ($item->already_qualityCheck)
                                                         <p class=" text-success">သီးနှံအရည်အသွေးစစ်ဆေးပြီးပါပြီ</p>
                                                     @else
-                                                        <a href="{{ route('quality_check#directPage', $item->id) }}"
+                                                        <a href="{{ route('quality_check#directPage', $item->purchase_id) }}"
                                                             class=" text-primary text-decoration-none">အရည်အသွေးစစ်ဆေးရန်</a>
                                                     @endif
                                                 </div>

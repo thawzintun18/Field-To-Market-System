@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Broker\BatchController;
 use App\Http\Controllers\Broker\BrokerController;
 use App\Http\Controllers\Broker\PurchaseController;
 use App\Http\Controllers\Broker\PurchaseRequestController;
@@ -59,6 +60,12 @@ Route::group(['prefix' => 'broker' , 'middleware' => 'BrokerMiddleware'] , funct
         Route::get('edit/{id}' , [WarehouseController::class , 'edit'])->name('warehouse#edit');
         Route::post('update/{id}' , [WarehouseController::class , 'update'])->name('warehouse#update');
         Route::get('detail/{id}' , [WarehouseController::class , 'detail'])->name('warehouse#detail');
+    });
+
+    Route::group(['prefix' => 'batch'] , function(){
+        Route::get('directPage/{id}' , [BatchController::class , 'directPage'])->name('batch#directPage');
+        Route::post('create' , [BatchController::class , 'create'])->name('batch#create');
+        Route::get('detail/{id}' , [BatchController::class , 'detail'])->name('batch#detail');
     });
 
 });

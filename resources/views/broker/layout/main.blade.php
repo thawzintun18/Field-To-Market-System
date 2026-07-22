@@ -771,5 +771,6 @@
 </body>
 @yield('DeleteData')
 @yield('CheckGrade')
+@yield('BasketKgSection')
 
 </html>

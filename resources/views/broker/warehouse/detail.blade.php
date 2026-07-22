@@ -35,14 +35,11 @@
         </div>
 
         <div class="card bg-white p-20 rounded-10 border border-white mb-4">
-            {{-- <div class="card-header bg-primary text-white">
-                <h5 class="mb-0">
-                    <i class="ri-storehouse-line me-2"></i>
-                    ဂိုဒေါင်အချက်အလက်
-                </h5>
-            </div> --}}
+            <h3 class="mb-0">
+                ဂိုဒေါင်အချက်အလက်
+            </h3>
 
-            <div class="card-body">
+            <div class="card-body mt-3">
                 <div class="row g-4">
 
                     <div class="col-md-6">
@@ -82,6 +79,107 @@
                         </div>
                     </div>
 
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-white rounded-10 border border-white mb-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 p-20">
+                <h3>{{ $warehouse[0]->name }} တွင် သိမ်းထားသော Batch များ</h3>
+                <div class=" d-md-flex justify-content-end gap-2">
+                    <form action="" method="get">
+                        <div class="input-group mt-3">
+                            <input type="text" name="searchKey" value="{{ request('searchKey') }}" class=" form-control"
+                                placeholder="Enter Search Key...">
+                            <button type="submit" class=" btn bg-dark text-white"> <i
+                                    class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="d-flex justify-content-end">
+                        <a href="{{ route('batch#directPage', $warehouse[0]->id) }}"
+                            class="btn btn-info fs-16 fw-normal text-white mt-md-0 mt-2" style="line-height: 30px">Batch
+                            အသစ် <br> ထည့်သွင်းရန်</a>
+                    </div>
+                </div>
+            </div>
+            <div class="default-table-area mx-minus-1 table-to-do-list">
+                <div class="table-responsive">
+                    <table class="table align-middle w-100">
+                        <thead>
+                            <tr>
+                                <th class="fw-medium" scope="col">
+                                    Batch ကုဒ်
+                                </th>
+                                <th class="fw-medium" scope="col">
+                                    သီးနှံအမျိုးအစား
+                                </th>
+                                <th class="fw-medium" scope="col">
+                                    အရည်အသွေးအဆင့်
+                                </th>
+                                <th class="fw-medium" scope="col">
+                                    စုစုပေါင်းပမာဏ
+                                </th>
+                                <th class="fw-medium" scope="col">
+                                    QR Code
+                                </th>
+                                <th class="fw-medium" scope="col">
+                                    လုပ်ဆောင်ချက်
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if ($batchList->count() > 0)
+                                @foreach ($batchList as $item)
+                                    <tr>
+                                        <td class="text-secondary">
+                                            {{ $item->batch_code }}
+                                        </td>
+                                        <td class="text-secondary">
+                                            {{ $item->crop_name }}
+                                        </td>
+                                        <td class="text-secondary">
+                                            Grade {{ $item->grade_name }}
+                                        </td>
+                                        <td class="text-secondary">
+                                            {{ $item->total_quantity }}
+                                            @if ($item->unit == 'basket')
+                                                တင်း
+                                            @elseif ($item->unit == 'viss')
+                                                ပိဿာ
+                                            @elseif ($item->unit == 'kg')
+                                                ကီလိုဂရမ်
+                                            @elseif ($item->unit == 'ton')
+                                                တန်
+                                            @endif
+                                        </td>
+                                        <td class="text-secondary">
+                                            {!! QrCode::size(70)->generate(route('batch#detail', $item->id)) !!}
+                                        </td>
+                                        <td>
+                                            <div class="d-flex justify-content-end" style="gap: 12px;">
+                                                <div class=" d-flex justify-content-center">
+                                                    <a href="{{ route('batch#detail', $item->id) }}" class=" mx-1"><i
+                                                            class="fa-solid fa-eye text-secondary fs-4"></i></a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            @else
+                                <tr>
+                                    <td colspan="6" class=" text-primary text-center">သီးနှံအရည်အသွေးအဆင့်
+                                        သတ်မှတ်ချက်များ မရှိသေးပါ</td>
+                                </tr>
+                            @endif
+
+
+                        </tbody>
+                    </table>
+                </div>
+                <div
+                    class="d-flex justify-content-center justify-content-sm-end align-items-center text-center flex-wrap gap-2 showing-wrap pt-15 p-20">
+                    <span>{{ $batchList->links() }}</span>
                 </div>
             </div>
         </div>

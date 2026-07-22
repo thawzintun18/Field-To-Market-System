@@ -3,11 +3,11 @@ namespace App\Http\Controllers\Broker;
 
 use App\Http\Controllers\Controller;
 use App\Models\Purchase;
-use App\Models\Purchase_Request;
 use App\Models\Quality_Check;
 use App\Models\Quality_Grade;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -16,7 +16,6 @@ class QualityCheckController extends Controller
     //directPage
     public function directPage($id)
     {
-
         $purchase = Purchase::leftJoin('farmer__crops', 'purchases.farmer_crops_id', 'farmer__crops.id')
             ->leftJoin('crops', 'farmer__crops.crop_id', 'crops.id')
             ->select('purchases.*', 'crops.id as crop_id', 'crops.name')
@@ -119,12 +118,30 @@ class QualityCheckController extends Controller
     public function list()
     {
 
-        $QualityCheck = Purchase_Request::leftJoin(
-            'farmer__crops',
-            'purchase__requests.farmer_crop_id',
+        $QualityCheck = Quality_Check::leftJoin(
+            'purchases',
+            'quality__checks.purchase_id',
             '=',
-            'farmer__crops.id'
+            'purchases.id'
         )
+            ->leftJoin(
+                'purchase__requests',
+                'purchases.purchase_request_id',
+                '=',
+                'purchase__requests.id'
+            )
+            ->leftJoin(
+                'buying__stations',
+                'purchase__requests.broker_id',
+                '=',
+                'buying__stations.owner_user_id'
+            )
+            ->leftJoin(
+                'farmer__crops',
+                'purchases.farmer_crops_id',
+                '=',
+                'farmer__crops.id'
+            )
             ->leftJoin(
                 'crops',
                 'farmer__crops.crop_id',
@@ -132,34 +149,20 @@ class QualityCheckController extends Controller
                 'crops.id'
             )
             ->leftJoin(
-                'purchases',
-                'purchase__requests.id',
-                '=',
-                'purchases.purchase_request_id'
-            )
-            ->leftJoin(
-                'quality__checks',
-                'purchases.id',
-                '=',
-                'quality__checks.purchase_id'
-            )
-            ->leftJoin(
                 'quality__grades',
                 'quality__checks.assigned_grade_id',
                 '=',
                 'quality__grades.id'
             )
+            ->where('buying__stations.owner_user_id', Auth::id())
             ->select(
-                'crops.name as crop_name',
-                'farmer__crops.id as farmer_crop_id',
-                'purchase__requests.id',
-                'purchases.id as purchase_id',
-                'purchases.total_gross_weight',
-                'purchases.purchased_at',
-                'quality__grades.grade_name',
                 'quality__checks.id as quality_check_id',
+                'crops.name as crop_name',
+                'quality__grades.grade_name',
                 'quality__checks.moisture_percentage',
                 'quality__checks.impurity_percentage',
+                'purchases.net_weight',
+                'purchases.purchased_at',
                 DB::raw("
             (
                 SELECT unit
@@ -169,17 +172,18 @@ class QualityCheckController extends Controller
             ) as unit
         ")
             )
+            ->orderByDesc('quality__checks.id')
             ->paginate(5);
 
         $QualityCheck->getCollection()->transform(function ($item) {
-            $item->total_gross_weight  = $this->enToMmNumber($item->total_gross_weight);
+
+            $item->net_weight          = $this->enToMmNumber($item->net_weight);
             $item->moisture_percentage = $this->enToMmNumber($item->moisture_percentage);
             $item->impurity_percentage = $this->enToMmNumber($item->impurity_percentage);
-            $item->purchased_at        = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
-            // $item->already_qualityCheck = Quality_Check::where(
-            //     'purchase_id',
-            //     $item->purchase_id
-            // )->exists();
+            $item->purchased_at        = $this->enToMmNumber(
+                Carbon::parse($item->purchased_at)->format('d-m-Y')
+            );
+
             return $item;
         });
 
