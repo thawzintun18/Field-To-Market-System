@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Farmer;
 use App\Http\Controllers\Controller;
 use App\Models\FarmerPaymentMethod;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class PaymentMethodController extends Controller
@@ -43,10 +45,10 @@ class PaymentMethodController extends Controller
         return to_route('farmer#paymentList');
     }
 
-    public function update(Request $request){
-        $this->checkData($request);
+    public function update(Request $request, $id){
+        $this->checkData($request, $id);
 
-        $data = $this->getData($request);
+        $data = $this->getDataUpdate($request);
 
         FarmerPaymentMethod::where('id', $request->id)->update($data);
         Alert::success('Success Title', 'အကောင့်အချက်အလက်အောင်မြင်စွာ ပြင်ဆင်ပြီးပါပြီ။');
@@ -54,20 +56,34 @@ class PaymentMethodController extends Controller
         return to_route('farmer#paymentList');
     }
 
-    private function checkData($request){
+    private function checkData($request, $id){
         $request->validate([
             'accType' => 'required|max:15',
             'accName' => 'required',
-            'accNumber' => 'required|numeric|unique:farmer_payment_methods,account_number'
+            'accNumber' => [
+            'required',
+            'numeric',
+            Rule::unique('farmer_payment_methods', 'account_number')->ignore($id),
+        ],
         ]);
     }
 
     private function getData($request){
         return [
+            'user_id' => Auth::user()->id,
             'method_type' => $request->accType,
             'account_name' => $request->accName,
             'account_number' => $request->accNumber,
             'status' => 'Pending'
+        ];
+    }
+
+    private function getDataUpdate($request){
+        return [
+            'user_id' => Auth::user()->id,
+            'method_type' => $request->accType,
+            'account_name' => $request->accName,
+            'account_number' => $request->accNumber,
         ];
     }
 }

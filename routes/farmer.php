@@ -60,7 +60,7 @@ Route::group(['prefix' => 'farmer' , 'middleware' => 'FarmerMiddleware'], functi
         Route::get('directPage', [PaymentMethodController::class, 'directPage'])->name('farmer#paymentPage');
         Route::post('create', [PaymentMethodController::class, 'create'])->name('farmer#createPayment');
         Route::get('edit/{id}', [PaymentMethodController::class, 'edit'])->name('farmer#editPayment');
-        Route::post('update', [PaymentMethodController::class, 'update'])->name('farmer#updatePayment');
+        Route::post('update/{id}', [PaymentMethodController::class, 'update'])->name('farmer#updatePayment');
         Route::get('delete/{id}', [PaymentMethodController::class, 'delete'])->name('farmer#deletePayment');
     });
 

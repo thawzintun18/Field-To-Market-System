@@ -156,15 +156,17 @@ class PurchaseController extends Controller
             ->paginate(5);
 
         $purchase->getCollection()->transform(function ($item) {
-            $item->net_weight   = $this->enToMmNumber($item->net_weight);
-            $item->total_amount = $this->enToMmNumber($item->total_amount);
-            $item->purchased_at = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
+            $item->net_weight           = $this->enToMmNumber($item->net_weight);
+            $item->total_amount         = $this->enToMmNumber($item->total_amount);
+            $item->purchased_at         = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
             $item->already_qualityCheck = Quality_Check::where(
                 'purchase_id',
                 $item->purchase_id
             )->exists();
             return $item;
         });
+
+        // dd($purchase->toArray());
 
         return view('broker.purchase.list', compact('purchase'));
     }

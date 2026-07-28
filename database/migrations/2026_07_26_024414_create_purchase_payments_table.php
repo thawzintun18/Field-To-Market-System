@@ -11,12 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('purchase__payments', function (Blueprint $table) {
+        Schema::create('purchase_payments', function (Blueprint $table) {
             $table->id();
             $table->integer('purchase_id')->nullable();
             $table->bigInteger('total_amount')->nullable();
             $table->bigInteger('paid_amount')->nullable();
-            $table->bigInteger('remaining_amount')->nullable();
+            $table->string('payment_method_id')->nullable();
+            $table->string('status')->nullable();  // pending partial completed
             $table->timestamps();
         });
     }
@@ -26,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('purchase__payments');
+        Schema::dropIfExists('purchase_payments');
     }
 };

@@ -771,5 +771,5 @@
 </body>
 @yield('DeleteData')
 @yield('CheckGrade')
-
+@yield('js')
 </html>

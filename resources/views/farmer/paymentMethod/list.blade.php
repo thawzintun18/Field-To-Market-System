@@ -53,10 +53,10 @@
                                                             <i class="fa-solid fa-pen-to-square"></i>
                                                         </a>
 
-                                                        <button class="btn btn-outline-danger"
+                                                        {{-- <button class="btn btn-outline-danger"
                                                             onclick="DeleteData({{ $item->id }})">
                                                             <i class="fa-solid fa-trash"></i>
-                                                        </button>
+                                                        </button> --}}
                                                     @endif
                                                 </td>
                                             </tr>

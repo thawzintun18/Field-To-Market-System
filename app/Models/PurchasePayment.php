@@ -4,12 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Purchase_Payment extends Model
+class PurchasePayment extends Model
 {
     protected $fillable = [
         'purchase_id',
         'total_amount',
         'paid_amount',
-        'remaining_amount'
+        'payment_method_id',
+        'status'
     ];
 }

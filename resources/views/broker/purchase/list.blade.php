@@ -55,19 +55,6 @@
                                 <th class="fw-medium" scope="col">
                                     စုစုပေါင်းကျသင့်ငွေ
                                 </th>
-                                {{-- <th class="fw-medium" scope="col">
-                                    ကမ်းလှမ်းဈေး(တစ်
-                                    @if ($purchaseRequests[0]->unit == 'basket')
-                                        တင်း
-                                    @elseif ($purchaseRequests[0]->unit == 'viss')
-                                        ပိဿာ
-                                    @elseif ($purchaseRequests[0]->unit == 'kg')
-                                        ကီလိုဂရမ်
-                                    @elseif ($purchaseRequests[0]->unit == 'ton')
-                                        တန်
-                                    @endif
-                                    လျှင်)
-                                </th> --}}
                                 <th class="fw-medium" scope="col">
                                     ဝယ်ယူသည့်ရက်စွဲ
                                 </th>
@@ -105,18 +92,30 @@
                                         <td>
                                             <div class="d-flex justify-content-end" style="gap: 12px;">
                                                 <div class=" d-flex justify-content-center">
-                                                    <a href="{{ route('purchase#detail', $item->id) }}" class="mx-1"><i
-                                                            class="fa-solid fa-eye text-primary fs-4"></i></a>
-                                                    <button class="mx-1 border-0 bg-transparent"
-                                                        onclick="DeleteData({{ $item->id }})"><i
-                                                            class="fa-solid fa-trash text-danger fs-4"></i></button>
+                                                    <div>
+                                                        <a href="{{ route('purchase#detail', $item->id) }}"
+                                                            class="mx-1"><i
+                                                                class="fa-solid fa-eye text-primary fs-4"></i></a>
+                                                        <button class="mx-1 border-0 bg-transparent"
+                                                            onclick="DeleteData({{ $item->id }})"><i
+                                                                class="fa-solid fa-trash text-danger fs-4"></i></button>
+                                                    </div>
 
-                                                    @if ($item->already_qualityCheck)
-                                                        <p class=" text-success">သီးနှံအရည်အသွေးစစ်ဆေးပြီးပါပြီ</p>
-                                                    @else
-                                                        <a href="{{ route('quality_check#directPage', $item->id) }}"
-                                                            class=" text-primary text-decoration-none">အရည်အသွေးစစ်ဆေးရန်</a>
-                                                    @endif
+                                                    <div class=" d-block align-items-center">
+                                                        <div>
+                                                            @if ($item->already_qualityCheck)
+                                                                <p class=" text-success">သီးနှံအရည်အသွေးစစ်ဆေးပြီးပါပြီ</p>
+                                                            @else
+                                                                <a href="{{ route('quality_check#directPage', $item->id) }}"
+                                                                    class=" text-primary text-decoration-none">အရည်အသွေးစစ်ဆေးရန်</a>
+                                                            @endif
+                                                        </div>
+
+                                                        <div>
+                                                            <a href="{{ route('puchasePayment#show', $item->purchase_id) }}"
+                                                                class=" text-primary text-decoration-none">ငွေပေးချေရန်</a>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </td>
