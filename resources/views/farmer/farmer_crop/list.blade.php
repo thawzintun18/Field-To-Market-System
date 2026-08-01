@@ -125,7 +125,7 @@
 
                                 <div class="row my-3">
                                     <div class="col-5">
-                                        <select class=" form-select status-change border border-2 border-success rounded-5"
+                                        {{-- <select class=" form-select status-change border border-2 border-success rounded-5"
                                             data-id="{{ $item->id }}">
                                             <option value="PLANTED" {{ $item->status == 'PLANTED' ? 'selected' : '' }}>
                                                 စိုက်ပြီး
@@ -142,6 +142,33 @@
                                             </option>
                                             <option value="CANCELLED" {{ $item->status == 'CANCELLED' ? 'selected' : '' }}>
                                                 ပျက်စီး</option>
+                                        </select> --}}
+
+                                        <select class="form-select status-change border border-2 border-success rounded-5"
+                                            data-id="{{ $item->id }}">
+
+                                            @if ($item->status == 'PLANTED')
+                                                <option value="PLANTED" selected>စိုက်ပြီး</option>
+                                                <option value="GROWING">ကြီးထွားနေဆဲ</option>
+                                                <option value="CANCELLED">ပျက်စီး</option>
+                                            @elseif($item->status == 'GROWING')
+                                                <option value="GROWING" selected>ကြီးထွားနေဆဲ</option>
+                                                <option value="HARVESTED">ရိတ်သိမ်းပြီး</option>
+                                                <option value="CANCELLED">ပျက်စီး</option>
+                                            @elseif($item->status == 'HARVESTED')
+                                                <option value="HARVESTED" selected>ရိတ်သိမ်းပြီး</option>
+                                                <option value="READY_TO_SELL">ဝယ်လို့ရပြီ</option>
+                                                <option value="CANCELLED">ပျက်စီး</option>
+                                            @elseif($item->status == 'READY_TO_SELL')
+                                                <option value="READY_TO_SELL" selected>ဝယ်လို့ရပြီ</option>
+                                                <option value="SOLD">ရောင်းပြီး</option>
+                                                <option value="CANCELLED">ပျက်စီး</option>
+                                            @elseif($item->status == 'SOLD')
+                                                <option value="SOLD" selected>ရောင်းပြီး</option>
+                                            @elseif($item->status == 'CANCELLED')
+                                                <option value="CANCELLED" selected>ပျက်စီး</option>
+                                            @endif
+
                                         </select>
                                     </div>
                                     <div class="col-7">
@@ -154,7 +181,8 @@
                                     </div>
                                 </div>
 
-                                <a href="{{ route('farmer#addCropExpense', $item->id) }}" class="btn btn-info rounded-5 px-3 w-100">
+                                <a href="{{ route('farmer#addCropExpense', $item->id) }}"
+                                    class="btn btn-info rounded-5 px-3 w-100">
                                     ကုန်ကျစရိတ် ထည့်သွင်းရန်
                                 </a>
 

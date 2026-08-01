@@ -193,13 +193,32 @@ class FarmerAndCropController extends Controller
     public function select(Request $request)
     {
 
-        $farmer_crop = Farmer_Crop::findOrFail($request->id);
+        $farmerCrop = Farmer_Crop::findOrFail($request->id);
 
-        $farmer_crop->status = $request->status;
-        $farmer_crop->save();
+        $allowedTransitions = [
+            'PLANTED'       => ['GROWING', 'CANCELLED'],
+            'GROWING'       => ['HARVESTED', 'CANCELLED'],
+            'HARVESTED'     => ['READY_TO_SELL', 'CANCELLED'],
+            'READY_TO_SELL' => ['SOLD', 'CANCELLED'],
+            'SOLD'          => [],
+            'CANCELLED'     => [],
+        ];
+
+        if (! isset($allowedTransitions[$farmerCrop->status]) ||
+            ! in_array($request->status, $allowedTransitions[$farmerCrop->status])) {
+
+            return response()->json([
+                'success' => false,
+                'message' => 'ဤအခြေအနေသို့ ပြောင်းလဲ၍ မရပါ။',
+            ], 422);
+        }
+
+        $farmerCrop->update([
+            'status' => $request->status,
+        ]);
 
         return response()->json([
-            'success' => 'changesuccess',
+            'success' => true,
             'message' => 'သီးနှံအခြေအနေကို အောင်မြင်စွာ ပြောင်းလဲပြီးပါပြီ။',
         ]);
 

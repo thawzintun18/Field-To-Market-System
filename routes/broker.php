@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Broker\BatchController;
 use App\Http\Controllers\Broker\BrokerController;
+use App\Http\Controllers\Broker\BuyerOrderController;
+use App\Http\Controllers\Broker\InvoiceController;
 use App\Http\Controllers\Broker\PurchaseController;
 use App\Http\Controllers\Broker\PurchaseRequestController;
 use App\Http\Controllers\Broker\QualityCheckController;
@@ -66,6 +68,20 @@ Route::group(['prefix' => 'broker' , 'middleware' => 'BrokerMiddleware'] , funct
         Route::get('directPage/{id}' , [BatchController::class , 'directPage'])->name('batch#directPage');
         Route::post('create' , [BatchController::class , 'create'])->name('batch#create');
         Route::get('detail/{id}' , [BatchController::class , 'detail'])->name('batch#detail');
+    });
+
+    Route::group(['prefix' => 'buyerOrder'] , function(){
+        Route::get('list' , [BuyerOrderController::class , 'list'])->name('buyerOrder#list');
+        Route::post('select' , [BuyerOrderController::class , 'select'])->name('buyerOrder#select');
+        Route::get('detail/{id}' , [BuyerOrderController::class , 'detail'])->name('buyerOrder#detail');
+    });
+
+    Route::group(['prefix' => 'invoice'] , function(){
+        Route::get('directPage/{id}' , [InvoiceController::class , 'directPage'])->name('invoice#directPage');
+        Route::post('create' , [InvoiceController::class , 'create'])->name('invoice#create');
+        Route::get('edit/{id}' , [InvoiceController::class , 'edit'])->name('invoice#edit');
+        Route::post('update/{id}' , [InvoiceController::class , 'update'])->name('invoice#update');
+        Route::get('delete/{id}' , [InvoiceController::class , 'delete'])->name('invoice#delete');
     });
 
 });

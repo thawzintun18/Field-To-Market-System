@@ -134,7 +134,7 @@ class QualityCheckController extends Controller
                 'buying__stations',
                 'purchase__requests.broker_id',
                 '=',
-                'buying__stations.owner_user_id'
+                'buying__stations.id'
             )
             ->leftJoin(
                 'farmer__crops',

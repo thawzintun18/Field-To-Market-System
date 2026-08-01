@@ -9,7 +9,6 @@ class Buyer extends Model
     protected $fillable = [
         'user_id',
         'business_name',
-        'business_type',
         'license_no',
         'phone',
         'address',

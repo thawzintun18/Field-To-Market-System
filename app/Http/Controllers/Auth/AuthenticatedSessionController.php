@@ -47,7 +47,12 @@ class AuthenticatedSessionController extends Controller
 
             return redirect()->intended(route('switch.broker', absolute: false));
 
-        } else {
+        }elseif ($roles->count() == 1 && $roles->contains('Buyer')) {
+
+            return redirect()->intended(route('switch.buyer', absolute: false));
+
+        }
+        else {
 
             return redirect()->intended(route('authentication#driectPage', absolute: false));
 

@@ -35,12 +35,9 @@ class PurchaseRequestController extends Controller
             ->paginate(5);
 
         $farmer_crop->getCollection()->transform(function ($item) {
-            $item->farm_size_acre    = $this->enToMmNumber($item->farm_size_acre);
-            $item->total_quantity    = $this->enToMmNumber($item->total_quantity);
-            $item->already_requested = Purchase_Request::where(
-                'farmer_crop_id',
-                $item->id
-            )->exists();
+            $item->farmer_total_quantity = $item->total_quantity;
+            $item->farm_size_acre        = $this->enToMmNumber($item->farm_size_acre);
+            $item->total_quantity        = $this->enToMmNumber($item->total_quantity);
             return $item;
         });
 
@@ -147,7 +144,33 @@ class PurchaseRequestController extends Controller
     {
         $request->validate([
             'offered_price'      => 'required|numeric|min:0',
-            'requested_quantity' => 'required|numeric|min:0',
+            'requested_quantity' => [
+                'required',
+                'numeric',
+                'min:0',
+                function ($attribute, $value, $fail) use ($request) {
+
+                    $totalQuantity = Farmer_Crop::where('id', $request->farmer_crop_id)
+                        ->value('total_quantity');
+
+                    if ($value > $totalQuantity) {
+                        $fail('ဝယ်ယူလိုသော အရေအတွက်သည် ကျန်ရှိသော သီးနှံအရေအတွက်ထက် မများရပါ။');
+                    }
+
+                    // $totalQuantity = Farmer_Crop::find($request->farmer_crop_id)->total_quantity;
+
+                    // $requested = Purchase_Request::where('farmer_crop_id', $request->farmer_crop_id)
+                    //     ->whereIn('status', ['PENDING', 'ACCEPTED'])
+                    //     ->sum('requested_quantity');
+
+                    // $remaining = $totalQuantity - $requested;
+
+                    // if ($request->requested_quantity > $remaining) {
+                    //     $fail("လက်ကျန်ပမာဏ {$remaining} ထက် မကျော်လွန်ရပါ။");
+                    // }
+
+                },
+            ],
         ]);
     }
 
@@ -193,16 +216,18 @@ class PurchaseRequestController extends Controller
             )
             ->leftJoin(
                 'buying__stations',
-                'purchase__requests.broker_id',
+                'buying__stations.id',
                 '=',
-                'buying__stations.owner_user_id'
+                'purchase__requests.broker_id'
             )
-            ->where('buying__stations.owner_user_id', Auth::id())
+            ->where('buying__stations.owner_user_id', Auth::user()->id)
             ->select(
                 'users.name',
+                'buying__stations.owner_user_id',
                 'crops.name as crop_name',
                 'farmer__crops.id as farmer_crop_id',
                 'purchase__requests.id',
+                'purchase__requests.broker_id',
                 'purchase__requests.status',
                 'purchase__requests.offered_price',
                 'purchase__requests.requested_quantity',
@@ -220,7 +245,7 @@ class PurchaseRequestController extends Controller
         $purchaseRequests->getCollection()->transform(function ($item) {
             $item->offered_price      = $this->enToMmNumber($item->offered_price);
             $item->requested_quantity = $this->enToMmNumber($item->requested_quantity);
-            $item->already_purchase = Purchase::where(
+            $item->already_purchase   = Purchase::where(
                 'purchase_request_id',
                 $item->id
             )->exists();

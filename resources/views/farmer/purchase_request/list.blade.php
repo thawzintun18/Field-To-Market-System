@@ -72,19 +72,27 @@
                                             @endif
                                         </td>
                                         <td>
-                                            <select
-                                                class=" form-select status-change border border-2 border-success rounded-5"
-                                                data-id="{{ $item->id }}">
-                                                <option value="PENDING" {{ $item->status == 'PENDING' ? 'selected' : '' }}>
-                                                    စောင့်ဆိုင်းနေသည်
-                                                </option>
-                                                <option value="ACCEPTED"
-                                                    {{ $item->status == 'ACCEPTED' ? 'selected' : '' }}>
-                                                    လက်ခံမည်</option>
-                                                <option value="REJECTED"
-                                                    {{ $item->status == 'REJECTED' ? 'selected' : '' }}>
-                                                    ငြင်းပယ်မည်</option>
-                                            </select>
+                                            @if ($item->status == 'PENDING')
+                                                <select
+                                                    class=" form-select status-change border border-2 border-success rounded-5"
+                                                    data-id="{{ $item->id }}">
+                                                    <option value="PENDING"
+                                                        {{ $item->status == 'PENDING' ? 'selected' : '' }}>
+                                                        စောင့်ဆိုင်းနေသည်
+                                                    </option>
+                                                    <option value="ACCEPTED"
+                                                        {{ $item->status == 'ACCEPTED' ? 'selected' : '' }}>
+                                                        လက်ခံမည်</option>
+                                                    <option value="REJECTED"
+                                                        {{ $item->status == 'REJECTED' ? 'selected' : '' }}>
+                                                        ငြင်းပယ်မည်</option>
+                                                </select>
+                                            @elseif($item->status == 'ACCEPTED')
+                                                <p class=" text-success">‌၀ယ်ယူတောင်းဆိုချက်ကို လက်ခံလိုက်သည်</p>
+                                            @elseif($item->status == 'REJECTED')
+                                                <p class=" text-danger">‌၀ယ်ယူတောင်းဆိုချက်ကို ငြင်းပယ်လိုက်သည်</p>
+                                            @endif
+
                                         </td>
                                         <td>
                                             <a href="{{ route('purchase_request#detail', $item->id) }}"

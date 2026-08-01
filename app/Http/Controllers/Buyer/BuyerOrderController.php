@@ -1,0 +1,431 @@
+<?php
+namespace App\Http\Controllers\Buyer;
+
+use App\Http\Controllers\Controller;
+use App\Models\Batch;
+use App\Models\Buyer;
+use App\Models\BuyerOrder;
+use App\Models\Buying_Station;
+use App\Models\Invoice;
+use App\Models\Purchase;
+use App\Models\Warehouse;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use RealRashid\SweetAlert\Facades\Alert;
+
+class BuyerOrderController extends Controller
+{
+    //brokerList
+    public function brokerList()
+    {
+
+        $buyer = Buying_Station::leftJoin('users', 'buying__stations.owner_user_id', 'users.id')
+            ->select('users.name', 'users.phone', 'buying__stations.id', 'buying__stations.station_name', 'buying__stations.city')
+            ->get()
+            ->map(function ($item) {
+                $item->phone = $this->enToMmNumber($item->phone);
+                return $item;
+            });
+
+        return view('buyer.buyerOrder.brokerList', compact('buyer'));
+    }
+
+    //warehouseList
+    public function warehouseList($id)
+    {
+
+        $warehouse = Warehouse::leftJoin('buying__stations', 'warehouses.buying_station_id', 'buying__stations.id')
+            ->leftJoin('users', 'buying__stations.owner_user_id', 'users.id')
+            ->where('warehouses.buying_station_id', $id)
+            ->select('warehouses.*', 'users.name')
+            ->get();
+
+        return view('buyer.buyerOrder.warehouseList', compact('warehouse'));
+
+    }
+
+    //batchList
+    public function batchList($id)
+    {
+
+        $warehouse_id = $id;
+
+        $broker_id = Warehouse::leftJoin('buying__stations', 'warehouses.buying_station_id', 'buying__stations.id')
+            ->where('warehouses.id', $warehouse_id)
+            ->value('buying__stations.owner_user_id');
+
+        $batchList = Batch::leftJoin(
+            'warehouses',
+            'batches.warehouse_id',
+            '=',
+            'warehouses.id'
+        )
+            ->leftJoin(
+                'buying__stations',
+                'warehouses.buying_station_id',
+                '=',
+                'buying__stations.id'
+            )
+            ->leftJoin(
+                'crops',
+                'batches.crop_id',
+                '=',
+                'crops.id'
+            )
+            ->leftJoin(
+                'quality__grades',
+                'batches.grade_id',
+                '=',
+                'quality__grades.id'
+            )
+            ->where('buying__stations.owner_user_id', $broker_id)
+            ->where('warehouses.id', $id)
+            ->select(
+                'buying__stations.owner_user_id',
+                'warehouses.id',
+                'buying__stations.id as broker_id',
+                'warehouses.name',
+                'batches.id as batch_id',
+                'batches.batch_code',
+                'batches.total_quantity',
+                'batches.unit',
+                'crops.name as crop_name',
+                'quality__grades.grade_name'
+            )
+            ->orderByDesc('batches.id')
+            ->paginate(5);
+
+        $batchList->getCollection()->transform(function ($item) {
+
+            $item->total_quantity = $this->enToMmNumber($item->total_quantity);
+            return $item;
+        });
+
+        // dd($batchList->toarray());
+
+        return view('buyer.buyerOrder.batchList', compact('batchList', 'warehouse_id'));
+
+    }
+
+    //directPage
+    public function directPage($broker_id, $batch_id)
+    {
+
+        $batch_id = $batch_id;
+
+        $broker_id = $broker_id;
+
+        $warehouse_id = Warehouse::where('buying_station_id', $broker_id)->value('id');
+
+        $crop_name = Purchase::leftJoin('purchase__requests', 'purchases.purchase_request_id', '=', 'purchase__requests.id')
+            ->leftJoin('buying__stations', 'purchase__requests.broker_id', '=', 'buying__stations.id')
+            ->leftJoin('farmer__crops', 'purchases.farmer_crops_id', '=', 'farmer__crops.id')
+            ->leftJoin('crops', 'farmer__crops.crop_id', '=', 'crops.id')
+            ->where('buying__stations.id', $broker_id)
+            ->select(
+                'crops.id as crop_id',
+                'crops.name as crop_name'
+            )
+            ->distinct()
+            ->get();
+
+        return view('buyer.buyerOrder.create', compact('broker_id', 'crop_name', 'warehouse_id', 'batch_id'));
+
+    }
+
+    //create
+    public function create(Request $request)
+    {
+
+        $this->CheckData($request);
+
+        $batch = Batch::find($request->batch_id);
+
+        if ($request->quantity_required > $batch->total_quantity) {
+
+            Alert::error(
+                'အော်ဒါတင်၍ မရပါ',
+                'လိုအပ်သောပမာဏသည် Batch တွင်ရှိသော ပမာဏထက် များနေပါသည်။'
+            );
+
+            return back()->withInput();
+        }
+
+        $buyer_id = Buyer::leftJoin('users', 'buyers.user_id', 'users.id')
+            ->where('users.id', Auth::user()->id)
+            ->value('buyers.id');
+
+        $data = $this->GetData($request, $buyer_id);
+
+        BuyerOrder::create($data);
+
+        Alert::success('အောင်မြင်ပါသည်', 'ဝယ်ယူမှုအော်ဒါကို အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ။');
+
+        return to_route('buyer-order#list');
+
+    }
+
+    //update
+    public function update(Request $request, $id)
+    {
+
+        $this->CheckData($request);
+
+        $batch = Batch::find($request->batch_id);
+
+        if ($request->quantity_required > $batch->total_quantity) {
+
+            Alert::error(
+                'အော်ဒါတင်၍ မရပါ',
+                'လိုအပ်သောပမာဏသည် Batch တွင်ရှိသော ပမာဏထက် များနေပါသည်။'
+            );
+
+            return back()->withInput();
+        }
+
+        $data = $this->updateGetData($request);
+
+        BuyerOrder::where('id', $id)->update($data);
+
+        Alert::success('အောင်မြင်ပါသည်', 'ဝယ်ယူမှုအော်ဒါကို အောင်မြင်စွာ ပြင်ဆင်ပြီးပါပြီ။');
+
+        return to_route('buyer-order#list');
+
+    }
+
+    //CheckData
+    private function CheckData($request)
+    {
+        $request->validate([
+            'crop_id'              => 'required',
+            'quantity_required'    => 'required',
+            'expected_price_range' => 'required',
+            'unit'                 => 'required',
+            'grade_name'           => 'required',
+            'delivery_city'        => 'required',
+            'delivery_location'    => 'required',
+            'needed_by_date'       => 'required',
+        ]);
+    }
+
+    //GetData
+    private function GetData($request, $buyer_id)
+    {
+        return [
+            'buyer_id'             => $buyer_id,
+            'broker_id'            => $request->broker_id,
+            'crop_id'              => $request->crop_id,
+            'quantity_required'    => $request->quantity_required,
+            'unit'                 => $request->unit,
+            'expected_price_range' => $request->expected_price_range,
+            'quality_requirement'  => $request->grade_name,
+            'delivery_city'        => $request->delivery_city,
+            'delivery_location'    => $request->delivery_location,
+            'needed_by_date'       => $request->needed_by_date,
+            'status'               => 'pending',
+        ];
+    }
+
+    //updateGetData
+    public function updateGetData($request)
+    {
+        return [
+            'crop_id'              => $request->crop_id,
+            'quantity_required'    => $request->quantity_required,
+            'unit'                 => $request->unit,
+            'expected_price_range' => $request->expected_price_range,
+            'quality_requirement'  => $request->grade_name,
+            'delivery_city'        => $request->delivery_city,
+            'delivery_location'    => $request->delivery_location,
+            'needed_by_date'       => $request->needed_by_date,
+        ];
+    }
+
+    //list
+    public function list()
+    {
+        $buyerId = Buyer::where('user_id', Auth::user()->id)->value('id');
+
+        $buyerOrders = BuyerOrder::leftJoin(
+            'buying__stations',
+            'buyer_orders.broker_id',
+            '=',
+            'buying__stations.id'
+        )
+            ->leftJoin(
+                'crops',
+                'buyer_orders.crop_id',
+                '=',
+                'crops.id'
+            )
+            ->where('buyer_orders.buyer_id', $buyerId)
+            ->select(
+                'buyer_orders.id',
+                'buying__stations.station_name',
+                'crops.name as crop_name',
+                'buyer_orders.broker_id',
+                'buyer_orders.quantity_required',
+                'buyer_orders.unit',
+                'buyer_orders.quality_requirement',
+                'buyer_orders.expected_price_range',
+                'buyer_orders.status'
+            )
+            ->orderByDesc('buyer_orders.created_at')
+            ->paginate(5);
+
+        $buyerOrders->getCollection()->transform(function ($item) {
+            $item->quantity_required    = $this->enToMmNumber($item->quantity_required);
+            $item->expected_price_range = $this->enToMmNumber($item->expected_price_range);
+            return $item;
+        });
+
+        return view('buyer.buyerOrder.list', compact('buyerOrders'));
+
+    }
+
+    //delete
+    public function delete($id)
+    {
+
+        BuyerOrder::where('id', $id)->delete();
+
+        return back();
+
+    }
+
+    //detail
+    public function detail($id)
+    {
+
+        $buyerId = Buyer::where('user_id', Auth::user()->id)->value('id');
+
+        $buyerOrders = BuyerOrder::leftJoin(
+            'buying__stations',
+            'buyer_orders.broker_id',
+            '=',
+            'buying__stations.id'
+        )
+            ->leftJoin(
+                'crops',
+                'buyer_orders.crop_id',
+                '=',
+                'crops.id'
+            )
+            ->leftJoin(
+                'buyers',
+                'buyer_orders.buyer_id',
+                '=',
+                'buyers.id'
+            )
+            ->where('buyer_orders.buyer_id', $buyerId)
+            ->where('buyer_orders.id', $id)
+            ->select(
+                'buyers.business_name',
+                'buyers.city as buyer_city',
+                'buying__stations.city as buying_station_city',
+                'buyer_orders.id',
+                'buying__stations.station_name',
+                'crops.name as crop_name',
+                'buyer_orders.quantity_required',
+                'buyer_orders.unit',
+                'buyer_orders.quality_requirement',
+                'buyer_orders.expected_price_range',
+                'buyer_orders.status',
+                'buyer_orders.needed_by_date',
+                'buyer_orders.created_at',
+                'buyer_orders.delivery_city',
+                'buyer_orders.delivery_location'
+            )
+            ->orderByDesc('buyer_orders.created_at')
+            ->get()
+            ->map(function ($item) {
+                $item->quantity_required    = $this->enToMmNumber($item->quantity_required);
+                $item->expected_price_range = $this->enToMmNumber($item->expected_price_range);
+                $item->needed_by_date       = $this->enToMmNumber(Carbon::parse($item->needed_by_date)->format('d-m-Y'));
+                return $item;
+            });
+
+        // dd($buyerOrders->toarray());
+
+        $invoice = Invoice::where('buyer_order_id', $id)
+            ->get()
+            ->map(function ($item) {
+                $item->unit_price   = $this->enToMmNumber($item->unit_price);
+                $item->total_amount = $this->enToMmNumber($item->total_amount);
+                $item->issued_at    = $this->enToMmNumber(Carbon::parse($item->issued_at)->format('d-m-Y'));
+                return $item;
+            });
+
+        return view('buyer.buyerOrder.detail', compact('buyerOrders' , 'invoice'));
+
+    }
+
+    //edit
+    public function edit($buyer_order_id, $broker_id)
+    {
+
+        $crop_name = Purchase::leftJoin('purchase__requests', 'purchases.purchase_request_id', '=', 'purchase__requests.id')
+            ->leftJoin('buying__stations', 'purchase__requests.broker_id', '=', 'buying__stations.id')
+            ->leftJoin('farmer__crops', 'purchases.farmer_crops_id', '=', 'farmer__crops.id')
+            ->leftJoin('crops', 'farmer__crops.crop_id', '=', 'crops.id')
+            ->where('buying__stations.id', $broker_id)
+            ->select(
+                'crops.id as crop_id',
+                'crops.name as crop_name'
+            )
+            ->distinct()
+            ->get();
+
+        $buyerId = Buyer::where('user_id', Auth::user()->id)->value('id');
+
+        $buyerOrders = BuyerOrder::leftJoin(
+            'buying__stations',
+            'buyer_orders.broker_id',
+            '=',
+            'buying__stations.id'
+        )
+            ->leftJoin(
+                'crops',
+                'buyer_orders.crop_id',
+                '=',
+                'crops.id'
+            )
+            ->where('buyer_orders.buyer_id', $buyerId)
+            ->where('buyer_orders.id', $buyer_order_id)
+            ->select(
+                'buyer_orders.id',
+                'buying__stations.id as buying_station_id',
+                'buying__stations.station_name',
+                'crops.name as crop_name',
+                'buyer_orders.crop_id',
+                'buyer_orders.quantity_required',
+                'buyer_orders.unit',
+                'buyer_orders.quality_requirement',
+                'buyer_orders.expected_price_range',
+                'buyer_orders.status',
+                'buyer_orders.needed_by_date',
+                'buyer_orders.created_at',
+                'buyer_orders.delivery_city',
+                'buyer_orders.delivery_location'
+            )
+            ->orderByDesc('buyer_orders.created_at')
+            ->first();
+
+        $batch_id = Buying_Station::leftJoin('warehouses', 'buying__stations.id', 'warehouses.buying_station_id')
+            ->leftJoin('batches', 'warehouses.id', 'batches.warehouse_id')
+            ->where('buying__stations.id', $buyerOrders->buying_station_id)
+            ->value('batches.id');
+
+        return view('buyer.buyerOrder.edit', compact('crop_name', 'buyerOrders', 'batch_id'));
+
+    }
+
+    public function enToMmNumber($number)
+    {
+        $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+        $mm = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+
+        return str_replace($en, $mm, (string) $number);
+    }
+}
