@@ -19,7 +19,7 @@
                         </a>
                     </li>
                     <li aria-current="page" class="breadcrumb-item active">
-                        <a href="{{ route('purchase#list') }}" class="text-decoration-none">
+                        <a href="{{ route('quality_check#list') }}" class="text-decoration-none">
                             <span class="text-body fs-14 hover">
                                 ၀ယ်ယူထားသောသီးနှံအရည်အသွေးစစ်ဆေးပြီးစာရင်း
                             </span>

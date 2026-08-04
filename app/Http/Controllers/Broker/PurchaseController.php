@@ -3,11 +3,12 @@ namespace App\Http\Controllers\Broker;
 
 use App\Http\Controllers\Controller;
 use App\Models\Farmer_Crop;
-use App\Models\Purchase;
 use App\Models\Purchase_Request;
+use App\Models\Purchase;
 use App\Models\Quality_Check;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -67,7 +68,7 @@ class PurchaseController extends Controller
 
         Alert::success('အောင်မြင်ပါသည်', 'ဝယ်ယူမှုမှတ်တမ်းကို အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ။');
 
-        return back();
+        return to_route('purchase#list');
 
     }
 
@@ -135,11 +136,17 @@ class PurchaseController extends Controller
                 '=',
                 'purchases.purchase_request_id'
             )
+            ->leftJoin(
+                'buying__stations',
+                'purchase__requests.broker_id',
+                '=',
+                'buying__stations.owner_user_id'
+            )
+            ->where('buying__stations.owner_user_id', Auth::id())
+            ->whereNotNull('purchases.id')
             ->select(
                 'users.name',
                 'crops.name as crop_name',
-                'farmer__crops.id as farmer_crop_id',
-                'purchase__requests.id',
                 'purchases.id as purchase_id',
                 'purchases.net_weight',
                 'purchases.total_amount',
@@ -156,9 +163,9 @@ class PurchaseController extends Controller
             ->paginate(5);
 
         $purchase->getCollection()->transform(function ($item) {
-            $item->net_weight   = $this->enToMmNumber($item->net_weight);
-            $item->total_amount = $this->enToMmNumber($item->total_amount);
-            $item->purchased_at = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
+            $item->net_weight           = $this->enToMmNumber($item->net_weight);
+            $item->total_amount         = $this->enToMmNumber($item->total_amount);
+            $item->purchased_at         = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
             $item->already_qualityCheck = Quality_Check::where(
                 'purchase_id',
                 $item->purchase_id

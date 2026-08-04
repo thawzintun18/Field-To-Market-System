@@ -176,7 +176,7 @@
                                                 @endforeach
                                             @else
                                                 <tr>
-                                                    <td colspan="4">ဂိုဒေါင်မရှိသေးပါ</td>
+                                                    <td colspan="4" class=" text-center text-primary">ဂိုဒေါင်မရှိသေးပါ</td>
                                                 </tr>
                                             @endif
                                         </tbody>

@@ -2,9 +2,9 @@
 namespace App\Http\Controllers\Broker;
 
 use App\Http\Controllers\Controller;
+use App\Models\Batch;
 use App\Models\Buying_Station;
 use App\Models\Warehouse;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use RealRashid\SweetAlert\Facades\Alert;
@@ -128,14 +128,59 @@ class WarehouseController extends Controller
             ->value('buying__stations.id');
 
         $warehouse = Warehouse::where('buying_station_id', $buying_station_id)
+            ->where('id' , $id)
             ->get()
             ->map(function ($item) {
-                $item->capacity      = $this->enToMmNumber($item->capacity);
+                $item->capacity = $this->enToMmNumber($item->capacity);
 
                 return $item;
             });
 
-        return view('broker.warehouse.detail', compact('warehouse'));
+        $batchList = Batch::leftJoin(
+            'warehouses',
+            'batches.warehouse_id',
+            '=',
+            'warehouses.id'
+        )
+            ->leftJoin(
+                'buying__stations',
+                'warehouses.buying_station_id',
+                '=',
+                'buying__stations.id'
+            )
+            ->leftJoin(
+                'crops',
+                'batches.crop_id',
+                '=',
+                'crops.id'
+            )
+            ->leftJoin(
+                'quality__grades',
+                'batches.grade_id',
+                '=',
+                'quality__grades.id'
+            )
+            ->where('buying__stations.owner_user_id', Auth::id())
+            ->where('warehouses.id' , $id)
+            ->select(
+                'batches.id',
+                'batches.batch_code',
+                'batches.total_quantity',
+                'batches.unit',
+                'crops.name as crop_name',
+                'quality__grades.grade_name'
+            )
+            ->orderByDesc('batches.id')
+            ->paginate(5);
+
+        $batchList->getCollection()->transform(function ($item) {
+
+            $item->total_quantity = $this->enToMmNumber($item->total_quantity);
+
+            return $item;
+        });
+
+        return view('broker.warehouse.detail', compact('warehouse' , 'batchList'));
     }
 
     public function enToMmNumber($number)
