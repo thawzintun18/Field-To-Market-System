@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Farmer;
 
 use App\Http\Controllers\Controller;
+use App\Models\Purchase;
 use App\Models\Purchase_Request;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -13,12 +14,18 @@ class PurchaseController extends Controller
     public function list()
     {
 
-        $purchase = Purchase_Request::leftJoin(
-            'farmer__crops',
-            'purchase__requests.farmer_crop_id',
+        $purchase = Purchase::leftJoin(
+            'purchase__requests',
+            'purchase__requests.id',
             '=',
-            'farmer__crops.id'
+            'purchases.purchase_request_id'
         )
+            ->leftJoin(
+                'farmer__crops',
+                'purchase__requests.farmer_crop_id',
+                '=',
+                'farmer__crops.id'
+            )
             ->leftJoin(
                 'farmers',
                 'farmer__crops.farmer_id',
@@ -35,19 +42,13 @@ class PurchaseController extends Controller
                 'buying__stations',
                 'purchase__requests.broker_id',
                 '=',
-                'buying__stations.owner_user_id'
+                'buying__stations.id'
             )
             ->leftJoin(
                 'users',
                 'buying__stations.owner_user_id',
                 '=',
                 'users.id'
-            )
-            ->leftJoin(
-                'purchases',
-                'purchase__requests.id',
-                '=',
-                'purchases.purchase_request_id'
             )
             ->where('farmers.user_id', Auth::id())
             ->select(
@@ -79,6 +80,8 @@ class PurchaseController extends Controller
 
             return $item;
         });
+
+        // dd($purchase->toarray());
 
         return view('farmer.purchase.list', compact('purchase'));
     }
@@ -151,16 +154,16 @@ class PurchaseController extends Controller
             ->map(function ($item) {
                 $item->farm_size_acre     = $this->enToMmNumber($item->farm_size_acre);
                 $item->total_gross_weight = $this->enToMmNumber($item->total_gross_weight);
-                $item->total_deduction = $this->enToMmNumber($item->total_deduction);
-                $item->net_weight       = $this->enToMmNumber($item->net_weight);
-                $item->price_per_unit       = $this->enToMmNumber($item->price_per_unit);
+                $item->total_deduction    = $this->enToMmNumber($item->total_deduction);
+                $item->net_weight         = $this->enToMmNumber($item->net_weight);
+                $item->price_per_unit     = $this->enToMmNumber($item->price_per_unit);
                 $item->total_amount       = $this->enToMmNumber($item->total_amount);
                 $item->purchased_at       = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
 
                 return $item;
             });
 
-        return view('farmer.purchase.detail' , compact('purchase'));
+        return view('farmer.purchase.detail', compact('purchase'));
     }
 
     public function enToMmNumber($number)

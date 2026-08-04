@@ -16,7 +16,7 @@
                 </div>
             </div>
 
-            <div class=" mx-3 my-3">
+            <div class=" mx-3 my-3 overflow-y-auto" style="height: 300px">
                 @if ($redirect)
                     <div class=" card shadow-sm bg-transparent border border-1 border-white my-2">
                         <div class="card-body ">
@@ -67,7 +67,7 @@
                                     <div class="col-4 ">
                                         <div class="d-flex justify-content-center">
                                             <button class=" btn btn-outline-danger text-white mx-3"
-                                                onclick="DeleteData({{ $station->owner_user_id }} , 2)">
+                                                onclick="BrokerDeleteData({{ $station->owner_user_id }} , 2)">
                                                 <i class="fa-solid fa-trash me-2"></i>
                                                 ဖျက်ရန်
                                             </button>
@@ -89,6 +89,46 @@
                     </div>
                 @endif
 
+                @if ($buyer)
+                    <div class=" card shadow-sm bg-transparent border border-1 border-white my-2">
+                        <div class="card-body ">
+                            <div class="d-flex">
+                                <div class="">
+                                    <img src=" {{ asset('Image/Buyer.jpg') }} " class=" rounded-3" width="130px"
+                                        height="100px" alt="">
+                                </div>
+                                <div class=" row">
+                                    <div class="col-8">
+                                        <h5 class=" fw-bold m-2 text-white">ကုန်သည်အဖြစ် ဝင်ရောက်မည်</h5>
+                                        <span class=" ms-2 mt-3 text-white">ကုန်သည်အကောင့်ဖြင့် သီးနှံဝယ်ယူမှုများ၊
+                                            အော်ဒါများနှင့်
+                                            ကုန်သွယ်ရေးဆိုင်ရာ လုပ်ငန်းများကို စီမံနိုင်ပါသည်။</span>
+                                    </div>
+                                    <div class="col-4 ">
+                                        <div class="d-flex justify-content-center">
+                                            <button class=" btn btn-outline-danger text-white mx-3"
+                                                onclick="BuyerDeleteData({{ $buyer->user_id }} , 3)">
+                                                <i class="fa-solid fa-trash me-2"></i>
+                                                ဖျက်ရန်
+                                            </button>
+                                        </div>
+                                        @if ($buyer->status == 'active')
+                                            <a href="{{ route('switch.buyer') }}"
+                                                class="btn btn-outline-primary text-white mx-3 mt-3">
+                                                ကုန်သည်အဖြစ် ဝင်ရောက်ရန်
+                                            </a>
+                                        @else
+                                            <p class=" btn btn-outline-primary text-white mt-4 mx-3"> သင်၏ အကောင့်အား Admin
+                                                မှစစ်ဆေးနေဆဲ </p>
+                                        @endif
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+
             </div>
 
         </div>
@@ -97,7 +137,7 @@
 
 @section('DeleteData')
     <script>
-        function DeleteData(userId, roleId) {
+        function BrokerDeleteData(userId, roleId) {
             Swal.fire({
                 title: "ဤအကောင့်အမျိုးအစားကို ဖျက်ရန် သေချာပါသလား?",
                 text: "ဖျက်ပြီးပါက ဤအကောင့်အမျိုးအစားဖြင့် ဝင်ရောက်အသုံးပြုနိုင်တော့မည် မဟုတ်ပါ။",
@@ -116,7 +156,34 @@
                         text: "အကောင့်အမျိုးအစားကို အောင်မြင်စွာ ဖျက်ပြီးပါပြီ။",
                         icon: "success"
                     }).then(() => {
-                        location.href = '/authentication/delete/' + userId + '/' + roleId;
+                        location.href = '/authentication/brokerdelete/' + userId + '/' + roleId;
+                    });
+
+                }
+
+            });
+        }
+
+        function BuyerDeleteData(userId, roleId) {
+            Swal.fire({
+                title: "ဤအကောင့်အမျိုးအစားကို ဖျက်ရန် သေချာပါသလား?",
+                text: "ဖျက်ပြီးပါက ဤအကောင့်အမျိုးအစားဖြင့် ဝင်ရောက်အသုံးပြုနိုင်တော့မည် မဟုတ်ပါ။",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "ဖျက်မည်",
+                cancelButtonText: "မဖျက်တော့ပါ"
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+
+                    Swal.fire({
+                        title: "ဖျက်ပြီးပါပြီ!",
+                        text: "အကောင့်အမျိုးအစားကို အောင်မြင်စွာ ဖျက်ပြီးပါပြီ။",
+                        icon: "success"
+                    }).then(() => {
+                        location.href = '/authentication/buyerdelete/' + userId + '/' + roleId;
                     });
 
                 }

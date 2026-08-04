@@ -1,0 +1,38 @@
+.table-card {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: #0d6efd;
+    color: white;
+}
+
+.table tbody tr:hover {
+    background: #eef5ff;
+    transition: .3s;
+}
+
+.badge-active {
+    background: #198754;
+}
+
+.badge-pending {
+    background: #ffc107;
+    color: black;
+}
+
+.badge-inactive {
+    background: #dc3545;
+}
+
+@media (max-width:768px) {
+    .table {
+        font-size: 14px;
+    }
+
+    .btn {
+        padding: 3px 8px;
+        font-size: 12px;
+    }
+}

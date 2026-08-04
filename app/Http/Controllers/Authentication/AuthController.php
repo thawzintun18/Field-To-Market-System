@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Authentication;
 
 use App\Http\Controllers\Controller;
+use App\Models\Buyer;
 use App\Models\Buying_Station;
 use App\Models\User_Role;
 use Illuminate\Support\Facades\Auth;
@@ -21,11 +22,14 @@ class AuthController extends Controller
         $station = Buying_Station::where('owner_user_id', Auth::user()->id)
             ->first();
 
-        return view('authentication.home.redirect', compact('redirect' , 'station'));
+        $buyer = Buyer::where('user_id' , Auth::user()->id)
+            ->first();
+
+        return view('authentication.home.redirect', compact('redirect' , 'station' , 'buyer'));
     }
 
     //delete
-    public function delete($userId, $roleId)
+    public function brokerdelete($userId, $roleId)
     {
 
         User_Role::where('user_id', $userId)
@@ -34,6 +38,22 @@ class AuthController extends Controller
 
         if($roleId == 2){
             Buying_Station::where('owner_user_id' , $userId)->delete();
+        }
+
+        return back();
+
+    }
+
+    //delete
+    public function buyerdelete($userId, $roleId)
+    {
+
+        User_Role::where('user_id', $userId)
+            ->where('role_id', $roleId)
+            ->delete();
+
+        if($roleId == 3){
+            Buyer::where('user_id' , $userId)->delete();
         }
 
         return back();

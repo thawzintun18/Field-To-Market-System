@@ -24,6 +24,20 @@ class QualityGradeController extends Controller
 
         $this->CheckData($request);
 
+        $exists = Quality_Grade::where('crop_id', $request->crop_id)
+            ->where('grade_name', $request->grade_name)
+            ->exists();
+
+        if ($exists) {
+
+            Alert::error(
+                'မအောင်မြင်ပါ',
+                'ဒီသီးနှံအတွက် Grade ' . $request->grade_name . ' ကို သတ်မှတ်ပြီးသား ဖြစ်ပါသည်။'
+            );
+
+            return back()->withInput();
+        }
+
         $data = $this->GetData($request);
 
         Quality_Grade::create($data);
@@ -132,7 +146,7 @@ class QualityGradeController extends Controller
     {
 
         $qualityGrade = Quality_Grade::leftJoin('crops', 'quality__grades.crop_id', 'crops.id')
-            ->select('quality__grades.*' , 'crops.name')
+            ->select('quality__grades.*', 'crops.name')
             ->paginate(5);
 
         $qualityGrade->getCollection()->transform(function ($item) {
@@ -160,7 +174,7 @@ class QualityGradeController extends Controller
     {
 
         $qualityGrade = Quality_Grade::leftJoin('crops', 'quality__grades.crop_id', 'crops.id')
-            ->select('quality__grades.*' , 'crops.name')
+            ->select('quality__grades.*', 'crops.name')
             ->where('quality__grades.id', $id)
             ->first();
 

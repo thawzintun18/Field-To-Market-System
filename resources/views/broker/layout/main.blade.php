@@ -141,6 +141,16 @@
                 </li>
 
                 <li class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('buyerOrder#list') ? 'text-primary' : '' }}"
+                        href="{{ route('buyerOrder#list') }}">
+                        <i class="ri-shopping-bag-3-line menu-icon fs-4"></i>
+                        <span class="title">
+                            ကုန်သည်၏ ဝယ်ယူအော်ဒါများ
+                        </span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
                     <a class="menu-link" href="logout.html">
                         <span class="material-symbols-outlined menu-icon">
                             logout
@@ -772,5 +782,6 @@
 @yield('DeleteData')
 @yield('CheckGrade')
 @yield('BasketKgSection')
+@yield('JS-content')
 
 </html>

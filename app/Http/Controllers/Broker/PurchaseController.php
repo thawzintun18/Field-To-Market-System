@@ -3,9 +3,10 @@ namespace App\Http\Controllers\Broker;
 
 use App\Http\Controllers\Controller;
 use App\Models\Farmer_Crop;
-use App\Models\Purchase_Request;
 use App\Models\Purchase;
+use App\Models\Purchase_Request;
 use App\Models\Quality_Check;
+use App\Models\Quality_Grade;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -140,12 +141,13 @@ class PurchaseController extends Controller
                 'buying__stations',
                 'purchase__requests.broker_id',
                 '=',
-                'buying__stations.owner_user_id'
+                'buying__stations.id'
             )
             ->where('buying__stations.owner_user_id', Auth::id())
             ->whereNotNull('purchases.id')
             ->select(
                 'users.name',
+                'crops.id as crop_id',
                 'crops.name as crop_name',
                 'purchases.id as purchase_id',
                 'purchases.net_weight',
@@ -170,6 +172,9 @@ class PurchaseController extends Controller
                 'purchase_id',
                 $item->purchase_id
             )->exists();
+            $item->already_qualityGrade = Quality_Grade::where('crop_id', $item->crop_id)
+                ->distinct('grade_name')
+                ->count('grade_name') == 3;
             return $item;
         });
 

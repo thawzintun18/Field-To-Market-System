@@ -35,7 +35,8 @@
         </div>
 
         <div class="card bg-white p-20 rounded-10 border border-white mb-4">
-            <h3 class=" my-3" style="text-align: justify; line-height: 30px;"> {{ $farmer_crop[0]->farmer_name }} ၏ စိုက်ပျိုးမြေ {{ $farmer_crop[0]->farm_size_acre }}
+            <h3 class=" my-3" style="text-align: justify; line-height: 30px;"> {{ $farmer_crop[0]->farmer_name }} ၏
+                စိုက်ပျိုးမြေ {{ $farmer_crop[0]->farm_size_acre }}
                 ဧကတွင် စိုက်ပျိုးထားသော {{ $farmer_crop[0]->name }} သီးနှံ၏ စုစုပေါင်းအထွက်နှုန်း
                 {{ $farmer_crop[0]->total_quantity }}
                 @if ($farmer_crop[0]->unit == 'basket')
@@ -105,4 +106,14 @@
             </div>
         </div>
     </div>
+    @if ($errors->any())
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'အမှားရှိပါသည်',
+                text: '{{ $errors->first() }}',
+                confirmButtonText: 'OK'
+            });
+        </script>
+    @endif
 @endsection

@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 require __DIR__.'/auth.php';
 require __DIR__.'/farmer.php';
 require __DIR__.'/broker.php';
+require __DIR__.'/buyer.php';
 require __DIR__.'/authentication.php';
 
 Route::get('/', function () {

@@ -7,7 +7,9 @@ Route::group(['prefix' => 'authentication'], function () {
 
     Route::get('driectPage', [AuthController::class, 'driectPage'])->name('authentication#driectPage');
 
-    Route::get('delete/{userId}/{roleId}', [AuthController::class, 'delete'])->name('authentication#delete');
+    Route::get('brokerdelete/{userId}/{roleId}', [AuthController::class, 'brokerdelete'])->name('authentication#brokerdelete');
+
+    Route::get('buyerdelete/{userId}/{roleId}', [AuthController::class, 'buyerdelete'])->name('authentication#buyerdelete');
 
     Route::get('/switch-role/farmer', function () {
 
@@ -29,4 +31,13 @@ Route::group(['prefix' => 'authentication'], function () {
 
     })->name('switch.broker');
 
+    Route::get('/switch-role/buyer', function () {
+
+        session([
+            'active_role' => 'Buyer',
+        ]);
+
+        return redirect()->route('buyer#dashboard');
+
+    })->name('switch.buyer');
 });

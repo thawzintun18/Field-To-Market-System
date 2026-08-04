@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->integer('user_id')->nullable();
             $table->string('business_name')->nullable();
-            $table->string('business_type')->nullable();
             $table->string('license_no')->nullable();
             $table->string('phone')->nullable();
             $table->string('address')->nullable();

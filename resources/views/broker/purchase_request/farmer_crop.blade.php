@@ -77,16 +77,22 @@
                                             {{ $item->name }}
                                         </td>
                                         <td class="text-body">
-                                            {{ $item->total_quantity == null ? 'မရှိသေးပါ' : $item->total_quantity }}
-                                            @if ($item->unit == 'basket')
-                                                တင်း
-                                            @elseif ($item->unit == 'viss')
-                                                ပိဿာ
-                                            @elseif ($item->unit == 'kg')
-                                                ကီလိုဂရမ်
-                                            @elseif ($item->unit == 'ton')
-                                                တန်
+
+                                            @if ($item->farmer_total_quantity == 0)
+                                                မရှိတော့ပါ
+                                            @else
+                                                {{ $item->total_quantity == null ? 'မရှိသေးပါ' : $item->total_quantity }}
+                                                @if ($item->unit == 'basket')
+                                                    တင်း
+                                                @elseif ($item->unit == 'viss')
+                                                    ပိဿာ
+                                                @elseif ($item->unit == 'kg')
+                                                    ကီလိုဂရမ်
+                                                @elseif ($item->unit == 'ton')
+                                                    တန်
+                                                @endif
                                             @endif
+
                                         </td>
                                         <td>
 
@@ -131,10 +137,10 @@
                                                             class=" mx-1 btn btn-outline-primary w-100 border-0"><i
                                                                 class="fa-solid fa-eye"></i></a>
                                                     </div>
-                                                    @if ($item->status == 'READY_TO_SELL')
-                                                        @if ($item->already_requested)
-                                                            <p class=" mt-2 text-success">ဝယ်ယူခွင့်တင်ပြီးပြီ</p>
-                                                        @else
+                                                    @if ($item->farmer_total_quantity == 0)
+                                                        <p class=" mt-2 text-danger">၀ယ်ယူခွင့် တင်မရတော့ပါ</p>
+                                                    @else
+                                                        @if ($item->status == 'READY_TO_SELL')
                                                             <div class="">
                                                                 <a href="{{ route('purchase_request#directPage', $item->id) }}"
                                                                     class=" btn btn-outline-secondary">ဝယ်ယူခွင့်တောင်းခံချက်
@@ -142,6 +148,7 @@
                                                             </div>
                                                         @endif
                                                     @endif
+
                                                 </div>
                                             </div>
                                         </td>

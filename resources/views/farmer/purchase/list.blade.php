@@ -59,7 +59,7 @@
                                 @endforeach
                             @else
                                 <tr>
-                                    <td colspan="9" class=" text-primary text-center">ရောင်းချပြီးသောသီးနှံစာရင်း
+                                    <td colspan="8" class=" text-primary text-center">ရောင်းချပြီးသောသီးနှံစာရင်း
                                     </td>
                                 </tr>
                             @endif

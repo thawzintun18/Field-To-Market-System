@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\BeforeAfterMiddleware;
 use App\Http\Middleware\BrokerMiddleware;
+use App\Http\Middleware\BuyerMiddleware;
 use App\Http\Middleware\FarmerMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -19,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'BeforeAfterMiddleware' => BeforeAfterMiddleware::class,
             'FarmerMiddleware'      => FarmerMiddleware::class,
             'BrokerMiddleware'      => BrokerMiddleware::class,
+            'BuyerMiddleware'       => BuyerMiddleware::class,
         ]);
 
     })

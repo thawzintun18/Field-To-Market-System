@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Farmer\BuyerController;
 use App\Http\Controllers\Farmer\BuyingStationController;
 use App\Http\Controllers\Farmer\CropController;
 use App\Http\Controllers\Farmer\CropExpenseController;
@@ -87,6 +88,11 @@ Route::group(['prefix' => 'farmer' , 'middleware' => 'FarmerMiddleware'], functi
     Route::group(['prefix' => 'purchase'] , function(){
         Route::get('farmer-list' , [PurchaseController::class , 'list'])->name('farmer_purchase#list');
         Route::get('farmer-detail/{id}' , [PurchaseController::class , 'detail'])->name('farmer-purchase#detail');
+    });
+
+    Route::group(['prefix' => 'buyer'] , function(){
+        Route::get('directPage' , [BuyerController::class , 'directPage'])->name('buyer#directPage');
+        Route::post('create' , [BuyerController::class , 'create'])->name('buyer#create');
     });
 
 });

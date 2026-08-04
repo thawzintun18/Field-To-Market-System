@@ -68,23 +68,26 @@
                             </div>
                         @endif
 
-                        <div class="col-md-4 my-2">
-                            <div class="card shadow-sm">
-                                <div class="card-body ">
-                                    <div class="d-flex">
-                                        <div class="">
-                                            <img src=" {{ asset('Image/Driver.jpg') }} " class=" rounded-3" width="130px"
-                                                height="100px" alt="">
-                                        </div>
-                                        <div class="">
-                                            <h5 class=" fw-bold m-2">Driver လုပ်ရန်</h5>
-                                            <a href="" class=" btn btn-outline-primary m-2 ">Register form
-                                                ဖြည့်ပါ</a>
+                        @if (!$buyer)
+                            <div class="col-md-4 my-2">
+                                <div class="card shadow-sm">
+                                    <div class="card-body ">
+                                        <div class="d-flex">
+                                            <div class="">
+                                                <img src=" {{ asset('Image/Driver.jpg') }} " class=" rounded-3"
+                                                    width="130px" height="100px" alt="">
+                                            </div>
+                                            <div class="">
+                                                <h5 class=" fw-bold m-2">Driver လုပ်ရန်</h5>
+                                                <a href="" class=" btn btn-outline-primary m-2 ">Register form
+                                                    ဖြည့်ပါ</a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        @endif
+
                         <div class="col-md-4 my-2">
                             <div class="card shadow-sm">
                                 <div class="card-body ">
@@ -95,7 +98,7 @@
                                         </div>
                                         <div class="">
                                             <h5 class=" fw-bold m-2">ကုန်သည် လုပ်ရန်</h5>
-                                            <a href="" class=" btn btn-outline-primary m-2 ">Register form
+                                            <a href="{{ route('buyer#directPage') }}" class=" btn btn-outline-primary m-2 ">Register form
                                                 ဖြည့်ပါ</a>
                                         </div>
                                     </div>

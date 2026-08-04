@@ -1,0 +1,60 @@
+.invoice-box {
+    width: 100%;
+    /* max-width: 900px; */
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+    padding: 35px;
+}
+
+.invoice-title {
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.company-name {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.invoice-table th {
+    background: #198754;
+    color: white;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.invoice-table td {
+    vertical-align: middle;
+    text-align: center;
+}
+
+.total-box {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.signature {
+    margin-top: 80px;
+}
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .invoice-box {
+        box-shadow: none;
+        margin: 0;
+        max-width: 100%;
+    }
+
+    .btn-print {
+        display: none;
+    }
+
+}

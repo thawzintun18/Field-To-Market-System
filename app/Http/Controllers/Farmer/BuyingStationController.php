@@ -36,7 +36,7 @@ class BuyingStationController extends Controller
 
         Alert::success('Success Title', 'အဝယ်ဒိုင်အဖြစ် အောင်မြင်စွာ မှတ်ပုံတင်ပြီးပါပြီ။');
 
-        return back();
+        return to_route('farmer#dashboard');
     }
 
     //CheckData
