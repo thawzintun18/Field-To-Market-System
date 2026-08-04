@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Farmer;
 
 use App\Http\Controllers\Controller;
+use App\Models\PurchasePayment;
 use App\Models\Purchase_Request;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -72,10 +73,32 @@ class PurchaseController extends Controller
             ->paginate(5);
 
         $purchase->getCollection()->transform(function ($item) {
+
+            // Purchase တစ်ခုအတွက် စုစုပေါင်းပေးချေပြီးငွေ
+            $paidAmount = PurchasePayment::where('purchase_id', $item->purchase_id)
+                ->sum('paid_amount');
+
+            // Status တွက်ခြင်း
+            if ($paidAmount == 0) {
+                $item->payment_status = 'unpaid';
+            } elseif ($paidAmount < $item->total_amount) {
+                $item->payment_status = 'partial';
+            } else {
+                $item->payment_status = 'completed';
+            }
+
+            $item->paid_amount      = $paidAmount;
+            $item->remaining_amount = $item->total_amount - $paidAmount;
+
+            // Myanmar Number
             $item->farm_size_acre     = $this->enToMmNumber($item->farm_size_acre);
             $item->total_gross_weight = $this->enToMmNumber($item->total_gross_weight);
             $item->total_amount       = $this->enToMmNumber($item->total_amount);
-            $item->purchased_at       = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
+            $item->paid_amount        = $this->enToMmNumber($item->paid_amount);
+            $item->remaining_amount   = $this->enToMmNumber($item->remaining_amount);
+            $item->purchased_at       = $this->enToMmNumber(
+                Carbon::parse($item->purchased_at)->format('d-m-Y')
+            );
 
             return $item;
         });
@@ -123,6 +146,12 @@ class PurchaseController extends Controller
                 '=',
                 'purchases.purchase_request_id'
             )
+            ->leftJoin(
+                'purchase_payments',
+                'purchases.id',
+                '=',
+                'purchase_payments.purchase_id'
+            )
             ->where('farmers.user_id', Auth::id())
             ->where('purchases.id', $id)
             ->select(
@@ -138,6 +167,8 @@ class PurchaseController extends Controller
                 'purchases.price_per_unit',
                 'purchases.total_amount',
                 'purchases.purchased_at',
+                'purchase_payments.status',
+                'purchase_payments.paid_amount',
                 DB::raw("
             (
                 SELECT unit
@@ -151,16 +182,16 @@ class PurchaseController extends Controller
             ->map(function ($item) {
                 $item->farm_size_acre     = $this->enToMmNumber($item->farm_size_acre);
                 $item->total_gross_weight = $this->enToMmNumber($item->total_gross_weight);
-                $item->total_deduction = $this->enToMmNumber($item->total_deduction);
-                $item->net_weight       = $this->enToMmNumber($item->net_weight);
-                $item->price_per_unit       = $this->enToMmNumber($item->price_per_unit);
+                $item->total_deduction    = $this->enToMmNumber($item->total_deduction);
+                $item->net_weight         = $this->enToMmNumber($item->net_weight);
+                $item->price_per_unit     = $this->enToMmNumber($item->price_per_unit);
                 $item->total_amount       = $this->enToMmNumber($item->total_amount);
                 $item->purchased_at       = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
 
                 return $item;
             });
 
-        return view('farmer.purchase.detail' , compact('purchase'));
+        return view('farmer.purchase.detail', compact('purchase'));
     }
 
     public function enToMmNumber($number)
