@@ -31,13 +31,18 @@
                             <input type="hidden" name="batch_id" value="{{ $batch_id }}">
                             <div class="form-group">
                                 <label for="exampleInputUsername1">သီးနှံအမျိုးအစား</label>
-                                <select name="crop_id" class=" form-select" id="">
+                                <select name="crop_id" class=" form-select @error('crop_id')
+                                    is-invalid
+                                @enderror" id="">
                                     <option value="">သီးနှံအမျိုးအစားရွေးချယ်ပါ</option>
                                     @foreach ($crop_name as $item)
                                         <option value="{{ $item->crop_id }}"
                                             {{ old('crop_id') == $item->crop_id ? 'selected' : '' }}>{{ $item->crop_name }}</option>
                                     @endforeach
                                 </select>
+                                @error('crop_id')
+                                    <div class="invalid-feedback"> {{ $message }} </div>
+                                @enderror
                             </div>
 
                             <div class="form-group">

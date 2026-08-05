@@ -141,6 +141,16 @@
                 </li>
 
                 <li class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('brokerPaymentMethod#directPage') ? 'text-primary' : '' }}"
+                        href="{{ route('brokerPaymentMethod#directPage') }}">
+                        <i class="ri-bank-card-line menu-icon fs-4"></i>
+                        <span class="title">
+                            ငွေလက်ခံအကောင့်များ
+                        </span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
                     <a class="menu-link {{ request()->routeIs('buyerOrder#list') ? 'text-primary' : '' }}"
                         href="{{ route('buyerOrder#list') }}">
                         <i class="ri-shopping-bag-3-line menu-icon fs-4"></i>

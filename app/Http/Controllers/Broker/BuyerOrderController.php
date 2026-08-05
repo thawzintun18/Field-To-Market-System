@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Broker;
 
 use App\Http\Controllers\Controller;
+use App\Models\BrokerPaymentMethod;
 use App\Models\BuyerOrder;
 use App\Models\Invoice;
 use Carbon\Carbon;
@@ -121,6 +122,7 @@ class BuyerOrderController extends Controller
             ->where('buying__stations.owner_user_id', Auth::id())
             ->where('buyer_orders.id', $id)
             ->select(
+                'buying__stations.id as broker_id',
                 'users.phone',
                 'buyer_orders.id',
                 'buyers.business_name',
@@ -156,9 +158,19 @@ class BuyerOrderController extends Controller
             return $item;
         });
 
-        $unit = BuyerOrder::where('id' , $id)->value('unit');
+        $brokerId = $buyerOrders->first()->broker_id;
 
-        return view('broker.buyerOrder.detail', compact('buyerOrders' , 'invoice' , 'unit'));
+        // $buyer_order_id = $buyerOrders->first()->id;
+
+        $buyer_invoice = Invoice::where('buyer_order_id' , $id)->exists();
+
+        $hasPaymentMethod = BrokerPaymentMethod::where('broker_id', $brokerId)
+            ->where('status', 'active')
+            ->exists();
+
+        $unit = BuyerOrder::where('id', $id)->value('unit');
+
+        return view('broker.buyerOrder.detail', compact('buyerOrders', 'invoice', 'unit' , 'hasPaymentMethod' , 'buyer_invoice'));
 
     }
 
