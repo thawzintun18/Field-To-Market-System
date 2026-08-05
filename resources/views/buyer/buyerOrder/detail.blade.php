@@ -262,169 +262,174 @@
 
         <div class="invoice-box">
 
-            <div class="d-flex justify-content-between align-items-center flex-wrap">
+            @if ($invoice->isEmpty())
+                <div class="d-flex justify-content-center">
+                    <p>အဝယ်ဒိုင်မှ ငွေတောင်းခံလွှာ မတင်သွင်းရသေးပါ။</p>
+                </div>
+            @else
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
 
-                <div>
+                    <div>
 
-                    <h2 class="invoice-title text-success">
-                        INVOICE
-                    </h2>
+                        <h2 class="invoice-title text-success">
+                            ငွေတောင်းခံလွှာ
+                        </h2>
 
-                    <div class="company-name">
-                        Field To Market System
+                        <div class="company-name">
+                            Field To Market System
+                        </div>
+
+                        <small class="text-muted">
+                            Agricultural Procurement & Supply Chain
+                        </small>
+
                     </div>
 
-                    <small class="text-muted">
-                        Agricultural Procurement & Supply Chain
-                    </small>
+                    <div class="text-end">
+
+                        <h6>
+                            Invoice No :
+                            <strong>{{ $invoice[0]->invoice_no }}</strong>
+                        </h6>
+
+                        <h6>
+                            Date :
+                            <strong>{{ $invoice[0]->issued_at }}</strong>
+                        </h6>
+
+                    </div>
 
                 </div>
 
-                <div class="text-end">
+                <hr>
 
-                    <h6>
-                        Invoice No :
-                        <strong>{{ $invoice[0]->invoice_no }}</strong>
-                    </h6>
+                <div class="row mb-4">
 
-                    <h6>
-                        Date :
-                        <strong>{{ $invoice[0]->issued_at }}</strong>
-                    </h6>
+                    <div class="col-md-6 mb-3">
 
-                </div>
+                        <h6 class="fw-bold">
+                            ဝယ်ယူသူ
+                        </h6>
 
-            </div>
+                        <p class="mb-1">
+                            {{ $buyerOrders[0]->business_name }}
+                        </p>
 
-            <hr>
+                        <p class="mb-0">
+                            {{ $buyerOrders[0]->buyer_city }}
+                        </p>
 
-            <div class="row mb-4">
+                    </div>
 
-                <div class="col-md-6 mb-3">
+                    <div class="col-md-6 text-md-end">
 
-                    <h6 class="fw-bold">
-                        ဝယ်ယူသူ
-                    </h6>
+                        <h6 class="fw-bold">
+                            အဝယ်ဒိုင်
+                        </h6>
 
-                    <p class="mb-1">
-                        {{ $buyerOrders[0]->business_name }}
-                    </p>
+                        <p class="mb-1">
+                            {{ $buyerOrders[0]->station_name }}
+                        </p>
 
-                    <p class="mb-0">
-                        {{ $buyerOrders[0]->buyer_city }}
-                    </p>
+                        <p class="mb-0">
+                            {{ $buyerOrders[0]->buying_station_city }}
+                        </p>
 
-                </div>
-
-                <div class="col-md-6 text-md-end">
-
-                    <h6 class="fw-bold">
-                        အဝယ်ဒိုင်
-                    </h6>
-
-                    <p class="mb-1">
-                        {{ $buyerOrders[0]->station_name }}
-                    </p>
-
-                    <p class="mb-0">
-                        {{ $buyerOrders[0]->buying_station_city }}
-                    </p>
+                    </div>
 
                 </div>
 
-            </div>
+                <div class="table-responsive">
 
-            <div class="table-responsive">
+                    <table class=" table invoice-table table-bordered">
 
-                <table class=" table invoice-table table-bordered">
-
-                    <thead>
-
-                        <tr>
-
-                            <th>အဝယ်ဒိုင်အမည်</th>
-
-                            <th>သီးနှံ</th>
-
-                            <th>အရည်အသွေး</th>
-
-                            <th>လိုအပ်သေးပမာဏ</th>
-
-                            <th>တစ်ယူနစ်ဈေးနှုန်း</th>
-
-                            <th>စုစုပေါင်း</th>
-
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-
-                            <td>{{ $buyerOrders[0]->station_name }}</td>
-
-                            <td>{{ $buyerOrders[0]->crop_name }}</td>
-
-                            <td>Grade{{ $buyerOrders[0]->quality_requirement }}</td>
-
-                            <td class="text-end">
-                                {{ $buyerOrders[0]->quantity_required }}
-                                        @if ($buyerOrders[0]->unit == 'basket')
-                                            တင်း
-                                        @elseif ($buyerOrders[0]->unit == 'viss')
-                                            ပိဿာ
-                                        @elseif ($buyerOrders[0]->unit == 'kg')
-                                            ကီလိုဂရမ်
-                                        @elseif ($buyerOrders[0]->unit == 'ton')
-                                            တန်
-                                        @endif
-                            </td>
-
-                            <td class="text-end">
-                                {{ $invoice[0]->unit_price }} ကျပ်
-                            </td>
-
-                            <td class="text-end fw-bold">
-                                {{ $invoice[0]->total_amount }} ကျပ်
-                            </td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <div class="row justify-content-end">
-
-                <div class="col-md-5">
-
-                    <div class="total-box">
-
-                        <table class="table table-borderless mb-0">
+                        <thead>
 
                             <tr>
 
-                                <td>
-                                    တစ်ယူနစ်ဈေးနှုန်း
+                                <th>အဝယ်ဒိုင်အမည်</th>
+
+                                <th>သီးနှံ</th>
+
+                                <th>အရည်အသွေး</th>
+
+                                <th>လိုအပ်သေးပမာဏ</th>
+
+                                <th>တစ်ယူနစ်ဈေးနှုန်း</th>
+
+                                <th>စုစုပေါင်း</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>{{ $buyerOrders[0]->station_name }}</td>
+
+                                <td>{{ $buyerOrders[0]->crop_name }}</td>
+
+                                <td>Grade{{ $buyerOrders[0]->quality_requirement }}</td>
+
+                                <td class="text-end">
+                                    {{ $buyerOrders[0]->quantity_required }}
+                                    @if ($buyerOrders[0]->unit == 'basket')
+                                        တင်း
+                                    @elseif ($buyerOrders[0]->unit == 'viss')
+                                        ပိဿာ
+                                    @elseif ($buyerOrders[0]->unit == 'kg')
+                                        ကီလိုဂရမ်
+                                    @elseif ($buyerOrders[0]->unit == 'ton')
+                                        တန်
+                                    @endif
                                 </td>
 
                                 <td class="text-end">
                                     {{ $invoice[0]->unit_price }} ကျပ်
                                 </td>
 
-                            </tr>
-
-                            <tr>
-
-                                <td>
-                                    အရေအတွက်
+                                <td class="text-end fw-bold">
+                                    {{ $invoice[0]->total_amount }} ကျပ်
                                 </td>
 
-                                <td class="text-end">
-                                    {{ $buyerOrders[0]->quantity_required }}
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="row justify-content-end">
+
+                    <div class="col-md-5">
+
+                        <div class="total-box">
+
+                            <table class="table table-borderless mb-0">
+
+                                <tr>
+
+                                    <td>
+                                        တစ်ယူနစ်ဈေးနှုန်း
+                                    </td>
+
+                                    <td class="text-end">
+                                        {{ $invoice[0]->unit_price }} ကျပ်
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>
+                                        အရေအတွက်
+                                    </td>
+
+                                    <td class="text-end">
+                                        {{ $buyerOrders[0]->quantity_required }}
                                         @if ($buyerOrders[0]->unit == 'basket')
                                             တင်း
                                         @elseif ($buyerOrders[0]->unit == 'viss')
@@ -434,39 +439,75 @@
                                         @elseif ($buyerOrders[0]->unit == 'ton')
                                             တန်
                                         @endif
-                                </td>
+                                    </td>
 
-                            </tr>
+                                </tr>
 
-                            <tr class="border-top">
+                                <tr class="border-top">
 
-                                <td class="fw-bold fs-5">
-                                    စုစုပေါင်း
-                                </td>
+                                    <td class="fw-bold fs-5">
+                                        စုစုပေါင်း
+                                    </td>
 
-                                <td class="text-end fw-bold fs-5 text-success">
-                                    {{ $invoice[0]->total_amount }} ကျပ်
-                                </td>
+                                    <td class="text-end fw-bold fs-5 text-success">
+                                        {{ $invoice[0]->total_amount }} ကျပ်
+                                    </td>
 
-                            </tr>
+                                </tr>
 
-                        </table>
+                            </table>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
+                <div class="text-center mt-5">
 
-            <div class="text-center mt-5">
+                    @if ($paidAmount == 0)
+                        <div class="alert alert-warning">
+                            <strong>ငွေပေးချေမှု မပြုလုပ်ရသေးပါ။</strong><br>
+                            ငွေတောင်းခံလွှာအတွက် တစ်စိတ်တစ်ပိုင်း သို့မဟုတ် အပြည့်အဝ ငွေပေးချေနိုင်ပါသည်။<br>
+                            ငွေပေးချေမှုပြုလုပ်ပြီးမှ အော်ဒါကို စတင်ပို့ဆောင်ပါမည်။
+                        </div>
 
-                <button onclick="window.print()" class="btn btn-success btn-print">
+                        <a href="{{ route('brokerPayment#directPage', [$buyerOrders[0]->broker_id, $buyerOrders[0]->id]) }}"
+                            class="btn btn-success btn-print">
 
-                    Print Invoice
+                            ငွေပေးချေမည်
 
-                </button>
+                        </a>
+                    @elseif ($paidAmount >= $totalAmount)
+                        <div class="alert alert-success">
+                            <strong>ငွေပေးချေမှုပြီးဆုံးပါပြီ။</strong><br>
+                            ငွေတောင်းခံလွှာအတွက် ငွေအပြည့်အဝ ပေးချေပြီးဖြစ်ပါသည်။
+                        </div>
+                    @else
+                        <div class="alert alert-info">
+                            <strong>တစ်စိတ်တစ်ပိုင်း ငွေပေးချေပြီးဖြစ်ပါသည်။</strong><br>
 
-            </div>
+                            ပေးချေပြီးငွေ -
+                            <strong>{{ $totalAmountMy }}</strong> ကျပ်<br>
+
+                            ကျန်ရှိငွေ -
+                            <strong>{{ $remainingAmountMy }}</strong> ကျပ်<br>
+
+                            ကျန်ရှိသောငွေကို ဆက်လက်ပေးချေနိုင်ပါသည်။
+                        </div>
+
+                        <a href="{{ route('brokerPayment#directPage', [$buyerOrders[0]->broker_id, $buyerOrders[0]->id]) }}"
+                            class="btn btn-success btn-print">
+
+                            ငွေပေးချေမည်
+
+                        </a>
+                    @endif
+
+
+
+                </div>
+            @endif
 
         </div>
     </div>

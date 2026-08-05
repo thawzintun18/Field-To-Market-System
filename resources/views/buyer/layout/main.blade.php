@@ -60,7 +60,7 @@
                         <a class="nav-link dropdown-toggle" id="profileDropdown" href="#"
                             data-bs-toggle="dropdown" aria-expanded="false">
                             <div class="nav-profile-img">
-                                <img src=" {{ asset('buyer/assets/images/faces/face1.jpg') }} " alt="image">
+                                <img src=" {{ asset('buyer/assets/images/faces/face1.jpg') }}" class="profile" alt="image">
                                 <span class="availability-status online"></span>
                             </div>
                             <div class="nav-profile-text">
@@ -225,6 +225,7 @@
                             <i class="mdi mdi-home menu-icon"></i>
                         </a>
                     </li>
+
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('buyer-order#brokerList') ? 'text-primary' : '' }}"
                             href="{{ route('buyer-order#brokerList') }}">
@@ -232,6 +233,7 @@
                             <i class="fa-solid fa-store menu-icon"></i>
                         </a>
                     </li>
+
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('buyer-order#list') ? 'text-primary' : '' }}"
                             href="{{ route('buyer-order#list') }}">
@@ -240,6 +242,13 @@
                         </a>
                     </li>
 
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('brokerPayment#paymentlist') ? 'text-primary' : '' }}"
+                            href="{{ route('brokerPayment#paymentlist') }}">
+                            <span class="menu-title">ငွေပေးချေမှုမှတ်တမ်း</span>
+                            <i class="fa-solid fa-money-bill-transfer menu-icon"></i>
+                        </a>
+                    </li>
                 </ul>
             </nav>
             <!-- partial -->
@@ -283,6 +292,8 @@
     <script src="{{ asset('js/sweetalert2.all.min.js') }}"></script>
 
     @yield('DeleteData')
+
+    @yield('JS-content')
 </body>
 
 </html>

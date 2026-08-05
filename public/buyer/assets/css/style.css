@@ -25763,7 +25763,7 @@ dl li {
   width: 44px;
   height: 44px;
 }
-.sidebar .nav .nav-item.nav-profile .nav-link .nav-profile-image img {
+.sidebar .nav .nav-item.nav-profile .nav-link .nav-profile-image .profile {
   width: 44px;
   height: 44px;
   border-radius: 100%;

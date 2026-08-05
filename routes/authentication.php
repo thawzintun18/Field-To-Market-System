@@ -40,4 +40,14 @@ Route::group(['prefix' => 'authentication'], function () {
         return redirect()->route('buyer#dashboard');
 
     })->name('switch.buyer');
+
+    Route::get('/switch-role/admin', function () {
+
+        session([
+            'active_role' => 'Admin',
+        ]);
+
+        return redirect()->route('admin#adminDashboard');
+
+    })->name('switch.admin');
 });

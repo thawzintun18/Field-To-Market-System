@@ -26,6 +26,11 @@
     background: #dc3545;
 }
 
+.receipt_image{
+    width: 200px;
+    height: 200px;
+}
+
 @media (max-width:768px) {
     .table {
         font-size: 14px;

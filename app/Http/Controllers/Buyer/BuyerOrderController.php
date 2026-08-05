@@ -3,6 +3,7 @@ namespace App\Http\Controllers\Buyer;
 
 use App\Http\Controllers\Controller;
 use App\Models\Batch;
+use App\Models\BrokerPayment;
 use App\Models\Buyer;
 use App\Models\BuyerOrder;
 use App\Models\Buying_Station;
@@ -325,6 +326,7 @@ class BuyerOrderController extends Controller
                 'buyers.city as buyer_city',
                 'buying__stations.city as buying_station_city',
                 'buyer_orders.id',
+                'buyer_orders.broker_id as broker_id',
                 'buying__stations.station_name',
                 'crops.name as crop_name',
                 'buyer_orders.quantity_required',
@@ -352,12 +354,23 @@ class BuyerOrderController extends Controller
             ->get()
             ->map(function ($item) {
                 $item->unit_price   = $this->enToMmNumber($item->unit_price);
-                $item->total_amount = $this->enToMmNumber($item->total_amount);
+                $item->total_amount = $this->enToMmNumber(number_format($item->total_amount, 0));
                 $item->issued_at    = $this->enToMmNumber(Carbon::parse($item->issued_at)->format('d-m-Y'));
                 return $item;
             });
 
-        return view('buyer.buyerOrder.detail', compact('buyerOrders' , 'invoice'));
+        $paidAmount = BrokerPayment::where('invoice_id', $invoice[0]->id)
+            ->sum('amount');
+
+        $totalAmount = (float) str_replace(',', '', $invoice[0]->getRawOriginal('total_amount'));
+
+        $totalAmountMy = $this->enToMmNumber(number_format($paidAmount, 0));
+
+        $remainingAmount = $totalAmount - $paidAmount;
+
+        $remainingAmountMy = $this->enToMmNumber(number_format($remainingAmount, 0));
+
+        return view('buyer.buyerOrder.detail', compact('buyerOrders', 'invoice' , 'paidAmount' , 'totalAmount' , 'remainingAmount' , 'totalAmountMy' , 'remainingAmountMy'));
 
     }
 
