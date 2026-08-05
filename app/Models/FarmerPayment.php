@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Farmer_Payment extends Model
+class FarmerPayment extends Model
 {
     protected $fillable = [
         'farmer_payment_method_id',

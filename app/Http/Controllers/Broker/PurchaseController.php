@@ -178,6 +178,8 @@ class PurchaseController extends Controller
             return $item;
         });
 
+        // dd($purchase->toArray());
+
         return view('broker.purchase.list', compact('purchase'));
     }
 

@@ -5,6 +5,7 @@ use App\Http\Controllers\Broker\BrokerController;
 use App\Http\Controllers\Broker\BuyerOrderController;
 use App\Http\Controllers\Broker\InvoiceController;
 use App\Http\Controllers\Broker\PurchaseController;
+use App\Http\Controllers\Broker\PurchasePaymentController;
 use App\Http\Controllers\Broker\PurchaseRequestController;
 use App\Http\Controllers\Broker\QualityCheckController;
 use App\Http\Controllers\Broker\QualityGradeController;
@@ -84,4 +85,9 @@ Route::group(['prefix' => 'broker' , 'middleware' => 'BrokerMiddleware'] , funct
         Route::get('delete/{id}' , [InvoiceController::class , 'delete'])->name('invoice#delete');
     });
 
+    Route::group(['prefix' => 'purchase_payment'], function(){
+        Route::get('showPage/{id}', [PurchasePaymentController::class, 'showPage'])->name('puchasePayment#show');
+        Route::get('directPage/{id}', [PurchasePaymentController::class, 'directPage'])->name('purchasePayment#directPage');
+        Route::post('create', [PurchasePaymentController::class, 'create'])->name('purchasePayment#create');
+    });
 });

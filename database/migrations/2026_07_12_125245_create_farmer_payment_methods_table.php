@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('farmer__payment__methods', function (Blueprint $table) {
+        Schema::create('farmer_payment_methods', function (Blueprint $table) {
             $table->id();
-            $table->integer('farmer_id')->nullable();
+            $table->integer('user_id')->nullable();
             $table->string('method_type')->nullable();
             $table->string('account_name')->nullable();
             $table->string('account_number')->nullable();
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('farmer__payment__methods');
+        Schema::dropIfExists('farmer_payment_methods');
     }
 };

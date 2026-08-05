@@ -781,7 +781,5 @@
 </body>
 @yield('DeleteData')
 @yield('CheckGrade')
-@yield('BasketKgSection')
-@yield('JS-content')
-
+@yield('js')
 </html>

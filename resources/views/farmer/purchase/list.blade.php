@@ -24,6 +24,7 @@
                                 <th>ရောင်းလိုက်သောသီးနှံအမည်</th>
                                 <th>ရောင်းချအလေးချိန်</th>
                                 <th>စုစုပေါင်းရရှိငွေ</th>
+                                <th>ငွေပေးချေမှုအခြေအနေ</th> {{-- အသစ်ထည့် --}}
                                 <th>ရောင်းချသည့်ရက်စွဲ</th>
                                 <th>လုပ်ဆောင်ချက်</th>
                             </tr>
@@ -37,7 +38,7 @@
                                         <td> {{ $item->station_name }} </td>
                                         <td> {{ $item->farm_size_acre }} ဧက</td>
                                         <td> {{ $item->crop_name }} </td>
-                                        <td> {{ $item->total_gross_weight  }}
+                                        <td> {{ $item->total_gross_weight }}
                                             @if ($item->unit == 'basket')
                                                 တင်း
                                             @elseif ($item->unit == 'viss')
@@ -49,6 +50,19 @@
                                             @endif
                                         </td>
                                         <td> {{ $item->total_amount }} ကျပ် </td>
+                                        <td>
+                                            @if ($item->remaining_amount == '၀')
+                                                <span class="badge bg-success">ပေးချေပြီး</span>
+                                            @elseif ($item->paid_amount != '၀')
+                                                <span class="badge bg-warning text-dark">တစ်စိတ်တစ်ပိုင်း</span>
+                                                <br>
+                                                <small class="text-muted">
+                                                    {{ $item->paid_amount }} / {{ $item->total_amount }} ကျပ်
+                                                </small>
+                                            @else
+                                                <span class="badge bg-danger">မပေးချေရသေး</span>
+                                            @endif
+                                        </td>
                                         <td> {{ $item->purchased_at }}</td>
                                         <td>
                                             <a href="{{ route('farmer-purchase#detail', $item->purchase_id) }}"
@@ -69,6 +83,7 @@
                 </div>
             </div>
         </div>
+
         <div class="row mt-2">
             <div class="col-3 offset-9">
                 <span>{{ $purchase->links() }}</span>
