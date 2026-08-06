@@ -175,7 +175,7 @@ class WarehouseController extends Controller
 
         $batchList->getCollection()->transform(function ($item) {
 
-            $item->total_quantity = $this->enToMmNumber($item->total_quantity);
+            $item->total_quantity = $this->enToMmNumber( number_format($item->total_quantity , 0) );
 
             return $item;
         });

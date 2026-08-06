@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Broker;
 
 use App\Http\Controllers\Controller;
+use App\Models\BrokerPaymentMethod;
 use App\Models\BuyerOrder;
 use App\Models\Invoice;
 use Carbon\Carbon;
@@ -34,7 +35,7 @@ class BuyerOrderController extends Controller
             )
             ->where('buying__stations.owner_user_id', Auth::id())
             ->select(
-                'buyer_orders.id',
+                'buyer_orders.id as buyer_order_id',
                 'buyers.business_name',
                 'crops.name as crop_name',
                 'buyer_orders.quality_requirement',
@@ -48,8 +49,8 @@ class BuyerOrderController extends Controller
 
         $buyerOrders->getCollection()->transform(function ($item) {
 
-            $item->quantity_required    = $this->enToMmNumber($item->quantity_required);
-            $item->expected_price_range = $this->enToMmNumber($item->expected_price_range);
+            $item->quantity_required    = $this->enToMmNumber( number_format($item->quantity_required , 0) );
+            $item->expected_price_range = $this->enToMmNumber( number_format($item->expected_price_range , 0) );
 
             return $item;
         });
@@ -121,6 +122,7 @@ class BuyerOrderController extends Controller
             ->where('buying__stations.owner_user_id', Auth::id())
             ->where('buyer_orders.id', $id)
             ->select(
+                'buying__stations.id as broker_id',
                 'users.phone',
                 'buyer_orders.id',
                 'buyers.business_name',
@@ -139,8 +141,8 @@ class BuyerOrderController extends Controller
             ->map(function ($item) {
 
                 $item->phone                = $this->enToMmNumber($item->phone);
-                $item->quantity_required    = $this->enToMmNumber($item->quantity_required);
-                $item->expected_price_range = $this->enToMmNumber($item->expected_price_range);
+                $item->quantity_required    = $this->enToMmNumber( number_format($item->quantity_required) );
+                $item->expected_price_range = $this->enToMmNumber( number_format($item->expected_price_range) );
                 $item->needed_by_date       = $this->enToMmNumber(Carbon::parse($item->needed_by_date)->format('d-m-Y'));
                 return $item;
             });
@@ -150,15 +152,25 @@ class BuyerOrderController extends Controller
             ->paginate(5);
 
         $invoice->getCollection()->transform(function ($item) {
-            $item->unit_price   = $this->enToMmNumber($item->unit_price);
-            $item->total_amount = $this->enToMmNumber($item->total_amount);
+            $item->unit_price   = $this->enToMmNumber( number_format($item->unit_price , 0) );
+            $item->total_amount = $this->enToMmNumber( number_format($item->total_amount , 0) );
             $item->issued_at    = $this->enToMmNumber(Carbon::parse($item->issued_at)->format('d-m-Y'));
             return $item;
         });
 
-        $unit = BuyerOrder::where('id' , $id)->value('unit');
+        $brokerId = $buyerOrders->first()->broker_id;
 
-        return view('broker.buyerOrder.detail', compact('buyerOrders' , 'invoice' , 'unit'));
+        // $buyer_order_id = $buyerOrders->first()->id;
+
+        $buyer_invoice = Invoice::where('buyer_order_id' , $id)->exists();
+        // dd($buyer_invoice);
+        $hasPaymentMethod = BrokerPaymentMethod::where('broker_id', $brokerId)
+            ->where('status', 'active')
+            ->exists();
+
+        $unit = BuyerOrder::where('id', $id)->value('unit');
+
+        return view('broker.buyerOrder.detail', compact('buyerOrders', 'invoice', 'unit' , 'hasPaymentMethod' , 'buyer_invoice'));
 
     }
 

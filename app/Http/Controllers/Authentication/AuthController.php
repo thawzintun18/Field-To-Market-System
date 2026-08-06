@@ -29,6 +29,18 @@ class AuthController extends Controller
     }
 
     //delete
+    public function farmerdelete($userId, $roleId)
+    {
+
+        User_Role::where('user_id', $userId)
+            ->where('role_id', $roleId)
+            ->delete();
+
+        return back();
+
+    }
+
+    //delete
     public function brokerdelete($userId, $roleId)
     {
 

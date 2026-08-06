@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('farmer_payment_methods', function (Blueprint $table) {
             $table->id();
-            $table->integer('farmer_id')->nullable();
+            $table->integer('user_id')->nullable();
             $table->string('method_type')->nullable();
             $table->string('account_name')->nullable();
             $table->string('account_number')->nullable();

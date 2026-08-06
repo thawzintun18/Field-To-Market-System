@@ -8,6 +8,7 @@ require __DIR__.'/farmer.php';
 require __DIR__.'/broker.php';
 require __DIR__.'/buyer.php';
 require __DIR__.'/authentication.php';
+require __DIR__.'/admin.php';
 
 Route::get('/', function () {
     return to_route('login');

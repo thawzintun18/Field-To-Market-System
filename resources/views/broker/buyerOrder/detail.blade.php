@@ -179,12 +179,35 @@
                         </div>
                     </form>
                     <div class="d-flex justify-content-end">
-                        @if ($buyerOrders[0]->status == 'fulfilled')
-                            <a href="{{ route('invoice#directPage', $buyerOrders[0]->id) }}"
-                                class="btn btn-info fs-16 fw-normal text-white mt-md-0 mt-2"
-                                style="line-height: 30px">ငွေတောင်းခံလွှာ
-                                အသစ် <br> ထည့်သွင်းရန်</a>
-                        @endif
+
+                        <div class="">
+
+                            @if ($buyer_invoice)
+                                <button class="btn btn-success fs-16 fw-normal text-white mt-md-3 mt-3" disabled>
+                                    ငွေတောင်းခံလွှာ ဖန်တီးပြီးဖြစ်ပါသည်
+                                </button>
+                            @else
+                                @if ($hasPaymentMethod)
+                                    @if ($buyerOrders[0]->status == 'fulfilled')
+                                        <a href="{{ route('invoice#directPage', $buyerOrders[0]->id) }}"
+                                            class="btn btn-info fs-16 fw-normal text-white mt-md-0 mt-2"
+                                            style="line-height: 30px">ငွေတောင်းခံလွှာ
+                                            အသစ် <br> ထည့်သွင်းရန်</a>
+                                    @endif
+                                @else
+                                    @if ($buyerOrders[0]->status == 'fulfilled')
+                                        <button class="btn btn-info fs-16 fw-normal text-white mt-md-0 mt-2"
+                                            style="line-height: 30px" disabled>ငွေတောင်းခံလွှာ
+                                            အသစ် <br> ထည့်သွင်းရန်
+                                            <small class="text-danger d-block mt-2">
+                                                ငွေလက်ခံအကောင့် မထည့်သွင်းရသေးပါ။ <br> ဦးစွာ ငွေလက်ခံအကောင့် ထည့်သွင်းပေးပါ။
+                                            </small></button>
+                                    @endif
+                                @endif
+                            @endif
+
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -253,6 +276,10 @@
                                                     @if ($item->status == 'pending')
                                                         <a href="{{ route('invoice#edit', $item->id) }}" class="mx-1"><i
                                                                 class="fa-solid fa-pen-to-square text-primary fs-4"></i></a>
+                                                    @endif
+
+                                                    @if ($item->status == 'partial_paid' || $item->status == 'paid')
+                                                        <a href="{{ route('brokerPayment#list' , $item->id) }}" class=" text-decoration-none text-primary">ငွေပေးချေထားမှုများကိုကြည့်ရန်</a>
                                                     @endif
 
                                                     @if ($item->status == 'pending' || $item->status == 'paid')

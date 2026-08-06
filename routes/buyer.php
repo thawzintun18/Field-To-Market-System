@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Buyer\BrokerPaymentController;
 use App\Http\Controllers\Buyer\BuyerController;
 use App\Http\Controllers\Buyer\BuyerOrderController;
 use Illuminate\Support\Facades\Route;
@@ -19,5 +20,13 @@ Route::group(['prefix' => 'buyer' , 'middleware' => 'BuyerMiddleware'] , functio
         Route::get('detail/{id}' , [BuyerOrderController::class , 'detail'])->name('buyer-order#detail');
         Route::get('edit/{buyer_order_id}/{broker_id}' , [BuyerOrderController::class , 'edit'])->name('buyer-order#edit');
         Route::post('update/{id}' , [BuyerOrderController::class , 'update'])->name('buyer-order#update');
+    });
+
+    Route::group(['prefix' => 'brokerPayment'] , function(){
+        Route::get('directPage/{borker_id}/{buyer_order_id}' , [BrokerPaymentController::class , 'directPage'])->name('brokerPayment#directPage');
+        Route::post('create' , [BrokerPaymentController::class , 'create'])->name('brokerPayment#create');
+        Route::get('accountName' , [BrokerPaymentController::class , 'accountName'])->name('brokerPayment#accountName');
+        Route::get('accountNumber' , [BrokerPaymentController::class , 'accountNumber'])->name('brokerPayment#accountNumber');
+        Route::get('paymentlist' , [BrokerPaymentController::class , 'paymentlist'])->name('brokerPayment#paymentlist');
     });
 });

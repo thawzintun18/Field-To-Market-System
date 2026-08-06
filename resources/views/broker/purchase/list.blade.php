@@ -55,19 +55,6 @@
                                 <th class="fw-medium" scope="col">
                                     စုစုပေါင်းကျသင့်ငွေ
                                 </th>
-                                {{-- <th class="fw-medium" scope="col">
-                                    ကမ်းလှမ်းဈေး(တစ်
-                                    @if ($purchaseRequests[0]->unit == 'basket')
-                                        တင်း
-                                    @elseif ($purchaseRequests[0]->unit == 'viss')
-                                        ပိဿာ
-                                    @elseif ($purchaseRequests[0]->unit == 'kg')
-                                        ကီလိုဂရမ်
-                                    @elseif ($purchaseRequests[0]->unit == 'ton')
-                                        တန်
-                                    @endif
-                                    လျှင်)
-                                </th> --}}
                                 <th class="fw-medium" scope="col">
                                     ဝယ်ယူသည့်ရက်စွဲ
                                 </th>
@@ -111,18 +98,28 @@
                                                         onclick="DeleteData({{ $item->purchase_id }})"><i
                                                             class="fa-solid fa-trash text-danger fs-4"></i></button>
 
-                                                    @if ($item->already_qualityGrade)
-                                                        @if ($item->already_qualityCheck)
-                                                            <p class=" text-success">သီးနှံအရည်အသွေးစစ်ဆေးပြီးပါပြီ</p>
-                                                        @else
-                                                            <a href="{{ route('quality_check#directPage', $item->purchase_id) }}"
-                                                                class=" text-primary text-decoration-none">သီးနှံအရည်အသွေးစစ်ဆေးရန်</a>
-                                                        @endif
-                                                    @else
-                                                        <a href="{{ route('quality_grade#directPage') }}"
-                                                            class=" text-primary text-decoration-none">အရည်အသွေးအဆင့် <br> (Grade A, B, C) ကို <br> အရင်သတ်မှတ်ရန်</a>
-                                                    @endif
+                                                    <div class=" d-block align-items-center">
+                                                        <div>
+                                                            @if ($item->already_qualityGrade)
+                                                                @if ($item->already_qualityCheck)
+                                                                    <p class=" text-success">သီးနှံအရည်အသွေးစစ်ဆေးပြီးပါပြီ
+                                                                    </p>
+                                                                @else
+                                                                    <a href="{{ route('quality_check#directPage', $item->purchase_id) }}"
+                                                                        class=" text-primary text-decoration-none">သီးနှံအရည်အသွေးစစ်ဆေးရန်</a>
+                                                                @endif
+                                                            @else
+                                                                <a href="{{ route('quality_grade#directPage') }}"
+                                                                    class=" text-primary text-decoration-none">အရည်အသွေးအဆင့်
+                                                                    <br> (Grade A, B, C) ကို <br> အရင်သတ်မှတ်ရန်</a>
+                                                            @endif
+                                                        </div>
 
+                                                        <div>
+                                                            <a href="{{ route('puchasePayment#show', $item->purchase_id) }}"
+                                                                class=" text-primary text-decoration-none">ငွေပေးချေရန်</a>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </td>

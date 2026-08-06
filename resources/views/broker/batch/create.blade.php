@@ -113,7 +113,7 @@
                             </div>
                         </div>
 
-                        <div class="mb-20" id="basketKgSection" style="display: none;">
+                        <div class="mb-20" id="basketKgSection" style="display:none">
                             <label class="label fs-16 mb-2">
                                 တစ်တင်းရဲ့ ကီလိုဂရမ်
                             </label>
