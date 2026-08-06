@@ -790,6 +790,8 @@
     </script>
 </body>
 @yield('DeleteData')
+@yield('JS-content')
 @yield('CheckGrade')
+@yield('BasketKgSection')
 @yield('js')
 </html>

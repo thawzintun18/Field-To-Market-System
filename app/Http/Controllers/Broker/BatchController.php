@@ -292,7 +292,7 @@ class BatchController extends Controller
 
         $purchaseList->getCollection()->transform(function ($item) {
             $item->purchased_at = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
-            $item->net_weight   = $this->enToMmNumber($item->net_weight);
+            $item->net_weight   = $this->enToMmNumber( number_format($item->net_weight , 0) );
 
             return $item;
         });

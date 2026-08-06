@@ -165,8 +165,8 @@ class PurchaseController extends Controller
             ->paginate(5);
 
         $purchase->getCollection()->transform(function ($item) {
-            $item->net_weight           = $this->enToMmNumber($item->net_weight);
-            $item->total_amount         = $this->enToMmNumber($item->total_amount);
+            $item->net_weight           = $this->enToMmNumber(number_format($item->net_weight , 0));
+            $item->total_amount         = $this->enToMmNumber(number_format($item->total_amount , 0));
             $item->purchased_at         = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
             $item->already_qualityCheck = Quality_Check::where(
                 'purchase_id',
@@ -257,11 +257,11 @@ class PurchaseController extends Controller
             )
             ->get()
             ->map(function ($item) {
-                $item->total_gross_weight = $this->enToMmNumber($item->total_gross_weight);
-                $item->total_deduction    = $this->enToMmNumber($item->total_deduction);
-                $item->net_weight         = $this->enToMmNumber($item->net_weight);
-                $item->price_per_unit     = $this->enToMmNumber($item->price_per_unit);
-                $item->total_amount       = $this->enToMmNumber($item->total_amount);
+                $item->total_gross_weight = $this->enToMmNumber( number_format($item->total_gross_weight , 0));
+                $item->total_deduction    = $this->enToMmNumber( number_format($item->total_deduction , 0));
+                $item->net_weight         = $this->enToMmNumber( number_format($item->net_weight , 0));
+                $item->price_per_unit     = $this->enToMmNumber( number_format($item->price_per_unit , 0));
+                $item->total_amount       = $this->enToMmNumber( number_format($item->total_amount , 0));
                 $item->purchased_at       = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
                 return $item;
             });

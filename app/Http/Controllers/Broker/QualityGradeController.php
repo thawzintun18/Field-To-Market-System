@@ -150,8 +150,8 @@ class QualityGradeController extends Controller
             ->paginate(5);
 
         $qualityGrade->getCollection()->transform(function ($item) {
-            $item->max_moisture = $this->enToMmNumber($item->max_moisture);
-            $item->max_impurity = $this->enToMmNumber($item->max_impurity);
+            $item->max_moisture = $this->enToMmNumber( number_format($item->max_moisture , 0) );
+            $item->max_impurity = $this->enToMmNumber( number_format($item->max_impurity , 0) );
 
             return $item;
         });

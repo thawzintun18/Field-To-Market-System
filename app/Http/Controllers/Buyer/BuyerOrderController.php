@@ -359,18 +359,29 @@ class BuyerOrderController extends Controller
                 return $item;
             });
 
-        $paidAmount = BrokerPayment::where('invoice_id', $invoice[0]->id)
-            ->sum('amount');
+        // dd($invoice->toarray());
 
-        $totalAmount = (float) str_replace(',', '', $invoice[0]->getRawOriginal('total_amount'));
+        $paidAmount        = 0;
+        $totalAmount       = 0;
+        $totalAmountMy     = 0;
+        $remainingAmount   = 0;
+        $remainingAmountMy = 0;
 
-        $totalAmountMy = $this->enToMmNumber(number_format($paidAmount, 0));
+        if ($invoice->isNotEmpty()) {
 
-        $remainingAmount = $totalAmount - $paidAmount;
+            $paidAmount = BrokerPayment::where('invoice_id', $invoice->first()->id)
+                ->sum('amount');
 
-        $remainingAmountMy = $this->enToMmNumber(number_format($remainingAmount, 0));
+            $totalAmount = (float) $invoice->first()->getRawOriginal('total_amount');
 
-        return view('buyer.buyerOrder.detail', compact('buyerOrders', 'invoice' , 'paidAmount' , 'totalAmount' , 'remainingAmount' , 'totalAmountMy' , 'remainingAmountMy'));
+            $totalAmountMy = $this->enToMmNumber(number_format($totalAmount, 0));
+
+            $remainingAmount = $totalAmount - $paidAmount;
+
+            $remainingAmountMy = $this->enToMmNumber(number_format($remainingAmount, 0));
+        }
+
+        return view('buyer.buyerOrder.detail', compact('buyerOrders', 'invoice', 'paidAmount', 'totalAmount', 'remainingAmount', 'totalAmountMy', 'remainingAmountMy'));
 
     }
 

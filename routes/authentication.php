@@ -7,6 +7,8 @@ Route::group(['prefix' => 'authentication'], function () {
 
     Route::get('driectPage', [AuthController::class, 'driectPage'])->name('authentication#driectPage');
 
+    Route::get('farmerdelete/{userId}/{roleId}', [AuthController::class, 'farmerdelete'])->name('authentication#farmerdelete');
+
     Route::get('brokerdelete/{userId}/{roleId}', [AuthController::class, 'brokerdelete'])->name('authentication#brokerdelete');
 
     Route::get('buyerdelete/{userId}/{roleId}', [AuthController::class, 'buyerdelete'])->name('authentication#buyerdelete');

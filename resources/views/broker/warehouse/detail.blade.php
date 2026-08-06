@@ -168,8 +168,7 @@
                                 @endforeach
                             @else
                                 <tr>
-                                    <td colspan="6" class=" text-primary text-center">သီးနှံအရည်အသွေးအဆင့်
-                                        သတ်မှတ်ချက်များ မရှိသေးပါ</td>
+                                    <td colspan="6" class=" text-primary text-center">Batch မရှိသေးပါ</td>
                                 </tr>
                             @endif
 
