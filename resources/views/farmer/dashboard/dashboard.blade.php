@@ -78,8 +78,9 @@
                                                     width="130px" height="100px" alt="">
                                             </div>
                                             <div class="">
-                                                <h5 class=" fw-bold m-2">Driver လုပ်ရန်</h5>
-                                                <a href="" class=" btn btn-outline-primary m-2 ">Register form
+                                                <h5 class=" fw-bold m-2">Buyer လုပ်ရန်</h5>
+                                                <a href="{{ route('buyer#directPage') }}"
+                                                    class=" btn btn-outline-primary m-2 ">Register form
                                                     ဖြည့်ပါ</a>
                                             </div>
                                         </div>
@@ -88,23 +89,26 @@
                             </div>
                         @endif
 
-                        <div class="col-md-4 my-2">
-                            <div class="card shadow-sm">
-                                <div class="card-body ">
-                                    <div class="d-flex">
-                                        <div class="">
-                                            <img src=" {{ asset('Image/Buyer.jpg') }} " class=" rounded-3" width="130px"
-                                                height="100px" alt="">
-                                        </div>
-                                        <div class="">
-                                            <h5 class=" fw-bold m-2">ကုန်သည် လုပ်ရန်</h5>
-                                            <a href="{{ route('buyer#directPage') }}" class=" btn btn-outline-primary m-2 ">Register form
-                                                ဖြည့်ပါ</a>
+                        @if (!$driver)
+                            <div class="col-md-4 my-2">
+                                <div class="card shadow-sm">
+                                    <div class="card-body ">
+                                        <div class="d-flex">
+                                            <div class="">
+                                                <img src=" {{ asset('Image/Buyer.jpg') }} " class=" rounded-3"
+                                                    width="130px" height="100px" alt="">
+                                            </div>
+                                            <div class="">
+                                                <h5 class=" fw-bold m-2">Driver လုပ်ရန်</h5>
+                                                <a href="{{ route('driver#directPage') }}"
+                                                    class=" btn btn-outline-primary m-2 ">Register form
+                                                    ဖြည့်ပါ</a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -209,8 +213,8 @@
                 <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
                     <div class="service-item">
                         <div class="">
-                            <img src=" {{ asset('Image/Buyer.jpg') }} " class=" rounded-3" width="100%" height="200px"
-                                alt="">
+                            <img src=" {{ asset('Image/Buyer.jpg') }} " class=" rounded-3" width="100%"
+                                height="200px" alt="">
                         </div>
                         <h3>Web Development</h3>
                         <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.

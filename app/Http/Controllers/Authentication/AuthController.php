@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Authentication;
 use App\Http\Controllers\Controller;
 use App\Models\Buyer;
 use App\Models\Buying_Station;
+use App\Models\Driver;
 use App\Models\User_Role;
 use Illuminate\Support\Facades\Auth;
 
@@ -25,7 +26,9 @@ class AuthController extends Controller
         $buyer = Buyer::where('user_id' , Auth::user()->id)
             ->first();
 
-        return view('authentication.home.redirect', compact('redirect' , 'station' , 'buyer'));
+            $driver = Driver::where('user_id', Auth::user()->id)->first();
+
+        return view('authentication.home.redirect', compact('redirect' , 'station' , 'buyer', 'driver'));
     }
 
     //delete
@@ -54,6 +57,22 @@ class AuthController extends Controller
 
         if($roleId == 3){
             Buyer::where('user_id' , $userId)->delete();
+        }
+
+        return back();
+
+    }
+
+    //delete
+    public function driverdelete($userId, $roleId)
+    {
+
+        User_Role::where('user_id', $userId)
+            ->where('role_id', $roleId)
+            ->delete();
+
+        if($roleId == 5){
+            Driver::where('user_id' , $userId)->delete();
         }
 
         return back();

@@ -129,6 +129,46 @@
                     </div>
                 @endif
 
+                @if ($driver)
+                    <div class=" card shadow-sm bg-transparent border border-1 border-white my-2">
+                        <div class="card-body ">
+                            <div class="d-flex">
+                                <div class="">
+                                    <img src=" {{ asset('Image/Buyer.jpg') }} " class=" rounded-3" width="130px"
+                                        height="100px" alt="">
+                                </div>
+                                <div class=" row">
+                                    <div class="col-8">
+                                        <h5 class=" fw-bold m-2 text-white">ယာဉ်မောင်းသူအဖြစ် ဝင်ရောက်မည်</h5>
+                                        <span class=" ms-2 mt-3 text-white">ယာဉ်မောင်းသူအကောင့်ဖြင့်
+                                            အော်ဒါများနှင့်
+                                            ကုန်သွယ်ရေးဆိုင်ရာ လုပ်ငန်းများကို စီမံနိုင်ပါသည်။</span>
+                                    </div>
+                                    <div class="col-4 ">
+                                        <div class="d-flex justify-content-center">
+                                            <button class=" btn btn-outline-danger text-white mx-3"
+                                                onclick="DriverDeleteData({{ $driver->user_id }} , 3)">
+                                                <i class="fa-solid fa-trash me-2"></i>
+                                                ဖျက်ရန်
+                                            </button>
+                                        </div>
+                                        @if ($driver->status == 'active')
+                                            <a href="{{ route('switch.driver') }}"
+                                                class="btn btn-outline-primary text-white mx-3 mt-3">
+                                                ယာဉ်မောင်းသူအဖြစ် ဝင်ရောက်ရန်
+                                            </a>
+                                        @else
+                                            <p class=" btn btn-outline-primary text-white mt-4 mx-3"> သင်၏ အကောင့်အား Admin
+                                                မှစစ်ဆေးနေဆဲ </p>
+                                        @endif
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+
             </div>
 
         </div>
@@ -184,6 +224,33 @@
                         icon: "success"
                     }).then(() => {
                         location.href = '/authentication/buyerdelete/' + userId + '/' + roleId;
+                    });
+
+                }
+
+            });
+        }
+
+        function DriverDeleteData(userId, roleId) {
+            Swal.fire({
+                title: "ဤအကောင့်အမျိုးအစားကို ဖျက်ရန် သေချာပါသလား?",
+                text: "ဖျက်ပြီးပါက ဤအကောင့်အမျိုးအစားဖြင့် ဝင်ရောက်အသုံးပြုနိုင်တော့မည် မဟုတ်ပါ။",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "ဖျက်မည်",
+                cancelButtonText: "မဖျက်တော့ပါ"
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+
+                    Swal.fire({
+                        title: "ဖျက်ပြီးပါပြီ!",
+                        text: "အကောင့်အမျိုးအစားကို အောင်မြင်စွာ ဖျက်ပြီးပါပြီ။",
+                        icon: "success"
+                    }).then(() => {
+                        location.href = '/authentication/driverdelete/' + userId + '/' + roleId;
                     });
 
                 }

@@ -11,6 +11,8 @@ Route::group(['prefix' => 'authentication'], function () {
 
     Route::get('buyerdelete/{userId}/{roleId}', [AuthController::class, 'buyerdelete'])->name('authentication#buyerdelete');
 
+    Route::get('driverdelete/{userId}/{roleId}', [AuthController::class, 'driverdelete'])->name('authentication#driverdelete');
+
     Route::get('/switch-role/farmer', function () {
 
         session([
@@ -40,4 +42,14 @@ Route::group(['prefix' => 'authentication'], function () {
         return redirect()->route('buyer#dashboard');
 
     })->name('switch.buyer');
+
+    Route::get('/switch-role/driver', function () {
+
+        session([
+            'active_role' => 'Driver',
+        ]);
+
+        return redirect()->route('driver#dashboard');
+
+    })->name('switch.driver');
 });

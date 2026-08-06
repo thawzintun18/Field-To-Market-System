@@ -4,6 +4,7 @@ use App\Http\Controllers\Farmer\BuyerController;
 use App\Http\Controllers\Farmer\BuyingStationController;
 use App\Http\Controllers\Farmer\CropController;
 use App\Http\Controllers\Farmer\CropExpenseController;
+use App\Http\Controllers\Farmer\DriverController;
 use App\Http\Controllers\Farmer\FarmerAndCropController;
 use App\Http\Controllers\Farmer\FarmerController;
 use App\Http\Controllers\Farmer\FarmerCropController;
@@ -93,6 +94,11 @@ Route::group(['prefix' => 'farmer' , 'middleware' => 'FarmerMiddleware'], functi
     Route::group(['prefix' => 'buyer'] , function(){
         Route::get('directPage' , [BuyerController::class , 'directPage'])->name('buyer#directPage');
         Route::post('create' , [BuyerController::class , 'create'])->name('buyer#create');
+    });
+
+    Route::group(['prefix' => 'driver'], function(){
+        Route::get('directPage', [DriverController::class, 'directPage'])->name('driver#directPage');
+        Route::post('create', [DriverController::class, 'create'])->name('driver#create');
     });
 
 });
