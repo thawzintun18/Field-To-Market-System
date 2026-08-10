@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\BeforeAfterMiddleware;
 use App\Http\Middleware\BrokerMiddleware;
 use App\Http\Middleware\BuyerMiddleware;
@@ -23,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'BrokerMiddleware'      => BrokerMiddleware::class,
             'BuyerMiddleware'       => BuyerMiddleware::class,
             'DriverMiddleware'       => DriverMiddleware::class,
+            'AdminMiddleware'       => AdminMiddleware::class
         ]);
 
     })

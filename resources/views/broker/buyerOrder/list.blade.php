@@ -117,7 +117,7 @@
 
                                             <select
                                                 class="form-select status-change border border-2 border-success rounded-5"
-                                                data-id="{{ $item->id }}">
+                                                data-id="{{ $item->buyer_order_id }}">
 
                                                 @if ($item->status == 'pending')
                                                     <option value="pending" selected>အော်ဒါအသစ်</option>
@@ -143,9 +143,17 @@
                                         <td>
                                             <div class="d-flex justify-content-end" style="gap: 12px;">
                                                 <div class=" d-flex justify-content-center">
-                                                    <a href="{{ route('buyerOrder#detail', $item->id) }}"
-                                                        class="mx-1"><i
-                                                    class="fa-solid fa-eye fs-md-5 text-primary fs-4"></i></a>
+                                                    <a href="{{ route('buyerOrder#detail', $item->buyer_order_id) }}" class="mx-1"><i
+                                                            class="fa-solid fa-eye fs-md-5 text-primary fs-4"></i></a>
+                                                    {{-- <a href="{{ route('broker#searchDriver') }}">
+                                                        ကုန်သည်ဆီသို့ပေးပို့ရန်
+                                                    </a> --}}
+                                                    <a href="{{ route('broker#driverList', $item->buyer_order_id) }}"
+                                                        class="btn btn-primary btn-sm">
+
+                                                        <i class="fa-solid fa-truck me-1"></i>
+
+                                                    </a>
                                                 </div>
                                             </div>
                                         </td>
@@ -179,6 +187,9 @@
 
                 let status = $(this).val();
                 let id = $(this).data('id');
+
+                // console.log(id);
+
 
                 $.ajax({
                     url: "{{ route('buyerOrder#select') }}",

@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->enum('gender',['Male','Female']);
+            $table->string('phone');
             $table->date('date_of_birth');
             $table->string('nrc')->unique();
             $table->text('address');
@@ -23,6 +24,7 @@ return new class extends Migration
             $table->string('license_number')->unique();
             $table->date('license_expiry');
             $table->tinyInteger('experience_year')->nullable();
+            $table->string('vehicle_image');
             $table->string('vehicle_type');
             $table->string('vehicle_brand')->nullable();
             $table->string('vehicle_model')->nullable();

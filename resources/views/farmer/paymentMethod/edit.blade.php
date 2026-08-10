@@ -23,7 +23,7 @@
                 <div class="card ">
                     <div class="card-body">
 
-                        <form action="{{ route('farmer#updatePayment') }}" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('farmer#updatePayment', $payments->id) }}" method="POST" enctype="multipart/form-data">
                             @csrf
 
                             <input type="hidden" name="id" value="{{$payments->id}}">

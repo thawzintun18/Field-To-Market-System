@@ -33,6 +33,12 @@
                 </ol>
             </nav>
         </div>
+        <div class="d-flex justify-content-end ">
+            <a href="{{ url()->previous() }}" class="btn btn-secondary">
+            <i class="fa-solid fa-arrow-left me-1"></i>
+            ပြန်သွားမည်
+        </a>
+        </div>
 
         <div class="card bg-white rounded-10 border border-white mb-4">
             <div class="card-body">

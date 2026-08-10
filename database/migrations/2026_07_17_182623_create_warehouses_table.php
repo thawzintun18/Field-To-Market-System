@@ -18,6 +18,8 @@ return new class extends Migration
             $table->text('location')->nullable();
             $table->string('city')->nullable();
             $table->decimal('capacity')->nullable();
+            $table->decimal('latitude', 10, 7)->nullable();
+            $table->decimal('longitude', 10, 7)->nullable();
             $table->timestamps();
         });
     }

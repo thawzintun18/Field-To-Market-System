@@ -2,8 +2,11 @@
 namespace Database\Seeders;
 
 use App\Models\Role;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User_Role;
+use App\Models\User;
+use Database\Seeders\FarmerSeeder;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -20,6 +23,22 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Buyer'],
             ['name' => 'Admin'],
             ['name' => 'Driver'],
+        ]);
+
+        User::insert([
+            'name'     => 'Admin',
+            'email'    => 'admin123@gmail.com',
+            'password' => Hash::make('admin123'),
+        ]);
+
+        User_Role::insert([
+            'user_id' => 1,
+            'role_id' => 4,
+        ]);
+
+        $this->call([
+            FarmerSeeder::class,
+            CropSeeder::class,
         ]);
     }
 }

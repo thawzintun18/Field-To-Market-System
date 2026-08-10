@@ -154,7 +154,7 @@
                                             @endif
                                         </td>
                                         <td class="text-secondary">
-                                            {!! QrCode::size(70)->generate(route('batch#detail', $item->id)) !!}
+                                            {{-- {!! QrCode::size(70)->generate(route('batch#detail', $item->id)) !!} --}}
                                         </td>
                                         <td>
                                             <div class="d-flex justify-content-end" style="gap: 12px;">
@@ -168,8 +168,7 @@
                                 @endforeach
                             @else
                                 <tr>
-                                    <td colspan="6" class=" text-primary text-center">သီးနှံအရည်အသွေးအဆင့်
-                                        သတ်မှတ်ချက်များ မရှိသေးပါ</td>
+                                    <td colspan="6" class=" text-primary text-center">Batch မရှိသေးပါ</td>
                                 </tr>
                             @endif
 

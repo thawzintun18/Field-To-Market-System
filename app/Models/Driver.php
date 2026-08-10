@@ -11,9 +11,9 @@ class Driver extends Model
 
     protected $fillable = [
         'user_id',
-        // 'profile_image',
         'gender',
         'date_of_birth',
+        'phone',
         'nrc',
         'address',
         'township',
@@ -26,6 +26,8 @@ class Driver extends Model
         'vehicle_model',
         'vehicle_number',
         'load_capacity',
+        'vehicle_image',
+        'status'
 
         // 'current_latitude',
         // 'current_longitude',

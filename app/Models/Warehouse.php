@@ -11,6 +11,8 @@ class Warehouse extends Model
         'name',
         'location',
         'city',
-        'capacity'
+        'capacity',
+        'latitude',
+        'longitude'
     ];
 }

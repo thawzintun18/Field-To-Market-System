@@ -34,7 +34,7 @@
                                     <div class="col-4">
                                         <div class="d-flex justify-content-center">
                                             <button class=" btn btn-outline-danger text-white mx-3"
-                                                onclick="DeleteData({{ Auth::user()->id }} , 1)">
+                                                onclick="FarmerDeleteData({{ Auth::user()->id }} , 1)">
                                                 <i class="fa-solid fa-trash me-2"></i>
                                                 ဖျက်ရန်
                                             </button>
@@ -177,6 +177,34 @@
 
 @section('DeleteData')
     <script>
+
+        function FarmerDeleteData(userId, roleId) {
+            Swal.fire({
+                title: "ဤအကောင့်အမျိုးအစားကို ဖျက်ရန် သေချာပါသလား?",
+                text: "ဖျက်ပြီးပါက ဤအကောင့်အမျိုးအစားဖြင့် ဝင်ရောက်အသုံးပြုနိုင်တော့မည် မဟုတ်ပါ။",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "ဖျက်မည်",
+                cancelButtonText: "မဖျက်တော့ပါ"
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+
+                    Swal.fire({
+                        title: "ဖျက်ပြီးပါပြီ!",
+                        text: "အကောင့်အမျိုးအစားကို အောင်မြင်စွာ ဖျက်ပြီးပါပြီ။",
+                        icon: "success"
+                    }).then(() => {
+                        location.href = '/authentication/farmerdelete/' + userId + '/' + roleId;
+                    });
+
+                }
+
+            });
+        }
+
         function BrokerDeleteData(userId, roleId) {
             Swal.fire({
                 title: "ဤအကောင့်အမျိုးအစားကို ဖျက်ရန် သေချာပါသလား?",

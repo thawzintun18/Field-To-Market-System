@@ -2,12 +2,17 @@
 
 use App\Http\Controllers\Broker\BatchController;
 use App\Http\Controllers\Broker\BrokerController;
+use App\Http\Controllers\Broker\BrokerPaymentController;
+use App\Http\Controllers\Broker\BrokerPaymentMethod;
 use App\Http\Controllers\Broker\BuyerOrderController;
+use App\Http\Controllers\Broker\DriverSearchController;
 use App\Http\Controllers\Broker\InvoiceController;
 use App\Http\Controllers\Broker\PurchaseController;
+use App\Http\Controllers\Broker\PurchasePaymentController;
 use App\Http\Controllers\Broker\PurchaseRequestController;
 use App\Http\Controllers\Broker\QualityCheckController;
 use App\Http\Controllers\Broker\QualityGradeController;
+use App\Http\Controllers\Broker\ShipmentController;
 use App\Http\Controllers\Broker\WarehouseController;
 use Illuminate\Support\Facades\Route;
 
@@ -84,4 +89,31 @@ Route::group(['prefix' => 'broker' , 'middleware' => 'BrokerMiddleware'] , funct
         Route::get('delete/{id}' , [InvoiceController::class , 'delete'])->name('invoice#delete');
     });
 
+    Route::group(['prefix' => 'purchase_payment'], function(){
+        Route::get('showPage/{id}', [PurchasePaymentController::class, 'showPage'])->name('puchasePayment#show');
+        Route::get('directPage/{id}', [PurchasePaymentController::class, 'directPage'])->name('purchasePayment#directPage');
+        Route::post('create', [PurchasePaymentController::class, 'create'])->name('purchasePayment#create');
+    });
+    Route::group(['prefix' => 'brokerPaymentMethod'] , function(){
+        Route::get('directPage' , [BrokerPaymentMethod::class , 'directPage'])->name('brokerPaymentMethod#directPage');
+        Route::post('create' , [BrokerPaymentMethod::class , 'create'])->name('brokerPaymentMethod#create');
+        Route::get('delete/{id}' , [BrokerPaymentMethod::class , 'delete'])->name('brokerPaymentMethod#delete');
+        Route::get('edit/{id}' , [BrokerPaymentMethod::class , 'edit'])->name('brokerPaymentMethod#edit');
+        Route::post('update/{id}' , [BrokerPaymentMethod::class , 'update'])->name('brokerPaymentMethod#update');
+    });
+
+    Route::group(['prefix' => 'brokerPayment'] , function(){
+        Route::get('list/{id}' , [BrokerPaymentController::class , 'list'])->name('brokerPayment#list');
+    });
+
+    // Route::group(['prefix' => 'driver'], function(){
+    //     Route::get('driverList', [DriverSearchController::class, 'driverList'])->name('broker#searchDriver');
+    // });
+
+    Route::group(['prefix' => 'shipment'], function(){
+        Route::get('driverList/{buyerOrderId}', [ShipmentController::class, 'driverList'])->name('broker#driverList');
+        // Route::get('directShipmentPage/{buyerOrderId}', [ShipmentController::class, 'directShipmentPage'])->name('broker#directShipment');
+        Route::get('create/{buyerOrderId}/{driver_id}', [ShipmentController::class, 'create'])->name('broker#shipment#create');
+        Route::post('store', [ShipmentController::class, 'store'])->name('broker#shipment#store');
+    });
 });

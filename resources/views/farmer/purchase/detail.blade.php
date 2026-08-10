@@ -126,6 +126,21 @@
                             </td>
                         </tr>
 
+                        <tr>
+                            <td>ငွေပေးချေခြင်း</td>
+                            <td>
+                                @if ($purchase[0]->status == 'pending')
+                                    <span class="badge bg-success">မချေရသေး</span>
+                                @elseif($purchase[0]->status == 'partial')
+                                    <span class="badge bg-danger">တစ်စိတ်တစ်ပိုင်း</span>
+                                @elseif($purchase[0]->status == 'completed')
+                                    <span class="badge bg-danger">ငွေချေပြီး</span>
+                                @endif
+
+
+                            </td>
+                        </tr>
+
                     </table>
 
                     {{-- <div class="row signature">

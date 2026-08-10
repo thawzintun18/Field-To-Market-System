@@ -105,10 +105,11 @@
                                         </td>
                                         <td>
                                             <div class="d-flex justify-content-end" style="gap: 12px;">
-                                                <div class=" d-flex justify-content-center">
+                                                <div class=" justify-content-center">
                                                     <a href="{{ route('purchase#detail', $item->purchase_id) }}"
                                                         class=" mx-1"><i
                                                             class="fa-solid fa-eye text-secondary fs-4"></i></a>
+
                                                 </div>
                                             </div>
                                         </td>

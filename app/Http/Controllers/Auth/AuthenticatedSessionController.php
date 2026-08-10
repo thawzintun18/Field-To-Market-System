@@ -51,6 +51,10 @@ class AuthenticatedSessionController extends Controller
 
             return redirect()->intended(route('switch.buyer', absolute: false));
 
+        }elseif ($roles->count() == 1 && $roles->contains('Admin')) {
+
+            return redirect()->intended(route('switch.admin', absolute: false));
+
         }
         else {
 
