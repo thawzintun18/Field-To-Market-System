@@ -8,6 +8,6 @@ class AdminController extends Controller
 {
     //adminDashboard
     public function adminDashboard(){
-        return view('admin.layout.main');
+        return view('admin.dashboard.dashboard');
     }
 }

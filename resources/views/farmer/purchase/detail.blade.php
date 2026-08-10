@@ -10,7 +10,7 @@
                 <div class=" d-flex justify-content-start gap-2 mt-3">
                     <a href="{{ route('farmer_purchase#list') }}">အဝယ်ဒိုင်၏ ဝယ်ယူတောင်းဆိုမှုစာရင်း</a>
                     <i class="fa-solid fa-arrow-right mt-1 text-primary"></i>
-                    <a href="{{ route('farmer-purchase#detail' , $purchase[0]->purchase_id) }}">ရောင်းချပြီးသောသီးနှံစာရင်း
+                    <a href="{{ route('farmer-purchase#detail', $purchase[0]->purchase_id) }}">ရောင်းချပြီးသောသီးနှံစာရင်း
                         အသေးစိတ်ကြည့်ရှုရန်</a>
                 </div>
             </div>
@@ -129,12 +129,16 @@
                         <tr>
                             <td>ငွေပေးချေခြင်း</td>
                             <td>
-                                @if ($purchase[0]->status == 'pending')
-                                    <span class="badge bg-success">မချေရသေး</span>
-                                @elseif($purchase[0]->status == 'partial')
-                                    <span class="badge bg-danger">တစ်စိတ်တစ်ပိုင်း</span>
-                                @elseif($purchase[0]->status == 'completed')
-                                    <span class="badge bg-danger">ငွေချေပြီး</span>
+                                @if ($purchase[0]->remaining_amount == '၀')
+                                    <span class="badge bg-success">ပေးချေပြီး</span>
+                                @elseif ($purchase[0]->paid_amount != '၀')
+                                    <span class="badge bg-warning text-dark">တစ်စိတ်တစ်ပိုင်း</span>
+                                    <br>
+                                    <small class="text-muted">
+                                        {{ $purchase[0]->paid_amount }} / {{ $purchase[0]->total_amount }} ကျပ်
+                                    </small>
+                                @else
+                                    <span class="badge bg-danger">မပေးချေရသေး</span>
                                 @endif
 
 

@@ -121,7 +121,7 @@ class PurchaseRequestController extends Controller
                 'buying__stations',
                 'purchase__requests.broker_id',
                 '=',
-                'buying__stations.owner_user_id'
+                'buying__stations.id'
             )
             ->leftJoin(
                 'users',
@@ -163,6 +163,8 @@ class PurchaseRequestController extends Controller
                 $item->total_quantity     = $this->enToMmNumber($item->total_quantity);
                 return $item;
             });
+
+        // dd($purchaseRequests->toarray());
 
         return view('farmer.purchase_request.detail', compact('purchaseRequests'));
     }

@@ -2,7 +2,6 @@
 namespace App\Http\Controllers\Farmer;
 
 use App\Http\Controllers\Controller;
-use App\Models\Purchase_Request;
 use App\Models\Purchase;
 use App\Models\PurchasePayment;
 use Carbon\Carbon;
@@ -113,12 +112,18 @@ class PurchaseController extends Controller
     public function detail($id)
     {
 
-        $purchase = Purchase_Request::leftJoin(
-            'farmer__crops',
-            'purchase__requests.farmer_crop_id',
+        $purchase = Purchase::leftJoin(
+            'purchase__requests',
+            'purchase__requests.id',
             '=',
-            'farmer__crops.id'
+            'purchases.purchase_request_id'
         )
+            ->leftJoin(
+                'farmer__crops',
+                'purchase__requests.farmer_crop_id',
+                '=',
+                'farmer__crops.id'
+            )
             ->leftJoin(
                 'farmers',
                 'farmer__crops.farmer_id',
@@ -135,7 +140,7 @@ class PurchaseController extends Controller
                 'buying__stations',
                 'purchase__requests.broker_id',
                 '=',
-                'buying__stations.owner_user_id'
+                'buying__stations.id'
             )
             ->leftJoin(
                 'users',
@@ -143,20 +148,8 @@ class PurchaseController extends Controller
                 '=',
                 'users.id'
             )
-            ->leftJoin(
-                'purchases',
-                'purchase__requests.id',
-                '=',
-                'purchases.purchase_request_id'
-            )
-            ->leftJoin(
-                'purchase_payments',
-                'purchases.id',
-                '=',
-                'purchase_payments.purchase_id'
-            )
             ->where('farmers.user_id', Auth::id())
-            ->where('purchases.id', $id)
+            ->where('purchases.id' , $id)
             ->select(
                 'users.name',
                 'buying__stations.station_name',
@@ -165,13 +158,10 @@ class PurchaseController extends Controller
                 'purchase__requests.id',
                 'purchases.id as purchase_id',
                 'purchases.total_gross_weight',
-                'purchases.total_deduction',
-                'purchases.net_weight',
-                'purchases.price_per_unit',
                 'purchases.total_amount',
                 'purchases.purchased_at',
-                'purchase_payments.status',
-                'purchase_payments.paid_amount',
+                'purchases.total_deduction',
+                'purchases.net_weight',
                 DB::raw("
             (
                 SELECT unit
@@ -181,18 +171,40 @@ class PurchaseController extends Controller
             ) as unit
         ")
             )
-            ->get()
-            ->map(function ($item) {
-                $item->farm_size_acre     = $this->enToMmNumber($item->farm_size_acre);
-                $item->total_gross_weight = $this->enToMmNumber($item->total_gross_weight);
-                $item->total_deduction    = $this->enToMmNumber($item->total_deduction);
-                $item->net_weight         = $this->enToMmNumber($item->net_weight);
-                $item->price_per_unit     = $this->enToMmNumber($item->price_per_unit);
-                $item->total_amount       = $this->enToMmNumber($item->total_amount);
-                $item->purchased_at       = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
+            ->paginate(5);
 
-                return $item;
-            });
+        $purchase->getCollection()->transform(function ($item) {
+
+            // Purchase တစ်ခုအတွက် စုစုပေါင်းပေးချေပြီးငွေ
+            $paidAmount = PurchasePayment::where('purchase_id', $item->purchase_id)
+                ->sum('paid_amount');
+
+            // Status တွက်ခြင်း
+            if ($paidAmount == 0) {
+                $item->payment_status = 'unpaid';
+            } elseif ($paidAmount < $item->total_amount) {
+                $item->payment_status = 'partial';
+            } else {
+                $item->payment_status = 'completed';
+            }
+
+            $item->paid_amount      = $paidAmount;
+            $item->remaining_amount = $item->total_amount - $paidAmount;
+
+            // Myanmar Number
+            $item->farm_size_acre     = $this->enToMmNumber($item->farm_size_acre);
+            $item->total_gross_weight = $this->enToMmNumber($item->total_gross_weight);
+            $item->total_amount       = $this->enToMmNumber($item->total_amount);
+            $item->total_deduction       = $this->enToMmNumber($item->total_deduction);
+            $item->net_weight       = $this->enToMmNumber($item->net_weight);
+            $item->paid_amount        = $this->enToMmNumber($item->paid_amount);
+            $item->remaining_amount   = $this->enToMmNumber($item->remaining_amount);
+            $item->purchased_at       = $this->enToMmNumber(
+                Carbon::parse($item->purchased_at)->format('d-m-Y')
+            );
+
+            return $item;
+        });
 
         return view('farmer.purchase.detail', compact('purchase'));
     }

@@ -98,21 +98,28 @@
                                                         onclick="DeleteData({{ $item->purchase_id }})"><i
                                                             class="fa-solid fa-trash text-danger fs-4"></i></button>
 
-                                                    <div class=" d-block align-items-center">
-                                                        <div>
-                                                            @if ($item->already_qualityGrade)
-                                                                @if ($item->already_qualityCheck)
-                                                                    <p class=" text-success">သီးနှံအရည်အသွေးစစ်ဆေးပြီးပါပြီ
-                                                                    </p>
+                                                    <div class=" d-flex align-items-center">
+                                                        <div class=" mx-3">
+                                                            @if ($item->already_payment)
+                                                                @if ($item->already_qualityGrade)
+                                                                    @if ($item->already_qualityCheck)
+                                                                        <p class=" text-success">
+                                                                            သီးနှံအရည်အသွေးစစ်ဆေးပြီးပါပြီ
+                                                                        </p>
+                                                                    @else
+                                                                        <a href="{{ route('quality_check#directPage', $item->purchase_id) }}"
+                                                                            class=" text-primary text-decoration-none">သီးနှံအရည်အသွေးစစ်ဆေးရန်</a>
+                                                                    @endif
                                                                 @else
-                                                                    <a href="{{ route('quality_check#directPage', $item->purchase_id) }}"
-                                                                        class=" text-primary text-decoration-none">သီးနှံအရည်အသွေးစစ်ဆေးရန်</a>
+                                                                    <a href="{{ route('quality_grade#directPage') }}"
+                                                                        class=" text-primary text-decoration-none">အရည်အသွေးအဆင့်
+                                                                        <br> (Grade A, B, C) ကို <br> အရင်သတ်မှတ်ရန်</a>
                                                                 @endif
                                                             @else
-                                                                <a href="{{ route('quality_grade#directPage') }}"
-                                                                    class=" text-primary text-decoration-none">အရည်အသွေးအဆင့်
-                                                                    <br> (Grade A, B, C) ကို <br> အရင်သတ်မှတ်ရန်</a>
+                                                                <a href="{{ route('puchasePayment#show', $item->purchase_id) }}"
+                                                                    class=" text-primary text-decoration-none">ငွေပေးချေရန်</a>
                                                             @endif
+
                                                         </div>
 
                                                         <div>

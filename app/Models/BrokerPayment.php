@@ -10,6 +10,8 @@ class BrokerPayment extends Model
         'invoice_id',
         'broker_payment_method_id',
         'amount',
+        'account_name',
+        'account_number',
         'receipt_image',
         'paid_at'
     ];
