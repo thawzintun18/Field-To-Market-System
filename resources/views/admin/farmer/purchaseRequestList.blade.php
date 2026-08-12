@@ -156,7 +156,7 @@
                                             လယ်ယာဧရိယာ
                                         </span>
 
-                                        <strong>
+                                        <strong class=" py-2">
                                             {{ $item->farm_size_acre }} ဧက
                                         </strong>
                                     </div>
@@ -168,7 +168,7 @@
                                             တောင်းဆိုပမာဏ
                                         </span>
 
-                                        <strong>
+                                        <strong class=" py-2">
                                             {{ $item->requested_quantity }}
                                             @if ($item->unit == 'basket')
                                                 တင်း

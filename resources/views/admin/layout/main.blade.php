@@ -34,6 +34,7 @@
     <link rel="stylesheet" href="{{ asset('admin/assets/css/table.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/assets/css/farmList.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/assets/css/paymentMethod.css') }}">
+    <link rel="stylesheet" href="{{ asset('admin/assets/css/broker.css') }}">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
         integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
@@ -93,9 +94,9 @@
                         </a>
                     </li>
                     <li class="pc-item">
-                        <a href="../elements/bc_color.html" class="pc-link">
-                            <span class="pc-micon"><i class="ti ti-color-swatch"></i></span>
-                            <span class="pc-mtext">Color</span>
+                        <a href="{{ route('broker#accountList') }}" class="pc-link">
+                            <span class="pc-micon"><i class="ti ti-building-store"></i></span>
+                            <span class="pc-mtext">အ၀ယ်ဒိုင်စာရင်း</span>
                         </a>
                     </li>
                     <li class="pc-item">

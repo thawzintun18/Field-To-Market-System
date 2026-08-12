@@ -103,17 +103,32 @@
                                                             @if ($item->already_payment)
                                                                 @if ($item->already_qualityGrade)
                                                                     @if ($item->already_qualityCheck)
-                                                                        <p class=" text-success">
-                                                                            သီးနှံအရည်အသွေးစစ်ဆေးပြီးပါပြီ
-                                                                        </p>
+                                                                        <div class="d-flex gap-3">
+                                                                            <p class=" text-success">
+                                                                                သီးနှံအရည်အသွေးစစ်ဆေးပြီးပါပြီ
+                                                                            </p>
+
+                                                                            <a href="{{ route('puchasePayment#show', $item->purchase_id) }}"
+                                                                                class=" text-primary text-decoration-none">ငွေပေးချေရန်</a>
+                                                                        </div>
                                                                     @else
-                                                                        <a href="{{ route('quality_check#directPage', $item->purchase_id) }}"
-                                                                            class=" text-primary text-decoration-none">သီးနှံအရည်အသွေးစစ်ဆေးရန်</a>
+                                                                        <div class="d-flex gap-3">
+                                                                            <a href="{{ route('quality_check#directPage', $item->purchase_id) }}"
+                                                                                class=" text-primary text-decoration-none">သီးနှံအရည်အသွေးစစ်ဆေးရန်</a>
+
+                                                                            <a href="{{ route('puchasePayment#show', $item->purchase_id) }}"
+                                                                                class=" text-primary text-decoration-none">ငွေပေးချေရန်</a>
+                                                                        </div>
                                                                     @endif
                                                                 @else
-                                                                    <a href="{{ route('quality_grade#directPage') }}"
-                                                                        class=" text-primary text-decoration-none">အရည်အသွေးအဆင့်
-                                                                        <br> (Grade A, B, C) ကို <br> အရင်သတ်မှတ်ရန်</a>
+                                                                    <div class="d-flex gap-3">
+                                                                        <a href="{{ route('quality_grade#directPage') }}"
+                                                                            class=" text-primary text-decoration-none">အရည်အသွေးအဆင့်
+                                                                            <br> (Grade A, B, C) ကို <br> အရင်သတ်မှတ်ရန်</a>
+
+                                                                        <a href="{{ route('puchasePayment#show', $item->purchase_id) }}"
+                                                                            class=" text-primary text-decoration-none">ငွေပေးချေရန်</a>
+                                                                    </div>
                                                                 @endif
                                                             @else
                                                                 <a href="{{ route('puchasePayment#show', $item->purchase_id) }}"
@@ -122,10 +137,10 @@
 
                                                         </div>
 
-                                                        <div>
+                                                        {{-- <div>
                                                             <a href="{{ route('puchasePayment#show', $item->purchase_id) }}"
                                                                 class=" text-primary text-decoration-none">ငွေပေးချေရန်</a>
-                                                        </div>
+                                                        </div> --}}
                                                     </div>
                                                 </div>
                                             </div>
