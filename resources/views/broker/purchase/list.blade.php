@@ -94,9 +94,9 @@
                                                 <div class=" d-flex justify-content-center">
                                                     <a href="{{ route('purchase#detail', $item->purchase_id) }}"
                                                         class="mx-1"><i class="fa-solid fa-eye text-primary fs-4"></i></a>
-                                                    <button class="mx-1 border-0 bg-transparent"
+                                                    {{-- <button class="mx-1 border-0 bg-transparent"
                                                         onclick="DeleteData({{ $item->purchase_id }})"><i
-                                                            class="fa-solid fa-trash text-danger fs-4"></i></button>
+                                                            class="fa-solid fa-trash text-danger fs-4"></i></button> --}}
 
                                                     <div class=" d-flex align-items-center">
                                                         <div class=" mx-3">

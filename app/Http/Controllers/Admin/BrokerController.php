@@ -9,6 +9,7 @@ use App\Models\BrokerPaymentMethod;
 use App\Models\BuyerOrder;
 use App\Models\Buying_Station;
 use App\Models\Invoice;
+use App\Models\PurchasePayment;
 use App\Models\Purchase_Request;
 use App\Models\Warehouse;
 use Carbon\Carbon;
@@ -291,6 +292,134 @@ class BrokerController extends Controller
         // dd($purchaseList->toarray());
 
         return view('admin.broker.purchaseList', compact('purchaseList', 'user_id', 'broker_id'));
+
+    }
+
+    //farmerPayment
+    public function farmerPaymentList($user_id, $broker_id, $purchase_id)
+    {
+
+        $paymentList = PurchasePayment::leftJoin(
+            'purchases',
+            'purchase_payments.purchase_id',
+            '=',
+            'purchases.id'
+        )
+            ->leftJoin(
+                'purchase__requests',
+                'purchase__requests.id',
+                '=',
+                'purchases.purchase_request_id'
+            )
+            ->leftJoin(
+                'farmer__crops',
+                'purchase__requests.farmer_crop_id',
+                '=',
+                'farmer__crops.id'
+            )
+            ->leftJoin(
+                'farmers',
+                'farmer__crops.farmer_id',
+                '=',
+                'farmers.id'
+            )
+            ->leftJoin(
+                'crops',
+                'farmer__crops.crop_id',
+                '=',
+                'crops.id'
+            )
+            ->leftJoin(
+                'buying__stations',
+                'purchase__requests.broker_id',
+                '=',
+                'buying__stations.id'
+            )
+            ->leftJoin(
+                'users',
+                'farmers.user_id',
+                '=',
+                'users.id'
+            )
+            ->leftJoin(
+                'farmer_payment_methods',
+                'purchase_payments.farmer_payment_method_id',
+                '=',
+                'farmer_payment_methods.id'
+            )
+            ->where('purchase_payments.purchase_id', $purchase_id)
+            ->select(
+                'farmer_payment_methods.method_type',
+                'users.name as farmer_name',
+                'buying__stations.station_name',
+                'farmers.farm_size_acre',
+                'crops.name as crop_name',
+                'purchases.total_amount',
+                'purchase_payments.paid_amount',
+                'purchase_payments.sender_name',
+                'purchase_payments.sender_account_number',
+                'purchase_payments.payment_image',
+                'purchase_payments.payment_date',
+                'purchase_payments.status'
+            )
+            ->get()
+            ->map(function ($item) {
+
+                $item->sender_account_number = $this->enToMmNumber(
+                    $item->sender_account_number
+                );
+
+                $item->farm_size_acre = $this->enToMmNumber(
+                    number_format((float) $item->farm_size_acre, 0)
+                );
+
+                $item->total_amountMM = $this->enToMmNumber(
+                    $item->total_amount
+                );
+
+                $item->paid_amountMM = $this->enToMmNumber(
+                    number_format((float) $item->paid_amount, 0)
+                );
+
+                $item->payment_date = $this->enToMmNumber(
+                    Carbon::parse($item->payment_date)->format('d-m-Y')
+                );
+
+                return $item;
+            });
+
+// ==========================================
+// Total Paid
+// ==========================================
+
+        $totalPaid = PurchasePayment::where(
+            'purchase_id',
+            $purchase_id
+        )->sum('paid_amount');
+
+// ==========================================
+// Total Amount
+// ==========================================
+
+        $totalAmount = $paymentList->first()->total_amount ?? 0;
+
+// ==========================================
+// Remaining Amount
+// ==========================================
+
+        $remainingAmount = $totalAmount - $totalPaid;
+
+// ==========================================
+// Myanmar Number
+// ==========================================
+
+        $totalAmountMM = $this->enToMmNumber(number_format((float) $totalAmount, 0));
+
+        $totalPaidMM = $this->enToMmNumber(number_format((float) $totalPaid, 0));
+
+        $remainingAmountMM = $this->enToMmNumber(number_format((float) $remainingAmount, 0));
+
+        return view('admin.broker.farmerPayment', compact('user_id', 'broker_id', 'purchase_id', 'paymentList', 'totalAmountMM', 'totalPaidMM', 'remainingAmountMM'));
 
     }
 

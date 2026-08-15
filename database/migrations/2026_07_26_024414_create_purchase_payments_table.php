@@ -12,12 +12,38 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('purchase_payments', function (Blueprint $table) {
+
             $table->id();
-            $table->integer('purchase_id')->nullable();
-            $table->bigInteger('total_amount')->nullable();
-            $table->bigInteger('paid_amount')->nullable();
-            $table->string('payment_method_id')->nullable();
-            $table->string('status')->nullable();  // pending partial completed
+
+            // Purchase
+            $table->foreignId('purchase_id')
+                ->constrained('purchases')
+                ->cascadeOnDelete();
+
+            // Payment Amount
+            $table->decimal('paid_amount', 15, 2);
+
+            // Payment Method
+            $table->foreignId('farmer_payment_method_id')
+                ->constrained('farmer_payment_methods')
+                ->restrictOnDelete();
+
+            // Sender Information
+            $table->string('sender_name');
+            $table->string('sender_account_number');
+
+            // Payment Screenshot
+            $table->string('payment_image')->nullable();
+
+            // Transaction Information
+            $table->date('payment_date');
+
+            // Payment Status
+            $table->enum('status', [
+                'partial',
+                'complete',
+            ])->default('partial');
+
             $table->timestamps();
         });
     }

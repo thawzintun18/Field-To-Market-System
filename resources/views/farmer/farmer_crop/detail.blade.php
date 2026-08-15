@@ -154,70 +154,86 @@
                         <div class="d-flex justify-content-center my-3">
                             <h3>စိုက်ပျိုးမြေအတွက်ကုန်ကျစရိတ်မှတ်တမ်း</h3>
                         </div>
-                        <div class="table-responsive">
-                            <table class="table table-hover shadow-sm text-center">
-                                <thead class="table-dark">
-                                    <tr class="text-center py-3">
-                                        <th>အမျိုးအစား</th>
-                                        <th>အသေးစိတ်</th>
-                                        <th>ကုန်ကျငွေ</th>
-                                        <th>ကုန်ကျသည့်ရက်</th>
-                                        <th>ပြေစာပုံ</th>
-                                        <th></th>
-                                    </tr>
-                                </thead>
-                                <tbody class="table-light">
 
-                                    @if ($cropExpense->isEmpty())
+                        <div class="table-section col">
+                            <div class="purchase-table-wrapper">
+                                <table class="purchase-table">
+
+                                    <thead>
                                         <tr>
-                                            <td colspan="6">
-                                                <p class="text-center text-primary">ကုန်ကျစရိတ် မရှိသေးပါ။</p>
-                                            </td>
+                                            <th class="col-owner">အမျိုးအစား</th>
+                                            <th class="col-station">အသေးစိတ်</th>
+                                            <th class="col-farm">ကုန်ကျငွေ</th>
+                                            <th class="col-crop">ကုန်ကျသည့်ရက်</th>
+                                            <th class="col-weight">ဘောင်ချာပုံ</th>
+                                            <th class="col-action">လုပ်ဆောင်ချက်</th>
                                         </tr>
-                                    @else
-                                        @foreach ($cropExpense as $item)
+                                    </thead>
+
+                                    <tbody>
+
+                                        @if ($cropExpense->count() > 0)
+                                            @foreach ($cropExpense as $item)
+                                                <tr>
+                                                    <td>{!! $item->expense_type != null ? $item->expense_type : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</td>
+                                                    <td>{!! $item->description != null ? $item->description : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</td>
+                                                    <td>{!! $item->amount != null ? $item->amount : '<i class="fa-solid fa-x text-danger text-center"></i>' !!} ကျပ်</td>
+                                                    <td><small>{!! $item->expense_date != null ? $item->expense_date : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</small></td>
+
+                                                    <td>
+                                                        <img class="receipt-thumbnail"
+                                                            src="{{ asset($item->receipt_image != null ? '/CropExpenseReceiptImages/' . $item->receipt_image : '/default/receiptdefault.png') }}"
+                                                            alt="ဘောင်ချာပုံ">
+                                                    </td>
+
+                                                    <td>
+                                                        @if ($item->id)
+                                                            <a href="{{ route('farmer#editCropExpense', $item->id) }}"
+                                                                class="btn btn-outline-secondary">
+                                                                <i class="fa-solid fa-pen-to-square"></i>
+                                                            </a>
+
+                                                            <button class="btn btn-outline-danger"
+                                                                onclick="DeleteData({{ $item->id }})">
+                                                                <i class="fa-solid fa-trash"></i>
+                                                            </button>
+                                                        @endif
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        @else
                                             <tr>
-                                                <td>{!! $item->expense_type != null ? $item->expense_type : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</td>
-                                                <td>{!! $item->description != null ? $item->description : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</td>
-                                                <td>{!! $item->amount != null ? $item->amount : '<i class="fa-solid fa-x text-danger text-center"></i>' !!} ကျပ်</td>
-                                                <td><small>{!! $item->expense_date != null ? $item->expense_date : '<i class="fa-solid fa-x text-danger text-center"></i>' !!}</small></td>
-
-                                                <td>
-                                                    <img class="img-profile img-thumbnail w-25" id="output"
-                                                        src="{{ asset($item->receipt_image != null ? '/CropExpenseReceiptImages/' . $item->receipt_image : '/default/receiptdefault.png') }}">
-                                                </td>
-
-                                                <td>
-                                                    @if ($item->id)
-                                                        <a href="{{ route('farmer#editCropExpense', $item->id) }}"
-                                                            class="btn btn-outline-secondary">
-                                                            <i class="fa-solid fa-pen-to-square"></i>
-                                                        </a>
-
-                                                        <button class="btn btn-outline-danger"
-                                                            onclick="DeleteData({{ $item->id }})">
-                                                            <i class="fa-solid fa-trash"></i>
-                                                        </button>
-                                                    @endif
+                                                <td colspan="9" class="empty-data">
+                                                    ကုန်ကျစရိတ် မရှိသေးပါ။
                                                 </td>
                                             </tr>
-                                        @endforeach
-                                    @endif
-                                </tbody>
-                            </table>
-                            <div class="d-flex justify-content-end">
-                                <div class="">
-                                    <p class=" bg-primary text-white px-3 py-1 rounded-5 fs-5">စုစုပေါင်းကုန်ကျစရိတ်-
-                                        @if ($totalExpense == 0)
-                                            မရှိသေးပါ
-                                        @else
-                                            {{ $totalExpense }} ကျပ်
                                         @endif
-                                    </p>
-                                </div>
+
+                                    </tbody>
+
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="d-md-flex justify-content-md-between mt-2">
+                            <div class="">
+                                <p class=" text-primary">စုစုပေါင်းကုန်ကျစရိတ် - {{ $totalExpense }} ကျပ်</p>
+                            </div>
+                            <div class="">
                                 <span>{{ $cropExpense->links() }}</span>
                             </div>
                         </div>
+
+                        <!-- Receipt Image Modal -->
+                        <div id="receiptImageModal" class="receipt-image-modal">
+
+                            <span class="receipt-modal-close">&times;</span>
+
+                            <img id="receiptImagePreview" class="receipt-image-preview" src=""
+                                alt="ဘောင်ချာပုံ">
+
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -253,5 +269,108 @@
 
             });
         }
+    </script>
+@endsection
+
+@section('JS-content')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // =========================================
+            // Get Elements
+            // =========================================
+
+            const receiptImages =
+                document.querySelectorAll('.receipt-thumbnail');
+
+            const modal =
+                document.getElementById('receiptImageModal');
+
+            const previewImage =
+                document.getElementById('receiptImagePreview');
+
+            const closeButton =
+                document.querySelector('.receipt-modal-close');
+
+
+            // =========================================
+            // Open Image
+            // =========================================
+
+            receiptImages.forEach(function(image) {
+
+                image.addEventListener('click', function() {
+
+                    // Get clicked image source
+                    previewImage.src = this.src;
+
+                    // Show modal
+                    modal.style.display = 'flex';
+
+                    // Prevent background scrolling
+                    document.body.style.overflow = 'hidden';
+
+                });
+
+            });
+
+
+            // =========================================
+            // Close Button
+            // =========================================
+
+            closeButton.addEventListener('click', function() {
+
+                closeReceiptImage();
+
+            });
+
+
+            // =========================================
+            // Click Outside Image
+            // =========================================
+
+            modal.addEventListener('click', function(event) {
+
+                if (event.target === modal) {
+
+                    closeReceiptImage();
+
+                }
+
+            });
+
+
+            // =========================================
+            // ESC Key
+            // =========================================
+
+            document.addEventListener('keydown', function(event) {
+
+                if (event.key === 'Escape') {
+
+                    closeReceiptImage();
+
+                }
+
+            });
+
+
+            // =========================================
+            // Close Function
+            // =========================================
+
+            function closeReceiptImage() {
+
+                modal.style.display = 'none';
+
+                previewImage.src = '';
+
+                // Enable scrolling again
+                document.body.style.overflow = '';
+
+            }
+
+        });
     </script>
 @endsection

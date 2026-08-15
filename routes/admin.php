@@ -20,6 +20,7 @@ Route::group(['prefix' => 'admin', 'middleware' => 'AdminMiddleware'], function 
         Route::get('paymentMethod/{user_id}', [FarmerController::class, 'paymentMethod'])->name('farmer#paymentMethod');
         Route::post('select', [FarmerController::class, 'select'])->name('farmer#select');
         Route::get('farmerDetail/{user_id}', [FarmerController::class, 'farmerDetail'])->name('farmer#farmerDetail');
+        Route::get('farmerPayment/{farmer_id}/{purchase_request_id}/{user_id}/{purchase_id}', [FarmerController::class, 'farmerPayment'])->name('farmer#farmerPayment');
     });
 
     Route::group(['prefix' => 'broker'], function () {
@@ -36,6 +37,7 @@ Route::group(['prefix' => 'admin', 'middleware' => 'AdminMiddleware'], function 
         Route::get('batchPurchaseList/{user_id}/{broker_id}/{warehouse_id}/{batch_id}' , [BrokerController::class , 'batchPurchaseList'])->name('broker#batchPurchaseList');
         Route::get('invoiceList/{user_id}/{broker_id}/{buyer_order_id}' , [BrokerController::class , 'invoiceList'])->name('broker#invoiceList');
         Route::get('brokerPaymentList/{user_id}/{broker_id}/{invoice_id}' , [BrokerController::class , 'brokerPaymentList'])->name('broker#brokerPaymentList');
+        Route::get('farmerPaymentList/{user_id}/{broker_id}/{purchase_id}' , [BrokerController::class , 'farmerPaymentList'])->name('broker#farmerPaymentList');
     });
 
 });

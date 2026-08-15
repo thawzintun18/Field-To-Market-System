@@ -487,7 +487,7 @@
 
                             <div class="purchase-action">
 
-                                <a href="" class="payment-btn">
+                                <a href="{{ route('broker#farmerPaymentList' , [$user_id , $broker_id , $item->purchase_id]) }}" class="payment-btn">
 
                                     <span class="payment-btn-icon">
 
@@ -496,7 +496,7 @@
                                     </span>
 
                                     <span>
-                                        တောင်သူသို့ ပေးချေထားမှုကြည့်ရန်
+                                        တောင်သူသို့ ငွေပေးချေထားမှုကြည့်ရန်
                                     </span>
 
                                     <i class="ti ti-arrow-right payment-arrow"></i>

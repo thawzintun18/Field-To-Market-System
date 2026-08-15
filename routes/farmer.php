@@ -88,6 +88,7 @@ Route::group(['prefix' => 'farmer' , 'middleware' => 'FarmerMiddleware'], functi
     Route::group(['prefix' => 'purchase'] , function(){
         Route::get('farmer-list' , [PurchaseController::class , 'list'])->name('farmer_purchase#list');
         Route::get('farmer-detail/{id}' , [PurchaseController::class , 'detail'])->name('farmer-purchase#detail');
+        Route::get('broker-payment-transation-view/{id}', [PurchaseController::class, 'viewTransation'])->name('farmer-parchase#viewTransation');
     });
 
     Route::group(['prefix' => 'buyer'] , function(){

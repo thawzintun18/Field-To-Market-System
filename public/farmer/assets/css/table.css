@@ -1,52 +1,1577 @@
-.table-section{
-    display: flex;
-    justify-content: center;
+/* =========================================
+       TABLE WRAPPER
+    ========================================= */
+
+.purchase-table-wrapper {
+    width: 100%;
     overflow-x: auto;
+    overflow-y: hidden;
+
+    border-radius: 12px;
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* =========================================
+       TABLE
+    ========================================= */
+
+.purchase-table {
     width: 100%;
+    min-width: 1250px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    font-size: 20px;
 }
 
-table{
-    width: 100%;
-    min-width: 1000px;
-    table-layout: fixed;
-    border-collapse: collapse;
-}
 
-thead th{
-    position: sticky;
-    top: 0;
-    background-color: #e2e5e8;
-    color: #8493a5;
-    font-size: 18px;
-}
+/* =========================================
+       TABLE HEADER
+    ========================================= */
 
-th,
-td{
-    border-bottom: 1px solid #dddddd;
-    padding: 10px;
-    word-break: break-word;
+.purchase-table thead th {
+    background: #f8f9fa;
+
+    color: #343a40;
+
+    font-weight: 600;
+
+    padding: 15px 14px;
+
     text-align: center;
+
+    vertical-align: middle;
+
+    white-space: nowrap;
+
+    border-bottom: 2px solid #dee2e6;
+
+    line-height: 1.5;
+
+    min-height: 55px;
 }
 
-tbody td{
-    font-size: 18px;
-    color: black;
+
+/* =========================================
+       TABLE BODY
+    ========================================= */
+
+.purchase-table tbody td {
+
+    padding: 14px;
+
+    text-align: center;
+
+    vertical-align: middle;
+
+    white-space: nowrap;
+
+    border-bottom: 1px solid #eeeeee;
+
+    line-height: 1.5;
 }
 
-@media (max-width: 768px){
 
-    .table-section{
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+/* =========================================
+       COLUMN WIDTHS
+    ========================================= */
+
+.purchase-table .col-owner {
+    min-width: 180px;
+}
+
+.purchase-table .col-station {
+    min-width: 160px;
+}
+
+.purchase-table .col-farm {
+    min-width: 130px;
+}
+
+.purchase-table .col-crop {
+    min-width: 160px;
+}
+
+.purchase-table .col-weight {
+    min-width: 150px;
+}
+
+.purchase-table .col-amount {
+    min-width: 160px;
+}
+
+.purchase-table .col-payment {
+    min-width: 190px;
+}
+
+.purchase-table .col-date {
+    min-width: 140px;
+}
+
+.purchase-table .col-action {
+    min-width: 210px;
+}
+
+
+/* =========================================
+       HOVER
+    ========================================= */
+
+.purchase-table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.purchase-table tbody tr:hover {
+    background: #f8fbff;
+}
+
+
+/* =========================================
+       AMOUNT
+    ========================================= */
+
+.amount-text {
+    font-weight: 600;
+    color: #198754;
+}
+
+
+/* =========================================
+       PAYMENT SMALL TEXT
+    ========================================= */
+
+.payment-small-text {
+    margin-top: 5px;
+
+    font-size: 12px;
+
+    color: #6c757d;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+       BADGE
+    ========================================= */
+
+.purchase-table .badge {
+    padding: 7px 10px;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+       ACTION BUTTONS
+    ========================================= */
+
+.action-buttons {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+}
+
+
+.action-btn {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 8px;
+}
+
+
+.action-btn i {
+    font-size: 16px;
+}
+
+
+.transaction-link {
+    display: inline-block;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+
+.transaction-link:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+       EMPTY DATA
+    ========================================= */
+
+.empty-data {
+    padding: 30px !important;
+
+    color: #0d6efd;
+
+    text-align: center !important;
+
+    white-space: normal !important;
+}
+
+
+/* =========================================
+       SCROLLBAR
+    ========================================= */
+
+.purchase-table-wrapper::-webkit-scrollbar {
+    height: 7px;
+}
+
+.purchase-table-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+
+    border-radius: 10px;
+}
+
+.purchase-table-wrapper::-webkit-scrollbar-thumb {
+    background: #bfc5cc;
+
+    border-radius: 10px;
+}
+
+.purchase-table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #9299a1;
+}
+
+
+/* =========================================
+       DESKTOP
+    ========================================= */
+
+@media (min-width: 1200px) {
+
+    .purchase-table {
+        min-width: 100%;
     }
 
-    th,
-    td{
-        padding: 8px;
+    .purchase-table thead th {
+        padding: 16px 12px;
+
+        font-size: 18px;
+    }
+
+    .purchase-table tbody td {
+        padding: 14px 12px;
+
+        font-size: 17px;
+    }
+}
+
+
+/* =========================================
+       TABLET
+    ========================================= */
+
+@media (max-width: 1199px) {
+
+    .purchase-table {
+        min-width: 1250px;
+    }
+
+}
+
+
+/* =========================================
+       MOBILE
+    ========================================= */
+
+@media (max-width: 767px) {
+
+    .purchase-table {
+        min-width: 1250px;
+
+        font-size: 13px;
+    }
+
+    .purchase-table thead th {
+        padding: 12px 10px;
+
+        font-size: 12px;
+
+        min-height: 50px;
+    }
+
+    .purchase-table tbody td {
+        padding: 12px 10px;
+
+        font-size: 12px;
+    }
+
+    .action-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .action-btn i {
         font-size: 14px;
     }
 
-    td .btn{
-        padding: .25rem .5rem;
+    .transaction-link {
+        font-size: 12px;
     }
+
+    .purchase-table .badge {
+        font-size: 11px;
+
+        padding: 6px 8px;
+    }
+
+}
+
+/* =========================================
+       Receipt Thumbnail
+    ========================================= */
+
+.receipt-thumbnail {
+    width: 65px;
+    height: 65px;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+
+    border: 1px solid #dee2e6;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.receipt-thumbnail:hover {
+    transform: scale(1.08);
+
+    opacity: 0.85;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================
+       Modal
+    ========================================= */
+
+.receipt-image-modal {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+}
+
+
+/* =========================================
+       Large Image
+    ========================================= */
+
+.receipt-image-preview {
+    max-width: 90%;
+
+    max-height: 90vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+
+    animation: receiptImageZoom 0.25s ease;
+}
+
+
+/* =========================================
+       Zoom Animation
+    ========================================= */
+
+@keyframes receiptImageZoom {
+
+    from {
+        transform: scale(0.8);
+
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================
+       Close Button
+    ========================================= */
+
+.receipt-modal-close {
+    position: absolute;
+
+    top: 15px;
+    right: 30px;
+
+    color: white;
+
+    font-size: 45px;
+
+    font-weight: 300;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    z-index: 100000;
+
+    transition: 0.2s ease;
+}
+
+.receipt-modal-close:hover {
+    color: #ff4d4d;
+
+    transform: scale(1.1);
+}
+
+
+/* =========================================
+       Mobile
+    ========================================= */
+
+@media (max-width: 767px) {
+
+    .receipt-thumbnail {
+        width: 55px;
+        height: 55px;
+    }
+
+    .receipt-image-modal {
+        padding: 15px;
+    }
+
+    .receipt-image-preview {
+        max-width: 95%;
+
+        max-height: 85vh;
+    }
+
+    .receipt-modal-close {
+        top: 10px;
+
+        right: 18px;
+
+        font-size: 38px;
+    }
+
+}
+
+
+
+/* =====================================================
+       MAIN
+    ====================================================== */
+
+.payment-history-page {
+    padding: 5px 0 35px;
+}
+
+
+/* =====================================================
+       SUMMARY NAVBAR
+    ====================================================== */
+
+.payment-summary-nav {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 35px;
+}
+
+
+.payment-summary-card {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 20px;
+
+    min-height: 105px;
+
+    border-radius: 20px;
+
+    color: #fff;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+
+.payment-summary-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 130px;
+    height: 130px;
+
+    right: -50px;
+    top: -65px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.13);
+}
+
+
+.payment-summary-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 80px;
+    height: 80px;
+
+    right: 35px;
+    bottom: -50px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+}
+
+
+.payment-summary-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 18px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Total */
+
+.total-card {
+    background:
+        linear-gradient(135deg,
+            #667eea,
+            #764ba2);
+}
+
+
+/* Paid */
+
+.paid-card {
+    background:
+        linear-gradient(135deg,
+            #00b09b,
+            #96c93d);
+}
+
+
+/* Remaining */
+
+.remaining-card {
+    background:
+        linear-gradient(135deg,
+            #f7971e,
+            #ff512f);
+}
+
+
+.summary-icon {
+    position: relative;
+
+    z-index: 2;
+
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.18);
+
+    font-size: 21px;
+}
+
+
+.summary-content {
+    position: relative;
+
+    z-index: 2;
+}
+
+
+.summary-content span {
+    display: block;
+
+    font-size: 12px;
+
+    opacity: 0.9;
+
+    margin-bottom: 5px;
+}
+
+
+.summary-content h4 {
+    margin: 0;
+
+    font-size: 20px;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+       HISTORY HEADER
+    ====================================================== */
+
+.payment-history-heading {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 22px;
+}
+
+
+.history-subtitle {
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    font-weight: 700;
+
+    color: #9298a3;
+}
+
+
+.payment-history-heading h3 {
+    margin: 4px 0 0;
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+    color: #252a31;
+}
+
+
+.payment-total-count {
+    padding: 8px 15px;
+
+    border-radius: 30px;
+
+    background: #f1f3f5;
+
+    color: #555;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+       PAYMENT CARD
+    ====================================================== */
+
+.farmer-payment-card {
+    position: relative;
+
+    height: 100%;
+
+    overflow: hidden;
+
+    border-radius: 22px;
+
+    background: #fff;
+
+    border: 1px solid #edf0f4;
+
+    box-shadow:
+        0 8px 25px rgba(31, 41, 55, 0.07);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+
+    animation: paymentCardShow 0.65s ease both;
+}
+
+
+.farmer-payment-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 20px 45px rgba(31, 41, 55, 0.14);
+}
+
+
+/* =====================================================
+       CARD HEADER
+    ====================================================== */
+
+.payment-card-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 17px 18px 12px;
+}
+
+
+.payment-index {
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(135deg,
+            #eef2ff,
+            #e0e7ff);
+
+    color: #4f46e5;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+.payment-status {
+    padding: 7px 11px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+
+.payment-status.success {
+    color: #198754;
+
+    background: #e9f9ef;
+}
+
+
+.payment-status.pending {
+    color: #996c00;
+
+    background: #fff7d6;
+}
+
+
+.payment-status.rejected {
+    color: #dc3545;
+
+    background: #fff0f1;
+}
+
+
+/* =====================================================
+       AMOUNT
+    ====================================================== */
+
+.paid-amount-box {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    margin: 5px 18px 18px;
+
+    padding: 18px;
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(135deg,
+            #f4f7ff,
+            #eef2ff);
+
+    border: 1px solid #e7ebff;
+}
+
+
+.amount-icon {
+    width: 43px;
+    height: 43px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background: #e0e7ff;
+
+    color: #4f46e5;
+}
+
+
+.paid-amount-box small {
+    display: block;
+
+    color: #818895;
+
+    font-size: 11px;
+
+    margin-bottom: 4px;
+}
+
+
+.paid-amount-box h2 {
+    margin: 0;
+
+    color: #3949ab;
+
+    font-size: 23px;
+
+    font-weight: 800;
+}
+
+
+.paid-amount-box h2 small {
+    display: inline;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+       INFORMATION
+    ====================================================== */
+
+.payment-information {
+    padding: 0 18px;
+}
+
+
+.payment-info-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px dashed #e9ecef;
+}
+
+
+.payment-info-item:last-child {
+    border-bottom: 0;
+}
+
+
+.info-icon {
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    font-size: 13px;
+}
+
+
+.info-icon.sender {
+    background: #fff0f6;
+
+    color: #d63384;
+}
+
+
+.info-icon.account {
+    background: #ecfdf5;
+
+    color: #059669;
+}
+
+
+.info-icon.date {
+    background: #fff7ed;
+
+    color: #ea580c;
+}
+
+
+.info-text small {
+    display: block;
+
+    color: #999fa8;
+
+    font-size: 10px;
+
+    margin-bottom: 2px;
+}
+
+
+.info-text strong {
+    display: block;
+
+    color: #343a40;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+       RECEIPT
+    ====================================================== */
+
+.receipt-section {
+    margin: 17px 18px;
+}
+
+
+.receipt-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 9px;
+}
+
+
+.receipt-header span {
+    color: #495057;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+.receipt-header span i {
+    margin-right: 5px;
+
+    color: #7950f2;
+}
+
+
+.receipt-header small {
+    color: #adb5bd;
+
+    font-size: 10px;
+}
+
+
+.receipt-thumbnail-wrapper {
+    position: relative;
+
+    width: 100%;
+    height: 145px;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    background: #f1f3f5;
+
+    cursor: pointer;
+}
+
+
+/* Image ကို wrapper အပြည့်ဖြည့်မယ် */
+.receipt-thumbnail-wrapper .payment-thumbnail {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    border-radius: 14px;
+}
+
+
+.receipt-thumbnail {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform 0.5s ease;
+}
+
+
+.receipt-hover {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    background: rgba(38, 43, 54, 0.48);
+
+    color: #fff;
+
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+}
+
+
+.receipt-hover i {
+    font-size: 24px;
+}
+
+
+.receipt-hover span {
+    font-size: 11px;
+}
+
+
+.receipt-thumbnail-wrapper:hover .receipt-hover {
+    opacity: 1;
+}
+
+
+/* =====================================================
+       FOOTER
+    ====================================================== */
+
+.payment-card-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 13px 18px;
+
+    background: #fafbfc;
+
+    border-top: 1px solid #f0f1f3;
+}
+
+
+.payment-card-footer span {
+    color: #9298a3;
+
+    font-size: 11px;
+}
+
+
+.payment-card-footer strong {
+    color: #198754;
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+       EMPTY
+    ====================================================== */
+
+.payment-empty {
+    padding: 60px 20px;
+
+    text-align: center;
+
+    border: 1px dashed #ced4da;
+
+    border-radius: 20px;
+
+    background: #fafbfc;
+}
+
+
+.empty-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    background: #eef2ff;
+
+    color: #6366f1;
+
+    font-size: 25px;
+}
+
+
+.payment-empty h5 {
+    color: #495057;
+
+    margin-bottom: 7px;
+}
+
+
+.payment-empty p {
+    color: #9298a3;
+
+    font-size: 13px;
+
+    margin: 0;
+}
+
+
+/* =====================================================
+       IMAGE MODAL
+    ====================================================== */
+
+.payment-image-modal {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 25px;
+
+    background: rgba(0, 0, 0, 0.88);
+}
+
+
+.payment-modal-content {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    height: 100%;
+}
+
+
+.payment-modal-content img {
+    max-width: 92%;
+
+    max-height: 88vh;
+
+    width: auto;
+
+    height: auto;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5);
+
+    animation: imageZoom 0.3s ease;
+}
+
+
+.payment-modal-close {
+    position: absolute;
+
+    top: 18px;
+
+    right: 25px;
+
+    width: 45px;
+
+    height: 45px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    color: #fff;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    z-index: 100000;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+
+.payment-modal-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+
+    transform: rotate(90deg);
+}
+
+
+/* =====================================================
+       ANIMATION
+    ====================================================== */
+
+@keyframes paymentCardShow {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes imageZoom {
+
+    from {
+        opacity: 0;
+
+        transform: scale(0.75);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: scale(1);
+    }
+
+}
+
+
+/* =====================================================
+       TABLET
+    ====================================================== */
+
+@media (max-width: 991px) {
+
+    .payment-summary-nav {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =====================================================
+       MOBILE
+    ====================================================== */
+
+@media (max-width: 575px) {
+
+    .payment-history-heading h3 {
+        font-size: 19px;
+    }
+
+    .payment-total-count {
+        padding: 7px 10px;
+
+        font-size: 10px;
+    }
+
+    .summary-content h4 {
+        font-size: 18px;
+    }
+
+    .receipt-thumbnail-wrapper {
+        height: 170px;
+    }
+
+    .payment-modal-close {
+        top: 12px;
+
+        right: 15px;
+    }
+
+    .payment-modal-content img {
+        max-width: 96%;
+
+        max-height: 82vh;
+    }
+
+}
+
+
+
+/* ================================
+       Small Image
+    ================================= */
+
+.payment-thumbnail {
+    width: 70px;
+    height: 70px;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+
+    border: 2px solid #e9ecef;
+
+    cursor: pointer;
+
+    display: block;
+
+    transition: opacity 0.2s ease;
+}
+
+.payment-thumbnail:hover {
+    opacity: 0.8;
+}
+
+
+/* ================================
+       Modal
+    ================================= */
+
+.payment-image-modal {
+
+    display: none;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    z-index: 99999;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+
+/* ================================
+       Large Image
+    ================================= */
+
+.payment-modal-content {
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+.payment-modal-content img {
+
+    max-width: 90%;
+    max-height: 85vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.5);
+
+    animation: imageShow 0.3s ease;
+}
+
+
+/* ================================
+       Close Button
+    ================================= */
+
+.payment-modal-close {
+
+    position: absolute;
+
+    top: 20px;
+    right: 25px;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.2);
+
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    z-index: 100000;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+.payment-modal-close:hover {
+
+    background: rgba(255, 255, 255, 0.4);
+
+}
+
+
+/* ================================
+       Animation
+    ================================= */
+
+@keyframes imageShow {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.8);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+
+/* ================================
+       Mobile
+    ================================= */
+
+@media (max-width: 576px) {
+
+    .payment-thumbnail {
+
+        width: 60px;
+        height: 60px;
+
+    }
+
+    .payment-modal-content img {
+
+        max-width: 95%;
+
+        max-height: 80vh;
+
+    }
+
+    .payment-modal-close {
+
+        top: 10px;
+
+        right: 15px;
+
+    }
+
 }

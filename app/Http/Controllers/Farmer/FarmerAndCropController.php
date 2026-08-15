@@ -167,7 +167,7 @@ class FarmerAndCropController extends Controller
             });
 
         $cropExpense = Crop_Expense::where('farmer_crop_id', $id)
-            ->paginate(5);
+            ->paginate(1);
 
         $cropExpense->getCollection()->transform(function ($item) {
             $item->amount       = $this->enToMmNumber($item->amount);

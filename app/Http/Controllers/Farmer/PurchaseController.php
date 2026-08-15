@@ -149,7 +149,7 @@ class PurchaseController extends Controller
                 'users.id'
             )
             ->where('farmers.user_id', Auth::id())
-            ->where('purchases.id' , $id)
+            ->where('purchases.id', $id)
             ->select(
                 'users.name',
                 'buying__stations.station_name',
@@ -195,8 +195,8 @@ class PurchaseController extends Controller
             $item->farm_size_acre     = $this->enToMmNumber($item->farm_size_acre);
             $item->total_gross_weight = $this->enToMmNumber($item->total_gross_weight);
             $item->total_amount       = $this->enToMmNumber($item->total_amount);
-            $item->total_deduction       = $this->enToMmNumber($item->total_deduction);
-            $item->net_weight       = $this->enToMmNumber($item->net_weight);
+            $item->total_deduction    = $this->enToMmNumber($item->total_deduction);
+            $item->net_weight         = $this->enToMmNumber($item->net_weight);
             $item->paid_amount        = $this->enToMmNumber($item->paid_amount);
             $item->remaining_amount   = $this->enToMmNumber($item->remaining_amount);
             $item->purchased_at       = $this->enToMmNumber(
@@ -207,6 +207,90 @@ class PurchaseController extends Controller
         });
 
         return view('farmer.purchase.detail', compact('purchase'));
+    }
+
+    public function viewTransation($purchase_id)
+    {
+
+        $paymentList = PurchasePayment::leftJoin(
+            'purchases',
+            'purchase_payments.purchase_id',
+            '=',
+            'purchases.id'
+        )
+            ->where('purchase_payments.purchase_id', $purchase_id)
+            ->select(
+                'purchases.id as purchase_id',
+                'purchases.total_amount',
+                'purchase_payments.paid_amount',
+                'purchase_payments.sender_name',
+                'purchase_payments.sender_account_number',
+                'purchase_payments.payment_image',
+                'purchase_payments.payment_date',
+                'purchase_payments.status'
+            )
+            ->get()
+            ->map(function ($item) {
+
+                $item->sender_account_number = $this->enToMmNumber(
+                    $item->sender_account_number
+                );
+
+                $item->total_amountMM = $this->enToMmNumber(
+                    $item->total_amount
+                );
+
+                $item->paid_amountMM = $this->enToMmNumber(
+                    $item->paid_amount
+                );
+
+                $item->payment_date = $this->enToMmNumber(
+                    Carbon::parse($item->payment_date)->format('d-m-Y')
+                );
+
+                return $item;
+            });
+
+// ==========================================
+// Total Paid
+// ==========================================
+
+        $totalPaid = PurchasePayment::where(
+            'purchase_id',
+            $purchase_id
+        )->sum('paid_amount');
+
+// ==========================================
+// Total Amount
+// ==========================================
+
+        $totalAmount = $paymentList->first()->total_amount ?? 0;
+
+// ==========================================
+// Remaining Amount
+// ==========================================
+
+        $remainingAmount = $totalAmount - $totalPaid;
+
+// ==========================================
+// Myanmar Number
+// ==========================================
+
+        $totalAmountMM = $this->enToMmNumber($totalAmount);
+
+        $totalPaidMM = $this->enToMmNumber($totalPaid);
+
+        $remainingAmountMM = $this->enToMmNumber($remainingAmount);
+
+        // dd($paymentList->toarray());
+
+        return view(
+            'farmer.purchase.viewTransation',
+            compact('paymentList', 'purchase_id', 'totalAmountMM',
+                'totalPaidMM',
+                'remainingAmountMM')
+        );
+
     }
 
     public function enToMmNumber($number)

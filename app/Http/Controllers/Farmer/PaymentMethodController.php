@@ -85,6 +85,7 @@ class PaymentMethodController extends Controller
             'method_type' => $request->accType,
             'account_name' => $request->accName,
             'account_number' => $request->accNumber,
+            'status' => 'pending'
         ];
     }
 }

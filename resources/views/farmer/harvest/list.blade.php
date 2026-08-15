@@ -48,16 +48,18 @@
                 </div>
             </div>
             <div class="table-section col">
-                <div class="table-responsive">
-                    <table>
+                <div class="purchase-table-wrapper">
+                    <table class="purchase-table">
+
                         <thead>
                             <tr>
-                                <th>ရိတ်သိမ်းသည့်ရက်စွဲ</th>
-                                <th>ရိတ်သိမ်းရရှိသည့် အရေအတွက်</th>
-                                <th>မှတ်ချက်</th>
-                                <th>လုပ်ဆောင်ချက်</th>
+                                <th class="col-owner">ရိတ်သိမ်းသည့်ရက်စွဲ</th>
+                                <th class="col-station">ရိတ်သိမ်းရရှိသည့် အရေအတွက်</th>
+                                <th class="col-farm">မှတ်ချက်</th>
+                                <th class="col-action">လုပ်ဆောင်ချက်</th>
                             </tr>
                         </thead>
+
                         <tbody>
 
                             @if ($harvest->count() > 0)
@@ -93,9 +95,11 @@
                             @endif
 
                         </tbody>
+
                     </table>
                 </div>
             </div>
+
         </div>
         <div class="row mt-2">
             <div class="col-3 offset-9">

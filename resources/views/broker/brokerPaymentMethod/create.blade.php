@@ -158,7 +158,7 @@
                                                         </td>
                                                         <td class="border-0">
                                                             @if ($item->status == 'pending')
-                                                                <p class=" text-warning">စောင့်ဆိုင်းနေသည်</p>
+                                                                <p class=" text-warning">Admin ခွင့်ပြုချက်ကို <br> စောင့်ဆိုင်းနေသည်</p>
                                                             @elseif($item->status == 'active')
                                                                 <p class=" text-success">အသုံးပြုနေသည်</p>
                                                             @elseif($item->status == 'inactive')

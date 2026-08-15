@@ -87,7 +87,8 @@
                             </div> {{-- ========================= Purchase Date ========================== --}} <div class="purchase-date"> <span> <i
                                         class="ti ti-calendar me-1"></i> ဝယ်ယူသည့်ရက် </span> <strong>
                                     {{ $item->purchased_at }} </strong> </div> {{-- ========================= Payment Button ========================== --}} <div
-                                class="purchase-action"> <a href=""
+                                class="purchase-action"> <a
+                                    href="{{ route('farmer#farmerPayment', [$farmer_id, $item->id, $user_id, $item->purchase_id]) }}"
                                     class="payment-btn"> <span class="payment-btn-icon"> <i class="ti ti-cash"></i> </span>
                                     <span> ငွေပေးချေမှုများ ကြည့်ရန် </span> <i class="ti ti-arrow-right payment-arrow"></i>
                                 </a> </div>

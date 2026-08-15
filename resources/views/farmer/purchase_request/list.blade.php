@@ -13,22 +13,26 @@
         </div>
 
         <div class="row">
+
             <div class="table-section col">
-                <div class="table-responsive">
-                    <table>
+                <div class="purchase-table-wrapper">
+                    <table class="purchase-table">
+
                         <thead>
                             <tr>
-                                <th>အဝယ်ဒိုင်ပိုင်ရှင်အမည်</th>
-                                <th>အဝယ်ဒိုင်အမည်</th>
-                                <th>စိုက်ပျိုးမြေဧက</th>
-                                <th>သီးနှံအမည်</th>
-                                <th>ကမ်းလှမ်းဈေး</th>
-                                <th>လက်ရှိသီးနှံပမာဏ</th>
-                                <th>တောင်းခံပမာဏ</th>
-                                <th>အခြေအနေ</th>
-                                <th>လုပ်ဆောင်ချက်</th>
+                                <th class="col-owner">အဝယ်ဒိုင်ပိုင်ရှင်အမည်</th>
+                                <th class="col-station">အဝယ်ဒိုင်အမည်</th>
+                                <th class="col-farm">စိုက်ပျိုးမြေဧက</th>
+                                <th class="col-crop">သီးနှံအမည်</th>
+                                <th class="col-weight">ကမ်းလှမ်းဈေး</th>
+                                <th class="col-amount">လက်ရှိသီးနှံပမာဏ</th>
+                                <th class="col-payment">တောင်းခံပမာဏ</th>
+                                <th class="col-date">အခြေအနေ</th>
+                                <th class="col-action">လုပ်ဆောင်ချက်</th>
+
                             </tr>
                         </thead>
+
                         <tbody>
 
                             @if ($purchaseRequests->count() > 0)
@@ -72,25 +76,29 @@
                                             @endif
                                         </td>
                                         <td>
-                                            @if ($item->status == 'PENDING')
-                                                <select
-                                                    class=" form-select status-change border border-2 border-success rounded-5"
-                                                    data-id="{{ $item->id }}">
-                                                    <option value="PENDING"
-                                                        {{ $item->status == 'PENDING' ? 'selected' : '' }}>
-                                                        စောင့်ဆိုင်းနေသည်
-                                                    </option>
-                                                    <option value="ACCEPTED"
-                                                        {{ $item->status == 'ACCEPTED' ? 'selected' : '' }}>
-                                                        လက်ခံမည်</option>
-                                                    <option value="REJECTED"
-                                                        {{ $item->status == 'REJECTED' ? 'selected' : '' }}>
-                                                        ငြင်းပယ်မည်</option>
-                                                </select>
-                                            @elseif($item->status == 'ACCEPTED')
-                                                <p class=" text-success">‌၀ယ်ယူတောင်းဆိုချက်ကို လက်ခံလိုက်သည်</p>
-                                            @elseif($item->status == 'REJECTED')
-                                                <p class=" text-danger">‌၀ယ်ယူတောင်းဆိုချက်ကို ငြင်းပယ်လိုက်သည်</p>
+                                            @if ($item->paymentAccount)
+                                                @if ($item->status == 'PENDING')
+                                                    <select
+                                                        class=" form-select status-change border border-2 border-success rounded-5"
+                                                        data-id="{{ $item->id }}">
+                                                        <option value="PENDING"
+                                                            {{ $item->status == 'PENDING' ? 'selected' : '' }}>
+                                                            စောင့်ဆိုင်းနေသည်
+                                                        </option>
+                                                        <option value="ACCEPTED"
+                                                            {{ $item->status == 'ACCEPTED' ? 'selected' : '' }}>
+                                                            လက်ခံမည်</option>
+                                                        <option value="REJECTED"
+                                                            {{ $item->status == 'REJECTED' ? 'selected' : '' }}>
+                                                            ငြင်းပယ်မည်</option>
+                                                    </select>
+                                                @elseif($item->status == 'ACCEPTED')
+                                                    <p class=" text-success">‌၀ယ်ယူတောင်းဆိုချက်ကို လက်ခံလိုက်သည်</p>
+                                                @elseif($item->status == 'REJECTED')
+                                                    <p class=" text-danger">‌၀ယ်ယူတောင်းဆိုချက်ကို ငြင်းပယ်လိုက်သည်</p>
+                                                @endif
+                                            @else
+                                                <p class=" text-primary">ငွေလက်ခံအကောင့်များကို <br> အရင်ထည့်ပါ</p>
                                             @endif
 
                                         </td>
@@ -110,6 +118,7 @@
                             @endif
 
                         </tbody>
+
                     </table>
                 </div>
             </div>
