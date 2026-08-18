@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\BrokerController;
 use App\Http\Controllers\Admin\FarmerController;
+use App\Http\Controllers\Admin\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'admin', 'middleware' => 'AdminMiddleware'], function () {
@@ -32,12 +33,20 @@ Route::group(['prefix' => 'admin', 'middleware' => 'AdminMiddleware'], function 
         Route::get('warehouseList/{user_id}/{broker_id}', [BrokerController::class, 'warehouseList'])->name('broker#warehouseList');
         Route::get('buyerOrderList/{user_id}/{broker_id}', [BrokerController::class, 'buyerOrderList'])->name('broker#buyerOrderList');
         Route::get('paymentMethod/{user_id}', [BrokerController::class, 'paymentMethod'])->name('broker#paymentMethod');
-        Route::post('paymentSelect' , [BrokerController::class , 'paymentSelect'])->name('broker#paymentSelect');
-        Route::get('batchList/{user_id}/{broker_id}/{warehouse_id}' , [BrokerController::class , 'batchList'])->name('broker#batchList');
-        Route::get('batchPurchaseList/{user_id}/{broker_id}/{warehouse_id}/{batch_id}' , [BrokerController::class , 'batchPurchaseList'])->name('broker#batchPurchaseList');
-        Route::get('invoiceList/{user_id}/{broker_id}/{buyer_order_id}' , [BrokerController::class , 'invoiceList'])->name('broker#invoiceList');
-        Route::get('brokerPaymentList/{user_id}/{broker_id}/{invoice_id}' , [BrokerController::class , 'brokerPaymentList'])->name('broker#brokerPaymentList');
-        Route::get('farmerPaymentList/{user_id}/{broker_id}/{purchase_id}' , [BrokerController::class , 'farmerPaymentList'])->name('broker#farmerPaymentList');
+        Route::post('paymentSelect', [BrokerController::class, 'paymentSelect'])->name('broker#paymentSelect');
+        Route::get('batchList/{user_id}/{broker_id}/{warehouse_id}', [BrokerController::class, 'batchList'])->name('broker#batchList');
+        Route::get('batchPurchaseList/{user_id}/{broker_id}/{warehouse_id}/{batch_id}', [BrokerController::class, 'batchPurchaseList'])->name('broker#batchPurchaseList');
+        Route::get('invoiceList/{user_id}/{broker_id}/{buyer_order_id}', [BrokerController::class, 'invoiceList'])->name('broker#invoiceList');
+        Route::get('brokerPaymentList/{user_id}/{broker_id}/{invoice_id}', [BrokerController::class, 'brokerPaymentList'])->name('broker#brokerPaymentList');
+        Route::get('farmerPaymentList/{user_id}/{broker_id}/{purchase_id}', [BrokerController::class, 'farmerPaymentList'])->name('broker#farmerPaymentList');
+    });
+
+    Route::group(['prefix' => 'profile'], function () {
+        Route::get('detail', [ProfileController::class, 'detail'])->name('profile#detail');
+        Route::get('edit', [ProfileController::class, 'edit'])->name('profile#edit');
+        Route::post('update', [ProfileController::class, 'update'])->name('admin#update');
+        Route::get('passwordDirect', [ProfileController::class, 'passwordDirect'])->name('profile#passwordDirect');
+        Route::post('passwordChange', [ProfileController::class, 'passwordChange'])->name('profile#passwordChange');
     });
 
 });

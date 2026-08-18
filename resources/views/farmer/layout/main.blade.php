@@ -46,6 +46,8 @@
 
     <link href=" {{ asset('farmer/assets/css/voucher.css') }} " rel="stylesheet">
 
+    <link href=" {{ asset('farmer/assets/css/dashboard.css') }} " rel="stylesheet">
+
     <!-- =======================================================
   * Template Name: CoreBiz
   * Template URL: https://bootstrapmade.com/corebiz-bootstrap-business-template/

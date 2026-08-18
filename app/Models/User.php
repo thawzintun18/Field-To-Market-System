@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -24,12 +23,24 @@ class User extends Authenticatable
         'nickname',
         'phone',
         'address',
+        'township',
+        'state_region',
+        'latitude',
+        'longitude',
         'profile',
         'status',
         'provider',
         'provider_id',
-        'provider_token'
+        'provider_token',
     ];
+
+    public function roles()
+    {
+        return $this->hasMany(
+            User_Role::class,
+            'user_id'
+        );
+    }
 
     /**
      * The attributes that should be hidden for serialization.
@@ -50,7 +61,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password'          => 'hashed',
         ];
     }
 }

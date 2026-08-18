@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -13,6 +12,14 @@ class Buying_Station extends Model
         'address',
         'city',
         'township',
-        'status'
+        'status',
     ];
+
+    public function owner()
+    {
+        return $this->belongsTo(
+            User::class,
+            'owner_user_id'
+        );
+    }
 }

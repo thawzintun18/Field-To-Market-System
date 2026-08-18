@@ -1,0 +1,875 @@
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.broker-dashboard {
+
+    animation: brokerDashboardIn .7s ease;
+
+}
+
+
+/* =====================================================
+   FINANCIAL CARD
+===================================================== */
+
+.broker-finance-card {
+
+    position: relative;
+
+    min-height: 190px;
+
+    padding: 28px;
+
+    border-radius: 26px;
+
+    overflow: hidden;
+
+    color: #fff;
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+
+    animation: cardShow .7s ease both;
+
+}
+
+
+.broker-finance-card:hover {
+
+    transform: translateY(-9px);
+
+    box-shadow:
+        0 22px 45px rgba(0,0,0,.15);
+
+}
+
+
+.income-card {
+
+    background:
+        linear-gradient(
+            135deg,
+            #667eea,
+            #764ba2
+        );
+
+}
+
+
+.expense-card {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff758c,
+            #ff7eb3
+        );
+
+}
+
+
+.profit-card {
+
+    background:
+        linear-gradient(
+            135deg,
+            #11998e,
+            #38ef7d
+        );
+
+}
+
+
+.finance-circle {
+
+    width: 58px;
+
+    height: 58px;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 25px;
+
+    background:
+        rgba(255,255,255,.18);
+
+    backdrop-filter:
+        blur(8px);
+
+    margin-bottom: 20px;
+
+}
+
+
+.finance-info {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.finance-info span {
+
+    font-size: 13px;
+
+    opacity: .85;
+
+}
+
+
+.finance-info h2 {
+
+    margin:
+        7px 0;
+
+    font-size: 29px;
+
+    font-weight: 800;
+
+}
+
+
+.finance-info h2 small {
+
+    font-size: 11px;
+
+    font-weight: 400;
+
+}
+
+
+.finance-info p {
+
+    margin: 0;
+
+    font-size: 11px;
+
+    opacity: .75;
+
+}
+
+
+.finance-decoration {
+
+    position: absolute;
+
+    width: 190px;
+
+    height: 190px;
+
+    border-radius: 50%;
+
+    right: -80px;
+
+    bottom: -110px;
+
+    background:
+        rgba(255,255,255,.12);
+
+    transition:
+        transform .5s ease;
+
+}
+
+
+.broker-finance-card:hover
+.finance-decoration {
+
+    transform:
+        scale(1.3)
+        rotate(20deg);
+
+}
+
+
+
+/* =====================================================
+   OVERVIEW CARD
+===================================================== */
+
+.broker-overview-card {
+
+    position: relative;
+
+    min-height: 145px;
+
+    padding: 22px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    border-radius: 22px;
+
+    background: #fff;
+
+    border: 1px solid #edf0f4;
+
+    overflow: hidden;
+
+    transition:
+        all .35s ease;
+
+}
+
+
+.broker-overview-card:hover {
+
+    transform:
+        translateY(-7px);
+
+    box-shadow:
+        0 18px 35px rgba(30,40,60,.1);
+
+}
+
+
+.overview-icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    min-width: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 17px;
+
+    font-size: 25px;
+
+}
+
+
+.order-overview .overview-icon {
+
+    color: #536dfe;
+    background: #edf0ff;
+
+}
+
+
+.purchase-overview .overview-icon {
+
+    color: #ff9800;
+    background: #fff2df;
+
+}
+
+
+.request-overview .overview-icon {
+
+    color: #8e5cf6;
+    background: #f1eaff;
+
+}
+
+
+.payment-overview .overview-icon {
+
+    color: #00a884;
+    background: #e5faf5;
+
+}
+
+
+.overview-content span {
+
+    display: block;
+
+    font-size: 11px;
+
+    color: #8d939d;
+
+}
+
+
+.overview-content h3 {
+
+    margin:
+        5px 0;
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+    color: #30343b;
+
+}
+
+
+.overview-content small {
+
+    font-size: 10px;
+
+    color: #a1a6ae;
+
+}
+
+
+.overview-arrow {
+
+    position: absolute;
+
+    right: 18px;
+
+    top: 18px;
+
+    font-size: 18px;
+
+    color: #b4bac3;
+
+    transition:
+        transform .3s ease;
+
+}
+
+
+.broker-overview-card:hover
+.overview-arrow {
+
+    transform:
+        translate(3px,-3px);
+
+}
+
+
+
+/* =====================================================
+   STATUS CARD
+===================================================== */
+
+.broker-status-card {
+
+    padding: 25px;
+
+    background: #fff;
+
+    border-radius: 24px;
+
+    border: 1px solid #edf0f4;
+
+    box-shadow:
+        0 8px 25px rgba(30,40,60,.05);
+
+    transition:
+        box-shadow .35s ease;
+
+}
+
+
+.broker-status-card:hover {
+
+    box-shadow:
+        0 18px 38px rgba(30,40,60,.09);
+
+}
+
+
+.status-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding-bottom: 20px;
+
+    border-bottom:
+        1px solid #edf0f4;
+
+}
+
+
+.status-heading h5 {
+
+    margin: 0 0 4px;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+}
+
+
+.status-heading p {
+
+    margin: 0;
+
+    font-size: 10px;
+
+    color: #969ca5;
+
+}
+
+
+.status-heading-icon {
+
+    width: 46px;
+
+    height: 46px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 15px;
+
+    font-size: 22px;
+
+    color: #5964e8;
+
+    background: #eef0ff;
+
+}
+
+
+.payment-icon {
+
+    color: #00a884;
+
+    background: #e7faf5;
+
+}
+
+
+
+/* =====================================================
+   ORDER STATUS
+===================================================== */
+
+.order-status-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 12px;
+
+    margin-top: 20px;
+
+}
+
+
+.order-status {
+
+    position: relative;
+
+    padding: 18px;
+
+    border-radius: 17px;
+
+    overflow: hidden;
+
+    transition:
+        transform .3s ease;
+
+}
+
+
+.order-status:hover {
+
+    transform:
+        translateY(-4px);
+
+}
+
+
+.order-status span {
+
+    display: block;
+
+    font-size: 10px;
+
+}
+
+
+.order-status strong {
+
+    display: block;
+
+    margin-top: 6px;
+
+    font-size: 25px;
+
+}
+
+
+.order-status > i {
+
+    position: absolute;
+
+    right: 15px;
+
+    bottom: 12px;
+
+    font-size: 25px;
+
+    opacity: .15;
+
+}
+
+
+.order-status.pending {
+
+    color: #c17b00;
+
+    background: #fff7e4;
+
+}
+
+
+.order-status.processing {
+
+    color: #4c73c9;
+
+    background: #edf3ff;
+
+}
+
+
+.order-status.partial {
+
+    color: #d48100;
+
+    background: #fff1df;
+
+}
+
+
+.order-status.fulfilled {
+
+    color: #168b57;
+
+    background: #e8f9f0;
+
+}
+
+
+
+/* =====================================================
+   PAYMENT STATUS
+===================================================== */
+
+.payment-status-list {
+
+    margin-top: 17px;
+
+}
+
+
+.payment-status-item {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 17px 5px;
+
+    border-bottom:
+        1px solid #f0f1f4;
+
+}
+
+
+.payment-status-item:last-child {
+
+    border-bottom: 0;
+
+}
+
+
+.payment-status-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 11px;
+
+    color: #686f79;
+
+}
+
+
+.payment-status-item strong {
+
+    font-size: 19px;
+
+}
+
+
+.payment-dot {
+
+    width: 9px;
+
+    height: 9px;
+
+    border-radius: 50%;
+
+}
+
+
+.partial-dot {
+
+    background: #ffab00;
+
+}
+
+
+.complete-dot {
+
+    background: #17a673;
+
+}
+
+
+
+/* =====================================================
+   REQUEST SUMMARY
+===================================================== */
+
+.request-summary-card {
+
+    padding: 25px;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8f9ff,
+            #ffffff
+        );
+
+    border:
+        1px solid #edf0f4;
+
+}
+
+
+.request-title {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+
+}
+
+
+.request-title h5 {
+
+    margin: 0 0 4px;
+
+    font-size: 16px;
+
+}
+
+
+.request-title p {
+
+    margin: 0;
+
+    font-size: 10px;
+
+    color: #999fa8;
+
+}
+
+
+.request-title > i {
+
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 15px;
+
+    font-size: 23px;
+
+    color: #7357df;
+
+    background: #eeeaff;
+
+}
+
+
+.request-box {
+
+    padding: 20px;
+
+    border-radius: 17px;
+
+    transition:
+        transform .3s ease;
+
+}
+
+
+.request-box:hover {
+
+    transform:
+        translateY(-5px);
+
+}
+
+
+.request-box span {
+
+    display: block;
+
+    font-size: 11px;
+
+}
+
+
+.request-box strong {
+
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 27px;
+
+}
+
+
+.total-request {
+
+    background: #eef1ff;
+
+    color: #5964d9;
+
+}
+
+
+.pending-request {
+
+    background: #fff7e5;
+
+    color: #c78500;
+
+}
+
+
+.accepted-request {
+
+    background: #e7f9ef;
+
+    color: #15945a;
+
+}
+
+
+
+/* =====================================================
+   ANIMATION
+===================================================== */
+
+@keyframes brokerDashboardIn {
+
+    from {
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+    }
+
+}
+
+
+@keyframes cardShow {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 767px) {
+
+    .broker-finance-card {
+
+        min-height: 170px;
+
+        padding: 22px;
+
+    }
+
+
+    .finance-info h2 {
+
+        font-size: 22px;
+
+    }
+
+
+    .order-status-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}

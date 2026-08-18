@@ -39,28 +39,48 @@ class AuthenticatedSessionController extends Controller
 
         // dd($roles->count());
 
+        // if ($roles->count() == 1 && $roles->contains('Farmer')) {
+
+        //     return redirect()->intended(route('switch.farmer', absolute: false));
+
+        // } elseif ($roles->count() == 1 && $roles->contains('ProcurementStaff')) {
+
+        //     return redirect()->intended(route('switch.broker', absolute: false));
+
+        // }elseif ($roles->count() == 1 && $roles->contains('Buyer')) {
+
+        //     return redirect()->intended(route('switch.buyer', absolute: false));
+
+        // }elseif ($roles->count() == 1 && $roles->contains('Admin')) {
+
+        //     return redirect()->intended(route('switch.admin', absolute: false));
+
+        // }
+        // else {
+
+        //     return redirect()->intended(route('authentication#driectPage', absolute: false));
+
+        // }
+
         if ($roles->count() == 1 && $roles->contains('Farmer')) {
 
-            return redirect()->intended(route('switch.farmer', absolute: false));
+            return redirect()->route('switch.farmer');
 
         } elseif ($roles->count() == 1 && $roles->contains('ProcurementStaff')) {
 
-            return redirect()->intended(route('switch.broker', absolute: false));
+            return redirect()->route('switch.broker');
 
-        }elseif ($roles->count() == 1 && $roles->contains('Buyer')) {
+        } elseif ($roles->count() == 1 && $roles->contains('Buyer')) {
 
-            return redirect()->intended(route('switch.buyer', absolute: false));
+            return redirect()->route('switch.buyer');
 
-        }elseif ($roles->count() == 1 && $roles->contains('Admin')) {
+        } elseif ($roles->count() == 1 && $roles->contains('Admin')) {
 
-            return redirect()->intended(route('switch.admin', absolute: false));
-
-        }
-        else {
-
-            return redirect()->intended(route('authentication#driectPage', absolute: false));
+            return redirect()->route('switch.admin');
 
         }
+
+        return redirect()->route('authentication#driectPage');
 
     }
 

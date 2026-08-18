@@ -1,0 +1,903 @@
+
+
+/* =====================================================
+   DASHBOARD BASE
+===================================================== */
+
+.admin-dashboard {
+    animation: dashboardFade 0.7s ease;
+}
+
+
+
+/* =====================================================
+   OVERVIEW CARDS
+===================================================== */
+
+.dashboard-card {
+
+    position: relative;
+
+    min-height: 190px;
+
+    padding: 24px;
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    color: #fff;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+
+    animation:
+        dashboardCardIn 0.7s ease both;
+
+}
+
+.dashboard-card:hover {
+
+    transform:
+        translateY(-9px);
+
+    box-shadow:
+        0 22px 45px rgba(0, 0, 0, 0.15);
+
+}
+
+
+.farmer-card {
+
+    background:
+        linear-gradient(
+            135deg,
+            #667eea,
+            #764ba2
+        );
+
+}
+
+.driver-card {
+
+    background:
+        linear-gradient(
+            135deg,
+            #00b09b,
+            #96c93d
+        );
+
+}
+
+.station-card {
+
+    background:
+        linear-gradient(
+            135deg,
+            #11998e,
+            #38ef7d
+        );
+
+}
+
+.buyer-card {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ee0979,
+            #ff6a00
+        );
+
+}
+
+.crop-card {
+
+    background:
+        linear-gradient(
+            135deg,
+            #396afc,
+            #2948ff
+        );
+
+}
+
+
+.dashboard-card-bg {
+
+    position: absolute;
+
+    width: 180px;
+
+    height: 180px;
+
+    right: -70px;
+
+    top: -80px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.12);
+
+    transition:
+        transform 0.5s ease;
+
+}
+
+.dashboard-card:hover
+.dashboard-card-bg {
+
+    transform:
+        scale(1.25)
+        rotate(20deg);
+
+}
+
+
+.dashboard-card-top {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+.dashboard-icon {
+
+    width: 52px;
+
+    height: 52px;
+
+    border-radius: 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 25px;
+
+    background:
+        rgba(255, 255, 255, 0.18);
+
+    backdrop-filter:
+        blur(5px);
+
+}
+
+
+.dashboard-mini-label {
+
+    font-size: 11px;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255, 255, 255, 0.15);
+
+}
+
+
+.dashboard-card h6 {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin-top: 25px;
+
+    margin-bottom: 7px;
+
+    font-size: 13px;
+
+    opacity: 0.9;
+
+}
+
+
+.dashboard-card h2 {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin: 0;
+
+    font-size: 32px;
+
+    font-weight: 800;
+
+}
+
+
+.dashboard-card p {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin: 8px 0 0;
+
+    font-size: 11px;
+
+    opacity: 0.75;
+
+}
+
+
+
+/* =====================================================
+   FINANCIAL CARDS
+===================================================== */
+
+.finance-card {
+
+    position: relative;
+
+    min-height: 150px;
+
+    padding: 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+
+}
+
+
+.finance-card:hover {
+
+    transform:
+        translateY(-7px);
+
+    box-shadow:
+        0 18px 35px rgba(0, 0, 0, 0.11);
+
+}
+
+
+.purchase-money {
+
+    background:
+        linear-gradient(
+            135deg,
+            #f0f2ff,
+            #e6e9ff
+        );
+
+    border:
+        1px solid #dfe2ff;
+
+}
+
+
+.paid-money {
+
+    background:
+        linear-gradient(
+            135deg,
+            #e9fbf4,
+            #d9f7ea
+        );
+
+    border:
+        1px solid #d0f0e1;
+
+}
+
+
+.remaining-money {
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff7e6,
+            #ffefc9
+        );
+
+    border:
+        1px solid #ffe8b5;
+
+}
+
+
+.finance-icon {
+
+    width: 60px;
+
+    height: 60px;
+
+    min-width: 60px;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 27px;
+
+}
+
+
+.purchase-money .finance-icon {
+
+    color: #5b5bd6;
+
+    background: #dfe1ff;
+
+}
+
+
+.paid-money .finance-icon {
+
+    color: #159957;
+
+    background: #d0f3e2;
+
+}
+
+
+.remaining-money .finance-icon {
+
+    color: #d88900;
+
+    background: #ffe8b3;
+
+}
+
+
+.finance-content span {
+
+    display: block;
+
+    font-size: 12px;
+
+    color: #777e89;
+
+}
+
+
+.finance-content h3 {
+
+    margin: 5px 0;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    color: #30343b;
+
+}
+
+
+.finance-content h3 small {
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    color: #858b95;
+
+}
+
+
+.finance-content p {
+
+    margin: 0;
+
+    font-size: 10px;
+
+    color: #969ca5;
+
+}
+
+
+
+/* =====================================================
+   PROCESS CARDS
+===================================================== */
+
+.process-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    border-radius: 20px;
+
+    background: #fff;
+
+    border:
+        1px solid #edf0f4;
+
+    box-shadow:
+        0 8px 25px rgba(30, 40, 60, 0.05);
+
+    transition:
+        all 0.35s ease;
+
+}
+
+
+.process-card:hover {
+
+    transform:
+        translateY(-6px);
+
+    box-shadow:
+        0 16px 35px rgba(30, 40, 60, 0.1);
+
+}
+
+
+.process-icon {
+
+    width: 52px;
+
+    height: 52px;
+
+    min-width: 52px;
+
+    border-radius: 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 24px;
+
+}
+
+
+.process-icon.warehouse {
+
+    color: #5b5bd6;
+    background: #ebebff;
+
+}
+
+.process-icon.batch {
+
+    color: #d88900;
+    background: #fff1d5;
+
+}
+
+.process-icon.shipment {
+
+    color: #00897b;
+    background: #e1f7f4;
+
+}
+
+.process-icon.order {
+
+    color: #d05b75;
+    background: #ffe9ef;
+
+}
+
+
+.process-card span {
+
+    display: block;
+
+    font-size: 11px;
+
+    color: #8b919b;
+
+}
+
+
+.process-card h4 {
+
+    margin: 3px 0;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    color: #343941;
+
+}
+
+
+.process-card small {
+
+    font-size: 10px;
+
+    color: #9da3ac;
+
+}
+
+
+
+/* =====================================================
+   STATUS PANEL
+===================================================== */
+
+.status-panel,
+.order-status-panel {
+
+    padding: 24px;
+
+    border-radius: 22px;
+
+    background: #fff;
+
+    border:
+        1px solid #edf0f4;
+
+    box-shadow:
+        0 8px 28px rgba(30, 40, 60, 0.05);
+
+}
+
+
+.status-panel-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding-bottom: 17px;
+
+    border-bottom:
+        1px solid #edf0f4;
+
+}
+
+
+.status-panel-header h5 {
+
+    margin: 0 0 4px;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    color: #343941;
+
+}
+
+
+.status-panel-header span {
+
+    font-size: 10px;
+
+    color: #989ea8;
+
+}
+
+
+.status-panel-header > i {
+
+    width: 45px;
+
+    height: 45px;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 22px;
+
+    color: #5b5bd6;
+
+    background: #eeeeff;
+
+}
+
+
+
+/* =====================================================
+   STATUS ROW
+===================================================== */
+
+.status-list {
+
+    margin-top: 12px;
+
+}
+
+
+.status-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 13px 5px;
+
+    border-bottom:
+        1px solid #f1f2f5;
+
+    transition:
+        padding 0.3s ease;
+
+}
+
+
+.status-row:last-child {
+
+    border-bottom: 0;
+
+}
+
+
+.status-row:hover {
+
+    padding-left: 10px;
+
+    padding-right: 10px;
+
+}
+
+
+.status-name {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 12px;
+
+    color: #656b75;
+
+}
+
+
+.status-row strong {
+
+    font-size: 16px;
+
+    color: #343941;
+
+}
+
+
+.status-dot {
+
+    width: 9px;
+
+    height: 9px;
+
+    border-radius: 50%;
+
+}
+
+
+.status-dot.pending {
+
+    background: #ffb020;
+
+}
+
+.status-dot.accepted {
+
+    background: #20b26b;
+
+}
+
+.status-dot.partial {
+
+    background: #f0a000;
+
+}
+
+.status-dot.complete {
+
+    background: #18a66b;
+
+}
+
+
+
+/* =====================================================
+   BUYER ORDER STATUS
+===================================================== */
+
+.order-status-box {
+
+    padding: 18px;
+
+    border-radius: 16px;
+
+    transition:
+        all 0.3s ease;
+
+}
+
+
+.order-status-box:hover {
+
+    transform:
+        translateY(-5px);
+
+}
+
+
+.order-status-box span {
+
+    display: block;
+
+    font-size: 10px;
+
+    margin-bottom: 5px;
+
+}
+
+
+.order-status-box strong {
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+}
+
+
+.pending-order {
+
+    background: #fff7e4;
+    color: #c98200;
+
+}
+
+
+.processing-order {
+
+    background: #edf3ff;
+    color: #4675c7;
+
+}
+
+
+.partial-order {
+
+    background: #fff0dd;
+    color: #d47c00;
+
+}
+
+
+.fulfilled-order {
+
+    background: #e8f9f0;
+    color: #168a55;
+
+}
+
+
+.cancelled-order {
+
+    background: #ffeded;
+    color: #d65757;
+
+}
+
+
+
+/* =====================================================
+   ANIMATION
+===================================================== */
+
+@keyframes dashboardFade {
+
+    from {
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+    }
+
+}
+
+
+@keyframes dashboardCardIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 767px) {
+
+    .dashboard-card {
+
+        min-height: 170px;
+
+    }
+
+    .finance-card {
+
+        min-height: 130px;
+
+        padding: 20px;
+
+    }
+
+    .finance-content h3 {
+
+        font-size: 19px;
+
+    }
+
+    .status-panel,
+    .order-status-panel {
+
+        padding: 18px;
+
+    }
+
+}

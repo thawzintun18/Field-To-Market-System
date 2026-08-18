@@ -20,6 +20,10 @@ return new class extends Migration
             $table->string('password')->nullable();
             $table->string('phone')->nullable();
             $table->string('address')->nullable();
+            $table->string('township')->nullable();
+            $table->string('state_region')->nullable();
+            $table->string('latitude')->nullable();
+            $table->string('longitude')->nullable();
             $table->string('profile')->nullable();
             $table->string('status')->nullable();
             $table->string('provider')->default('simple');

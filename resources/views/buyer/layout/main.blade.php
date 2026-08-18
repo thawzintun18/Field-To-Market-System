@@ -14,6 +14,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
         integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
     <!-- endinject -->
     <!-- Plugin css for this page -->
     <link rel="stylesheet" href=" {{ asset('buyer/assets/vendors/font-awesome/css/font-awesome.min.css') }} " />
@@ -26,6 +29,7 @@
     <link rel="stylesheet" href=" {{ asset('buyer/assets/css/style.css') }} ">
     <link rel="stylesheet" href=" {{ asset('buyer/assets/css/table.css') }} ">
     <link rel="stylesheet" href=" {{ asset('buyer/assets/css/invoice.css') }} ">
+    <link rel="stylesheet" href=" {{ asset('buyer/assets/css/dashboard.css') }} ">
     <!-- End layout styles -->
 </head>
 
@@ -75,7 +79,8 @@
                             <a class="dropdown-item" href="#">
                                 <form action="{{ route('logout') }}" method="POST">
                                     @csrf
-                                    <button class=" btn btn-info"><i class="mdi mdi-logout me-2 text-primary"></i> Signout</button>
+                                    <button class=" btn btn-info"><i class="mdi mdi-logout me-2 text-primary"></i>
+                                        Signout</button>
                                 </form>
                             </a>
                         </div>
@@ -91,7 +96,8 @@
                     <li class="nav-item nav-profile">
                         <a href="#" class="nav-link">
                             <div class="nav-profile-image">
-                                <img src="assets/images/faces/face1.jpg" alt="profile" />
+                                <img src="assets/images/faces/face1.jpg" width="50px" height="50px"
+                                    class=" rounded-circle" alt="profile" />
                                 <span class="login-status online"></span>
                                 <!--change to offline or busy as needed-->
                             </div>

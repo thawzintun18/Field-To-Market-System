@@ -35,6 +35,21 @@ class RegisteredUserController extends Controller
             'email'                 => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
             'password'              => ['required', 'confirmed'],
             'password_confirmation' => ['required', 'same:password'],
+
+            // 'password'     => ['required',
+            //     Password::min(6)
+            //         ->max(8)
+            //         ->mixedCase()
+            //         ->letters()
+            //         ->symbols()
+            //         ->numbers()],
+            // 'password_confirmation' => ['required',
+            //     Password::min(6)
+            //         ->max(8)
+            //         ->mixedCase()
+            //         ->letters()
+            //         ->symbols()
+            //         ->numbers()],
         ]);
 
         $user = User::create([
