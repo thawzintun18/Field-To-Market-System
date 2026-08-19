@@ -1,0 +1,3164 @@
+/* ============================================================
+   Procurement Staff Profile
+============================================================ */
+
+.procurement-profile-card {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 28px;
+    box-shadow:
+        0 15px 45px rgba(15, 23, 42, 0.10);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    animation: profileCardShow 0.8s ease forwards;
+}
+
+
+/* ============================================================
+   Header
+============================================================ */
+
+.profile-header {
+    position: relative;
+    min-height: 230px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(135deg,
+            #0f766e 0%,
+            #0d9488 40%,
+            #0891b2 72%,
+            #2563eb 100%);
+}
+
+
+/* Decorative circles */
+
+.profile-header::before {
+    content: "";
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    right: -80px;
+    top: -150px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.10);
+}
+
+
+.profile-header::after {
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    left: 25%;
+    bottom: -170px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+}
+
+
+.profile-header-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(circle at 15% 80%,
+            rgba(255, 255, 255, 0.14),
+            transparent 30%);
+}
+
+
+.profile-header-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+
+    gap: 25px;
+
+    padding: 40px;
+}
+
+
+/* ============================================================
+   Avatar
+============================================================ */
+
+.profile-avatar-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+
+.profile-avatar {
+    width: 125px;
+    height: 125px;
+
+    object-fit: cover;
+
+    border-radius: 35px;
+
+    border: 5px solid rgba(255, 255, 255, 0.85);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.22);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+
+.profile-avatar:hover {
+    transform:
+        translateY(-8px) rotate(-2deg);
+
+    box-shadow:
+        0 22px 45px rgba(0, 0, 0, 0.28);
+}
+
+
+.profile-avatar-default {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(135deg,
+            #ffffff,
+            #dbeafe);
+
+    color: #2563eb;
+
+    font-size: 48px;
+}
+
+
+.profile-online-dot {
+    position: absolute;
+
+    right: 7px;
+    bottom: 7px;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    border: 4px solid #ffffff;
+
+    animation: onlinePulse 2s infinite;
+}
+
+
+/* ============================================================
+   Header Text
+============================================================ */
+
+.profile-title-area {
+    color: #ffffff;
+
+    flex: 1;
+}
+
+
+.profile-role-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 13px;
+
+    margin-bottom: 10px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.16);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    backdrop-filter: blur(10px);
+
+    font-size: 13px;
+}
+
+
+.profile-title-area h2 {
+    margin: 0;
+
+    font-size: 30px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+}
+
+
+.profile-title-area p {
+    margin: 8px 0 0;
+
+    opacity: 0.85;
+
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   Edit Button
+============================================================ */
+
+.profile-edit-area {
+    margin-left: auto;
+}
+
+
+.profile-edit-btn {
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px 18px;
+
+    border-radius: 14px;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    border: 1px solid rgba(255, 255, 255, 0.30);
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        all 0.35s ease;
+
+    overflow: hidden;
+}
+
+
+.profile-edit-btn::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.25),
+            transparent);
+
+    transition: left 0.6s ease;
+}
+
+
+.profile-edit-btn:hover::before {
+    left: 120%;
+}
+
+
+.profile-edit-btn:hover {
+    color: #0f766e;
+
+    background: #ffffff;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.20);
+}
+
+
+.edit-btn-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.16);
+
+    transition: transform 0.3s ease;
+}
+
+
+.profile-edit-btn:hover .edit-btn-icon {
+    transform: rotate(-10deg) scale(1.1);
+}
+
+
+.edit-arrow {
+    transition:
+        transform 0.3s ease;
+}
+
+
+.profile-edit-btn:hover .edit-arrow {
+    transform: translateX(5px);
+}
+
+
+/* ============================================================
+   Body
+============================================================ */
+
+.profile-body {
+    padding: 35px;
+}
+
+
+/* ============================================================
+   Section Heading
+============================================================ */
+
+.section-heading,
+.location-heading {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 24px;
+}
+
+
+.section-icon,
+.location-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(135deg,
+            #ccfbf1,
+            #dbeafe);
+
+    color: #0f766e;
+
+    font-size: 20px;
+
+    box-shadow:
+        0 8px 20px rgba(20, 184, 166, 0.12);
+}
+
+
+.section-heading h5,
+.location-heading h5 {
+    margin: 0;
+
+    color: #0f172a;
+
+    font-size: 18px;
+
+    font-weight: 800;
+}
+
+
+.section-heading span,
+.location-heading span {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   Information Items
+============================================================ */
+
+.profile-info-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 14px;
+
+    margin-bottom: 10px;
+
+    border-radius: 16px;
+
+    background: #f8fafc;
+
+    border: 1px solid #eef2f7;
+
+    transition:
+        all 0.35s ease;
+}
+
+
+.profile-info-item:hover {
+    background: #ffffff;
+
+    border-color: #99f6e4;
+
+    transform:
+        translateX(7px);
+
+    box-shadow:
+        0 8px 22px rgba(15, 118, 110, 0.08);
+}
+
+
+.info-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 13px;
+
+    font-size: 16px;
+
+    transition:
+        transform 0.35s ease;
+}
+
+
+.profile-info-item:hover .info-icon {
+    transform:
+        rotate(-8deg) scale(1.08);
+}
+
+
+.name-icon {
+    color: #2563eb;
+    background: #dbeafe;
+}
+
+
+.email-icon {
+    color: #7c3aed;
+    background: #ede9fe;
+}
+
+
+.phone-icon {
+    color: #059669;
+    background: #d1fae5;
+}
+
+
+.address-icon {
+    color: #e11d48;
+    background: #ffe4e6;
+}
+
+
+.township-icon {
+    color: #d97706;
+    background: #fef3c7;
+}
+
+
+.state-icon {
+    color: #0891b2;
+    background: #cffafe;
+}
+
+
+.info-content {
+    min-width: 0;
+}
+
+
+.info-label {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+
+.info-content strong {
+    display: block;
+
+    color: #334155;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    word-break: break-word;
+}
+
+
+/* ============================================================
+   Coordinate Box
+============================================================ */
+
+.coordinate-box {
+    margin-top: 18px;
+
+    padding: 18px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(135deg,
+            #f0fdfa,
+            #eff6ff);
+
+    border: 1px solid #ccfbf1;
+}
+
+
+.coordinate-title {
+    margin-bottom: 13px;
+
+    color: #0f766e;
+
+    font-size: 13px;
+
+    font-weight: 800;
+}
+
+
+.coordinate-title i {
+    margin-right: 6px;
+}
+
+
+.coordinate-item {
+    padding: 12px;
+
+    border-radius: 13px;
+
+    background: rgba(255, 255, 255, 0.75);
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+
+.coordinate-item span {
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 10px;
+
+    margin-bottom: 4px;
+}
+
+
+.coordinate-item strong {
+    color: #334155;
+
+    font-size: 13px;
+
+    font-family: monospace;
+}
+
+
+/* ============================================================
+   Location Card
+============================================================ */
+
+.location-card {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 22px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.06);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+
+.location-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 18px 40px rgba(15, 23, 42, 0.11);
+}
+
+
+.location-card-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 20px;
+
+    border-bottom: 1px solid #eef2f7;
+}
+
+
+.location-heading {
+    margin: 0;
+}
+
+
+.location-icon {
+    color: #2563eb;
+
+    background:
+        linear-gradient(135deg,
+            #dbeafe,
+            #e0f2fe);
+}
+
+
+.map-status {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 11px;
+
+    border-radius: 30px;
+
+    color: #15803d;
+
+    background: #f0fdf4;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    animation: onlinePulse 2s infinite;
+}
+
+
+/* ============================================================
+   Leaflet Map
+============================================================ */
+
+.profile-location-map {
+    width: 100%;
+
+    height: 440px;
+
+    background: #e2e8f0;
+}
+
+
+/* ============================================================
+   Map Footer
+============================================================ */
+
+.map-footer {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 14px 18px;
+
+    color: #64748b;
+
+    background: #f8fafc;
+
+    font-size: 11px;
+}
+
+
+.map-footer i {
+    margin-right: 5px;
+
+    color: #2563eb;
+}
+
+
+.map-coordinates {
+    font-family: monospace;
+
+    color: #475569;
+}
+
+
+/* ============================================================
+   No Location
+============================================================ */
+
+.no-location-overlay {
+    position: absolute;
+
+    z-index: 1000;
+
+    left: 50%;
+    top: 58%;
+
+    transform: translate(-50%, -50%);
+
+    width: 80%;
+
+    max-width: 400px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    border-radius: 20px;
+
+    background:
+        rgba(255, 255, 255, 0.94);
+
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 15px 40px rgba(15, 23, 42, 0.15);
+}
+
+
+.no-location-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    margin: auto auto 12px;
+
+    border-radius: 18px;
+
+    color: #2563eb;
+
+    background: #dbeafe;
+
+    font-size: 25px;
+
+    animation: locationFloat 2s ease-in-out infinite;
+}
+
+
+.no-location-overlay h5 {
+    margin-bottom: 7px;
+
+    color: #1e293b;
+
+    font-weight: 800;
+}
+
+
+.no-location-overlay p {
+    margin-bottom: 15px;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+
+.location-edit-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 10px 15px;
+
+    border-radius: 12px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #0891b2);
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition:
+        all 0.3s ease;
+}
+
+
+.location-edit-btn:hover {
+    color: #ffffff;
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 10px 22px rgba(37, 99, 235, 0.25);
+}
+
+
+/* ============================================================
+   Custom Leaflet Marker
+============================================================ */
+
+.custom-profile-marker {
+    background: transparent !important;
+
+    border: none !important;
+}
+
+
+.profile-marker-wrapper {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+}
+
+
+.profile-marker {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 50% 50% 50% 0;
+
+    transform: rotate(-45deg);
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #0891b2);
+
+    border: 4px solid #ffffff;
+
+    box-shadow:
+        0 7px 20px rgba(37, 99, 235, 0.35);
+
+    animation: markerBounce 2s infinite;
+}
+
+
+.profile-marker i {
+    color: #ffffff;
+
+    font-size: 22px;
+
+    transform: rotate(45deg);
+}
+
+
+/* ============================================================
+   Animations
+============================================================ */
+
+@keyframes profileCardShow {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes onlinePulse {
+
+    0% {
+        box-shadow:
+            0 0 0 0 rgba(34, 197, 94, 0.5);
+    }
+
+    70% {
+        box-shadow:
+            0 0 0 9px rgba(34, 197, 94, 0);
+    }
+
+    100% {
+        box-shadow:
+            0 0 0 0 rgba(34, 197, 94, 0);
+    }
+}
+
+
+@keyframes markerBounce {
+
+    0%,
+    100% {
+        transform:
+            rotate(-45deg) translateY(0);
+    }
+
+    50% {
+        transform:
+            rotate(-45deg) translateY(-5px);
+    }
+}
+
+
+@keyframes locationFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+
+/* ============================================================
+   Responsive
+============================================================ */
+
+@media (max-width: 991px) {
+
+    .profile-header-content {
+        flex-wrap: wrap;
+
+        padding: 30px;
+    }
+
+    .profile-edit-area {
+        width: 100%;
+
+        margin-left: 0;
+    }
+
+    .profile-edit-btn {
+        width: 100%;
+
+        justify-content: center;
+    }
+
+    .profile-body {
+        padding: 25px;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .profile-header-content {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 25px;
+    }
+
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile-title-area h2 {
+        font-size: 24px;
+    }
+
+    .profile-body {
+        padding: 18px;
+    }
+
+    .profile-location-map {
+        height: 350px;
+    }
+
+    .map-footer {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+}
+
+/* ============================================================
+   PROFILE CREATE PAGE
+============================================================ */
+
+.profile-create-page {
+    min-height: 100vh;
+    padding: 30px 0;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(99, 102, 241, .10), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(14, 165, 233, .10), transparent 30%),
+        linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #f0fdfa 100%);
+}
+
+
+/* ============================================================
+   PAGE HEADER
+============================================================ */
+
+.profile-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 7px 14px;
+
+    border-radius: 50px;
+
+    background: rgba(79, 70, 229, .10);
+    color: #4f46e5;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    border: 1px solid rgba(79, 70, 229, .12);
+}
+
+.profile-page-title {
+    margin: 12px 0 5px;
+
+    font-size: 30px;
+    font-weight: 800;
+
+    color: #172033;
+}
+
+.profile-page-subtitle {
+    margin: 0;
+
+    color: #64748b;
+    font-size: 14px;
+}
+
+.profile-header-icon {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 24px;
+
+    background: linear-gradient(135deg,
+            #4f46e5,
+            #7c3aed);
+
+    color: white;
+
+    font-size: 30px;
+
+    box-shadow:
+        0 15px 35px rgba(79, 70, 229, .25);
+
+    animation: floatingIcon 3s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   HEADER ANIMATION
+============================================================ */
+
+@keyframes floatingIcon {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+
+/* ============================================================
+   LOCATION NOTICE
+============================================================ */
+
+.location-notice {
+
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    padding: 18px 20px;
+
+    border-radius: 18px;
+
+    background: linear-gradient(135deg,
+            rgba(14, 165, 233, .10),
+            rgba(79, 70, 229, .08));
+
+    border: 1px solid rgba(79, 70, 229, .12);
+
+    transition: .3s ease;
+}
+
+.location-notice:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 30px rgba(79, 70, 229, .10);
+}
+
+.notice-icon {
+
+    min-width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: white;
+
+    color: #4f46e5;
+
+    font-size: 20px;
+
+    box-shadow:
+        0 5px 15px rgba(15, 23, 42, .08);
+}
+
+.notice-content h6 {
+
+    margin: 0 0 5px;
+
+    font-weight: 800;
+
+    color: #1e293b;
+}
+
+.notice-content p {
+
+    margin: 0;
+
+    font-size: 13px;
+
+    color: #64748b;
+
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   FORM PANEL
+============================================================ */
+
+.profile-form-panel {
+
+    position: relative;
+
+    padding: 28px;
+
+    background: rgba(255, 255, 255, .88);
+
+    backdrop-filter: blur(15px);
+
+    border-radius: 26px;
+
+    border: 1px solid rgba(255, 255, 255, .8);
+
+    box-shadow:
+        0 20px 50px rgba(15, 23, 42, .08);
+
+    transition: .35s ease;
+}
+
+.profile-form-panel:hover {
+
+    box-shadow:
+        0 25px 60px rgba(15, 23, 42, .12);
+}
+
+
+/* ============================================================
+   FORM PANEL HEADER
+============================================================ */
+
+.form-panel-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 30px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px dashed #dbe3f0;
+}
+
+.form-panel-icon {
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(135deg,
+            #4f46e5,
+            #6366f1);
+
+    color: white;
+
+    font-size: 19px;
+
+    box-shadow:
+        0 8px 20px rgba(79, 70, 229, .25);
+}
+
+.form-panel-header h5 {
+
+    margin: 0 0 3px;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    color: #1e293b;
+}
+
+.form-panel-header span {
+
+    font-size: 12px;
+
+    color: #94a3b8;
+}
+
+
+/* ============================================================
+   INPUT LABEL
+============================================================ */
+
+.profile-input-label {
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-bottom: 9px;
+
+    color: #334155;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+.profile-input-label i {
+
+    color: #6366f1;
+
+    font-size: 13px;
+}
+
+.profile-input-label span {
+
+    color: #ef4444;
+}
+
+
+/* ============================================================
+   INPUT WRAPPER
+============================================================ */
+
+.profile-input-wrapper {
+
+    position: relative;
+}
+
+.input-icon {
+
+    position: absolute;
+
+    left: 16px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #94a3b8;
+
+    font-size: 14px;
+
+    z-index: 2;
+
+    transition: .25s ease;
+}
+
+
+/* ============================================================
+   INPUT
+============================================================ */
+
+.profile-input {
+
+    height: 50px;
+
+    padding-left: 45px;
+    padding-right: 15px;
+
+    border-radius: 14px;
+
+    border: 1px solid #dbe3ef;
+
+    background: #f8fafc;
+
+    color: #1e293b;
+
+    font-size: 13px;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        background .25s ease,
+        transform .25s ease;
+}
+
+.profile-input::placeholder {
+
+    color: #a0aec0;
+
+    font-size: 12px;
+}
+
+.profile-input:hover {
+
+    background: #ffffff;
+
+    border-color: #a5b4fc;
+}
+
+.profile-input:focus {
+
+    background: white;
+
+    border-color: #6366f1;
+
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, .10);
+
+    outline: none;
+}
+
+.profile-input-wrapper:focus-within .input-icon {
+
+    color: #6366f1;
+
+    transform:
+        translateY(-50%) scale(1.12);
+}
+
+
+/* ============================================================
+   READONLY INPUT
+============================================================ */
+
+.readonly-input {
+
+    background:
+        linear-gradient(135deg,
+            #f8fafc,
+            #eef2ff) !important;
+
+    cursor: not-allowed;
+
+    color: #475569;
+
+    padding-right: 70px;
+}
+
+.readonly-wrapper:hover .readonly-input {
+
+    border-color: #818cf8;
+}
+
+
+/* ============================================================
+   AUTO BADGE
+============================================================ */
+
+.auto-badge {
+
+    position: absolute;
+
+    right: 10px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 4px;
+
+    padding: 4px 7px;
+
+    border-radius: 7px;
+
+    background: rgba(99, 102, 241, .10);
+
+    color: #6366f1;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+}
+
+
+/* ============================================================
+   TEXTAREA
+============================================================ */
+
+.profile-textarea-wrapper {
+
+    position: relative;
+}
+
+.profile-textarea {
+
+    min-height: 95px;
+
+    resize: none;
+
+    padding: 15px 65px 15px 45px;
+
+    border-radius: 15px;
+
+    border: 1px solid #dbe3ef;
+
+    background: #f8fafc;
+
+    color: #1e293b;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    transition: .25s ease;
+}
+
+.profile-textarea:hover {
+
+    background: white;
+
+    border-color: #a5b4fc;
+}
+
+.textarea-icon {
+
+    position: absolute;
+
+    left: 16px;
+    top: 18px;
+
+    color: #94a3b8;
+
+    z-index: 2;
+}
+
+
+/* ============================================================
+   COORDINATE INPUT
+============================================================ */
+
+.coordinate-input {
+
+    padding-left: 42px;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 12px;
+
+    color: #475569;
+}
+
+
+/* ============================================================
+   PROFILE IMAGE UPLOAD
+============================================================ */
+
+.profile-upload-area {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 22px;
+
+    padding: 20px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(135deg,
+            #f8fafc,
+            #eef2ff);
+
+    border: 1px dashed #c7d2fe;
+
+    transition: .35s ease;
+}
+
+.profile-upload-area:hover {
+
+    border-color: #818cf8;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 30px rgba(99, 102, 241, .08);
+}
+
+
+/* ============================================================
+   PROFILE PREVIEW
+============================================================ */
+
+.profile-preview-container {
+
+    width: 105px;
+    height: 105px;
+
+    min-width: 105px;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    position: relative;
+
+    background:
+        linear-gradient(135deg,
+            #e0e7ff,
+            #ede9fe);
+
+    border: 4px solid white;
+
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, .12);
+}
+
+.profile-preview {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: none;
+}
+
+.profile-placeholder {
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    color: #6366f1;
+
+    font-size: 12px;
+}
+
+.profile-placeholder i {
+
+    font-size: 27px;
+}
+
+
+/* ============================================================
+   UPLOAD CONTENT
+============================================================ */
+
+.profile-upload-content h6 {
+
+    margin: 0 0 5px;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    color: #1e293b;
+}
+
+.profile-upload-content p {
+
+    margin: 0 0 12px;
+
+    font-size: 11px;
+
+    color: #94a3b8;
+}
+
+
+/* ============================================================
+   CHOOSE IMAGE BUTTON
+============================================================ */
+
+.choose-image-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 9px 15px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(135deg,
+            #6366f1,
+            #7c3aed);
+
+    color: white;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+
+    box-shadow:
+        0 6px 15px rgba(99, 102, 241, .20);
+}
+
+.choose-image-btn:hover {
+
+    color: white;
+
+    transform:
+        translateY(-3px) scale(1.02);
+
+    box-shadow:
+        0 10px 22px rgba(99, 102, 241, .30);
+}
+
+
+/* ============================================================
+   MAP PANEL
+============================================================ */
+
+.map-panel {
+
+    position: sticky;
+
+    top: 20px;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, .92);
+
+    backdrop-filter: blur(15px);
+
+    border-radius: 26px;
+
+    border: 1px solid rgba(255, 255, 255, .8);
+
+    box-shadow:
+        0 20px 50px rgba(15, 23, 42, .09);
+
+    transition: .35s ease;
+}
+
+.map-panel:hover {
+
+    box-shadow:
+        0 25px 60px rgba(15, 23, 42, .14);
+}
+
+
+/* ============================================================
+   MAP HEADER
+============================================================ */
+
+.map-panel-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 22px;
+
+    border-bottom: 1px solid #eef2f7;
+}
+
+.map-title-icon {
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(135deg,
+            #0ea5e9,
+            #2563eb);
+
+    color: white;
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, .22);
+}
+
+.map-panel-header h5 {
+
+    margin: 0 0 4px;
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    color: #1e293b;
+}
+
+.map-panel-header span {
+
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   MAP
+============================================================ */
+
+.map-container {
+
+    position: relative;
+
+    height: 450px;
+
+    padding: 10px;
+
+    background: #f8fafc;
+}
+
+#map {
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    z-index: 1;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(15, 23, 42, .05);
+}
+
+
+/* ============================================================
+   MAP FLOATING HELP
+============================================================ */
+
+.map-floating-help {
+
+    position: absolute;
+
+    left: 22px;
+    bottom: 22px;
+
+    z-index: 500;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 13px;
+
+    border-radius: 12px;
+
+    background: rgba(15, 23, 42, .82);
+
+    backdrop-filter: blur(8px);
+
+    color: white;
+
+    font-size: 10px;
+
+    box-shadow:
+        0 8px 20px rgba(15, 23, 42, .18);
+
+    animation:
+        helpPulse 2.5s ease-in-out infinite;
+}
+
+.map-floating-help i {
+
+    color: #93c5fd;
+}
+
+
+@keyframes helpPulse {
+
+    0%,
+    100% {
+        opacity: .85;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* ============================================================
+   MAP STATUS
+============================================================ */
+
+.map-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 15px 20px;
+
+    padding: 11px 13px;
+
+    border-radius: 12px;
+
+    background: #fefce8;
+
+    color: #a16207;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    transition: .3s ease;
+}
+
+.map-status.active {
+
+    background: #ecfdf5;
+
+    color: #059669;
+
+    animation:
+        statusSuccess .45s ease;
+}
+
+
+@keyframes statusSuccess {
+
+    from {
+        transform: scale(.96);
+        opacity: .5;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* ============================================================
+   AUTO FILL CARD
+============================================================ */
+
+.auto-fill-card {
+
+    margin: 0 20px 20px;
+
+    padding: 17px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(135deg,
+            #f8fafc,
+            #eef2ff);
+
+    border: 1px solid #e0e7ff;
+}
+
+.auto-fill-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 13px;
+
+    color: #4338ca;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+.auto-fill-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.auto-fill-item {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 8px 10px;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, .65);
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    transition: .25s ease;
+}
+
+.auto-fill-item:hover {
+
+    background: white;
+
+    transform: translateX(4px);
+
+    box-shadow:
+        0 4px 12px rgba(15, 23, 42, .05);
+}
+
+.auto-fill-item span {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.auto-fill-item span i {
+
+    width: 20px;
+
+    color: #6366f1;
+
+    text-align: center;
+}
+
+.auto-fill-item>i {
+
+    color: #10b981;
+
+    font-size: 10px;
+}
+
+
+/* ============================================================
+   SUBMIT BUTTON
+============================================================ */
+
+.form-submit-area {
+
+    margin-top: 5px;
+
+    padding-top: 20px;
+
+    border-top: 1px dashed #dbe3ef;
+}
+
+.create-profile-btn {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    overflow: hidden;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(110deg,
+            #4f46e5,
+            #6366f1,
+            #7c3aed);
+
+    background-size: 200% 100%;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 12px 25px rgba(79, 70, 229, .25);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background-position .5s ease;
+}
+
+.create-profile-btn::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, .25),
+            transparent);
+
+    transform: skewX(-20deg);
+
+    transition: .7s ease;
+}
+
+.create-profile-btn:hover {
+
+    background-position: 100% 0;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 18px 35px rgba(79, 70, 229, .35);
+}
+
+.create-profile-btn:hover::before {
+
+    left: 140%;
+}
+
+.create-profile-btn:active {
+
+    transform: translateY(-1px) scale(.99);
+}
+
+.button-icon {
+
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, .16);
+}
+
+.button-arrow {
+
+    transition: .3s ease;
+}
+
+.create-profile-btn:hover .button-arrow {
+
+    transform: translateX(5px);
+}
+
+
+/* ============================================================
+   LEAFLET CUSTOM MARKER
+============================================================ */
+
+.custom-blue-marker {
+
+    background: transparent !important;
+
+    border: none !important;
+}
+
+.blue-marker-pulse {
+
+    position: relative;
+
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.blue-marker-pulse::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    background: rgba(37, 99, 235, .18);
+
+    animation:
+        markerPulse 1.8s ease-out infinite;
+}
+
+.blue-marker {
+
+    position: relative;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50% 50% 50% 0;
+
+    transform: rotate(-45deg);
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #1d4ed8);
+
+    color: white;
+
+    border: 4px solid white;
+
+    box-shadow:
+        0 7px 20px rgba(37, 99, 235, .35);
+}
+
+.blue-marker i {
+
+    transform: rotate(45deg);
+
+    font-size: 20px;
+}
+
+
+@keyframes markerPulse {
+
+    0% {
+        transform: scale(.7);
+        opacity: .8;
+    }
+
+    70% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 991px) {
+
+    .map-panel {
+
+        position: relative;
+
+        top: 0;
+    }
+
+    .map-container {
+
+        height: 400px;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .profile-page-header {
+
+        align-items: flex-start;
+    }
+
+    .profile-header-icon {
+
+        width: 55px;
+        height: 55px;
+
+        border-radius: 18px;
+
+        font-size: 22px;
+    }
+
+    .profile-page-title {
+
+        font-size: 24px;
+    }
+
+    .profile-form-panel {
+
+        padding: 20px;
+
+        border-radius: 20px;
+    }
+
+    .profile-upload-area {
+
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+    .map-container {
+
+        height: 350px;
+    }
+
+    .map-floating-help {
+
+        left: 18px;
+        bottom: 18px;
+    }
+}
+
+/* ============================================================
+   PASSWORD CHANGE SECTION
+============================================================ */
+
+.password-change-section {
+
+    padding: 35px 0;
+
+    background:
+        radial-gradient(circle at 5% 10%,
+            rgba(124, 58, 237, .10),
+            transparent 28%),
+        radial-gradient(circle at 95% 90%,
+            rgba(14, 165, 233, .10),
+            transparent 30%),
+        linear-gradient(135deg,
+            #fafaff,
+            #f3f6ff,
+            #f0fdfa);
+}
+
+
+/* ============================================================
+   MAIN CARD
+============================================================ */
+
+.password-security-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    max-width: 900px;
+
+    margin: auto;
+
+    padding: 32px;
+
+    border-radius: 28px;
+
+    background: rgba(255, 255, 255, .88);
+
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, .85);
+
+    box-shadow:
+        0 25px 70px rgba(30, 41, 59, .10);
+
+    transition: .35s ease;
+}
+
+.password-security-card:hover {
+
+    box-shadow:
+        0 30px 80px rgba(30, 41, 59, .14);
+
+}
+
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.password-card-header {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-bottom: 25px;
+
+    border-bottom: 1px solid #edf0f7;
+}
+
+.password-header-content {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+}
+
+.password-header-icon {
+
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(135deg,
+            #7c3aed,
+            #4f46e5);
+
+    color: white;
+
+    font-size: 25px;
+
+    box-shadow:
+        0 12px 25px rgba(124, 58, 237, .25);
+
+    animation:
+        passwordFloat 3s ease-in-out infinite;
+}
+
+@keyframes passwordFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.password-header-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    background: rgba(124, 58, 237, .08);
+
+    color: #7c3aed;
+
+    font-size: 10px;
+
+    font-weight: 800;
+}
+
+.password-card-header h4 {
+
+    margin: 8px 0 4px;
+
+    color: #172033;
+
+    font-size: 22px;
+
+    font-weight: 800;
+}
+
+.password-card-header p {
+
+    margin: 0;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+.password-header-decoration {
+
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(135deg,
+            #ede9fe,
+            #e0e7ff);
+
+    color: #7c3aed;
+
+    font-size: 23px;
+
+    animation:
+        rotateKey 7s linear infinite;
+}
+
+@keyframes rotateKey {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ============================================================
+   SECURITY NOTICE
+============================================================ */
+
+.password-security-notice {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 13px;
+
+    margin: 25px 0;
+
+    padding: 16px 18px;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(135deg,
+            rgba(14, 165, 233, .08),
+            rgba(99, 102, 241, .07));
+
+    border: 1px solid rgba(99, 102, 241, .12);
+
+    transition: .3s ease;
+}
+
+.password-security-notice:hover {
+
+    transform: translateX(4px);
+
+    box-shadow:
+        0 8px 25px rgba(99, 102, 241, .08);
+}
+
+.security-notice-icon {
+
+    width: 38px;
+    height: 38px;
+
+    min-width: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: white;
+
+    color: #6366f1;
+
+    box-shadow:
+        0 5px 15px rgba(15, 23, 42, .06);
+}
+
+.password-security-notice strong {
+
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #334155;
+
+    font-size: 12px;
+}
+
+.password-security-notice p {
+
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   LABEL
+============================================================ */
+
+.password-input-label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 9px;
+
+    color: #334155;
+
+    font-size: 13px;
+
+    font-weight: 750;
+}
+
+.required-star {
+
+    color: #ef4444;
+}
+
+.password-label-icon {
+
+    width: 25px;
+    height: 25px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 7px;
+
+    font-size: 10px;
+}
+
+.password-label-icon.old {
+
+    background: #fef3c7;
+
+    color: #d97706;
+}
+
+.password-label-icon.new {
+
+    background: #ede9fe;
+
+    color: #7c3aed;
+}
+
+.password-label-icon.confirm {
+
+    background: #dcfce7;
+
+    color: #16a34a;
+}
+
+
+/* ============================================================
+   INPUT WRAPPER
+============================================================ */
+
+.password-input-wrapper {
+
+    position: relative;
+}
+
+.password-input-icon {
+
+    position: absolute;
+
+    left: 17px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 3;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+
+    transition: .25s ease;
+}
+
+
+/* ============================================================
+   INPUT
+============================================================ */
+
+.password-input {
+
+    height: 54px;
+
+    padding-left: 46px;
+
+    padding-right: 52px;
+
+    border-radius: 15px;
+
+    border: 1px solid #dce3ef;
+
+    background: #f8fafc;
+
+    color: #1e293b;
+
+    font-size: 13px;
+
+    transition:
+        .25s ease;
+}
+
+.password-input::placeholder {
+
+    color: #a1acba;
+
+    font-size: 12px;
+}
+
+.password-input:hover {
+
+    background: white;
+
+    border-color: #a78bfa;
+
+    transform: translateY(-1px);
+}
+
+.password-input:focus {
+
+    background: white;
+
+    border-color: #7c3aed;
+
+    box-shadow:
+        0 0 0 4px rgba(124, 58, 237, .10);
+
+    outline: none;
+}
+
+.password-input-wrapper:focus-within .password-input-icon {
+
+    color: #7c3aed;
+
+    transform:
+        translateY(-50%) scale(1.15);
+}
+
+
+/* ============================================================
+   SHOW / HIDE BUTTON
+============================================================ */
+
+.password-toggle {
+
+    position: absolute;
+
+    right: 8px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 37px;
+    height: 37px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: #94a3b8;
+
+    cursor: pointer;
+
+    transition: .25s ease;
+}
+
+.password-toggle:hover {
+
+    background: #ede9fe;
+
+    color: #7c3aed;
+
+    transform:
+        translateY(-50%) scale(1.08);
+}
+
+
+/* ============================================================
+   ERROR
+============================================================ */
+
+.password-error {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    margin-top: 7px;
+
+    color: #dc2626;
+
+    font-size: 11px;
+
+    animation:
+        errorShake .3s ease;
+}
+
+@keyframes errorShake {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    30% {
+        transform: translateX(-4px);
+    }
+
+    60% {
+        transform: translateX(4px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+
+/* ============================================================
+   PASSWORD TIPS
+============================================================ */
+
+.password-tips {
+
+    padding: 17px 19px;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(135deg,
+            #f8fafc,
+            #f5f3ff);
+
+    border: 1px solid #e8e5f8;
+}
+
+.password-tip-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 12px;
+
+    color: #5b21b6;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+.password-tip-list {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px 20px;
+}
+
+.password-tip-list span {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    transition: .25s ease;
+}
+
+.password-tip-list span:hover {
+
+    color: #4f46e5;
+
+    transform: translateX(3px);
+}
+
+.password-tip-list i {
+
+    color: #10b981;
+
+    font-size: 10px;
+}
+
+
+/* ============================================================
+   SUBMIT AREA
+============================================================ */
+
+.password-submit-area {
+
+    padding-top: 5px;
+}
+
+
+/* ============================================================
+   SUBMIT BUTTON
+============================================================ */
+
+.password-update-btn {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 11px;
+
+    overflow: hidden;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(110deg,
+            #7c3aed,
+            #6366f1,
+            #2563eb);
+
+    background-size: 200% 100%;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 12px 25px rgba(99, 102, 241, .25);
+
+    transition:
+        .35s ease;
+}
+
+.password-update-btn::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -120%;
+
+    top: 0;
+
+    width: 80%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, .25),
+            transparent);
+
+    transform: skewX(-20deg);
+
+    transition: .7s ease;
+}
+
+.password-update-btn:hover {
+
+    background-position: 100% 0;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 18px 35px rgba(99, 102, 241, .35);
+}
+
+.password-update-btn:hover::before {
+
+    left: 140%;
+}
+
+.password-update-btn:active {
+
+    transform:
+        translateY(-1px) scale(.99);
+}
+
+.password-btn-icon {
+
+    width: 33px;
+    height: 33px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, .16);
+}
+
+.password-btn-arrow {
+
+    transition: .3s ease;
+}
+
+.password-update-btn:hover .password-btn-arrow {
+
+    transform: translateX(6px);
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 767px) {
+
+    .password-security-card {
+
+        padding: 20px;
+
+        border-radius: 22px;
+    }
+
+    .password-card-header {
+
+        align-items: flex-start;
+    }
+
+    .password-header-icon {
+
+        width: 52px;
+        height: 52px;
+
+        min-width: 52px;
+
+        border-radius: 16px;
+
+        font-size: 20px;
+    }
+
+    .password-header-decoration {
+
+        display: none;
+    }
+
+    .password-card-header h4 {
+
+        font-size: 19px;
+    }
+
+    .password-tip-list {
+
+        flex-direction: column;
+
+        gap: 8px;
+    }
+
+}

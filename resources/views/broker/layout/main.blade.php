@@ -16,13 +16,15 @@
     <link href=" {{ asset('broker/assets/css/style.css') }} " rel="stylesheet" />
     <link href=" {{ asset('broker/assets/css/voucher.css') }} " rel="stylesheet" />
     <link href=" {{ asset('broker/assets/css/dashboard.css') }} " rel="stylesheet" />
+    <link href=" {{ asset('broker/assets/css/profile.css') }} " rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
         integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
         integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
@@ -559,7 +561,7 @@
                                                 <div class="flex-shrink-0">
                                                     <img alt="admin"
                                                         class="rounded-circle admin-img-width-for-mobile"
-                                                        src="assets/images/admin.png"
+                                                        src="{{ Auth::user()->profile ? asset('BrokerProfileImg/' . Auth::user()->profile) : asset('Image/default.jpg') }}"
                                                         style="width: 40px; height: 40px;" />
                                                 </div>
                                                 <div class="flex-grow-1 ms-10">
@@ -574,23 +576,23 @@
                                             <ul class="admin-link mb-0 list-unstyled">
                                                 <li>
                                                     <a class="dropdown-item admin-item-link d-flex align-items-center text-body"
-                                                        href="my-profile.html">
+                                                        href="{{ route('brokerProfile#detail') }}">
                                                         <i class="material-symbols-outlined">
                                                             person
                                                         </i>
-                                                        <span class="ms-2">
-                                                            My Profile
+                                                        <span class="ms-2" style="line-height: 30px">
+                                                            ကိုယ်ရေးအချက်အလက် <br> ကြည့်ရန်
                                                         </span>
                                                     </a>
                                                 </li>
                                                 <li>
                                                     <a class="dropdown-item admin-item-link d-flex align-items-center text-body"
-                                                        href="settings.html">
+                                                        href="{{ route('brokerProfile#passwordDirect') }}">
                                                         <i class="material-symbols-outlined">
-                                                            settings
+                                                            lock_reset
                                                         </i>
                                                         <span class="ms-2">
-                                                            Settings
+                                                            စကားဝှက် ပြောင်းလဲရန်
                                                         </span>
                                                     </a>
                                                 </li>
@@ -758,6 +760,8 @@
     <script src=" {{ asset('broker/assets/js/custom/custom.js') }} "></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
     <script src="{{ asset('js/sweetalert2.all.min.js') }}"></script>
     <script>
         (function() {
@@ -798,4 +802,7 @@
 @yield('CheckGrade')
 @yield('BasketKgSection')
 @yield('js')
+@yield('MapJs')
+@yield('PasswordHide')
+
 </html>
