@@ -3,6 +3,7 @@
 use App\Http\Controllers\Buyer\BrokerPaymentController;
 use App\Http\Controllers\Buyer\BuyerController;
 use App\Http\Controllers\Buyer\BuyerOrderController;
+use App\Http\Controllers\Buyer\BuyerShipmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'buyer' , 'middleware' => 'BuyerMiddleware'] , function(){
@@ -28,5 +29,9 @@ Route::group(['prefix' => 'buyer' , 'middleware' => 'BuyerMiddleware'] , functio
         Route::get('accountName' , [BrokerPaymentController::class , 'accountName'])->name('brokerPayment#accountName');
         Route::get('accountNumber' , [BrokerPaymentController::class , 'accountNumber'])->name('brokerPayment#accountNumber');
         Route::get('paymentlist' , [BrokerPaymentController::class , 'paymentlist'])->name('brokerPayment#paymentlist');
+    });
+
+    Route::group(['prefix' => 'shipment'], function(){
+        Route::get('list', [BuyerShipmentController::class, 'shipmentList'])->name('buyer#shipment#list');
     });
 });

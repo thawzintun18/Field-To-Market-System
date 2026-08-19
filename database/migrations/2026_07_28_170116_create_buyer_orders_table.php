@@ -20,8 +20,12 @@ return new class extends Migration
             $table->string('unit')->nullable();
             $table->decimal('expected_price_range', 15, 2)->nullable();
             $table->string('quality_requirement')->nullable();
-            $table->string('delivery_city')->nullable();
-            $table->text('delivery_location')->nullable();
+            // $table->text('delivery_location')->nullable();
+            $table->text('address');
+            $table->string('township');
+            $table->string('state_region');
+            $table->decimal('latitude', 10, 7)->nullable();
+            $table->decimal('longitude', 10, 7)->nullable();
             $table->date('needed_by_date')->nullable();
             $table->string('status')->nullable();
             $table->timestamps();

@@ -135,13 +135,23 @@ class BuyerOrderController extends Controller
 
     }
 
-    //create
+    // create
     public function create(Request $request)
     {
-
+        // dd($request->toArray());
         $this->CheckData($request);
 
         $batch = Batch::find($request->batch_id);
+
+        if (! $batch) {
+
+            Alert::error(
+                'အော်ဒါတင်၍ မရပါ',
+                'ရွေးချယ်ထားသော Batch မရှိပါ။'
+            );
+
+            return back()->withInput();
+        }
 
         if ($request->quantity_required > $batch->total_quantity) {
 
@@ -153,94 +163,38 @@ class BuyerOrderController extends Controller
             return back()->withInput();
         }
 
-        $buyer_id = Buyer::leftJoin('users', 'buyers.user_id', 'users.id')
+        $buyer_id = Buyer::leftJoin(
+            'users',
+            'buyers.user_id',
+            '=',
+            'users.id'
+        )
             ->where('users.id', Auth::user()->id)
             ->value('buyers.id');
 
-        $data = $this->GetData($request, $buyer_id);
+        $data = $this->GetData(
+            $request,
+            $buyer_id
+        );
+
+        $data['latitude'] =
+        $request->latitude;
+
+        $data['longitude'] =
+        $request->longitude;
+
+        // dd($data);
 
         BuyerOrder::create($data);
 
-        Alert::success('အောင်မြင်ပါသည်', 'ဝယ်ယူမှုအော်ဒါကို အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ။');
+        Alert::success(
+            'အောင်မြင်ပါသည်',
+            'ဝယ်ယူမှုအော်ဒါကို အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ။'
+        );
 
-        return to_route('buyer-order#list');
-
-    }
-
-    //update
-    public function update(Request $request, $id)
-    {
-
-        $this->CheckData($request);
-
-        $batch = Batch::find($request->batch_id);
-
-        if ($request->quantity_required > $batch->total_quantity) {
-
-            Alert::error(
-                'အော်ဒါတင်၍ မရပါ',
-                'လိုအပ်သောပမာဏသည် Batch တွင်ရှိသော ပမာဏထက် များနေပါသည်။'
-            );
-
-            return back()->withInput();
-        }
-
-        $data = $this->updateGetData($request);
-
-        BuyerOrder::where('id', $id)->update($data);
-
-        Alert::success('အောင်မြင်ပါသည်', 'ဝယ်ယူမှုအော်ဒါကို အောင်မြင်စွာ ပြင်ဆင်ပြီးပါပြီ။');
-
-        return to_route('buyer-order#list');
-
-    }
-
-    //CheckData
-    private function CheckData($request)
-    {
-        $request->validate([
-            'crop_id'              => 'required',
-            'quantity_required'    => 'required',
-            'expected_price_range' => 'required',
-            'unit'                 => 'required',
-            'grade_name'           => 'required',
-            'delivery_city'        => 'required',
-            'delivery_location'    => 'required',
-            'needed_by_date'       => 'required',
-        ]);
-    }
-
-    //GetData
-    private function GetData($request, $buyer_id)
-    {
-        return [
-            'buyer_id'             => $buyer_id,
-            'broker_id'            => $request->broker_id,
-            'crop_id'              => $request->crop_id,
-            'quantity_required'    => $request->quantity_required,
-            'unit'                 => $request->unit,
-            'expected_price_range' => $request->expected_price_range,
-            'quality_requirement'  => $request->grade_name,
-            'delivery_city'        => $request->delivery_city,
-            'delivery_location'    => $request->delivery_location,
-            'needed_by_date'       => $request->needed_by_date,
-            'status'               => 'pending',
-        ];
-    }
-
-    //updateGetData
-    public function updateGetData($request)
-    {
-        return [
-            'crop_id'              => $request->crop_id,
-            'quantity_required'    => $request->quantity_required,
-            'unit'                 => $request->unit,
-            'expected_price_range' => $request->expected_price_range,
-            'quality_requirement'  => $request->grade_name,
-            'delivery_city'        => $request->delivery_city,
-            'delivery_location'    => $request->delivery_location,
-            'needed_by_date'       => $request->needed_by_date,
-        ];
+        return to_route(
+            'buyer-order#list'
+        );
     }
 
     //list
@@ -336,8 +290,9 @@ class BuyerOrderController extends Controller
                 'buyer_orders.status',
                 'buyer_orders.needed_by_date',
                 'buyer_orders.created_at',
-                'buyer_orders.delivery_city',
-                'buyer_orders.delivery_location'
+                // 'buyer_orders.address',
+                // 'buyer_orders.township',
+                // 'buyer_orders.state_region',
             )
             ->orderByDesc('buyer_orders.created_at')
             ->get()
@@ -388,12 +343,34 @@ class BuyerOrderController extends Controller
     //edit
     public function edit($buyer_order_id, $broker_id)
     {
-
-        $crop_name = Purchase::leftJoin('purchase__requests', 'purchases.purchase_request_id', '=', 'purchase__requests.id')
-            ->leftJoin('buying__stations', 'purchase__requests.broker_id', '=', 'buying__stations.id')
-            ->leftJoin('farmer__crops', 'purchases.farmer_crops_id', '=', 'farmer__crops.id')
-            ->leftJoin('crops', 'farmer__crops.crop_id', '=', 'crops.id')
-            ->where('buying__stations.id', $broker_id)
+        $crop_name = Purchase::leftJoin(
+            'purchase__requests',
+            'purchases.purchase_request_id',
+            '=',
+            'purchase__requests.id'
+        )
+            ->leftJoin(
+                'buying__stations',
+                'purchase__requests.broker_id',
+                '=',
+                'buying__stations.id'
+            )
+            ->leftJoin(
+                'farmer__crops',
+                'purchases.farmer_crops_id',
+                '=',
+                'farmer__crops.id'
+            )
+            ->leftJoin(
+                'crops',
+                'farmer__crops.crop_id',
+                '=',
+                'crops.id'
+            )
+            ->where(
+                'buying__stations.id',
+                $broker_id
+            )
             ->select(
                 'crops.id as crop_id',
                 'crops.name as crop_name'
@@ -401,7 +378,10 @@ class BuyerOrderController extends Controller
             ->distinct()
             ->get();
 
-        $buyerId = Buyer::where('user_id', Auth::user()->id)->value('id');
+        $buyerId = Buyer::where(
+            'user_id',
+            Auth::user()->id
+        )->value('id');
 
         $buyerOrders = BuyerOrder::leftJoin(
             'buying__stations',
@@ -415,34 +395,179 @@ class BuyerOrderController extends Controller
                 '=',
                 'crops.id'
             )
-            ->where('buyer_orders.buyer_id', $buyerId)
-            ->where('buyer_orders.id', $buyer_order_id)
-            ->select(
+            ->where(
+                'buyer_orders.buyer_id',
+                $buyerId
+            )
+            ->where(
                 'buyer_orders.id',
+                $buyer_order_id
+            )
+            ->select(
+                'buyer_orders.*',
                 'buying__stations.id as buying_station_id',
                 'buying__stations.station_name',
-                'crops.name as crop_name',
-                'buyer_orders.crop_id',
-                'buyer_orders.quantity_required',
-                'buyer_orders.unit',
-                'buyer_orders.quality_requirement',
-                'buyer_orders.expected_price_range',
-                'buyer_orders.status',
-                'buyer_orders.needed_by_date',
-                'buyer_orders.created_at',
-                'buyer_orders.delivery_city',
-                'buyer_orders.delivery_location'
+                'crops.name as crop_name'
             )
-            ->orderByDesc('buyer_orders.created_at')
-            ->first();
+            ->firstOrFail();
 
-        $batch_id = Buying_Station::leftJoin('warehouses', 'buying__stations.id', 'warehouses.buying_station_id')
-            ->leftJoin('batches', 'warehouses.id', 'batches.warehouse_id')
-            ->where('buying__stations.id', $buyerOrders->buying_station_id)
-            ->value('batches.id');
+        // dd($buyerOrders->toArray());
 
-        return view('buyer.buyerOrder.edit', compact('crop_name', 'buyerOrders', 'batch_id'));
+        return view(
+            'buyer.buyerOrder.edit',
+            compact(
+                'crop_name',
+                'buyerOrders'
+            )
+        );
+    }
 
+    public function update(Request $request, $id)
+    {
+        $this->CheckData($request);
+
+        $batch = Batch::find($request->batch_id);
+
+        if (! $batch) {
+
+            Alert::error(
+                'အော်ဒါပြင်၍ မရပါ',
+                'ရွေးချယ်ထားသော Batch မရှိပါ။'
+            );
+
+            return back()->withInput();
+        }
+
+        if ($request->quantity_required > $batch->total_quantity) {
+
+            Alert::error(
+                'အော်ဒါပြင်၍ မရပါ',
+                'လိုအပ်သောပမာဏသည် Batch တွင်ရှိသော ပမာဏထက် များနေပါသည်။'
+            );
+
+            return back()->withInput();
+        }
+
+        $data = $this->updateGetData($request);
+
+        BuyerOrder::where(
+            'id',
+            $id
+        )->update($data);
+
+        Alert::success(
+            'အောင်မြင်ပါသည်',
+            'ဝယ်ယူမှုအော်ဒါကို အောင်မြင်စွာ ပြင်ဆင်ပြီးပါပြီ။'
+        );
+
+        return to_route(
+            'buyer-order#list'
+        );
+    }
+
+    private function updateGetData(Request $request)
+    {
+        return [
+            'batch_id'             => $request->batch_id,
+            'crop_id'              => $request->crop_id,
+            'quantity_required'    => $request->quantity_required,
+            'unit'                 => $request->unit,
+            'expected_price_range' => $request->expected_price_range,
+            'quality_requirement'  => $request->grade_name,
+            'address'              => $request->address,
+            'township'             => $request->township,
+            'state_region'         => $request->state_region,
+            'latitude'             => $request->latitude,
+            'longitude'            => $request->longitude,
+            'needed_by_date'       => $request->needed_by_date,
+        ];
+    }
+
+    private function CheckData(Request $request)
+    {
+        return $request->validate([
+
+            'batch_id'             => 'required|integer',
+
+            'crop_id'              => 'required|integer',
+            'batch_id'             => 'required|integer',
+
+            'quantity_required'    =>
+            'required|numeric|min:0.001',
+
+            'unit'                 =>
+            'required|string',
+
+            'expected_price_range' =>
+            'nullable|numeric|min:0',
+
+            'quality_requirement'  =>
+            'nullable|string',
+
+            'address'              => 'required|string|max:1000',
+            'township'             => 'required|string|max:255',
+            'state_region'         => 'required|string|max:255',
+
+            'latitude'             =>
+            'required|numeric|between:-90,90',
+
+            'longitude'            =>
+            'required|numeric|between:-180,180',
+
+            'needed_by_date'       =>
+            'nullable|date',
+
+        ]);
+    }
+
+    //GetData
+    private function GetData(Request $request, $buyer_id)
+    {
+        return [
+
+            'buyer_id'             =>
+            $buyer_id,
+
+            'broker_id'            =>
+            $request->broker_id,
+
+            'crop_id'              =>
+            $request->crop_id,
+
+            'batch_id'             => $request->batch_id,
+
+            'quantity_required'    =>
+            $request->quantity_required,
+
+            'unit'                 =>
+            $request->unit,
+
+            'expected_price_range' =>
+            $request->expected_price_range,
+
+            'quality_requirement'  =>
+            $request->quality_requirement,
+
+            'address'              =>
+            $request->address,
+
+            'township'             =>
+            $request->township,
+
+            'state_region'         =>
+            $request->state_region,
+
+            'latitude'             =>
+            $request->latitude,
+
+            'longitude'            =>
+            $request->longitude,
+
+            'needed_by_date'       =>
+            $request->needed_by_date,
+
+            'status'               => 'pending',
+        ];
     }
 
     public function enToMmNumber($number)

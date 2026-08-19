@@ -124,25 +124,6 @@ class BatchController extends Controller
 
             }
 
-            // $warehouse = Warehouse::findOrFail($request->warehouse_id);
-            // $usedMT = 0;
-            // switch ($request->unit) {
-            //     case 'basket':
-            //         $kgPerTin = CropConversion::where('crop_id', $request->crop_id)
-            //             ->value('kg_per_tin');
-            //         $usedMT = ($batch->total_quantity * $kgPerTin) / 1000;
-            //         break;
-            //     case 'viss':
-            //         $usedMT = ($batch->total_quantity * 1.632932) / 1000;
-            //         break;
-            //     case 'kg':
-            //         $usedMT = $batch->total_quantity / 1000;
-            //         break;
-            //     case 'ton':
-            //         $usedMT = $batch->total_quantity;
-            //         break;
-            // }
-
             $warehouse->capacity -= $usedMT;
             $warehouse->save();
 

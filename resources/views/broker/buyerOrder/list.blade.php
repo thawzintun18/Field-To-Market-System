@@ -143,17 +143,23 @@
                                         <td>
                                             <div class="d-flex justify-content-end" style="gap: 12px;">
                                                 <div class=" d-flex justify-content-center">
-                                                    <a href="{{ route('buyerOrder#detail', $item->buyer_order_id) }}" class="mx-1"><i
+                                                    <a href="{{ route('buyerOrder#detail', $item->buyer_order_id) }}"
+                                                        class="mx-1"><i
                                                             class="fa-solid fa-eye fs-md-5 text-primary fs-4"></i></a>
                                                     {{-- <a href="{{ route('broker#searchDriver') }}">
                                                         ကုန်သည်ဆီသို့ပေးပို့ရန်
                                                     </a> --}}
-                                                    <a href="{{ route('broker#driverList', $item->buyer_order_id) }}"
-                                                        class="btn btn-primary btn-sm">
-
+                                                    @if ($item->invoices_id != null)
+                                                        <a href="{{ route('broker#driverList', $item->buyer_order_id) }}"
+                                                            class="btn btn-primary btn-sm">
+                                                            <i class="fa-solid fa-truck me-1"></i>
+                                                        </a>
+                                                    @endif
+                                                    {{-- <a href="{{ route('broker#shipmentCreate', $item->buyer_order_id) }}"
+                                                        class="btn btn-primary">
                                                         <i class="fa-solid fa-truck me-1"></i>
-
-                                                    </a>
+                                                        Create Shipment
+                                                    </a> --}}
                                                 </div>
                                             </div>
                                         </td>

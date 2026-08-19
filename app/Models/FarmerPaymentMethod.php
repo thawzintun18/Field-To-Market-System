@@ -8,6 +8,7 @@ class FarmerPaymentMethod extends Model
 {
     protected $fillable = [
         'farmer_id',
+        'user_id',
         'method_type',
         'account_name',
         'account_number',

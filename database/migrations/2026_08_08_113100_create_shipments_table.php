@@ -14,8 +14,15 @@ return new class extends Migration
         Schema::create('shipments', function (Blueprint $table) {
             $table->id();
 
-            $table->integer('driver_id')->nullable();
-            $table->integer('buyer_order_id')->nullable();
+            $table->foreignId('driver_id')
+                ->nullable()
+                ->constrained('drivers')
+                ->nullOnDelete();
+
+            $table->foreignId('buyer_order_id')
+                ->nullable()
+                ->constrained('buyer_orders')
+                ->nullOnDelete();
 
             // This shipment quantity is stored in Buyer Order Unit
             $table->decimal('quantity_shipped', 15, 3)->nullable();
@@ -26,12 +33,12 @@ return new class extends Migration
             $table->text('to_location')->nullable();
 
             $table->decimal('delivery_fee', 15, 2)->nullable();
+            $table->enum('delivery_fee_status', [
+                'unpaid',
+                'paid',
+            ])->default('unpaid');
 
             $table->string('status')->nullable(); // pending shipped inTransit delivered cancelled
-
-            // $table->timestamp('shipped_at')->nullable();
-            // $table->timestamp('delivered_at')->nullable();
-
             $table->timestamps();
         });
     }

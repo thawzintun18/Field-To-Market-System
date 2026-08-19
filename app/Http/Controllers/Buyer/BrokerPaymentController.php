@@ -50,8 +50,6 @@ class BrokerPaymentController extends Controller
             $data['receipt_image'] = $fileName;
         }
 
-        BrokerPayment::create($data);
-
         $invoice = Invoice::find($request->invoice_id);
 
         if ($invoice) {
@@ -66,9 +64,12 @@ class BrokerPaymentController extends Controller
             }
         }
 
+        // dd($invoice->buyer_order_id);
+        BrokerPayment::create($data);
+
         Alert::success('အောင်မြင်ပါသည်', 'ငွေပေးချေမှုကို အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ။');
 
-        return back();
+        return to_route('buyer-order#detail', $invoice->buyer_order_id );
 
     }
 

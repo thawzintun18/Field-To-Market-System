@@ -2,6 +2,7 @@
 <html lang="zxx">
 
 <head>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <!-- Required meta tags -->
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport" />
@@ -30,6 +31,14 @@
     <title>
         FieldToMarket
     </title>
+    <style>
+        #warehouseMap {
+            height: 350px;
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+    </style>
 </head>
 
 <body class="bg-body-bg">
@@ -156,6 +165,26 @@
                         <i class="ri-shopping-bag-3-line menu-icon fs-4"></i>
                         <span class="title">
                             ကုန်သည်၏ ဝယ်ယူအော်ဒါများ
+                        </span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('broker#orderShipment#list') ? 'text-primary' : '' }}"
+                        href="{{ route('broker#orderShipment#list') }}">
+                        <i class="ri-truck-line menu-icon fs-4"></i>
+                        <span class="title">
+                            ပို့ဆောင်ခြင်းအော်ဒါများ
+                        </span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('broker#shipment#list') ? 'text-primary' : '' }}"
+                        href="{{ route('broker#shipment#list') }}">
+                        <i class="ri-truck-line menu-icon fs-4"></i>
+                        <span class="title">
+                            ပို့ဆောင်မှုအချက်အလက်
                         </span>
                     </a>
                 </li>
@@ -789,9 +818,11 @@
         })();
     </script>
 </body>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 @yield('DeleteData')
 @yield('JS-content')
 @yield('CheckGrade')
 @yield('BasketKgSection')
 @yield('js')
+
 </html>

@@ -54,6 +54,9 @@
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
 
+    {{-- map link  --}}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
     {{-- slide crop button carousel  --}}
     <style>
         .slider {
@@ -297,6 +300,9 @@
             reader.readAsDataURL(event.target.files[0])
         }
     </script>
+
+{{-- map link --}}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     @yield('DeleteData')
     @yield('JS-content')

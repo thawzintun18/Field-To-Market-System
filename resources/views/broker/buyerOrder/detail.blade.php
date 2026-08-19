@@ -143,14 +143,14 @@
                         </div>
                     </div>
 
-                    <div class="col-md-12">
+                    {{-- <div class="col-md-12">
                         <label class="form-label fw-semibold text-muted">
                             ပို့ဆောင်ရမည့်မြို့
                         </label>
                         <div class="border rounded-3 bg-light p-3">
                             {{ $buyerOrders[0]->delivery_city }}
                         </div>
-                    </div>
+                    </div> --}}
 
                     <div class="col-md-12">
                         <label class="form-label fw-semibold text-muted">
@@ -183,7 +183,7 @@
                         <div class="">
 
                             @if ($buyer_invoice)
-                                <button class="btn btn-success fs-16 fw-normal text-white mt-md-3 mt-3" disabled>
+                                <button class="btn btn-success fs-16 fw-normal text-white mt-md-3 mt-3" >
                                     ငွေတောင်းခံလွှာ ဖန်တီးပြီးဖြစ်ပါသည်
                                 </button>
                             @else

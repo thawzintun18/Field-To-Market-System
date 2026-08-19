@@ -52,6 +52,30 @@ class PurchaseController extends Controller
 
         $data = $this->GetData($request);
 
+        // Purchase မဖန်တီးခင် Farmer Crop ကိုရှာမယ်
+        $farmerCrop = Farmer_Crop::find($data['farmer_crops_id']);
+
+        if (! $farmerCrop) {
+
+            Alert::error(
+                'မအောင်မြင်ပါ',
+                'Farmer Crop မှတ်တမ်းကို ရှာမတွေ့ပါ။'
+            );
+
+            return back()->withInput();
+        }
+
+        // ဝယ်ယူမယ့် quantity က လက်ကျန် quantity ထက်များနေရင်
+        if ($data['total_gross_weight'] > $farmerCrop->total_quantity) {
+
+            Alert::error(
+                'ဝယ်ယူ၍မရပါ',
+                'ဝယ်ယူမည့် ပမာဏသည် လက်ကျန်ပမာဏထက် များနေပါသည်။'
+            );
+
+            return back()->withInput();
+        }
+
         // Purchase::create($data);
 
         $purchase = Purchase::create($data);
@@ -165,8 +189,8 @@ class PurchaseController extends Controller
             ->paginate(5);
 
         $purchase->getCollection()->transform(function ($item) {
-            $item->net_weight           = $this->enToMmNumber(number_format($item->net_weight , 0));
-            $item->total_amount         = $this->enToMmNumber(number_format($item->total_amount , 0));
+            $item->net_weight           = $this->enToMmNumber(number_format($item->net_weight, 0));
+            $item->total_amount         = $this->enToMmNumber(number_format($item->total_amount, 0));
             $item->purchased_at         = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
             $item->already_qualityCheck = Quality_Check::where(
                 'purchase_id',
@@ -257,11 +281,11 @@ class PurchaseController extends Controller
             )
             ->get()
             ->map(function ($item) {
-                $item->total_gross_weight = $this->enToMmNumber( number_format($item->total_gross_weight , 0));
-                $item->total_deduction    = $this->enToMmNumber( number_format($item->total_deduction , 0));
-                $item->net_weight         = $this->enToMmNumber( number_format($item->net_weight , 0));
-                $item->price_per_unit     = $this->enToMmNumber( number_format($item->price_per_unit , 0));
-                $item->total_amount       = $this->enToMmNumber( number_format($item->total_amount , 0));
+                $item->total_gross_weight = $this->enToMmNumber(number_format($item->total_gross_weight, 0));
+                $item->total_deduction    = $this->enToMmNumber(number_format($item->total_deduction, 0));
+                $item->net_weight         = $this->enToMmNumber(number_format($item->net_weight, 0));
+                $item->price_per_unit     = $this->enToMmNumber(number_format($item->price_per_unit, 0));
+                $item->total_amount       = $this->enToMmNumber(number_format($item->total_amount, 0));
                 $item->purchased_at       = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
                 return $item;
             });

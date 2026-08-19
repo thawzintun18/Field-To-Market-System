@@ -31,13 +31,16 @@
                             <input type="hidden" name="batch_id" value="{{ $batch_id }}">
                             <div class="form-group">
                                 <label for="exampleInputUsername1">သီးနှံအမျိုးအစား</label>
-                                <select name="crop_id" class=" form-select @error('crop_id')
+                                <select name="crop_id"
+                                    class=" form-select @error('crop_id')
                                     is-invalid
-                                @enderror" id="">
+                                @enderror"
+                                    id="">
                                     <option value="">သီးနှံအမျိုးအစားရွေးချယ်ပါ</option>
                                     @foreach ($crop_name as $item)
                                         <option value="{{ $item->crop_id }}"
-                                            {{ old('crop_id') == $item->crop_id ? 'selected' : '' }}>{{ $item->crop_name }}</option>
+                                            {{ old('crop_id') == $item->crop_id ? 'selected' : '' }}>{{ $item->crop_name }}
+                                        </option>
                                     @endforeach
                                 </select>
                                 @error('crop_id')
@@ -89,47 +92,111 @@
 
                             <div class="form-group">
                                 <label for="exampleInputUsername1">လိုအပ်သော အရည်အသွေးသတ်မှတ်ချက်</label>
-                                <select name="grade_name" id="grade_name"
-                                    class="form-select form-control @error('grade_name')
+                                <select name="quality_requirement" id="quality_requirement"
+                                    class="form-select form-control @error('quality_requirement')
                                     is-invalid
                                 @enderror"
                                     id="floatingSelect7" aria-label="Floating label select example">
                                     <option value="">အရည်အသွေးအဆင့်ရွေးချယ်ပါ</option>
-                                    <option value="A" {{ old('grade_name') == 'A' ? 'selected' : '' }}>Grade A
+                                    <option value="A" {{ old('quality_requirement') == 'A' ? 'selected' : '' }}>Grade
+                                        A
                                     </option>
-                                    <option value="B" {{ old('grade_name') == 'B' ? 'selected' : '' }}>Grade B
+                                    <option value="B" {{ old('quality_requirement') == 'B' ? 'selected' : '' }}>Grade
+                                        B
                                     </option>
-                                    <option value="C" {{ old('grade_name') == 'C' ? 'selected' : '' }}>Grade C
+                                    <option value="C" {{ old('quality_requirement') == 'C' ? 'selected' : '' }}>Grade
+                                        C
                                     </option>
                                 </select>
-                                @error('grade_name')
+                                @error('quality_requirement')
                                     <div class="invalid-feedback"> {{ $message }} </div>
                                 @enderror
                             </div>
 
-                            <div class="form-group">
-                                <label for="exampleInputUsername1">ပိုဆောင်ရမည့်မြို့</label>
-                                <input type="text" name="delivery_city" value="{{ old('delivery_city') }}"
-                                    class="form-control @error('delivery_city')
-                                    is-invalid
-                                @enderror"
-                                    id="exampleInputUsername1" placeholder="မျှော်မှန်းဈေးနှုန်းထည့်ရန်">
-                                @error('delivery_city')
-                                    <div class="invalid-feedback"> {{ $message }} </div>
+                            {{-- Address --}}
+                            <div class="form-group mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    လိပ်စာ
+                                </label>
+
+                                <textarea name="address" id="address" class="form-control @error('address') is-invalid @enderror" rows="3"
+                                    readonly placeholder="Map ပေါ်မှာ နေရာရွေးပါ">{{ old('address') }}</textarea>
+
+                                @error('address')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
                                 @enderror
+
+                            </div>
+                            {{-- Township --}}
+                            <div class="form-group mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    မြို့နယ်
+                                </label>
+
+                                <input type="text" name="township" id="township"
+                                    class="form-control @error('township') is-invalid @enderror"
+                                    value="{{ old('township') }}" readonly placeholder="Map မှ အလိုအလျောက် ဖြည့်ပေးပါမည်">
+
+                                @error('township')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+
+                            </div>
+                            {{-- State / Region --}}
+                            <div class="form-group mb-3">
+
+                                <label class="form-label fw-semibold">
+                                    ပြည်နယ် / တိုင်းဒေသကြီး
+                                </label>
+
+                                <input type="text" name="state_region" id="state_region"
+                                    class="form-control @error('state_region') is-invalid @enderror"
+                                    value="{{ old('state_region') }}" readonly
+                                    placeholder="Map မှ အလိုအလျောက် ဖြည့်ပေးပါမည်">
+
+                                @error('state_region')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+
                             </div>
 
-                            <div class="form-group">
-                                <label for="exampleInputUsername1">ပို့ဆောင်ရမည့် နေရာ</label>
-                                <textarea name="delivery_location"
-                                    class=" form-select @error('delivery_location')
-                                    is-invalid
-                                @enderror"
-                                    id="" cols="30" rows="5" placeholder="ပို့ဆောင်ရမည့် နေရာထည့်ရန်">{{ old('delivery_location') }}</textarea>
-                                @error('delivery_location')
-                                    <div class="invalid-feedback"> {{ $message }} </div>
-                                @enderror
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">
+                                    Map မှ ပို့ဆောင်မည့်နေရာရွေးပါ
+                                </label>
+                                <div id="map" style="height:400px; width:100%; border-radius:10px;">
+                                </div>
                             </div>
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <label class="form-label">
+                                        Latitude
+                                    </label>
+
+                                    <input type="text" name="latitude" id="latitude" class="form-control" readonly>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">
+                                        Longitude
+                                    </label>
+
+                                    <input type="text" name="longitude" id="longitude" class="form-control" readonly>
+                                </div>
+
+                            </div>
+
+
 
                             <div class="form-group">
                                 <label for="exampleInputUsername1">လိုအပ်သည့် နေ့ရက်</label>
@@ -151,4 +218,468 @@
             </div>
         </div>
     </div>
+@endsection
+
+@section('JS-content')
+    {{-- Leaflet JS --}}
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            /*
+            |--------------------------------------------------------------------------
+            | Default Map Location - Mandalay
+            |--------------------------------------------------------------------------
+            */
+
+            const defaultLatitude = 21.9588;
+            const defaultLongitude = 96.0891;
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | Create Map
+            |--------------------------------------------------------------------------
+            */
+
+            const map = L.map('map').setView(
+                [defaultLatitude, defaultLongitude],
+                13
+            );
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | OpenStreetMap Tile
+            |--------------------------------------------------------------------------
+            */
+
+            L.tileLayer(
+                'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap contributors'
+                }
+            ).addTo(map);
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | Marker
+            |--------------------------------------------------------------------------
+            */
+
+            let marker = null;
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | Map Click
+            |--------------------------------------------------------------------------
+            */
+
+            map.on('click', function(e) {
+
+                const lat = e.latlng.lat;
+                const lng = e.latlng.lng;
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | Create Marker
+                |--------------------------------------------------------------------------
+                */
+
+                if (marker === null) {
+
+                    marker = L.marker(
+                        [lat, lng], {
+                            draggable: true
+                        }
+                    ).addTo(map);
+
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | Marker Drag
+                    |--------------------------------------------------------------------------
+                    */
+
+                    marker.on(
+                        'dragend',
+                        function() {
+
+                            const position =
+                                marker.getLatLng();
+
+
+                            updateLocation(
+                                position.lat,
+                                position.lng
+                            );
+
+                        }
+                    );
+
+                } else {
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | Move Existing Marker
+                    |--------------------------------------------------------------------------
+                    */
+
+                    marker.setLatLng([
+                        lat,
+                        lng
+                    ]);
+
+                }
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | Update Location
+                |--------------------------------------------------------------------------
+                */
+
+                updateLocation(
+                    lat,
+                    lng
+                );
+
+            });
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | Update Location
+            |--------------------------------------------------------------------------
+            */
+
+            function updateLocation(lat, lng) {
+
+                /*
+                |--------------------------------------------------------------------------
+                | Latitude
+                |--------------------------------------------------------------------------
+                */
+
+                document.getElementById(
+                    'latitude'
+                ).value = lat.toFixed(8);
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | Longitude
+                |--------------------------------------------------------------------------
+                */
+
+                document.getElementById(
+                    'longitude'
+                ).value = lng.toFixed(8);
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | Reverse Geocoding
+                |--------------------------------------------------------------------------
+                */
+
+                getAddress(
+                    lat,
+                    lng
+                );
+
+            }
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | Reverse Geocoding
+            |--------------------------------------------------------------------------
+            */
+
+            function getAddress(lat, lng) {
+
+                const addressInput =
+                    document.getElementById('address');
+
+                const townshipInput =
+                    document.getElementById('township');
+
+                const stateRegionInput =
+                    document.getElementById('state_region');
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | Loading Text
+                |--------------------------------------------------------------------------
+                */
+
+                addressInput.value =
+                    'လိပ်စာ ရှာနေပါသည်...';
+
+                townshipInput.value =
+                    'မြို့နယ် ရှာနေပါသည်...';
+
+                stateRegionInput.value =
+                    'ပြည်နယ် / တိုင်းဒေသကြီး ရှာနေပါသည်...';
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | Nominatim API
+                |--------------------------------------------------------------------------
+                */
+
+                const url =
+                    'https://nominatim.openstreetmap.org/reverse' +
+                    '?format=json' +
+                    '&lat=' + lat +
+                    '&lon=' + lng +
+                    '&zoom=18' +
+                    '&addressdetails=1' +
+                    '&accept-language=my';
+
+
+                fetch(url, {
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    })
+
+                    .then(response => {
+
+                        if (!response.ok) {
+
+                            throw new Error(
+                                'Address request failed'
+                            );
+
+                        }
+
+                        return response.json();
+
+                    })
+
+                    .then(data => {
+
+                        console.log(
+                            'Nominatim Result:',
+                            data
+                        );
+
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Address Data
+                        |--------------------------------------------------------------------------
+                        */
+
+                        const addressData =
+                            data.address || {};
+
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Full Address
+                        |--------------------------------------------------------------------------
+                        */
+
+                        let fullAddress =
+                            data.display_name || '';
+
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Local Address
+                        |--------------------------------------------------------------------------
+                        |
+                        | house_number
+                        | road
+                        | village
+                        | neighbourhood
+                        |
+                        */
+
+                        const houseNumber =
+                            addressData.house_number || '';
+
+                        const road =
+                            addressData.road || '';
+
+                        const village =
+                            addressData.village || '';
+
+                        const neighbourhood =
+                            addressData.neighbourhood || '';
+
+                        const suburb =
+                            addressData.suburb || '';
+
+
+                        let localAddress = '';
+
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | House Number
+                        |--------------------------------------------------------------------------
+                        */
+
+                        if (houseNumber) {
+
+                            localAddress +=
+                                houseNumber + ' ';
+
+                        }
+
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Road
+                        |--------------------------------------------------------------------------
+                        */
+
+                        if (road) {
+
+                            localAddress += road;
+
+                        }
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Village
+                        |--------------------------------------------------------------------------
+                        */
+                        else if (village) {
+
+                            localAddress += village;
+
+                        }
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Neighbourhood
+                        |--------------------------------------------------------------------------
+                        */
+                        else if (neighbourhood) {
+
+                            localAddress +=
+                                neighbourhood;
+
+                        }
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Suburb
+                        |--------------------------------------------------------------------------
+                        */
+                        else if (suburb) {
+
+                            localAddress += suburb;
+
+                        }
+
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Fallback
+                        |--------------------------------------------------------------------------
+                        */
+
+                        if (!localAddress) {
+
+                            localAddress =
+                                fullAddress;
+
+                        }
+
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Set Address
+                        |--------------------------------------------------------------------------
+                        */
+
+                        addressInput.value =
+                            localAddress;
+
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Township
+                        |--------------------------------------------------------------------------
+                        |
+                        | OSM data မှာ field name မတူနိုင်တဲ့အတွက်
+                        | fallback အဆင့်ဆင့်ထားထားတယ်
+                        |
+                        */
+
+                        const township =
+                            addressData.township ||
+                            addressData.town ||
+                            addressData.city_district ||
+                            addressData.suburb ||
+                            '';
+
+
+                        townshipInput.value =
+                            township;
+
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | State / Region
+                        |--------------------------------------------------------------------------
+                        */
+
+                        const stateRegion =
+                            addressData.state ||
+                            addressData.region ||
+                            addressData.province ||
+                            '';
+
+
+                        stateRegionInput.value =
+                            stateRegion;
+
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | If Nothing Found
+                        |--------------------------------------------------------------------------
+                        */
+
+                        if (!fullAddress) {
+
+                            addressInput.value =
+                                'လိပ်စာ မတွေ့ပါ';
+
+                        }
+
+                    })
+
+                    .catch(error => {
+
+                        console.error(
+                            'Reverse Geocoding Error:',
+                            error
+                        );
+
+
+                        addressInput.value =
+                            'လိပ်စာ ရယူ၍မရပါ';
+
+                        townshipInput.value = '';
+
+                        stateRegionInput.value = '';
+
+                    });
+
+            }
+
+        });
+    </script>
 @endsection

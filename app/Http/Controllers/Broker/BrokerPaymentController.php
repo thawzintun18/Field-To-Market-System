@@ -52,6 +52,8 @@ class BrokerPaymentController extends Controller
 
         $buyer_order_id = Invoice::where('id' , $id)->value('buyer_order_id');
 
+        // dd($brokerPayment->toArray());
+
         return view('broker.brokerPayment.list' , compact('brokerPayment' , 'remainAmount' , 'buyer_order_id'));
 
     }

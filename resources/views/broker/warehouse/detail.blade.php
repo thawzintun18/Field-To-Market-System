@@ -154,7 +154,7 @@
                                             @endif
                                         </td>
                                         <td class="text-secondary">
-                                            {{-- {!! QrCode::size(70)->generate(route('batch#detail', $item->id)) !!} --}}
+                                            {!! QrCode::size(70)->generate(route('batch#detail', $item->id)) !!}
                                         </td>
                                         <td>
                                             <div class="d-flex justify-content-end" style="gap: 12px;">

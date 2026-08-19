@@ -252,7 +252,7 @@ class PurchaseRequestController extends Controller
             return $item;
         });
 
-        // dd($purchaseRequests->toarray());
+        // dd($purchaseRequests[0]['unit']);
 
         return view('broker.purchase_request.list', compact('purchaseRequests'));
     }

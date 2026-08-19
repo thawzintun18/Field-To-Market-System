@@ -106,7 +106,7 @@
                         </small>
 
                         <div class="fw-semibold">
-                            {{ $buyerOrder->delivery_city }}
+                            {{ $buyerOrder->state_region }}
                         </div>
 
                     </div>
@@ -121,7 +121,7 @@
 
                         <div class="fw-semibold">
 
-                            {{ $buyerOrder->delivery_location }}
+                            {{ $buyerOrder->address }}/{{ $buyerOrder->township }}
 
                         </div>
 
@@ -360,7 +360,7 @@
 
                                         {{ number_format($item->load_capacity, 2) }}
 
-                                        kg
+                                        တန်
 
                                     </div>
 

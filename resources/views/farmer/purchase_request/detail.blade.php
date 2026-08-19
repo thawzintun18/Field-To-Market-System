@@ -30,7 +30,7 @@
                                     <div class="card-body">
                                         <div class="row my-3">
                                             <div class="col-md-5">
-                                                <h5 class=" text-md-start text-center">အဝယ်ဒိုင်ပိုင်ရှင်အမည်-</h5>
+                                                <h5 class=" text-md-start text-center">ပိုင်ရှင်အမည် -</h5>
                                             </div>
                                             <div class="col-md-7">
                                                 <p class=" text-md-start text-center mt-md-0 fs-5 mt-3 fw-bold">
@@ -41,7 +41,7 @@
                                         <hr>
                                         <div class="row my-3">
                                             <div class="col-md-5">
-                                                <h5 class=" text-md-start text-center">အဝယ်ဒိုင်အမည်-</h5>
+                                                <h5 class=" text-md-start text-center">အဝယ်ဒိုင်အမည် -</h5>
                                             </div>
                                             <div class="col-md-7">
                                                 <p class=" text-md-start text-center mt-md-0 fs-5 mt-3 fw-bold">
@@ -52,7 +52,7 @@
                                         <hr>
                                         <div class="row my-4">
                                             <div class="col-md-5">
-                                                <h5 class=" text-md-start text-center">ဖုန်းနံပါတ်-</h5>
+                                                <h5 class=" text-md-start text-center">ဖုန်းနံပါတ် -</h5>
                                             </div>
                                             <div class="col-md-7">
                                                 <p class=" text-md-start text-center mt-md-0 fs-5 mt-3 fw-bold">
@@ -63,7 +63,7 @@
                                         <hr>
                                         <div class="row my-4">
                                             <div class="col-md-5">
-                                                <h5 class=" text-md-start text-center">နေရပ်လိပ်စာ အပြည့်အစုံ-</h5>
+                                                <h5 class=" text-md-start text-center">နေရပ်လိပ်စာ အပြည့်အစုံ -</h5>
                                             </div>
                                             <div class="col-md-7">
                                                 <p class=" text-md-start text-center mt-md-0 fs-5 mt-3 fw-bold "
@@ -75,7 +75,7 @@
                                         <hr>
                                         <div class="row my-4">
                                             <div class="col-md-5">
-                                                <h5 class=" text-md-start text-center">နေထိုင်သည့်မြို့-</h5>
+                                                <h5 class=" text-md-start text-center">နေထိုင်သည့်မြို့ -</h5>
                                             </div>
                                             <div class="col-md-7">
                                                 <p class=" text-md-start text-center mt-md-0 fs-5 mt-3 fw-bold">
@@ -86,7 +86,7 @@
                                         <hr>
                                         <div class="row my-3">
                                             <div class="col-md-5">
-                                                <h5 class=" text-md-start text-center">မြို့နယ်-</h5>
+                                                <h5 class=" text-md-start text-center">မြို့နယ် -</h5>
                                             </div>
                                             <div class="col-md-7">
                                                 <p class=" text-md-start text-center mt-md-0 fs-5 mt-3 fw-bold">

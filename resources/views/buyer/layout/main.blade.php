@@ -6,6 +6,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Field To Market</title>
+
+{{-- Leaflet CSS --}}
+<link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
     <!-- plugins:css -->
     <link rel="stylesheet" href=" {{ asset('buyer/assets/vendors/mdi/css/materialdesignicons.min.css') }} ">
     <link rel="stylesheet" href=" {{ asset('buyer/assets/vendors/ti-icons/css/themify-icons.css') }} ">
@@ -90,11 +95,11 @@
                 <ul class="nav">
                     <li class="nav-item nav-profile">
                         <a href="#" class="nav-link">
-                            <div class="nav-profile-image">
+                            {{-- <div class="nav-profile-image">
                                 <img src="assets/images/faces/face1.jpg" alt="profile" />
                                 <span class="login-status online"></span>
                                 <!--change to offline or busy as needed-->
-                            </div>
+                            </div> --}}
                             <div class="nav-profile-text d-flex flex-column">
                                 <span class="font-weight-bold mb-2">David Grey. H</span>
                                 <span class="text-secondary text-small">Project Manager</span>
@@ -131,6 +136,14 @@
                             href="{{ route('brokerPayment#paymentlist') }}">
                             <span class="menu-title">ငွေပေးချေမှုမှတ်တမ်း</span>
                             <i class="fa-solid fa-money-bill-transfer menu-icon"></i>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('buyer#shipment#list') ? 'text-primary' : '' }}"
+                            href="{{ route('buyer#shipment#list') }}">
+                            <span class="menu-title">ပို့ဆောင်မှုအချက်အလက်</span>
+                            <i class="fa-solid fa-truck-fast menu-icon"></i>
                         </a>
                     </li>
                 </ul>

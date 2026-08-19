@@ -38,6 +38,7 @@ class PaymentMethodController extends Controller
         $this->checkData($request);
 
         $data = $this->getData($request);
+        // dd($data);
 
         FarmerPaymentMethod::create($data);
         Alert::success('Success Title', 'အကောင့်သစ်အောင်မြင်စွာ ထည့်သွင်းပြီးပါပြီ။');
@@ -56,7 +57,7 @@ class PaymentMethodController extends Controller
         return to_route('farmer#paymentList');
     }
 
-    private function checkData($request, $id){
+    private function checkData($request, $id = null){
         $request->validate([
             'accType' => 'required|max:15',
             'accName' => 'required',

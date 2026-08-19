@@ -18,6 +18,8 @@ class Driver extends Model
         'address',
         'township',
         'state_region',
+        'latitude',
+        'longitude',
         'license_number',
         'license_expiry',
         'experience_year',
@@ -27,7 +29,9 @@ class Driver extends Model
         'vehicle_number',
         'load_capacity',
         'vehicle_image',
-        'status'
+        'status',
+        'fuel_type',
+        'fuel_consumption'
 
         // 'current_latitude',
         // 'current_longitude',

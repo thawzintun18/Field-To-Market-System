@@ -16,88 +16,6 @@
         </div>
         <hr>
 
-        {{-- <div class="card shadow table-card">
-
-            <div class="card-header bg-primary text-white">
-                <h4 class="mb-0">ဝယ်ယူအော်ဒါအသေးစိတ်</h4>
-            </div>
-
-            <div class="card-body">
-
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="row mt-2">
-                            <div class="col-md-5">
-                                <p class=" text-center">အော်ဒါတင်လိုက်သော <br> အ၀ယ်ဒိုင်အမည်</p>
-                            </div>
-                            <div class="col-md-7">
-                                <p class=" text-center">အ၀ယ်ဒိုင်အမည်</p>
-                            </div>
-                        </div>
-                        <hr>
-                        <div class="row mt-2">
-                            <div class="col-md-5">
-                                <p class=" text-center">သီးနှံအမျိုးအစား</p>
-                            </div>
-                            <div class="col-md-7">
-                                <p class=" text-center">အ၀ယ်ဒိုင်အမည်</p>
-                            </div>
-                        </div>
-                        <hr>
-                        <div class="row mt-2">
-                            <div class="col-md-5">
-                                <p class=" text-center">လိုအပ်သော အရည်အသွေး</p>
-                            </div>
-                            <div class="col-md-7">
-                                <p class=" text-center">အ၀ယ်ဒိုင်အမည်</p>
-                            </div>
-                        </div>
-                        <hr>
-                        <div class="row mt-2">
-                            <div class="col-md-5">
-                                <p class=" text-center">လိုအပ်သော ပမာဏ</p>
-                            </div>
-                            <div class="col-md-7">
-                                <p class=" text-center">အ၀ယ်ဒိုင်အမည်</p>
-                            </div>
-                        </div>
-                        <hr>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="row mt-2">
-                            <div class="col-md-5">
-                                <p class=" text-center">မျှော်မှန်းဈေးနှုန်း</p>
-                            </div>
-                            <div class="col-md-7">
-                                <p class=" text-center">အ၀ယ်ဒိုင်အမည်</p>
-                            </div>
-                        </div>
-                        <hr>
-                        <div class="row mt-2">
-                            <div class="col-md-5">
-                                <p class=" text-center">ပိုဆောင်ရမည့်မြို့</p>
-                            </div>
-                            <div class="col-md-7">
-                                <p class=" text-center">အ၀ယ်ဒိုင်အမည်</p>
-                            </div>
-                        </div>
-                        <hr>
-                        <div class="row mt-2">
-                            <div class="col-md-5">
-                                <p class=" text-center">ပို့ဆောင်ရမည့် နေရာ</p>
-                            </div>
-                            <div class="col-md-7">
-                                <p class=" text-center">အ၀ယ်ဒိုင်အမည်</p>
-                            </div>
-                        </div>
-                        <hr>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div> --}}
 
         <div class="card shadow border-0 rounded-4">
 
@@ -194,23 +112,14 @@
                         <table class="table table-borderless align-middle">
                             <tbody>
 
-                                <tr>
-                                    <th width="45%" class="text-muted">
-                                        ပို့ဆောင်ရမည့်မြို့
-                                    </th>
-                                    <td>
-                                        {{ $buyerOrders[0]->delivery_city }}
-                                    </td>
-                                </tr>
-
-                                <tr>
+                                {{-- <tr>
                                     <th class="text-muted">
                                         ပို့ဆောင်ရမည့်လိပ်စာ
                                     </th>
                                     <td>
                                         {{ $buyerOrders[0]->delivery_location }}
                                     </td>
-                                </tr>
+                                </tr> --}}
 
                                 {{-- <tr>
                                     <th class="text-muted">

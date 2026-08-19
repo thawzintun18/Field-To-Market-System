@@ -27,6 +27,7 @@ class BuyerOrderController extends Controller
                 '=',
                 'buying__stations.id'
             )
+            ->leftJoin('invoices', 'buyer_orders.id', '=', 'invoices.buyer_order_id')
             ->leftJoin(
                 'crops',
                 'buyer_orders.crop_id',
@@ -42,7 +43,8 @@ class BuyerOrderController extends Controller
                 'buyer_orders.quantity_required',
                 'buyer_orders.unit',
                 'buyer_orders.expected_price_range',
-                'buyer_orders.status'
+                'buyer_orders.status',
+                'invoices.id as invoices_id'
             )
             ->orderByDesc('buyer_orders.created_at')
             ->paginate(5);
@@ -54,6 +56,8 @@ class BuyerOrderController extends Controller
 
             return $item;
         });
+
+        // dd($buyerOrders->toArray());
 
         return view('broker.buyerOrder.list', compact('buyerOrders'));
 
@@ -124,17 +128,18 @@ class BuyerOrderController extends Controller
             ->select(
                 'buying__stations.id as broker_id',
                 'users.phone',
-                'buyer_orders.id',
+                // 'buyer_orders.id',
                 'buyers.business_name',
                 'crops.name as crop_name',
-                'buyer_orders.quality_requirement',
-                'buyer_orders.quantity_required',
-                'buyer_orders.unit',
-                'buyer_orders.expected_price_range',
-                'buyer_orders.status',
-                'buyer_orders.delivery_city',
-                'buyer_orders.delivery_location',
-                'buyer_orders.needed_by_date'
+                'buyer_orders.*'
+                // 'buyer_orders.quality_requirement',
+                // 'buyer_orders.quantity_required',
+                // 'buyer_orders.unit',
+                // 'buyer_orders.expected_price_range',
+                // 'buyer_orders.status',
+                // 'buyer_orders.delivery_city',
+                // 'buyer_orders.delivery_location',
+                // 'buyer_orders.needed_by_date'
             )
             ->orderByDesc('buyer_orders.created_at')
             ->get()
@@ -146,6 +151,7 @@ class BuyerOrderController extends Controller
                 $item->needed_by_date       = $this->enToMmNumber(Carbon::parse($item->needed_by_date)->format('d-m-Y'));
                 return $item;
             });
+
 
         $invoice = Invoice::where('buyer_order_id', $id)
             ->orderByDesc('created_at')
@@ -167,6 +173,7 @@ class BuyerOrderController extends Controller
         $hasPaymentMethod = BrokerPaymentMethod::where('broker_id', $brokerId)
             ->where('status', 'active')
             ->exists();
+        // dd($hasPaymentMethod);
 
         $unit = BuyerOrder::where('id', $id)->value('unit');
 

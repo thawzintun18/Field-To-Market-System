@@ -72,18 +72,20 @@ class WarehouseController extends Controller
     }
 
     //CheckData
-    private function CheckData($request)
+    private function CheckData(Request $request)
     {
         $request->validate([
-            'name'     => 'required',
-            'capacity' => 'required|numeric|min:0',
-            'city'     => 'required',
-            'location' => 'required',
+            'name'      => 'required|string|max:255',
+            'capacity'  => 'required|numeric|min:0',
+            'city'      => 'required|string|max:255',
+            'location'  => 'required|string',
+            'latitude'  => 'required|numeric',
+            'longitude' => 'required|numeric',
         ]);
     }
 
     //GetData
-    public function GetData($request, $buying_station_id)
+    private function GetData(Request $request, $buying_station_id)
     {
         return [
             'buying_station_id' => $buying_station_id,
@@ -91,6 +93,8 @@ class WarehouseController extends Controller
             'capacity'          => $request->capacity,
             'city'              => $request->city,
             'location'          => $request->location,
+            'latitude'          => $request->latitude,
+            'longitude'         => $request->longitude,
         ];
     }
 
@@ -99,7 +103,6 @@ class WarehouseController extends Controller
     {
 
         Warehouse::where('id', $id)->delete();
-
         return back();
 
     }
@@ -107,7 +110,6 @@ class WarehouseController extends Controller
     //edit
     public function edit($id)
     {
-
         $buying_station_id = Buying_Station::leftJoin('users', 'buying__stations.owner_user_id', 'users.id')
             ->where('users.id', Auth::user()->id)
             ->value('buying__stations.id');
@@ -128,7 +130,7 @@ class WarehouseController extends Controller
             ->value('buying__stations.id');
 
         $warehouse = Warehouse::where('buying_station_id', $buying_station_id)
-            ->where('id' , $id)
+            ->where('id', $id)
             ->get()
             ->map(function ($item) {
                 $item->capacity = $this->enToMmNumber($item->capacity);
@@ -161,7 +163,7 @@ class WarehouseController extends Controller
                 'quality__grades.id'
             )
             ->where('buying__stations.owner_user_id', Auth::id())
-            ->where('warehouses.id' , $id)
+            ->where('warehouses.id', $id)
             ->select(
                 'batches.id',
                 'batches.batch_code',
@@ -175,12 +177,12 @@ class WarehouseController extends Controller
 
         $batchList->getCollection()->transform(function ($item) {
 
-            $item->total_quantity = $this->enToMmNumber( number_format($item->total_quantity , 0) );
+            $item->total_quantity = $this->enToMmNumber(number_format($item->total_quantity, 0));
 
             return $item;
         });
 
-        return view('broker.warehouse.detail', compact('warehouse' , 'batchList'));
+        return view('broker.warehouse.detail', compact('warehouse', 'batchList'));
     }
 
     public function enToMmNumber($number)

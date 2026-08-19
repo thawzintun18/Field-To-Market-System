@@ -14,13 +14,15 @@ return new class extends Migration
         Schema::create('drivers', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->enum('gender',['Male','Female']);
+            $table->enum('gender', ['Male', 'Female']);
             $table->string('phone');
             $table->date('date_of_birth');
             $table->string('nrc')->unique();
             $table->text('address');
             $table->string('township');
             $table->string('state_region');
+            $table->decimal('latitude', 10, 7)->nullable();
+            $table->decimal('longitude', 10, 7)->nullable();
             $table->string('license_number')->unique();
             $table->date('license_expiry');
             $table->tinyInteger('experience_year')->nullable();
@@ -29,7 +31,9 @@ return new class extends Migration
             $table->string('vehicle_brand')->nullable();
             $table->string('vehicle_model')->nullable();
             $table->string('vehicle_number')->unique();
-            $table->decimal('load_capacity',8,2);
+            $table->decimal('load_capacity', 8, 2);
+            $table->string('fuel_type')->nullable();
+            $table->decimal('fuel_consumption', 8, 2)->nullable();
             $table->string('status')->nullable();
             $table->timestamps();
         });

@@ -12,7 +12,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('shipment_items', function (Blueprint $table) {
-
             $table->id();
 
             $table->integer('shipment_id')->nullable();
