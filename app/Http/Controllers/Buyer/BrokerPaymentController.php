@@ -162,9 +162,11 @@ class BrokerPaymentController extends Controller
             ->where('buyers.user_id', Auth::user()->id)
             ->select(
                 'broker_payment_methods.method_type',
+                'broker_payment_methods.account_name as receive_acc_name',
+                'broker_payment_methods.account_number as receive_acc_number',
                 'invoices.invoice_no',
-                // 'broker_payments.account_name',
-                // 'broker_payments.account_number',
+                'broker_payments.account_name',
+                'broker_payments.account_number',
                 'broker_payments.amount',
                 'broker_payments.receipt_image',
                 'broker_payments.paid_at'
@@ -176,6 +178,7 @@ class BrokerPaymentController extends Controller
             $item->paid_at = $this->enToMmNumber(Carbon::parse($item->paid_at)->format('d-m-Y'));
             return $item;
         });
+        // dd($brokerPayment->toarray());
 
         return view('buyer.brokerPayment.list' , compact('brokerPayment'));
 

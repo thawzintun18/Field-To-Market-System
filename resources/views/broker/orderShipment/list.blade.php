@@ -85,16 +85,32 @@
 
                                 {{ enToMmNumber(number_format($orderShipments->sum('quantity_allocated'), 0)) }}
                                 <small class="text-muted">
-                                    {{-- {{ $shipment->unit ?? '' }} --}}
-                                    @if ($orderShipments[0]->unit == 'basket')
-                                        တင်း
-                                    @elseif ($orderShipments[0]->unit == 'viss')
-                                        ပိဿာ
-                                    @elseif ($orderShipments[0]->unit == 'kg')
-                                        ကီလိုဂရမ်
-                                    @elseif ($orderShipments[0]->unit == 'ton')
-                                        တန်
-                                    @endif
+
+                                    @php
+                                        $unit = $orderShipments->first()?->unit;
+                                    @endphp
+
+                                    @switch($unit)
+                                        @case('basket')
+                                            တင်း
+                                        @break
+
+                                        @case('viss')
+                                            ပိဿာ
+                                        @break
+
+                                        @case('kg')
+                                            ကီလိုဂရမ်
+                                        @break
+
+                                        @case('ton')
+                                            တန်
+                                        @break
+
+                                        @default
+                                            -
+                                    @endswitch
+
                                 </small>
 
                             </h3>
@@ -415,7 +431,7 @@
                                 </div>
 
 
-                                <a href="" class="btn btn-primary w-100"> {{--{{ route('broker#deliFree#payment', $item->shipment_id) }}--}}
+                                <a href="" class="btn btn-primary w-100"> {{-- {{ route('broker#deliFree#payment', $item->shipment_id) }} --}}
 
                                     <i class="fa-solid fa-money-bill-wave me-1"></i>
 

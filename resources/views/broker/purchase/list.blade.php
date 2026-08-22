@@ -94,31 +94,53 @@
                                                 <div class=" d-flex justify-content-center">
                                                     <a href="{{ route('purchase#detail', $item->purchase_id) }}"
                                                         class="mx-1"><i class="fa-solid fa-eye text-primary fs-4"></i></a>
-                                                    <button class="mx-1 border-0 bg-transparent"
+                                                    {{-- <button class="mx-1 border-0 bg-transparent"
                                                         onclick="DeleteData({{ $item->purchase_id }})"><i
-                                                            class="fa-solid fa-trash text-danger fs-4"></i></button>
+                                                            class="fa-solid fa-trash text-danger fs-4"></i></button> --}}
 
-                                                    <div class=" d-block align-items-center">
-                                                        <div>
-                                                            @if ($item->already_qualityGrade)
-                                                                @if ($item->already_qualityCheck)
-                                                                    <p class=" text-success">သီးနှံအရည်အသွေးစစ်ဆေးပြီးပါပြီ
-                                                                    </p>
+                                                    <div class=" d-flex align-items-center">
+                                                        <div class=" mx-3">
+                                                            @if ($item->already_payment)
+                                                                @if ($item->already_qualityGrade)
+                                                                    @if ($item->already_qualityCheck)
+                                                                        <div class="d-flex gap-3">
+                                                                            <p class=" text-success">
+                                                                                သီးနှံအရည်အသွေးစစ်ဆေးပြီးပါပြီ
+                                                                            </p>
+
+                                                                            <a href="{{ route('puchasePayment#show', $item->purchase_id) }}"
+                                                                                class=" text-primary text-decoration-none">ငွေပေးချေရန်</a>
+                                                                        </div>
+                                                                    @else
+                                                                        <div class="d-flex gap-3">
+                                                                            <a href="{{ route('quality_check#directPage', $item->purchase_id) }}"
+                                                                                class=" text-primary text-decoration-none">သီးနှံအရည်အသွေးစစ်ဆေးရန်</a>
+
+                                                                            <a href="{{ route('puchasePayment#show', $item->purchase_id) }}"
+                                                                                class=" text-primary text-decoration-none">ငွေပေးချေရန်</a>
+                                                                        </div>
+                                                                    @endif
                                                                 @else
-                                                                    <a href="{{ route('quality_check#directPage', $item->purchase_id) }}"
-                                                                        class=" text-primary text-decoration-none">သီးနှံအရည်အသွေးစစ်ဆေးရန်</a>
+                                                                    <div class="d-flex gap-3">
+                                                                        <a href="{{ route('quality_grade#directPage') }}"
+                                                                            class=" text-primary text-decoration-none">အရည်အသွေးအဆင့်
+                                                                            <br> (Grade A, B, C) ကို <br> အရင်သတ်မှတ်ရန်</a>
+
+                                                                        <a href="{{ route('puchasePayment#show', $item->purchase_id) }}"
+                                                                            class=" text-primary text-decoration-none">ငွေပေးချေရန်</a>
+                                                                    </div>
                                                                 @endif
                                                             @else
-                                                                <a href="{{ route('quality_grade#directPage') }}"
-                                                                    class=" text-primary text-decoration-none">အရည်အသွေးအဆင့်
-                                                                    <br> (Grade A, B, C) ကို <br> အရင်သတ်မှတ်ရန်</a>
+                                                                <a href="{{ route('puchasePayment#show', $item->purchase_id) }}"
+                                                                    class=" text-primary text-decoration-none">ငွေပေးချေရန်</a>
                                                             @endif
+
                                                         </div>
 
-                                                        <div>
+                                                        {{-- <div>
                                                             <a href="{{ route('puchasePayment#show', $item->purchase_id) }}"
                                                                 class=" text-primary text-decoration-none">ငွေပေးချေရန်</a>
-                                                        </div>
+                                                        </div> --}}
                                                     </div>
                                                 </div>
                                             </div>

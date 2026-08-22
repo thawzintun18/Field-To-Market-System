@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Farmer;
 
 use App\Http\Controllers\Controller;
+use App\Models\FarmerPaymentMethod;
 use App\Models\Purchase_Request;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -70,6 +71,10 @@ class PurchaseRequestController extends Controller
             $item->offered_price      = $this->enToMmNumber($item->offered_price);
             $item->requested_quantity = $this->enToMmNumber($item->requested_quantity);
             $item->total_quantity     = $this->enToMmNumber($item->total_quantity);
+            $item->paymentAccount = FarmerPaymentMethod::where(
+                'user_id',
+                Auth::user()->id
+            )->exists();
             return $item;
         });
 
@@ -164,7 +169,7 @@ class PurchaseRequestController extends Controller
                 return $item;
             });
 
-        // dd($purchaseRequests->toArray());
+        // dd($purchaseRequests->toarray());
 
         return view('farmer.purchase_request.detail', compact('purchaseRequests'));
     }

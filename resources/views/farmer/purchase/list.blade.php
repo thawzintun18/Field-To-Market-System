@@ -14,31 +14,48 @@
 
         <div class="row">
             <div class="table-section col">
-                <div class="table-responsive">
-                    <table>
+                <div class="purchase-table-wrapper">
+                    <table class="purchase-table">
+
                         <thead>
                             <tr>
-                                <th>အဝယ်ဒိုင်ပိုင်ရှင်အမည်</th>
-                                <th>အဝယ်ဒိုင်အမည်</th>
-                                <th>စိုက်ပျိုးမြေဧက</th>
-                                <th>ရောင်းလိုက်သောသီးနှံအမည်</th>
-                                <th>ရောင်းချအလေးချိန်</th>
-                                <th>စုစုပေါင်းရရှိငွေ</th>
-                                <th>ငွေပေးချေမှုအခြေအနေ</th> {{-- အသစ်ထည့် --}}
-                                <th>ရောင်းချသည့်ရက်စွဲ</th>
-                                <th>လုပ်ဆောင်ချက်</th>
+                                <th class="col-owner">အဝယ်ဒိုင်ပိုင်ရှင်အမည်</th>
+                                <th class="col-station">အဝယ်ဒိုင်အမည်</th>
+                                <th class="col-farm">စိုက်ပျိုးမြေဧက</th>
+                                <th class="col-crop">ရောင်းလိုက်သောသီးနှံအမည်</th>
+                                <th class="col-weight">ရောင်းချအလေးချိန်</th>
+                                <th class="col-amount">စုစုပေါင်းရရှိငွေ</th>
+                                <th class="col-payment">ငွေပေးချေမှုအခြေအနေ</th>
+                                <th class="col-date">ရောင်းချသည့်ရက်စွဲ</th>
+                                <th class="col-action">လုပ်ဆောင်ချက်</th>
                             </tr>
                         </thead>
+
                         <tbody>
 
                             @if ($purchase->count() > 0)
                                 @foreach ($purchase as $item)
                                     <tr>
-                                        <td> {{ $item->name }} </td>
-                                        <td> {{ $item->station_name }} </td>
-                                        <td> {{ $item->farm_size_acre }} ဧက</td>
-                                        <td> {{ $item->crop_name }} </td>
-                                        <td> {{ $item->total_gross_weight }}
+
+                                        <td>
+                                            {{ $item->name }}
+                                        </td>
+
+                                        <td>
+                                            {{ $item->station_name }}
+                                        </td>
+
+                                        <td>
+                                            {{ $item->farm_size_acre }} ဧက
+                                        </td>
+
+                                        <td>
+                                            {{ $item->crop_name }}
+                                        </td>
+
+                                        <td>
+                                            {{ $item->total_gross_weight }}
+
                                             @if ($item->unit == 'basket')
                                                 တင်း
                                             @elseif ($item->unit == 'viss')
@@ -49,36 +66,80 @@
                                                 တန်
                                             @endif
                                         </td>
-                                        <td> {{ $item->total_amount }} ကျပ် </td>
+
                                         <td>
+                                            <span class="amount-text">
+                                                {{ $item->total_amount }} ကျပ်
+                                            </span>
+                                        </td>
+
+                                        <td>
+
                                             @if ($item->remaining_amount == '၀')
-                                                <span class="badge bg-success">ပေးချေပြီး</span>
+                                                <span class="badge bg-success">
+                                                    ပေးချေပြီး
+                                                </span>
                                             @elseif ($item->paid_amount != '၀')
-                                                <span class="badge bg-warning text-dark">တစ်စိတ်တစ်ပိုင်း</span>
-                                                <br>
-                                                <small class="text-muted">
-                                                    {{ $item->paid_amount }} / {{ $item->total_amount }} ကျပ်
-                                                </small>
+                                                <span class="badge bg-warning text-dark">
+                                                    တစ်စိတ်တစ်ပိုင်း
+                                                </span>
+
+                                                <div class="payment-small-text">
+                                                    {{ $item->paid_amount }}
+                                                    /
+                                                    {{ $item->total_amount }}
+                                                    ကျပ်
+                                                </div>
                                             @else
-                                                <span class="badge bg-danger">မပေးချေရသေး</span>
+                                                <span class="badge bg-danger">
+                                                    မပေးချေရသေး
+                                                </span>
                                             @endif
+
                                         </td>
-                                        <td> {{ $item->purchased_at }}</td>
+
                                         <td>
-                                            <a href="{{ route('farmer-purchase#detail', $item->purchase_id) }}"
-                                                class=" mx-1 btn btn-outline-primary"><i
-                                                    class="fa-solid fa-eye fs-md-5 fs-4"></i></a>
+                                            {{ $item->purchased_at }}
                                         </td>
+
+                                        <td>
+
+                                            <div class="action-buttons">
+
+                                                <a href="{{ route('farmer-purchase#detail', $item->purchase_id) }}"
+                                                    class="btn btn-outline-primary action-btn">
+
+                                                    <i class="fa-solid fa-eye"></i>
+
+                                                </a>
+
+                                                @if ($item->payment_status != 'unpaid')
+                                                    <a href="{{ route('farmer-parchase#viewTransation', $item->purchase_id) }}"
+                                                        class="transaction-link">
+
+                                                        ငွေပေးချေထားမှုများကို
+                                                        <br>
+                                                        ကြည့်ရန်
+
+                                                    </a>
+                                                @endif
+
+                                            </div>
+
+                                        </td>
+
                                     </tr>
                                 @endforeach
                             @else
                                 <tr>
-                                    <td colspan="8" class=" text-primary text-center">ရောင်းချပြီးသောသီးနှံစာရင်း
+                                    <td colspan="9" class="empty-data">
+                                        ရောင်းချပြီးသောသီးနှံစာရင်း မရှိသေးပါ
                                     </td>
                                 </tr>
                             @endif
 
                         </tbody>
+
                     </table>
                 </div>
             </div>

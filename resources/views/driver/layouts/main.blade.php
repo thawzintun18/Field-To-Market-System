@@ -14,15 +14,17 @@
     <link rel="shortcut icon" href="favicon.ico">
 
     <!-- FontAwesome JS-->
-    <script defer src=" {{ asset('admin/assets/plugins/fontawesome/js/all.min.js') }} "></script>
+    <script defer src=" {{ asset('driver/assets/plugins/fontawesome/js/all.min.js') }} "></script>
 
     <!-- App CSS -->
-    <link id="theme-style" rel="stylesheet" href=" {{ asset('admin/assets/css/portal.css') }} ">
+    <link id="theme-style" rel="stylesheet" href=" {{ asset('driver/assets/css/portal.css') }} ">
 
+    @yield('css')
 </head>
 
 <body class="app">
     <header class="app-header fixed-top">
+
         <div class="app-header-inner">
             <div class="container-fluid py-2">
                 <div class="app-header-content">
@@ -163,14 +165,27 @@
                             <div class="app-utility-item app-user-dropdown dropdown">
                                 <a class="dropdown-toggle" id="user-dropdown-toggle" data-bs-toggle="dropdown"
                                     href="#" role="button" aria-expanded="false"><img
-                                        src="assets/images/user.png" alt="user profile"></a>
+                                        src="{{asset('driver/assets/images/profiles/profile.jpg')}}" alt="user profile"></a>
                                 <ul class="dropdown-menu" aria-labelledby="user-dropdown-toggle">
-                                    <li><a class="dropdown-item" href="account.html">Account</a></li>
+                                    <li><a class="dropdown-item"
+                                            href="{{ route('driver#profile') }}">အကောင့်အချက်အလက်</a></li>
+                                    <li><a class="dropdown-item"
+                                            href="{{ route('driver#paymentMethodList') }}">ငွေပေးချေမှုစနစ်များ</a>
+                                    </li>
                                     <li><a class="dropdown-item" href="settings.html">Settings</a></li>
                                     <li>
                                         <hr class="dropdown-divider">
                                     </li>
-                                    <li><a class="dropdown-item" href="login.html">Log Out</a></li>
+                                    {{-- <li><a class="dropdown-item" href="">Log Out</a></li> --}}
+                                    <li>
+                                        <form action=" {{ route('logout') }} " method="post">
+                                            @csrf
+                                            <button class=" dropdown-item">
+                                                <span class="ms-2">
+                                                    ထွက်မည်
+                                                </span></button>
+                                        </form>
+                                    </li>
                                 </ul>
                             </div><!--//app-user-dropdown-->
                         </div><!--//app-utilities-->
@@ -178,6 +193,7 @@
                 </div><!--//app-header-content-->
             </div><!--//container-fluid-->
         </div><!--//app-header-inner-->
+
         <div id="app-sidepanel" class="app-sidepanel">
             <div id="sidepanel-drop" class="sidepanel-drop"></div>
             <div class="sidepanel-inner d-flex flex-column">
@@ -185,17 +201,18 @@
                 <div class="app-branding d-flex justify-content-center">
                     <a class="app-logo" href="{{ route('admin#adminDashboard') }}"><img class=""
                             src="{{ asset('Image/logo.jpg') }}" width="300px" height="150px" alt="logo">
-                        <p class="logo-text text-center">PORTAL</p>
                     </a>
 
                 </div><!--//app-branding-->
 
                 <nav id="app-nav-main" class="app-nav app-nav-main flex-grow-1" style="margin-top: 90px;">
+
                     <ul class="app-menu list-unstyled accordion" id="menu-accordion">
+
                         <li class="nav-item">
                             <!--//Bootstrap Icons: https://icons.getbootstrap.com/ -->
-                            <a class="nav-link {{ request()->routeIs('admin#adminDashboard') ? 'active' : '' }}"
-                                href="{{ route('admin#adminDashboard') }}">
+                            <a class="nav-link {{ request()->routeIs('driver#dashboard') ? 'active' : '' }}"
+                                href="{{ route('driver#dashboard') }}">
                                 <span class="nav-icon">
                                     <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-house-door"
                                         fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -208,24 +225,10 @@
                                 <span class="nav-link-text">ပင်မစာမျက်နှာ</span>
                             </a><!--//nav-link-->
                         </li><!--//nav-item-->
+
                         <li class="nav-item">
                             <!--//Bootstrap Icons: https://icons.getbootstrap.com/ -->
-                            <a class="nav-link" href="docs.html">
-                                <span class="nav-icon">
-                                    <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-folder"
-                                        fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                        <path
-                                            d="M9.828 4a3 3 0 0 1-2.12-.879l-.83-.828A1 1 0 0 0 6.173 2H2.5a1 1 0 0 0-1 .981L1.546 4h-1L.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3v1z" />
-                                        <path fill-rule="evenodd"
-                                            d="M13.81 4H2.19a1 1 0 0 0-.996 1.09l.637 7a1 1 0 0 0 .995.91h10.348a1 1 0 0 0 .995-.91l.637-7A1 1 0 0 0 13.81 4zM2.19 3A2 2 0 0 0 .198 5.181l.637 7A2 2 0 0 0 2.826 14h10.348a2 2 0 0 0 1.991-1.819l.637-7A2 2 0 0 0 13.81 3H2.19z" />
-                                    </svg>
-                                </span>
-                                <span class="nav-link-text">Docs</span>
-                            </a><!--//nav-link-->
-                        </li><!--//nav-item-->
-                        <li class="nav-item">
-                            <!--//Bootstrap Icons: https://icons.getbootstrap.com/ -->
-                            <a class="nav-link" href="orders.html">
+                            <a class="nav-link" href="{{ route('driver#shipment#list') }}">
                                 <span class="nav-icon">
                                     <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-card-list"
                                         fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -238,9 +241,29 @@
                                         <circle cx="3.5" cy="10.5" r=".5" />
                                     </svg>
                                 </span>
-                                <span class="nav-link-text">Orders</span>
+                                <span class="nav-link-text">အော်ဒါစာရင်း</span>
                             </a><!--//nav-link-->
                         </li><!--//nav-item-->
+
+                        <li class="nav-item">
+                            <!--//Bootstrap Icons: https://icons.getbootstrap.com/ -->
+                            <a class="nav-link" href="{{ route('driver#deliveryHistory') }}">
+                                <span class="nav-icon">
+
+                                    <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-folder"
+                                        fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M9.828 4a3 3 0 0 1-2.12-.879l-.83-.828A1 1 0 0 0 6.173 2H2.5a1 1 0 0 0-1 .981L1.546 4h-1L.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3v1z" />
+                                        <path fill-rule="evenodd"
+                                            d="M13.81 4H2.19a1 1 0 0 0-.996 1.09l.637 7a1 1 0 0 0 .995.91h10.348a1 1 0 0 0 .995-.91l.637-7A1 1 0 0 0 13.81 4zM2.19 3A2 2 0 0 0 .198 5.181l.637 7A2 2 0 0 0 2.826 14h10.348a2 2 0 0 0 1.991-1.819l.637-7A2 2 0 0 0 13.81 3H2.19z" />
+                                    </svg>
+                                </span>
+                                <span class="nav-link-text">ပို့ဆောင်မှုမှတ်တမ်း</span>
+                            </a><!--//nav-link-->
+                        </li><!--//nav-item-->
+
+
+
                         <li class="nav-item has-submenu">
                             <!--//Bootstrap Icons: https://icons.getbootstrap.com/ -->
                             <a class="nav-link submenu-toggle" href="#" data-bs-toggle="collapse"
@@ -362,15 +385,15 @@
 
 
     <!-- Javascript -->
-    <script src=" {{ asset('admin/assets/plugins/popper.min.js') }} "></script>
-    <script src=" {{ asset('admin/assets/plugins/bootstrap/js/bootstrap.min.js') }} "></script>
+    <script src=" {{ asset('driver/assets/plugins/popper.min.js') }} "></script>
+    <script src=" {{ asset('driver/assets/plugins/bootstrap/js/bootstrap.min.js') }} "></script>
 
     <!-- Charts JS -->
-    <script src=" {{ asset('admin/assets/plugins/chart.js/chart.min.js') }} "></script>
-    <script src=" {{ asset('admin/assets/js/index-charts.js') }} "></script>
+    <script src=" {{ asset('driver/assets/plugins/chart.js/chart.min.js') }} "></script>
+    <script src=" {{ asset('driver/assets/js/index-charts.js') }} "></script>
 
     <!-- Page Specific JS -->
-    <script src=" {{ asset('admin/assets/js/app.js') }} "></script>
+    <script src=" {{ asset('driver/assets/js/app.js') }} "></script>
 
 </body>
 

@@ -37,7 +37,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call([
-            FarmerSeeder::class,
+            // FarmerSeeder::class,
             CropSeeder::class,
         ]);
     }

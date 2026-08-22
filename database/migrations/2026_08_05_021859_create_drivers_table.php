@@ -34,7 +34,14 @@ return new class extends Migration
             $table->decimal('load_capacity', 8, 2);
             $table->string('fuel_type')->nullable();
             $table->decimal('fuel_consumption', 8, 2)->nullable();
-            $table->string('status')->nullable();
+            $table->enum('status', [
+                'pending',
+                'approved',
+                'rejected',
+                'suspended'
+            ])->default('pending');
+
+            $table->boolean('is_online')->default(false);
             $table->timestamps();
         });
     }

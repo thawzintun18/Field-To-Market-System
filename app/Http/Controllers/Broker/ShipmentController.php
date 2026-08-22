@@ -158,7 +158,7 @@ class ShipmentController extends Controller
             )
             ->orderByDesc('order_shipments.updated_at')
             ->get();
-        // dd($orderShipments[0]->unit);
+        // dd($orderShipments);
 
         return view(
             'broker.orderShipment.list',
@@ -287,7 +287,9 @@ class ShipmentController extends Controller
                 'users.name',
                 'drivers.phone'
             )
-            ->where('drivers.status', 'active')
+            ->where('drivers.status', 'approved')
+            ->where('drivers.is_online', true)
+
 
         // ========================================================
         // Driver Load Capacity
@@ -495,6 +497,41 @@ class ShipmentController extends Controller
             $driver = Driver::findOrFail(
                 $request->driver_id
             );
+
+            // Driver မရှိ
+            if (!$driver) {
+
+                return back()
+                    ->withInput()
+                    ->with(
+                        'error',
+                        'Driver မတွေ့ရှိပါ။'
+                    );
+            }
+
+
+            // Driver Status စစ်ခြင်း
+            if ($driver->status !== 'approved') {
+
+                return back()
+                    ->withInput()
+                    ->with(
+                        'error',
+                        'အတည်ပြုပြီးသော Driver ကိုသာ Shipment Assign လုပ်နိုင်ပါသည်။'
+                    );
+            }
+
+
+            // Online Status စစ်ခြင်း
+            if (!$driver->is_online) {
+
+                return back()
+                    ->withInput()
+                    ->with(
+                        'error',
+                        'ရွေးချယ်ထားသော Driver သည် လက်ရှိ Offline ဖြစ်နေပါသည်။'
+                    );
+            }
 
             // dd($driver->toarray());
 
@@ -997,7 +1034,7 @@ class ShipmentController extends Controller
         |--------------------------------------------------------------------------
         */
             Alert::success('အောင်မြင်ပါသည်', 'Shipment ကို အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ။');
-            return back();
+            return to_route('buyerOrder#list');
 
         } catch (\Exception $e) {
 

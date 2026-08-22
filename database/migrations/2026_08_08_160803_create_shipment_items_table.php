@@ -14,15 +14,21 @@ return new class extends Migration
         Schema::create('shipment_items', function (Blueprint $table) {
             $table->id();
 
-            $table->integer('shipment_id')->nullable();
+            $table->foreignId('shipment_id')
+                ->constrained('shipments')
+                ->cascadeOnDelete();
 
-            $table->integer('batch_id')->nullable();
+            $table->foreignId('batch_id')
+                ->constrained('batches')
+                ->restrictOnDelete();
 
-            $table->integer('warehouse_id')->nullable();
+            $table->foreignId('warehouse_id')
+                ->constrained('warehouses')
+                ->restrictOnDelete();
 
-            $table->decimal('quantity', 15, 3)->nullable();
+            $table->decimal('quantity', 15, 3);
 
-            $table->string('unit')->nullable();
+            $table->string('unit');
 
             $table->timestamps();
         });

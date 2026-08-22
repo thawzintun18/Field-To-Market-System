@@ -17,9 +17,7 @@ Route::group(['prefix' => 'authentication'], function () {
 
     Route::get('/switch-role/farmer', function () {
 
-        session([
-            'active_role' => 'Farmer',
-        ]);
+        session()->put('active_role', 'Farmer');
 
         return redirect()->route('farmer#dashboard');
 

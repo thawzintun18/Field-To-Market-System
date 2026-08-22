@@ -39,8 +39,8 @@ class PaymentMethodController extends Controller
 
         $data = $this->getData($request);
         // dd($data);
-
         FarmerPaymentMethod::create($data);
+
         Alert::success('Success Title', 'အကောင့်သစ်အောင်မြင်စွာ ထည့်သွင်းပြီးပါပြီ။');
 
         return to_route('farmer#paymentList');
@@ -50,7 +50,7 @@ class PaymentMethodController extends Controller
         $this->checkData($request, $id);
 
         $data = $this->getDataUpdate($request);
-
+        // dd($data);
         FarmerPaymentMethod::where('id', $request->id)->update($data);
         Alert::success('Success Title', 'အကောင့်အချက်အလက်အောင်မြင်စွာ ပြင်ဆင်ပြီးပါပြီ။');
 
@@ -75,7 +75,7 @@ class PaymentMethodController extends Controller
             'method_type' => $request->accType,
             'account_name' => $request->accName,
             'account_number' => $request->accNumber,
-            'status' => 'Pending'
+            'status' => 'pending'
         ];
     }
 
@@ -85,6 +85,7 @@ class PaymentMethodController extends Controller
             'method_type' => $request->accType,
             'account_name' => $request->accName,
             'account_number' => $request->accNumber,
+            'status' => 'pending'
         ];
     }
 }

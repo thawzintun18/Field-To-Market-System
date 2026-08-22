@@ -152,7 +152,7 @@
                                                 ဖျက်ရန်
                                             </button>
                                         </div>
-                                        @if ($driver->status == 'active')
+                                        @if ($driver->status == 'approved')
                                             <a href="{{ route('switch.driver') }}"
                                                 class="btn btn-outline-primary text-white mx-3 mt-3">
                                                 ယာဉ်မောင်းသူအဖြစ် ဝင်ရောက်ရန်

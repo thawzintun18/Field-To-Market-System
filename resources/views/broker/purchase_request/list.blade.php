@@ -54,16 +54,16 @@
                                 </th>
                                 <th class="fw-medium" scope="col">
                                     ကမ်းလှမ်းဈေး(တစ်
-                                @if ($purchaseRequests[0]['unit'] == 'basket')
-                                    တင်း
-                                @elseif ($purchaseRequests[0]['unit'] == 'viss')
-                                    ပိဿာ
-                                @elseif ($purchaseRequests[0]['unit'] == 'kg')
-                                    ကီလိုဂရမ်
-                                @elseif ($purchaseRequests[0]['unit'] == 'ton')
-                                    တန်
-                                @endif
-                                လျှင်)
+                                    @if ($purchaseRequests['unit'] == 'basket')
+                                        တင်း
+                                    @elseif ($purchaseRequests['unit'] == 'viss')
+                                        ပိဿာ
+                                    @elseif ($purchaseRequests['unit'] == 'kg')
+                                        ကီလိုဂရမ်
+                                    @elseif ($purchaseRequests['unit'] == 'ton')
+                                        တန်
+                                    @endif
+                                    လျှင်)
                                 </th>
                                 <th class="fw-medium" scope="col">
                                     အခြေအနေ
@@ -121,17 +121,22 @@
                                         <td>
                                             <div class="d-flex justify-content-end" style="gap: 12px;">
                                                 <div class=" d-flex justify-content-center">
-                                                    <a href="{{ route('purchase_request#edit', $item->id) }}"
-                                                        class="mx-1"><i
-                                                            class="fa-solid fa-pen-to-square text-primary fs-4"></i></a>
-                                                    <button class="mx-1 border-0 bg-transparent"
-                                                        onclick="DeleteData({{ $item->id }})"><i
-                                                            class="fa-solid fa-trash text-danger fs-4"></i></button>
+                                                    @if ($item->status == 'PENDING' || $item->status == 'REJECTED')
+                                                        <a href="{{ route('purchase_request#edit', $item->id) }}"
+                                                            class="mx-1"><i
+                                                                class="fa-solid fa-pen-to-square text-primary fs-4"></i></a>
+                                                        <button class="mx-1 border-0 bg-transparent"
+                                                            onclick="DeleteData({{ $item->id }})"><i
+                                                                class="fa-solid fa-trash text-danger fs-4"></i></button>
+                                                    @endif
+
                                                     @if ($item->status == 'ACCEPTED')
                                                         @if ($item->already_purchase)
                                                             <p class=" text-success">ဝယ်ယူမှု ပြုလုပ်ပြီးပါပြီ</p>
                                                         @else
-                                                            <a href="{{ route('purchase#directPage' , $item->farmer_crop_id) }}" class=" text-primary text-decoration-none">ဝယ်ယူမှု ပြုလုပ်ရန်</a>
+                                                            <a href="{{ route('purchase#directPage', $item->farmer_crop_id) }}"
+                                                                class=" text-primary text-decoration-none">ဝယ်ယူမှု
+                                                                ပြုလုပ်ရန်</a>
                                                         @endif
                                                     @endif
                                                 </div>
@@ -141,7 +146,8 @@
                                 @endforeach
                             @else
                                 <tr>
-                                    <td colspan="6" class=" text-primary text-center">ဝယ်ယူတောင်းဆိုချက်များ မရှိသေးပါ</td>
+                                    <td colspan="6" class=" text-primary text-center">ဝယ်ယူတောင်းဆိုချက်များ မရှိသေးပါ
+                                    </td>
                                 </tr>
                             @endif
 

@@ -46,6 +46,8 @@
 
     <link href=" {{ asset('farmer/assets/css/voucher.css') }} " rel="stylesheet">
 
+    <link href=" {{ asset('farmer/assets/css/dashboard.css') }} " rel="stylesheet">
+
     <!-- =======================================================
   * Template Name: CoreBiz
   * Template URL: https://bootstrapmade.com/corebiz-bootstrap-business-template/
@@ -208,7 +210,7 @@
 
                                 <li>
                                     <a href="{{ route('farmer#paymentList') }}" class="dropdown-item rounded-3 py-2">
-                                        ငွေပေးချေမှုစနစ်များ
+                                        ငွေလက်ခံအကောင့်များ
                                         <i class="bi bi-wallet2 text-primary me-2"></i>
                                     </a>
                                 </li>

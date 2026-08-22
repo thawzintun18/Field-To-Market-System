@@ -25763,11 +25763,11 @@ dl li {
   width: 44px;
   height: 44px;
 }
-.sidebar .nav .nav-item.nav-profile .nav-link .nav-profile-image .profile {
+/* .sidebar .nav .nav-item.nav-profile .nav-link .nav-profile-image .profile {
   width: 44px;
   height: 44px;
-  border-radius: 100%;
-}
+  border-radius: 50px;
+} */
 .sidebar .nav .nav-item.nav-profile .nav-link .nav-profile-text {
   margin-left: 1rem;
 }

@@ -21,7 +21,9 @@ class FarmerMiddleware
         }
 
         if (session('active_role') !== 'Farmer') {
-            return back();
+
+            return redirect()->route('switch.farmer');
+
         }
 
         return $next($request);

@@ -23,6 +23,7 @@ class DriverSearchController extends Controller
                 'users.phone'
             )
             ->where('drivers.status', 'approved')
+            ->where('drivers.is_online', true)
             ->when($request->search, function ($query) use ($request) {
 
                 $search = $request->search;

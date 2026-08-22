@@ -32,8 +32,8 @@
                             <tr>
                                 <th>Invoice No</th>
                                 <th>ငွေပေးချေလိုက်သည့်နည်းလမ်း</th>
-                                <th>အကောင့်အမည်</th>
-                                <th>အကောင့်နံပါတ်</th>
+                                <th>လက်ခံသူ</th>
+                                <th>လွှဲသူ</th>
                                 <th>ငွေပေးချေလိုက်သည့်ပမာဏ</th>
                                 <th>ငွေလွှဲပြေစာ</th>
                                 <th>ငွေပေးချေသည့် နေ့ရက်</th>
@@ -48,8 +48,10 @@
                                     <tr>
                                         <td> {{ $item->invoice_no }} </td>
                                         <td> {{ $item->method_type }} </td>
-                                        <td> ... </td>
-                                        <td> ... </td>
+                                        <td> {{ $item->receive_acc_number }} ({{ $item->receive_acc_name }}) </td>
+                                        {{-- <td> {{ $item->receive_acc_number }} </td> --}}
+                                        <td> {{ $item->account_number }} ({{ $item->account_name }}) </td>
+                                        {{-- <td> {{ $item->account_number }} </td> --}}
                                         <td> {{ $item->amount }} </td>
                                         <td>
 

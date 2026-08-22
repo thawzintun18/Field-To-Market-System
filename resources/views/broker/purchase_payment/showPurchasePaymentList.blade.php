@@ -3,6 +3,38 @@
 @section('content')
     <div class="container">
 
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 mt-1">
+            <h3 class="mb-0">
+                ငွေပေးချေမှု အခြေအနေ
+            </h3>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb align-items-center mb-0 lh-1">
+                    <li class="breadcrumb-item">
+                        <a class="d-flex align-items-center text-decoration-none"
+                            href="{{ route('broker#brokerDashboard') }}">
+                            <i class="ri-home-8-line fs-15 text-primary me-1">
+                            </i>
+                            <span class="text-body fs-14 hover">
+                                ပင်မစာမျက်နှာ
+                            </span>
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a class="d-flex align-items-center text-decoration-none" href="{{ route('purchase#list') }}">
+                            <span class="text-body fs-14 hover">
+                                သီးနှံဝယ်ယူမှုမှတ်တမ်းများ
+                            </span>
+                        </a>
+                    </li>
+                    <li aria-current="page" class="breadcrumb-item active">
+                        <span class="text-secondary">
+                            ငွေပေးချေမှု အခြေအနေ
+                        </span>
+                    </li>
+                </ol>
+            </nav>
+        </div>
+
         <div class="row">
 
             <!-- Left Side -->
@@ -20,21 +52,21 @@
                         <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
                             <span class="fw-semibold">စုစုပေါင်းပေးချေရမည့်ငွေ</span>
                             <span class="fw-bold fs-5 text-primary">
-                                {{ number_format($purchase->total_amount) }} ကျပ်
+                                {{ $total_amountMM }} ကျပ်
                             </span>
                         </div>
 
                         <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
                             <span class="fw-semibold">ပေးချေပြီးသောငွေ</span>
                             <span class="fw-bold fs-5 text-success">
-                                {{ number_format($paidAmount) }} ကျပ်
+                                {{ $paidAmountMM }} ကျပ်
                             </span>
                         </div>
 
                         <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
                             <span class="fw-semibold">ကျန်ရှိသောငွေ</span>
                             <span class="fw-bold fs-5 text-danger">
-                                {{ number_format($remainingAmount) }} ကျပ်
+                                {{ $remainingAmountMM }} ကျပ်
                             </span>
                         </div>
 
@@ -83,7 +115,7 @@
                             မှတ်တမ်း
                         </a> --}}
 
-                        <a href="{{ url()->previous() }}" class="btn btn-outline-secondary w-100 mb-3">
+                        <a href="{{ route('purchase#list') }}" class="btn btn-outline-secondary w-100 mb-3">
                             <i class="ri-arrow-left-line me-2"></i>
                             နောက်သို့
                         </a>
@@ -117,8 +149,10 @@
                                     <th></th>
                                     <th>ရက်စွဲ</th>
                                     <th>ငွေပေးချေမှုစနစ်</th>
-                                    <th>အကောင့်အမည်</th>
-                                    <th>ပေးချေငွေ</th>
+                                    <th>ငွေလက်ခံသူ၏ အကောင့်အမည်</th>
+                                    <th>ငွေလက်ခံသူ၏ အကောင့်နံပါတ်</th>
+                                    <th>ငွေပေးချေလိုက်သည့်ပမာဏ</th>
+                                    <th>ငွေလွှဲပြေစာ</th>
                                     <th>အခြေအနေ</th>
                                 </tr>
                             </thead>
@@ -131,11 +165,11 @@
                                         <td>{{ $loop->iteration }}</td>
 
                                         <td>
-                                            {{ $history->created_at->format('d-m-Y') }}
+                                            {{ $history->payment_date }}
                                         </td>
 
                                         <td>
-                                            {{ $history->account_number }} ({{ $history->method_type }})
+                                            {{ $history->method_type }}
                                         </td>
 
                                         <td>
@@ -143,7 +177,17 @@
                                         </td>
 
                                         <td class="fw-bold text-success">
-                                            {{ number_format($history->paid_amount) }} ကျပ်
+                                            {{ $history->account_number }}
+                                        </td>
+
+                                        <td class="fw-bold text-success">
+                                            {{ $history->paid_amount }} ကျပ်
+                                        </td>
+
+                                        <td>
+                                            <img src="{{ asset('FarmerReceiptImg/' . $history->payment_image) }}"
+                                                alt="Payment Receipt" class="js-payment-image"
+                                                style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; cursor: pointer;">
                                         </td>
 
                                         <td>
@@ -159,6 +203,10 @@
 
                         </table>
                     </div>
+                    <div
+                        class="d-flex justify-content-center justify-content-sm-end align-items-center text-center flex-wrap gap-2 showing-wrap pt-15 p-20">
+                        <span>{{ $paymentHistory->links() }}</span>
+                    </div>
                 @else
                     <div class="text-center py-5">
                         <i class="ri-file-list-3-line fs-1 text-secondary"></i>
@@ -173,8 +221,97 @@
                     </div>
                 @endif
 
+                <!-- Payment Image Modal -->
+                <div id="paymentImageModal" class="payment-image-modal">
+
+                    <span class="payment-image-close">&times;</span>
+
+                    <img id="paymentImagePreview" class="payment-image-preview" src="" alt="Payment Receipt">
+
+                </div>
+
             </div>
         </div>
 
     </div>
+@endsection
+
+@section('js')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const paymentImages = document.querySelectorAll('.js-payment-image');
+
+            const modal = document.getElementById('paymentImageModal');
+
+            const previewImage = document.getElementById('paymentImagePreview');
+
+            const closeButton = document.querySelector('.payment-image-close');
+
+
+            // ==============================
+            // Open Image
+            // ==============================
+
+            paymentImages.forEach(function(image) {
+
+                image.addEventListener('click', function() {
+
+                    previewImage.src = this.src;
+
+                    modal.style.display = 'flex';
+
+                });
+
+            });
+
+
+            // ==============================
+            // Close Image
+            // ==============================
+
+            closeButton.addEventListener('click', function() {
+
+                modal.style.display = 'none';
+
+                previewImage.src = '';
+
+            });
+
+
+            // ==============================
+            // Click Outside Image
+            // ==============================
+
+            modal.addEventListener('click', function(event) {
+
+                if (event.target === modal) {
+
+                    modal.style.display = 'none';
+
+                    previewImage.src = '';
+
+                }
+
+            });
+
+
+            // ==============================
+            // ESC Key Close
+            // ==============================
+
+            document.addEventListener('keydown', function(event) {
+
+                if (event.key === 'Escape') {
+
+                    modal.style.display = 'none';
+
+                    previewImage.src = '';
+
+                }
+
+            });
+
+        });
+    </script>
 @endsection

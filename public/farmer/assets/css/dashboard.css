@@ -1,0 +1,1871 @@
+/* =========================================================
+   HERO SECTION
+========================================================= */
+
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0 80px;
+
+    background:
+        radial-gradient(circle at 10% 20%,
+            rgba(76, 175, 80, 0.20),
+            transparent 35%),
+        radial-gradient(circle at 90% 80%,
+            rgba(255, 193, 7, 0.15),
+            transparent 35%),
+        linear-gradient(135deg,
+            #f1f8f3 0%,
+            #ffffff 50%,
+            #fffdf4 100%);
+}
+
+
+/* Background decoration */
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    background: rgba(76, 175, 80, 0.08);
+
+    top: -150px;
+    left: -150px;
+
+    animation: floatingCircle 8s ease-in-out infinite;
+}
+
+
+.hero-section::after {
+    content: "";
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 193, 7, 0.08);
+
+    bottom: -150px;
+    right: -100px;
+
+    animation: floatingCircle 10s ease-in-out infinite reverse;
+}
+
+
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
+.hero-main {
+    min-height: 550px;
+}
+
+
+.hero-content-box {
+    padding-right: 30px;
+}
+
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 17px;
+
+    border-radius: 50px;
+
+    background: rgba(46, 125, 50, 0.10);
+
+    color: #2e7d32;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 22px;
+
+    border: 1px solid rgba(46, 125, 50, 0.15);
+
+    animation: badgePulse 3s ease-in-out infinite;
+}
+
+
+.hero-badge i {
+    font-size: 18px;
+}
+
+
+.hero-content-box h1 {
+    font-size: clamp(36px, 4vw, 58px);
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    color: #173b20;
+
+    margin-bottom: 25px;
+}
+
+
+.hero-content-box h1 span {
+    color: #2e8b57;
+
+    display: inline-block;
+}
+
+
+.hero-content-box p {
+    color: #657267;
+
+    font-size: 16px;
+
+    line-height: 1.9;
+
+    margin-bottom: 12px;
+
+    max-width: 650px;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.hero-buttons {
+    display: flex;
+
+    gap: 15px;
+
+    margin-top: 30px;
+
+    flex-wrap: wrap;
+}
+
+
+.hero-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 13px 22px;
+
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: all .35s ease;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.hero-btn-primary {
+    color: white;
+
+    background:
+        linear-gradient(135deg,
+            #2e7d32,
+            #43a047);
+
+    box-shadow:
+        0 12px 30px rgba(46, 125, 50, .25);
+}
+
+
+.hero-btn-primary:hover {
+    color: white;
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 18px 35px rgba(46, 125, 50, .35);
+}
+
+
+.hero-btn-primary i {
+    transition: transform .3s ease;
+}
+
+
+.hero-btn-primary:hover i {
+    transform: translateX(6px);
+}
+
+
+.hero-btn-secondary {
+    color: #2e7d32;
+
+    background: white;
+
+    border: 1px solid #d9e7dc;
+}
+
+
+.hero-btn-secondary:hover {
+    color: #2e7d32;
+
+    transform: translateY(-5px);
+
+    background: #f2faf4;
+
+    box-shadow: 0 12px 25px rgba(0, 0, 0, .08);
+}
+
+
+.hero-btn-secondary i {
+    font-size: 22px;
+}
+
+
+/* =========================================================
+   HERO IMAGE
+========================================================= */
+
+.hero-image-wrapper {
+    position: relative;
+
+    padding: 20px;
+}
+
+
+.hero-farm-image {
+    width: 100%;
+
+    height: 470px;
+
+    object-fit: cover;
+
+    border-radius: 35px;
+
+    position: relative;
+
+    z-index: 2;
+
+    box-shadow:
+        0 25px 60px rgba(33, 70, 40, .20);
+
+    transition:
+        transform .6s ease,
+        box-shadow .6s ease;
+}
+
+
+.hero-image-wrapper:hover .hero-farm-image {
+    transform: scale(1.025);
+
+    box-shadow:
+        0 35px 75px rgba(33, 70, 40, .27);
+}
+
+
+/* =========================================================
+   IMAGE DECORATION
+========================================================= */
+
+.image-decoration {
+    position: absolute;
+
+    border-radius: 30px;
+
+    z-index: 1;
+}
+
+
+.image-decoration-1 {
+    width: 180px;
+    height: 180px;
+
+    background: #c8e6c9;
+
+    top: -5px;
+    right: -10px;
+
+    transform: rotate(12deg);
+}
+
+
+.image-decoration-2 {
+    width: 150px;
+    height: 150px;
+
+    background: #ffe082;
+
+    bottom: -10px;
+    left: -10px;
+
+    transform: rotate(-15deg);
+}
+
+
+/* =========================================================
+   FLOATING STAT
+========================================================= */
+
+.floating-stat {
+    position: absolute;
+
+    z-index: 5;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px 20px;
+
+    background: rgba(255, 255, 255, .92);
+
+    backdrop-filter: blur(12px);
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, .12);
+
+    animation: floatingCard 4s ease-in-out infinite;
+}
+
+
+.floating-stat-1 {
+    left: -20px;
+
+    top: 70px;
+}
+
+
+.floating-stat-2 {
+    right: -20px;
+
+    bottom: 50px;
+
+    animation-delay: 1s;
+}
+
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+
+    font-size: 20px;
+}
+
+
+.floating-stat strong {
+    display: block;
+
+    font-size: 22px;
+
+    color: #1f5728;
+}
+
+
+.floating-stat span {
+    display: block;
+
+    font-size: 12px;
+
+    color: #777;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   REGISTER SECTION
+========================================================= */
+
+.register-section {
+    margin-top: 80px;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+
+.register-title {
+    margin-bottom: 35px;
+}
+
+
+.register-title span {
+    display: inline-block;
+
+    color: #6c7a70;
+
+    font-size: 14px;
+
+    margin-bottom: 8px;
+}
+
+
+.register-title span i {
+    color: #f4b400;
+
+    margin: 0 5px;
+}
+
+
+.register-title h3 {
+    color: #193d21;
+
+    font-weight: 700;
+
+    font-size: 28px;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   REGISTER CARD
+========================================================= */
+
+.register-card {
+    height: 100%;
+
+    background: rgba(255, 255, 255, .90);
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, .8);
+
+    box-shadow:
+        0 10px 35px rgba(37, 74, 43, .08);
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+
+    position: relative;
+}
+
+
+.register-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background:
+        linear-gradient(90deg,
+            #2e7d32,
+            #81c784,
+            #fbc02d);
+}
+
+
+.register-card:hover {
+    transform: translateY(-12px);
+
+    box-shadow:
+        0 25px 50px rgba(37, 74, 43, .18);
+}
+
+
+/* =========================================================
+   REGISTER IMAGE
+========================================================= */
+
+.register-image {
+    height: 200px;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.register-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform .6s ease;
+}
+
+
+.register-card:hover .register-image img {
+    transform: scale(1.1);
+}
+
+
+.register-image::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(to top,
+            rgba(0, 0, 0, .25),
+            transparent);
+}
+
+
+/* =========================================================
+   REGISTER ICON
+========================================================= */
+
+.register-icon {
+    position: absolute;
+
+    z-index: 3;
+
+    bottom: -25px;
+
+    left: 25px;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 16px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+
+    font-size: 23px;
+
+    background:
+        linear-gradient(135deg,
+            #2e7d32,
+            #66bb6a);
+
+    border: 4px solid white;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+
+    transition: transform .4s ease;
+}
+
+
+.register-card:hover .register-icon {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+
+/* =========================================================
+   REGISTER CONTENT
+========================================================= */
+
+.register-content {
+    padding: 38px 25px 25px;
+}
+
+
+.small-label {
+    color: #8a958d;
+
+    font-size: 12px;
+
+    text-transform: uppercase;
+
+    letter-spacing: .5px;
+}
+
+
+.register-content h4 {
+    color: #193d21;
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+    margin: 7px 0 10px;
+}
+
+
+.register-content p {
+    color: #707a72;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    min-height: 50px;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   REGISTER BUTTON
+========================================================= */
+
+.register-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    width: 100%;
+
+    padding: 11px 15px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    color: #2e7d32;
+
+    background: #f0f8f1;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: all .3s ease;
+}
+
+
+.register-btn i {
+    transition: transform .3s ease;
+}
+
+
+.register-btn:hover {
+    color: white;
+
+    background:
+        linear-gradient(135deg,
+            #2e7d32,
+            #43a047);
+
+    transform: translateY(-2px);
+}
+
+
+.register-btn:hover i {
+    transform: translateX(5px);
+}
+
+
+/* =========================================================
+   DIFFERENT CARD COLORS
+========================================================= */
+
+.broker-card .register-icon {
+    background:
+        linear-gradient(135deg,
+            #1565c0,
+            #42a5f5);
+}
+
+
+.driver-card .register-icon {
+    background:
+        linear-gradient(135deg,
+            #ef6c00,
+            #ffa726);
+}
+
+
+.buyer-card .register-icon {
+    background:
+        linear-gradient(135deg,
+            #6a1b9a,
+            #ab47bc);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes floatingCard {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+@keyframes floatingCircle {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(20px, 20px);
+    }
+}
+
+
+@keyframes badgePulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 rgba(46, 125, 50, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(46, 125, 50, .12);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 991px) {
+
+    .hero-section {
+        padding: 70px 0;
+    }
+
+    .hero-content-box {
+        padding-right: 0;
+    }
+
+    .hero-content-box h1 {
+        font-size: 40px;
+    }
+
+    .hero-image-wrapper {
+        margin-top: 30px;
+    }
+
+    .floating-stat-1 {
+        left: 0;
+    }
+
+    .floating-stat-2 {
+        right: 0;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .hero-section {
+        padding: 50px 0;
+    }
+
+    .hero-content-box h1 {
+        font-size: 32px;
+    }
+
+    .hero-content-box p {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-btn {
+        width: 100%;
+    }
+
+    .hero-farm-image {
+        height: 350px;
+        border-radius: 25px;
+    }
+
+    .floating-stat {
+        padding: 10px 12px;
+    }
+
+    .floating-stat-1 {
+        left: -5px;
+    }
+
+    .floating-stat-2 {
+        right: -5px;
+    }
+
+    .floating-stat strong {
+        font-size: 18px;
+    }
+
+    .register-title h3 {
+        font-size: 22px;
+    }
+
+}
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+.farmer-dashboard {
+
+    animation: farmerDashboardShow .7s ease;
+
+}
+
+
+/* =====================================================
+   FINANCIAL CARD
+===================================================== */
+
+.farmer-finance {
+
+    position: relative;
+
+    min-height: 205px;
+
+    padding: 28px;
+
+    border-radius: 28px;
+
+    overflow: hidden;
+
+    color: #fff;
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+
+}
+
+
+.farmer-finance:hover {
+
+    transform:
+        translateY(-9px);
+
+    box-shadow:
+        0 25px 45px rgba(0, 0, 0, .16);
+
+}
+
+
+.farmer-finance.income {
+
+    background:
+        linear-gradient(135deg,
+            #00b09b,
+            #96c93d);
+
+}
+
+
+.farmer-finance.expense {
+
+    background:
+        linear-gradient(135deg,
+            #ff758c,
+            #ff7eb3);
+
+}
+
+
+.farmer-finance.profit {
+
+    background:
+        linear-gradient(135deg,
+            #4776e6,
+            #8e54e9);
+
+}
+
+
+.finance-top {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+}
+
+
+.finance-icon {
+
+    width: 52px;
+
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 17px;
+
+    background:
+        rgba(255, 255, 255, .2);
+
+    font-size: 24px;
+
+    backdrop-filter:
+        blur(10px);
+
+}
+
+
+.finance-label {
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+}
+
+
+.finance-number {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin-top: 25px;
+
+    font-size: 31px;
+
+    font-weight: 800;
+
+}
+
+
+.finance-number small {
+
+    font-size: 11px;
+
+    font-weight: 400;
+
+}
+
+
+.farmer-finance p {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin: 7px 0 0;
+
+    font-size: 10px;
+
+    opacity: .8;
+
+}
+
+
+.finance-shape {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, .1);
+
+}
+
+
+.shape-one {
+
+    width: 180px;
+
+    height: 180px;
+
+    right: -70px;
+
+    bottom: -100px;
+
+}
+
+
+.shape-two {
+
+    width: 100px;
+
+    height: 100px;
+
+    right: 40px;
+
+    top: -60px;
+
+}
+
+
+
+/* =====================================================
+   MINI CARDS
+===================================================== */
+
+.farmer-mini-card {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 22px;
+
+    min-height: 135px;
+
+    border-radius: 23px;
+
+    background: #fff;
+
+    border: 1px solid #edf0f4;
+
+    overflow: hidden;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+
+}
+
+
+.farmer-mini-card:hover {
+
+    transform:
+        translateY(-7px);
+
+    box-shadow:
+        0 18px 35px rgba(30, 40, 60, .1);
+
+}
+
+
+.mini-icon {
+
+    width: 58px;
+
+    height: 58px;
+
+    min-width: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 18px;
+
+    font-size: 25px;
+
+}
+
+
+.farm-card .mini-icon {
+
+    color: #11998e;
+
+    background: #e7faf5;
+
+}
+
+
+.size-card .mini-icon {
+
+    color: #5c6bc0;
+
+    background: #eef0ff;
+
+}
+
+
+.ready-card .mini-icon {
+
+    color: #e59b00;
+
+    background: #fff5df;
+
+}
+
+
+.harvest-card .mini-icon {
+
+    color: #15945a;
+
+    background: #e8f9f0;
+
+}
+
+
+.farmer-mini-card span {
+
+    display: block;
+
+    font-size: 11px;
+
+    color: #858c96;
+
+}
+
+
+.farmer-mini-card h3 {
+
+    margin:
+        4px 0;
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+}
+
+
+.farmer-mini-card small {
+
+    font-size: 10px;
+
+    color: #a0a6ae;
+
+}
+
+
+
+/* =====================================================
+   SECTION CARD
+===================================================== */
+
+.farmer-section-card {
+
+    padding: 25px;
+
+    border-radius: 25px;
+
+    background: #fff;
+
+    border: 1px solid #edf0f4;
+
+    box-shadow:
+        0 8px 25px rgba(30, 40, 60, .04);
+
+    transition:
+        box-shadow .35s ease;
+
+}
+
+
+.farmer-section-card:hover {
+
+    box-shadow:
+        0 18px 38px rgba(30, 40, 60, .08);
+
+}
+
+
+.section-title {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding-bottom: 18px;
+
+    border-bottom:
+        1px solid #edf0f4;
+
+}
+
+
+.section-title h5 {
+
+    margin: 0 0 5px;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+}
+
+
+.section-title p {
+
+    margin: 0;
+
+    color: #979da6;
+
+    font-size: 10px;
+
+}
+
+
+.section-title-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 16px;
+
+    color: #5b68db;
+
+    background: #eef0ff;
+
+    font-size: 22px;
+
+}
+
+
+.section-title-icon.green {
+
+    color: #15945a;
+
+    background: #e7f9ef;
+
+}
+
+
+
+/* =====================================================
+   CROP STATUS
+===================================================== */
+
+.crop-status-list {
+
+    margin-top: 12px;
+
+}
+
+
+.crop-status-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 15px 5px;
+
+    border-bottom:
+        1px solid #f0f1f4;
+
+    transition:
+        padding .25s ease;
+
+}
+
+
+.crop-status-row:last-child {
+
+    border-bottom: 0;
+
+}
+
+
+.crop-status-row:hover {
+
+    padding-left: 10px;
+
+    padding-right: 10px;
+
+}
+
+
+.status-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    font-size: 11px;
+
+    color: #666d77;
+
+}
+
+
+.status-dot {
+
+    width: 10px;
+
+    height: 10px;
+
+    border-radius: 50%;
+
+}
+
+
+.status-dot.planted {
+
+    background: #5c6bc0;
+
+}
+
+
+.status-dot.growing {
+
+    background: #00a884;
+
+}
+
+
+.status-dot.ready {
+
+    background: #ffab00;
+
+}
+
+
+.status-dot.harvested {
+
+    background: #20a464;
+
+}
+
+
+.status-dot.sold {
+
+    background: #8e54e9;
+
+}
+
+
+.crop-status-row strong {
+
+    font-size: 19px;
+
+}
+
+
+
+/* =====================================================
+   PROFIT BOX
+===================================================== */
+
+.farmer-profit-box {
+
+    position: relative;
+
+    height: 100%;
+
+    min-height: 285px;
+
+    padding: 30px;
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    color: #fff;
+
+    background:
+        linear-gradient(145deg,
+            #141e30,
+            #243b55);
+
+}
+
+
+.profit-box-icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 17px;
+
+    background:
+        rgba(255, 255, 255, .1);
+
+    font-size: 25px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.farmer-profit-box>span {
+
+    font-size: 12px;
+
+    opacity: .7;
+
+}
+
+
+.farmer-profit-box h2 {
+
+    margin:
+        10px 0 20px;
+
+    font-size: 30px;
+
+    font-weight: 800;
+
+}
+
+
+.farmer-profit-box h2 small {
+
+    font-size: 11px;
+
+}
+
+
+.profit-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+}
+
+
+.profit-badge.positive {
+
+    background:
+        rgba(45, 211, 126, .15);
+
+    color: #63e6a2;
+
+}
+
+
+.profit-badge.negative {
+
+    background:
+        rgba(255, 90, 90, .15);
+
+    color: #ff8888;
+
+}
+
+
+
+/* =====================================================
+   CROP PROFIT CARD
+===================================================== */
+
+.crop-profit-card {
+
+    position: relative;
+
+    padding: 21px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(145deg,
+            #ffffff,
+            #f8faff);
+
+    border:
+        1px solid #e9edf3;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+
+}
+
+
+.crop-profit-card:hover {
+
+    transform:
+        translateY(-8px);
+
+    box-shadow:
+        0 20px 38px rgba(30, 40, 60, .1);
+
+}
+
+
+.crop-card-top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+.crop-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 15px;
+
+    color: #15945a;
+
+    background: #e8f9ef;
+
+    font-size: 22px;
+
+}
+
+
+.crop-status-badge {
+
+    padding: 6px 9px;
+
+    border-radius: 12px;
+
+    background: #f0f2f6;
+
+    color: #69717c;
+
+    font-size: 9px;
+
+}
+
+
+.crop-profit-card h4 {
+
+    margin:
+        18px 0;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+}
+
+
+.crop-info {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 10px;
+
+    margin-bottom: 17px;
+
+}
+
+
+.crop-info div {
+
+    padding: 10px;
+
+    border-radius: 13px;
+
+    background: #f6f7fa;
+
+}
+
+
+.crop-info span {
+
+    display: block;
+
+    font-size: 8px;
+
+    color: #999fa8;
+
+}
+
+
+.crop-info strong {
+
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 10px;
+
+}
+
+
+.crop-money {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 10px;
+
+}
+
+
+.money {
+
+    padding: 13px;
+
+    border-radius: 14px;
+
+}
+
+
+.money span {
+
+    display: block;
+
+    font-size: 9px;
+
+}
+
+
+.money strong {
+
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 14px;
+
+}
+
+
+.money small {
+
+    font-size: 8px;
+
+}
+
+
+.expense-money {
+
+    color: #d9534f;
+
+    background: #fff0ef;
+
+}
+
+
+.income-money {
+
+    color: #14945a;
+
+    background: #e9faf2;
+
+}
+
+
+.crop-profit {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 13px;
+
+    padding-top: 13px;
+
+    border-top:
+        1px dashed #dfe3e9;
+
+}
+
+
+.crop-profit span {
+
+    font-size: 10px;
+
+    color: #8c929c;
+
+}
+
+
+.crop-profit strong {
+
+    font-size: 16px;
+
+}
+
+
+.crop-profit small {
+
+    font-size: 8px;
+
+}
+
+
+.profit-positive {
+
+    color: #14945a;
+
+}
+
+
+.profit-negative {
+
+    color: #d9534f;
+
+}
+
+
+
+/* =====================================================
+   EMPTY
+===================================================== */
+
+.empty-crop {
+
+    text-align: center;
+
+    padding: 50px 20px;
+
+    color: #9299a3;
+
+}
+
+
+.empty-crop i {
+
+    font-size: 45px;
+
+    color: #c8ced6;
+
+}
+
+
+.empty-crop h5 {
+
+    margin-top: 12px;
+
+    font-size: 15px;
+
+}
+
+
+.empty-crop p {
+
+    font-size: 10px;
+
+}
+
+
+
+/* =====================================================
+   ANIMATION
+===================================================== */
+
+@keyframes farmerDashboardShow {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(18px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 767px) {
+
+    .farmer-finance {
+
+        min-height: 180px;
+
+        padding: 22px;
+
+    }
+
+
+    .finance-number {
+
+        font-size: 24px;
+
+    }
+
+
+    .crop-info {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}

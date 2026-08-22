@@ -1,0 +1,2701 @@
+/* Table ကို Phone မှာ မချုံ့အောင် */
+.farmer-table {
+    min-width: 850px;
+}
+
+/* Header စာတွေကို တစ်ကြောင်းတည်းထားရန် */
+.farmer-table th {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* Data တွေကိုလည်း မလိုအပ်ဘဲ မချုံ့ရန် */
+.farmer-table td {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* Action buttons */
+.farmer-table .action-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+/* Profile Image */
+.farmer-table .profile-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
+
+/* ================================
+       Crop Navigation
+    ================================= */
+
+.crop-nav-wrapper {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    overflow-x: auto;
+}
+
+.crop-nav {
+    display: flex;
+    justify-content: end;
+    gap: 8px;
+    min-width: max-content;
+}
+
+.nav-link-item {
+    text-decoration: none;
+    background: #f5f6fa;
+    color: #555;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.nav-link-item:hover {
+    background: #e8f5e9;
+    color: #198754;
+    transform: translateY(-2px);
+}
+
+.nav-link-item.active {
+    background: linear-gradient(135deg,
+            #198754,
+            #20c997);
+    color: #fff;
+    box-shadow: 0 6px 15px rgba(25, 135, 84, 0.25);
+}
+
+.nav-link-item i {
+    transition: transform 0.3s ease;
+}
+
+.nav-link-item:hover i {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 576px) {
+
+    .crop-nav-wrapper {
+        border-radius: 12px;
+    }
+
+    .nav-link-item {
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+}
+
+
+/* ================================
+       Crop Card
+    ================================= */
+
+.crop-card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: all 0.35s ease;
+    height: 100%;
+    animation: fadeUp 0.6s ease both;
+}
+
+.crop-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.14);
+}
+
+
+/* ================================
+       Card Header
+    ================================= */
+
+.crop-card-header {
+    padding: 20px;
+    background: linear-gradient(135deg,
+            #198754,
+            #20c997);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.crop-card-header::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    right: -25px;
+    top: -30px;
+}
+
+.crop-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.crop-name {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.farmer-name {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+
+/* ================================
+       Card Body
+    ================================= */
+
+.crop-card-body {
+    padding: 20px;
+}
+
+.crop-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.crop-info:last-child {
+    border-bottom: none;
+}
+
+.crop-info-label {
+    color: #777;
+    font-size: 14px;
+}
+
+.crop-info-value {
+    font-weight: 600;
+    color: #333;
+    text-align: right;
+}
+
+
+/* ================================
+       Status
+    ================================= */
+
+.crop-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #e8f5e9;
+    color: #198754;
+}
+
+
+/* ================================
+       Buttons
+    ================================= */
+
+.crop-action-btn {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 11px;
+    margin-top: 15px;
+    background: linear-gradient(135deg,
+            #198754,
+            #20c997);
+    color: #fff;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.crop-action-btn:hover {
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(25, 135, 84, 0.3);
+}
+
+.crop-action-btn i {
+    transition: transform 0.3s ease;
+}
+
+.crop-action-btn:hover i {
+    transform: translateX(5px);
+}
+
+
+/* ================================
+       Content Section
+    ================================= */
+
+.crop-section {
+    display: none;
+    animation: fadeUp 0.45s ease;
+}
+
+.crop-section.active {
+    display: block;
+}
+
+
+/* ================================
+       Animation
+    ================================= */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ================================
+       Mobile
+    ================================= */
+
+@media (max-width: 576px) {
+
+    .crop-nav-wrapper {
+        border-radius: 12px;
+    }
+
+    .crop-nav .nav-btn {
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+
+    .crop-card-header {
+        padding: 17px;
+    }
+
+    .crop-card-body {
+        padding: 17px;
+    }
+
+    .crop-name {
+        font-size: 19px;
+    }
+}
+
+/* ==========================================
+   Harvest Card
+========================================== */
+
+.harvest-card {
+    height: 100%;
+    background: #ffffff;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid #edf0f2;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    transition: all 0.4s ease;
+    animation: harvestFadeUp 0.65s ease both;
+}
+
+.harvest-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ==========================================
+   Top
+========================================== */
+
+.harvest-card-top {
+    padding: 18px 20px;
+    background: linear-gradient(135deg,
+            #fff3cd,
+            #e8f5e9);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.harvest-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    background: #ffffff;
+
+    font-size: 25px;
+
+    color: #198754;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+
+    transition: all 0.35s ease;
+}
+
+
+.harvest-card:hover .harvest-icon {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+
+.harvest-date {
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+}
+
+
+/* ==========================================
+   Body
+========================================== */
+
+.harvest-card-body {
+    padding: 21px;
+}
+
+
+.harvest-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: #212529;
+}
+
+
+.harvest-farmer {
+    color: #888;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+
+/* ==========================================
+   Quantity
+========================================== */
+
+.harvest-quantity-box {
+    margin-top: 20px;
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(135deg,
+            #f0fff6,
+            #f8fffb);
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    border: 1px solid #dff4e7;
+
+    transition: all 0.3s ease;
+}
+
+
+.harvest-card:hover .harvest-quantity-box {
+    transform: scale(1.02);
+}
+
+
+.quantity-icon {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 12px;
+
+    background: #198754;
+
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 20px;
+}
+
+
+.harvest-quantity-box small {
+    color: #777;
+    display: block;
+}
+
+
+.harvest-quantity-box h4 {
+    margin: 3px 0 0;
+
+    font-size: 20px;
+
+    color: #198754;
+
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   Notes
+========================================== */
+
+.harvest-notes {
+    margin-top: 15px;
+
+    padding: 11px 13px;
+
+    border-radius: 10px;
+
+    background: #f8f9fa;
+
+    color: #666;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   Detail Button
+========================================== */
+
+.harvest-detail-btn {
+    display: block;
+
+    margin-top: 18px;
+
+    width: 100%;
+
+    text-align: center;
+
+    padding: 11px;
+
+    border-radius: 11px;
+
+    background: #f1f8f4;
+
+    color: #198754;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+
+.harvest-detail-btn:hover {
+    background: linear-gradient(135deg,
+            #198754,
+            #20c997);
+
+    color: #ffffff;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 18px rgba(25,
+            135,
+            84,
+            0.25);
+}
+
+
+.harvest-detail-btn i {
+    transition: transform 0.3s ease;
+}
+
+
+.harvest-detail-btn:hover i {
+    transform: translate(3px, -3px);
+}
+
+
+/* ==========================================
+   Empty
+========================================== */
+
+.empty-harvest {
+    padding: 60px 20px;
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(0,
+            0,
+            0,
+            0.06);
+}
+
+
+.empty-icon {
+    width: 70px;
+    height: 70px;
+
+    margin: auto;
+
+    border-radius: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f1f3f5;
+
+    color: #adb5bd;
+
+    font-size: 32px;
+}
+
+
+.empty-harvest h5 {
+    margin-top: 18px;
+}
+
+
+.empty-harvest p {
+    color: #999;
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   Animation
+========================================== */
+
+@keyframes harvestFadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   Mobile
+========================================== */
+
+@media (max-width: 576px) {
+
+    .harvest-card-body {
+        padding: 17px;
+    }
+
+    .harvest-title {
+        font-size: 19px;
+    }
+
+    .harvest-card-top {
+        padding: 15px;
+    }
+
+}
+
+/* ==========================================
+   EXPENSE CARD
+========================================== */
+
+.expense-card {
+    height: 100%;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+
+    transition: all 0.4s ease;
+
+    animation: expenseFadeUp 0.6s ease both;
+}
+
+.expense-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ==========================================
+   TOP
+========================================== */
+
+.expense-card-top {
+    padding: 18px 20px;
+
+    background: linear-gradient(135deg,
+            #fff4e6,
+            #fff9f0);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.expense-type-icon {
+    width: 54px;
+    height: 54px;
+
+    border-radius: 16px;
+
+    background: linear-gradient(135deg,
+            #ff922b,
+            #ffb366);
+
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+
+    box-shadow: 0 7px 18px rgba(255,
+            146,
+            43,
+            0.25);
+
+    transition: all 0.35s ease;
+}
+
+
+.expense-card:hover .expense-type-icon {
+    transform: rotate(7deg) scale(1.08);
+}
+
+
+.expense-date {
+    font-size: 13px;
+    color: #777;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   BODY
+========================================== */
+
+.expense-card-body {
+    padding: 20px;
+}
+
+
+.expense-crop-name {
+    font-size: 21px;
+    font-weight: 700;
+    color: #212529;
+}
+
+
+.expense-farmer {
+    margin-top: 4px;
+
+    color: #888;
+
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   EXPENSE TYPE
+========================================== */
+
+.expense-label {
+    margin-top: 20px;
+
+    color: #999;
+
+    font-size: 12px;
+}
+
+
+.expense-type {
+    margin-top: 5px;
+
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border-radius: 8px;
+
+    background: #fff3e0;
+
+    color: #e67700;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   AMOUNT
+========================================== */
+
+.expense-amount-box {
+
+    margin-top: 18px;
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(135deg,
+            #f3f0ff,
+            #faf9ff);
+
+    border: 1px solid #e9e3ff;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    transition: all 0.3s ease;
+}
+
+
+.expense-card:hover .expense-amount-box {
+    transform: scale(1.02);
+}
+
+
+.amount-icon {
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 12px;
+
+    background: #6f42c1;
+
+    color: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 21px;
+}
+
+
+.expense-amount-box small {
+    color: #777;
+}
+
+
+.expense-amount-box h4 {
+
+    margin: 3px 0 0;
+
+    color: #6f42c1;
+
+    font-size: 20px;
+
+    font-weight: 700;
+}
+
+
+.expense-amount-box h4 span {
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.expense-description {
+
+    margin-top: 15px;
+
+    padding: 11px 13px;
+
+    border-radius: 10px;
+
+    background: #f8f9fa;
+
+    color: #666;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   RECEIPT
+========================================== */
+
+.receipt-area {
+
+    margin-top: 18px;
+}
+
+
+.receipt-title {
+
+    color: #666;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    margin-bottom: 9px;
+}
+
+
+.receipt-thumbnail {
+
+    width: 75px;
+
+    height: 75px;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+
+    border: 3px solid #f1f1f1;
+
+    cursor: pointer;
+
+    transition: all 0.35s ease;
+}
+
+
+.receipt-thumbnail:hover {
+
+    transform: scale(1.08);
+
+    border-color: #ff922b;
+
+    box-shadow: 0 8px 20px rgba(0,
+            0,
+            0,
+            0.15);
+}
+
+
+/* ==========================================
+   RECEIPT MODAL
+========================================== */
+
+.receipt-modal {
+
+    border: none;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+}
+
+
+.receipt-modal .modal-header {
+
+    background: linear-gradient(135deg,
+            #fff4e6,
+            #ffffff);
+}
+
+
+.receipt-large-image {
+
+    max-width: 100%;
+
+    max-height: 75vh;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+
+    animation: imageZoom 0.35s ease;
+}
+
+
+@keyframes imageZoom {
+
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* ==========================================
+   NO RECEIPT
+========================================== */
+
+.no-receipt {
+
+    margin-top: 18px;
+
+    padding: 11px;
+
+    border-radius: 10px;
+
+    background: #f8f9fa;
+
+    color: #aaa;
+
+    font-size: 13px;
+
+    text-align: center;
+}
+
+
+/* ==========================================
+   EMPTY
+========================================== */
+
+.empty-expense {
+
+    padding: 65px 20px;
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(0,
+            0,
+            0,
+            0.06);
+}
+
+
+.empty-expense-icon {
+
+    width: 75px;
+    height: 75px;
+
+    margin: auto;
+
+    border-radius: 22px;
+
+    background: #fff4e6;
+
+    color: #ff922b;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 34px;
+}
+
+
+.empty-expense h5 {
+
+    margin-top: 18px;
+
+    color: #444;
+}
+
+
+.empty-expense p {
+
+    color: #999;
+
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+@keyframes expenseFadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 576px) {
+
+    .expense-card-body {
+        padding: 17px;
+    }
+
+    .expense-card-top {
+        padding: 15px;
+    }
+
+    .expense-crop-name {
+        font-size: 19px;
+    }
+
+}
+
+.total-expense-card {
+    padding: 22px 25px;
+
+    border-radius: 20px;
+
+    background: linear-gradient(135deg,
+            #6f42c1,
+            #8e5de7);
+
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    box-shadow: 0 12px 30px rgba(111,
+            66,
+            193,
+            0.25);
+
+    transition: all 0.4s ease;
+
+    animation: expenseFadeUp 0.6s ease both;
+}
+
+
+.total-expense-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 18px 40px rgba(111,
+            66,
+            193,
+            0.35);
+}
+
+
+.total-expense-icon {
+    width: 60px;
+    height: 60px;
+
+    flex-shrink: 0;
+
+    border-radius: 17px;
+
+    background: rgba(255,
+            255,
+            255,
+            0.18);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+}
+
+
+.total-expense-label {
+    font-size: 14px;
+
+    opacity: 0.85;
+
+    margin-bottom: 3px;
+}
+
+
+.total-expense-amount {
+    font-size: 27px;
+
+    font-weight: 700;
+}
+
+
+.total-expense-amount span {
+    font-size: 14px;
+
+    font-weight: 500;
+
+    margin-left: 3px;
+}
+
+
+@media (max-width: 576px) {
+
+    .total-expense-card {
+        padding: 18px;
+    }
+
+    .total-expense-icon {
+        width: 52px;
+        height: 52px;
+
+        font-size: 23px;
+    }
+
+    .total-expense-amount {
+        font-size: 23px;
+    }
+
+}
+
+.receipt-modal {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+
+.receipt-modal .modal-header {
+    background: linear-gradient(135deg,
+            #fff4e6,
+            #ffffff);
+}
+
+
+.receipt-modal .modal-body {
+    background: #f8f9fa;
+    padding: 25px;
+}
+
+
+.receipt-large-image {
+    max-width: 100%;
+    max-height: 75vh;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+
+    animation: imageZoom 0.35s ease;
+}
+
+
+@keyframes imageZoom {
+
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+/* ================================
+       Purchase Request Card
+    ================================= */
+
+.purchase-request-card {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 100%;
+    padding: 22px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(255, 255, 255, 0.98),
+            rgba(246, 249, 255, 0.96));
+
+    border: 1px solid rgba(108, 99, 255, 0.10);
+
+    box-shadow:
+        0 12px 35px rgba(39, 51, 89, 0.08);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+
+    animation: cardFadeIn .6s ease both;
+}
+
+
+.purchase-request-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 140px;
+    height: 140px;
+
+    right: -60px;
+    top: -60px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(135deg,
+            rgba(108, 99, 255, .12),
+            rgba(76, 201, 240, .10));
+
+    transition: transform .4s ease;
+}
+
+
+.purchase-request-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    left: -45px;
+    bottom: -45px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 193, 7, .08);
+
+    transition: transform .4s ease;
+}
+
+
+.purchase-request-card:hover {
+    transform: translateY(-8px);
+
+    border-color: rgba(108, 99, 255, .25);
+
+    box-shadow:
+        0 22px 50px rgba(39, 51, 89, 0.14);
+}
+
+
+.purchase-request-card:hover::before {
+    transform: scale(1.5);
+}
+
+
+.purchase-request-card:hover::after {
+    transform: scale(1.4);
+}
+
+
+/* ================================
+       Top
+    ================================= */
+
+.purchase-card-top {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+
+    margin-bottom: 18px;
+}
+
+
+.crop-icon {
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    color: #fff;
+
+    font-size: 25px;
+
+    background:
+        linear-gradient(135deg,
+            #667eea,
+            #764ba2);
+
+    box-shadow:
+        0 8px 20px rgba(102, 126, 234, .28);
+
+    transition: transform .35s ease;
+}
+
+
+.purchase-request-card:hover .crop-icon {
+    transform: rotate(-6deg) scale(1.08);
+}
+
+
+.crop-title {
+    font-weight: 700;
+    color: #252b42;
+}
+
+
+.request-id {
+    font-size: 12px;
+    color: #9298aa;
+}
+
+
+/* ================================
+       Status
+    ================================= */
+
+.status-badge {
+    position: relative;
+    z-index: 2;
+
+    padding: 6px 10px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+.status-pending {
+    color: #9a6700;
+    background: #fff4cc;
+}
+
+
+.status-accepted {
+    color: #087443;
+    background: #dff8ec;
+}
+
+
+.status-rejected {
+    color: #b42318;
+    background: #ffe4e2;
+}
+
+
+.status-cancelled {
+    color: #667085;
+    background: #eef0f3;
+}
+
+
+.status-default {
+    color: #475467;
+    background: #edf1f7;
+}
+
+
+/* ================================
+       Station
+    ================================= */
+
+.station-box {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+
+    padding: 13px;
+
+    margin-bottom: 18px;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(135deg,
+            #f2f5ff,
+            #f8f9ff);
+
+    border: 1px solid #e9ecf7;
+
+    transition: .3s ease;
+}
+
+
+.station-box:hover {
+    transform: translateX(4px);
+
+    background:
+        linear-gradient(135deg,
+            #edf0ff,
+            #f6f7ff);
+}
+
+
+.station-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-right: 12px;
+
+    border-radius: 12px;
+
+    color: #667eea;
+
+    background: #fff;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .06);
+
+    font-size: 20px;
+}
+
+
+.station-box small {
+    color: #8b91a5;
+    font-size: 11px;
+}
+
+
+.station-box h6 {
+    color: #30364d;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+
+/* ================================
+       Information Grid
+    ================================= */
+
+.info-grid {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+}
+
+
+.info-item {
+    padding: 12px;
+
+    border-radius: 14px;
+
+    background: #fff;
+
+    border: 1px solid #eef0f5;
+
+    transition: all .3s ease;
+}
+
+
+.info-item:hover {
+    transform: translateY(-3px);
+
+    border-color: #dfe3ff;
+
+    box-shadow: 0 8px 20px rgba(50, 60, 100, .07);
+}
+
+
+.info-label {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 11px;
+
+    color: #9298aa;
+}
+
+
+.info-label i {
+    margin-right: 3px;
+    color: #667eea;
+}
+
+
+.info-item strong {
+    display: block;
+
+    font-size: 13px;
+
+    color: #30364d;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* ================================
+       Price
+    ================================= */
+
+.price-section {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 17px;
+
+    margin-bottom: 18px;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(135deg,
+            #fff7e6,
+            #fffdf7);
+
+    border: 1px solid #ffedc2;
+}
+
+
+.price-section small {
+    display: block;
+
+    color: #a07b28;
+
+    font-size: 11px;
+}
+
+
+.price {
+    margin-top: 3px;
+
+    color: #d18b00;
+
+    font-size: 20px;
+
+    font-weight: 800;
+}
+
+
+.price span {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+.price-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    color: #d18b00;
+
+    background: #fff;
+
+    font-size: 20px;
+
+    box-shadow: 0 5px 15px rgba(209, 139, 0, .12);
+}
+
+
+/* ================================
+       Buttons
+    ================================= */
+
+.card-actions {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+
+    gap: 9px;
+}
+
+
+.card-actions .btn {
+    flex: 1;
+
+    padding: 10px 8px;
+
+    border-radius: 12px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+
+.station-detail-btn {
+    color: #667eea;
+
+    background: #f0f2ff;
+
+    border: 1px solid #e2e5ff;
+}
+
+
+.station-detail-btn:hover {
+    color: #fff;
+
+    background:
+        linear-gradient(135deg,
+            #667eea,
+            #764ba2);
+
+    border-color: transparent;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 18px rgba(102, 126, 234, .25);
+}
+
+
+.purchase-list-btn {
+    color: #fff;
+
+    border: none;
+
+    background:
+        linear-gradient(135deg,
+            #20bf6b,
+            #0fb57a);
+}
+
+
+.purchase-list-btn:hover {
+    color: #fff;
+
+    transform: translateY(-3px) scale(1.02);
+
+    box-shadow:
+        0 9px 20px rgba(32, 191, 107, .25);
+}
+
+
+.card-actions .btn:active {
+    transform: scale(.96);
+}
+
+
+/* ================================
+       Empty State
+    ================================= */
+
+.empty-state {
+    padding: 60px 20px;
+
+    text-align: center;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(135deg,
+            #f8f9ff,
+            #ffffff);
+
+    border: 1px dashed #d9ddea;
+}
+
+
+.empty-icon {
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+
+    color: #667eea;
+
+    background: #eef0ff;
+
+    font-size: 32px;
+}
+
+
+.empty-state h5 {
+    color: #343a52;
+    font-weight: 700;
+}
+
+
+.empty-state p {
+    color: #9298aa;
+    font-size: 13px;
+}
+
+
+/* ================================
+       Animation
+    ================================= */
+
+@keyframes cardFadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ================================
+       Responsive
+    ================================= */
+
+@media (max-width: 575.98px) {
+
+    .purchase-request-card {
+        padding: 18px;
+    }
+
+    .status-badge {
+        font-size: 10px;
+        padding: 5px 8px;
+    }
+
+    .info-grid {
+        gap: 8px;
+    }
+
+    .card-actions {
+        flex-direction: column;
+    }
+
+    .card-actions .btn {
+        width: 100%;
+    }
+
+}
+
+.empty-crop-state {
+    padding: 55px 20px;
+    text-align: center;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #f8f9ff, #ffffff);
+    border: 1px dashed #d9ddea;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+    animation: emptyFadeIn .5s ease;
+}
+
+.empty-crop-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: #eef0ff;
+    color: #667eea;
+    font-size: 32px;
+}
+
+.empty-crop-state h5 {
+    margin-bottom: 8px;
+    color: #343a52;
+    font-weight: 700;
+}
+
+.empty-crop-state p {
+    margin-bottom: 0;
+    color: #9298aa;
+    font-size: 13px;
+}
+
+@keyframes emptyFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================== Purchase Record Card ===================================== */
+.purchase-record-card {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    padding: 22px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #ffffff 0%, #f8f9ff 55%, #f1f4ff 100%);
+    border: 1px solid #e8ebf5;
+    box-shadow: 0 10px 30px rgba(39, 48, 84, .07);
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    animation: purchaseCardShow .6s ease both;
+}
+
+/* Hover */
+.purchase-record-card:hover {
+    transform: translateY(-9px);
+    border-color: #d8dcff;
+    box-shadow: 0 20px 45px rgba(55, 65, 110, .14);
+}
+
+/* ===================================== Decorative Circles ===================================== */
+.card-decoration {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    transition: transform .5s ease;
+}
+
+.decoration-one {
+    width: 150px;
+    height: 150px;
+    right: -80px;
+    top: -80px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, .13), rgba(118, 75, 162, .08));
+}
+
+.decoration-two {
+    width: 100px;
+    height: 100px;
+    left: -55px;
+    bottom: -55px;
+    background: rgba(32, 191, 107, .08);
+}
+
+.purchase-record-card:hover .decoration-one {
+    transform: scale(1.35);
+}
+
+.purchase-record-card:hover .decoration-two {
+    transform: scale(1.3);
+}
+
+/* ===================================== Header ===================================== */
+.purchase-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.purchase-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    color: #ffffff;
+    font-size: 24px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, .25);
+    transition: transform .35s ease;
+}
+
+.purchase-record-card:hover .purchase-icon {
+    transform: rotate(-7deg) scale(1.08);
+}
+
+.purchase-title {
+    margin-left: 12px;
+    flex: 1;
+}
+
+.purchase-title h5 {
+    margin: 0;
+    color: #292f45;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.purchase-title span {
+    color: #969caf;
+    font-size: 11px;
+}
+
+.purchase-status {
+    padding: 6px 9px;
+    border-radius: 30px;
+    color: #087443;
+    background: #e1f8ec;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.purchase-status i {
+    font-size: 11px;
+}
+
+/* ===================================== Station ===================================== */
+.station-info {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    padding: 13px;
+    margin-bottom: 12px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #f1f3ff, #fafaff);
+    border: 1px solid #e5e8fa;
+    transition: .3s ease;
+}
+
+.station-info:hover {
+    transform: translateX(4px);
+    border-color: #d9ddff;
+}
+
+.station-info-icon {
+    width: 42px;
+    height: 42px;
+    margin-right: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: #667eea;
+    background: #ffffff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .05);
+    font-size: 20px;
+}
+
+.station-info small {
+    display: block;
+    color: #9298aa;
+    font-size: 10px;
+}
+
+.station-info strong {
+    display: block;
+    margin-top: 2px;
+    color: #343a52;
+    font-size: 13px;
+}
+
+/* ===================================== Farmer ===================================== */
+.farmer-info {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    padding: 12px 13px;
+    margin-bottom: 12px;
+    border-radius: 15px;
+    background: #ffffff;
+    border: 1px solid #edf0f5;
+}
+
+.farmer-avatar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #ffffff;
+    background: linear-gradient(135deg, #20bf6b, #0fb57a);
+    font-size: 18px;
+}
+
+.farmer-detail {
+    margin-left: 10px;
+    flex: 1;
+}
+
+.farmer-detail span,
+.farm-size span {
+    display: block;
+    color: #969caf;
+    font-size: 10px;
+}
+
+.farmer-detail strong,
+.farm-size strong {
+    display: block;
+    margin-top: 2px;
+    color: #343a52;
+    font-size: 12px;
+}
+
+.farm-size {
+    text-align: right;
+}
+
+/* ===================================== Weight ===================================== */
+.weight-section {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.weight-box {
+    display: flex;
+    align-items: center;
+    padding: 11px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #edf0f5;
+    transition: .3s ease;
+}
+
+.weight-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(40, 50, 90, .07);
+}
+
+.weight-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.weight-icon.gross {
+    color: #667eea;
+    background: #eef0ff;
+}
+
+.weight-icon.deduction {
+    color: #e85d75;
+    background: #fff0f3;
+}
+
+.weight-box span {
+    display: block;
+    color: #969caf;
+    font-size: 9px;
+}
+
+.weight-box strong {
+    display: block;
+    margin-top: 2px;
+    color: #343a52;
+    font-size: 11px;
+}
+
+/* ===================================== Amount ===================================== */
+.amount-section {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 17px;
+    margin-bottom: 12px;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #fff6df, #fffdf7);
+    border: 1px solid #ffebbd;
+}
+
+.amount-section>div:first-child span {
+    display: block;
+    color: #a07b28;
+    font-size: 10px;
+}
+
+.amount {
+    margin-top: 2px;
+    color: #d28b00;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.amount small {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.amount-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    color: #d28b00;
+    background: #ffffff;
+    box-shadow: 0 5px 15px rgba(210, 139, 0, .12);
+    font-size: 21px;
+}
+
+/* ===================================== Date ===================================== */
+.purchase-date {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 3px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed #dfe3ec;
+}
+
+.purchase-date span {
+    color: #9298aa;
+    font-size: 11px;
+}
+
+.purchase-date span i {
+    color: #667eea;
+}
+
+.purchase-date strong {
+    color: #454b61;
+    font-size: 11px;
+}
+
+/* ===================================== Payment Button ===================================== */
+.purchase-action {
+    position: relative;
+    z-index: 3;
+}
+
+.payment-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 13px;
+    text-decoration: none;
+    color: #ffffff;
+    background: linear-gradient(135deg, #20bf6b, #0fa878);
+    box-shadow: 0 7px 18px rgba(32, 191, 107, .18);
+    transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+
+.payment-btn:hover {
+    color: #ffffff;
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #0fa878, #07865f);
+    box-shadow: 0 11px 25px rgba(32, 191, 107, .28);
+}
+
+.payment-btn:active {
+    transform: scale(.97);
+}
+
+.payment-btn-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 9px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .18);
+    font-size: 16px;
+}
+
+.payment-btn span:nth-child(2) {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.payment-arrow {
+    font-size: 17px;
+    transition: transform .3s ease;
+}
+
+.payment-btn:hover .payment-arrow {
+    transform: translateX(5px);
+}
+
+/* ===================================== Empty State ===================================== */
+.purchase-empty-state {
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 23px;
+    background: linear-gradient(135deg, #f8f9ff, #ffffff);
+    border: 1px dashed #d9ddea;
+    animation: emptyPurchase .5s ease;
+}
+
+.empty-payment-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    color: #667eea;
+    background: #eef0ff;
+    font-size: 32px;
+}
+
+.purchase-empty-state h5 {
+    margin-bottom: 8px;
+    color: #343a52;
+    font-weight: 700;
+}
+
+.purchase-empty-state p {
+    margin: 0;
+    color: #9298aa;
+    font-size: 13px;
+}
+
+/* ===================================== Animation ===================================== */
+@keyframes purchaseCardShow {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes emptyPurchase {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================== Responsive ===================================== */
+@media (max-width: 575.98px) {
+    .purchase-record-card {
+        padding: 18px;
+    }
+
+    .purchase-status {
+        font-size: 9px;
+    }
+
+    .weight-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================= Farm Profile Card ========================================= */
+.farm-profile-card {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #ffffff 0%, #f7f9ff 60%, #eef8f5 100%);
+    border: 1px solid #e7ebf3;
+    box-shadow: 0 10px 30px rgba(35, 48, 80, .07);
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    animation: farmCardShow .6s ease both;
+}
+
+.farm-profile-card:hover {
+    transform: translateY(-9px);
+    border-color: #d8e5dc;
+    box-shadow: 0 22px 45px rgba(35, 48, 80, .14);
+}
+
+/* ========================================= Image ========================================= */
+.farm-image-wrapper {
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #dfe9e3, #edf2ef);
+}
+
+.farm-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.farm-profile-card:hover .farm-image {
+    transform: scale(1.08);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, .02), rgba(0, 0, 0, .38));
+}
+
+.farm-image-badge {
+    position: absolute;
+    right: 13px;
+    bottom: 13px;
+    padding: 7px 11px;
+    border-radius: 30px;
+    color: #ffffff;
+    background: rgba(30, 40, 50, .65);
+    backdrop-filter: blur(6px);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* ========================================= Farmer Header ========================================= */
+.farm-profile-header {
+    display: flex;
+    align-items: center;
+    padding: 18px 20px 12px;
+}
+
+.farmer-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #20bf6b, #0fa878);
+    box-shadow: 0 7px 18px rgba(32, 191, 107, .20);
+    font-size: 21px;
+    transition: transform .35s ease;
+}
+
+.farm-profile-card:hover .farmer-avatar {
+    transform: rotate(-5deg) scale(1.07);
+}
+
+.farmer-title {
+    margin-left: 12px;
+}
+
+.farmer-title h5 {
+    margin: 0;
+    color: #2d344a;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.farmer-title span {
+    color: #969caf;
+    font-size: 11px;
+}
+
+/* ========================================= Farm Info ========================================= */
+.farm-info-section {
+    padding: 5px 20px 0;
+}
+
+.farm-info-box {
+    display: flex;
+    align-items: center;
+    padding: 11px 12px;
+    margin-bottom: 9px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #edf0f4;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.farm-info-box:hover {
+    transform: translateX(4px);
+    border-color: #dce8e0;
+    box-shadow: 0 7px 18px rgba(40, 55, 80, .06);
+}
+
+.farm-info-icon {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    border-radius: 11px;
+    font-size: 17px;
+}
+
+.size-icon {
+    color: #667eea;
+    background: #eef0ff;
+}
+
+.region-icon {
+    color: #20a56a;
+    background: #e8f8ef;
+}
+
+.address-icon {
+    color: #e49b22;
+    background: #fff5df;
+}
+
+.farm-info-box span {
+    display: block;
+    color: #969caf;
+    font-size: 10px;
+}
+
+.farm-info-box strong {
+    display: block;
+    max-width: 220px;
+    margin-top: 2px;
+    color: #343a52;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ========================================= Location ========================================= */
+.farm-location {
+    padding: 12px 13px;
+    margin-top: 3px;
+    margin-bottom: 13px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #f0f7ff, #f8fbff);
+    border: 1px solid #e2edf9;
+}
+
+.location-title {
+    margin-bottom: 8px;
+    color: #5577a5;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.location-title i {
+    margin-right: 4px;
+    color: #4b8fd8;
+}
+
+.coordinates {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.coordinates span {
+    padding: 6px 8px;
+    border-radius: 8px;
+    color: #667085;
+    background: #ffffff;
+    font-size: 9px;
+}
+
+.coordinates b {
+    color: #475467;
+}
+
+/* ========================================= Buttons ========================================= */
+.farm-actions {
+    display: flex;
+    gap: 9px;
+    padding: 0 20px 20px;
+}
+
+.farm-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-height: 43px;
+    padding: 9px 10px;
+    border-radius: 13px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+
+.crop-btn {
+    color: #ffffff;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    box-shadow: 0 7px 16px rgba(102, 126, 234, .18);
+}
+
+.crop-btn:hover {
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 11px 23px rgba(102, 126, 234, .28);
+}
+
+.payment-method-btn {
+    color: #ffffff;
+    background: linear-gradient(135deg, #20bf6b, #0fa878);
+    box-shadow: 0 7px 16px rgba(32, 191, 107, .18);
+}
+
+.payment-method-btn:hover {
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 11px 23px rgba(32, 191, 107, .28);
+}
+
+.farm-btn:active {
+    transform: scale(.96);
+}
+
+.btn-arrow {
+    margin-left: auto;
+    font-size: 14px;
+    transition: transform .3s ease;
+}
+
+.farm-btn:hover .btn-arrow {
+    transform: translateX(4px);
+}
+
+/* ========================================= Empty State ========================================= */
+.farm-empty-state {
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 23px;
+    background: linear-gradient(135deg, #f8f9ff, #ffffff);
+    border: 1px dashed #d9ddea;
+    animation: emptyFarmShow .5s ease;
+}
+
+.empty-farm-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    color: #20a56a;
+    background: #e9f8f0;
+    font-size: 32px;
+}
+
+.farm-empty-state h5 {
+    margin-bottom: 8px;
+    color: #343a52;
+    font-weight: 700;
+}
+
+.farm-empty-state p {
+    margin: 0;
+    color: #9298aa;
+    font-size: 13px;
+}
+
+/* ========================================= Animation ========================================= */
+@keyframes farmCardShow {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes emptyFarmShow {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================= Responsive ========================================= */
+@media (max-width: 575.98px) {
+    .farm-actions {
+        flex-direction: column;
+    }
+
+    .farm-btn {
+        width: 100%;
+    }
+
+    .coordinates {
+        flex-direction: column;
+    }
+}
