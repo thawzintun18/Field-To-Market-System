@@ -19,127 +19,897 @@
             </div>
         </div>
 
-        <div class="container-fluid station-detail-wrapper"> {{-- Page Header --}} <div
-                class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-                <div>
-                    <h4 class="mb-1 fw-bold"> <i class="ti ti-building-store me-2 text-primary"></i> အဝယ်ဒိုင် အသေးစိတ်
-                    </h4>
-                    <p class="text-muted mb-0"> အဝယ်ဒိုင်၏ ကိုယ်ရေးနှင့် လုပ်ငန်းဆိုင်ရာ အချက်အလက်များ </p>
+
+
+
+
+        <div class="station-detail-page">
+
+            <div class="container">
+
+                {{-- =====================================================
+             BACK BUTTON
+        ====================================================== --}}
+                <div class="mb-4">
+
+                    <a href="{{ url()->previous() }}" class="station-back-btn">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        နောက်သို့
+
+                    </a>
+
                 </div>
-                {{-- <a href="{{ url()->previous() }}" class="btn btn-light border back-btn"> <i
-                        class="ti ti-arrow-left me-1"></i> နောက်သို့ </a> --}}
-            </div>
-            @if ($accountDetail->isNotEmpty())
-                @php $station = $accountDetail->first(); @endphp {{-- ================= PROFILE ================= --}} <div class="card station-profile-card mb-4">
-                    <div class="card-body p-4 position-relative">
-                        <div class="row align-items-center"> {{-- Profile --}} <div class="col-auto">
-                                @if ($station->profile_image)
-                                    <img src="{{ asset('storage/' . $station->profile_image) }}" alt="Profile"
-                                        class="station-profile-img">
-                                @else
-                                    <div class="profile-placeholder"> <i class="ti ti-user"></i> </div>
-                                @endif
-                            </div> {{-- User Info --}} <div class="col">
-                                <div class="d-flex align-items-center flex-wrap gap-2">
-                                    <h3 class="station-name mb-0"> {{ $station->name }} </h3>
-                                    @if ($station->status == 'active')
-                                        <span class="status-badge status-active"> <i class="ti ti-circle-check"></i>
-                                            ဖွင့်ထားသည် </span>
+
+
+                @forelse ($accountDetail as $station)
+                    <div class="station-main-card">
+
+
+                        {{-- =================================================
+                     HEADER
+                ================================================== --}}
+                        <div class="station-header">
+
+                            <div class="station-header-content">
+
+
+                                {{-- PROFILE --}}
+                                <div class="station-profile-icon">
+
+                                    @if (!empty($station->profile_image))
+                                        <img src="{{ asset('FarmerProfileImg/' . $station->profile_image) }}"
+                                            alt="အဝယ်ဒိုင် Profile"
+                                            style="
+                                        width:100%;
+                                        height:100%;
+                                        object-fit:cover;
+                                        border-radius:20px;
+                                    ">
                                     @else
-                                        <span class="status-badge status-inactive"> <i class="ti ti-circle-x"></i>
-                                            ပိတ်ထားသည် </span>
-                                        @endif
+                                        <i
+                                            class="
+                                    fa-solid
+                                    fa-building-columns
+                                "></i>
+                                    @endif
+
                                 </div>
-                                <div class="station-email mt-2"> <i class="ti ti-mail me-1"></i> {{ $station->email }}
+
+
+                                {{-- TITLE --}}
+                                <div>
+
+                                    <div class="station-title-small">
+                                        Buying Station
+                                    </div>
+
+                                    <h2 class="station-name text-white">
+                                        {{ $station->station_name ?? 'အဝယ်ဒိုင်' }}
+                                    </h2>
+
+                                    <div class="station-owner">
+
+                                        <i
+                                            class="
+                                    fa-solid
+                                    fa-user-tie
+                                    me-1
+                                "></i>
+
+                                        {{ $station->name ?? '—' }}
+
+                                    </div>
+
                                 </div>
+
+
+                                {{-- STATUS --}}
+                                @if (strtolower($station->status ?? '') === 'active')
+                                    <div
+                                        class="
+                                station-status
+                                active
+                            ">
+
+                                        <i
+                                            class="
+                                    fa-solid
+                                    fa-circle-check
+                                    me-1
+                                "></i>
+
+                                        လက်ရှိအသုံးပြုနေသည်
+
+                                    </div>
+                                @else
+                                    <div
+                                        class="
+                                station-status
+                                inactive
+                            ">
+
+                                        <i
+                                            class="
+                                    fa-solid
+                                    fa-circle-xmark
+                                    me-1
+                                "></i>
+
+                                        {{ $station->status ?? 'မသတ်မှတ်ရသေးပါ' }}
+
+                                    </div>
+                                @endif
+
                             </div>
+
                         </div>
-                    </div>
-                </div> {{-- ================= INFORMATION ================= --}} <div class="row g-4"> {{-- Personal Information --}} <div class="col-12 col-lg-6">
-                        <div class="card info-card delay-1">
-                            <div class="info-card-header">
-                                <div class="d-flex align-items-center"> <span class="section-icon icon-blue"> <i
-                                            class="ti ti-user"></i> </span>
-                                    <h5> ကိုယ်ရေးအချက်အလက် </h5>
-                                </div>
+
+
+                        <div class="station-content">
+
+
+                            {{-- =================================================
+                         ACCOUNT INFORMATION
+                    ================================================== --}}
+                            <div class="station-section-title">
+
+                                <span
+                                    class="
+                            station-section-title-icon
+                        ">
+
+                                    <i
+                                        class="
+                                fa-solid
+                                fa-id-card
+                            "></i>
+
+                                </span>
+
+                                အကောင့်အချက်အလက်
+
                             </div>
-                            <div class="info-card-body">
-                                <div class="info-item"> <span class="info-label"> အမည် </span> <span class="info-value">
-                                        {{ $station->name ?? '-' }} </span> </div>
-                                <div class="info-item"> <span class="info-label"> အီးမေးလ် </span> <span class="info-value">
-                                        {{ $station->email ?? '-' }} </span> </div>
-                                <div class="info-item"> <span class="info-label"> ဖုန်းနံပါတ် </span> <span
-                                        class="info-value"> {{ $station->phone == '' ? 'မရှိပါ' : '-' }} </span> </div>
-                            </div>
-                        </div>
-                    </div> {{-- Station Information --}} <div class="col-12 col-lg-6">
-                        <div class="card info-card delay-2">
-                            <div class="info-card-header">
-                                <div class="d-flex align-items-center"> <span class="section-icon icon-green"> <i
-                                            class="ti ti-building-store"></i> </span>
-                                    <h5> အဝယ်ဒိုင်အချက်အလက် </h5>
+
+
+                            <div class="row g-3 mb-4">
+
+
+                                {{-- NAME --}}
+                                <div class="col-lg-4 col-md-6">
+
+                                    <div class="station-info-item">
+
+                                        <div class="station-info-icon">
+
+                                            <i
+                                                class="
+                                        fa-solid
+                                        fa-user
+                                    "></i>
+
+                                        </div>
+
+                                        <span class="station-info-label">
+                                            ပိုင်ရှင်အမည်
+                                        </span>
+
+                                        <div class="station-info-value">
+                                            {{ $station->name ?? '—' }}
+                                        </div>
+
+                                    </div>
+
                                 </div>
-                            </div>
-                            <div class="info-card-body">
-                                <div class="station-highlight">
-                                    <h4> <i class="ti ti-building-store me-1"></i> {{ $station->station_name ?? '-' }} </h4>
-                                    <p> အဝယ်ဒိုင်အမည် </p>
+
+
+                                {{-- EMAIL --}}
+                                <div class="col-lg-4 col-md-6">
+
+                                    <div class="station-info-item">
+
+                                        <div class="station-info-icon">
+
+                                            <i
+                                                class="
+                                        fa-solid
+                                        fa-envelope
+                                    "></i>
+
+                                        </div>
+
+                                        <span class="station-info-label">
+                                            အီးမေးလ်
+                                        </span>
+
+                                        <div class="station-info-value">
+                                            {{ $station->email ?? '—' }}
+                                        </div>
+
+                                    </div>
+
                                 </div>
-                                <div class="info-item"> <span class="info-label"> လိုင်စင်နံပါတ် </span> <span
-                                        class="info-value"> {{ $station->license_no ?? '-' }} </span> </div>
-                                <div class="info-item"> <span class="info-label"> အခြေအနေ </span> <span class="info-value">
-                                        @if ($station->status == 'active')
-                                            <span class="text-success"> <i class="ti ti-circle-check me-1"></i> ဖွင့်ထားသည်
+
+
+                                {{-- PHONE --}}
+                                <div class="col-lg-4 col-md-6">
+
+                                    <div class="station-info-item">
+
+                                        <div class="station-info-icon">
+
+                                            <i
+                                                class="
+                                        fa-solid
+                                        fa-phone
+                                    "></i>
+
+                                        </div>
+
+                                        <span class="station-info-label">
+                                            ဖုန်းနံပါတ်
+                                        </span>
+
+                                        <div class="station-info-value">
+                                            {{ $station->phone ?? '—' }}
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            {{-- =================================================
+                         STATION INFORMATION
+                    ================================================== --}}
+                            <div class="station-section-title">
+
+                                <span
+                                    class="
+                            station-section-title-icon
+                        ">
+
+                                    <i
+                                        class="
+                                fa-solid
+                                fa-building
+                            "></i>
+
+                                </span>
+
+                                အဝယ်ဒိုင်အချက်အလက်
+
+                            </div>
+
+
+                            <div class="row g-3">
+
+
+                                {{-- STATION NAME --}}
+                                <div class="col-lg-4 col-md-6">
+
+                                    <div class="station-info-item">
+
+                                        <div class="station-info-icon">
+
+                                            <i
+                                                class="
+                                        fa-solid
+                                        fa-store
+                                    "></i>
+
+                                        </div>
+
+                                        <span class="station-info-label">
+                                            အဝယ်ဒိုင်အမည်
+                                        </span>
+
+                                        <div class="station-info-value">
+                                            {{ $station->station_name ?? '—' }}
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                {{-- LICENSE --}}
+                                <div class="col-lg-4 col-md-6">
+
+                                    <div class="station-info-item">
+
+                                        <div class="station-info-icon">
+
+                                            <i
+                                                class="
+                                        fa-solid
+                                        fa-certificate
+                                    "></i>
+
+                                        </div>
+
+                                        <span class="station-info-label">
+                                            လိုင်စင်နံပါတ်
+                                        </span>
+
+                                        <div class="station-info-value">
+                                            {{ $station->license_no ?? '—' }}
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                {{-- STATUS --}}
+                                <div class="col-lg-4 col-md-6">
+
+                                    <div class="station-info-item">
+
+                                        <div class="station-info-icon">
+
+                                            <i
+                                                class="
+                                        fa-solid
+                                        fa-toggle-on
+                                    "></i>
+
+                                        </div>
+
+                                        <span class="station-info-label">
+                                            အခြေအနေ
+                                        </span>
+
+                                        <div class="station-info-value">
+                                            {{ $station->status ?? '—' }}
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                {{-- ADDRESS --}}
+                                <div class="col-lg-4 col-md-6">
+
+                                    <div class="station-info-item">
+
+                                        <div class="station-info-icon">
+
+                                            <i
+                                                class="
+                                        fa-solid
+                                        fa-house
+                                    "></i>
+
+                                        </div>
+
+                                        <span class="station-info-label">
+                                            လိပ်စာ
+                                        </span>
+
+                                        <div class="station-info-value">
+                                            {{ $station->address ?? '—' }}
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                {{-- TOWNSHIP --}}
+                                <div class="col-lg-4 col-md-6">
+
+                                    <div class="station-info-item">
+
+                                        <div class="station-info-icon">
+
+                                            <i
+                                                class="
+                                        fa-solid
+                                        fa-city
+                                    "></i>
+
+                                        </div>
+
+                                        <span class="station-info-label">
+                                            မြို့နယ်
+                                        </span>
+
+                                        <div class="station-info-value">
+                                            {{ $station->township ?? '—' }}
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                {{-- STATE REGION --}}
+                                <div class="col-lg-4 col-md-6">
+
+                                    <div class="station-info-item">
+
+                                        <div class="station-info-icon">
+
+                                            <i
+                                                class="
+                                        fa-solid
+                                        fa-map
+                                    "></i>
+
+                                        </div>
+
+                                        <span class="station-info-label">
+                                            တိုင်းဒေသကြီး / ပြည်နယ်
+                                        </span>
+
+                                        <div class="station-info-value">
+                                            {{ $station->state_region ?? '—' }}
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            {{-- =================================================
+                         LOCATION
+                    ================================================== --}}
+                            <div class="station-location-box">
+
+                                <div class="station-location-header">
+
+                                    <div class="station-location-title">
+
+                                        <span
+                                            class="
+                                    station-location-title-icon
+                                ">
+
+                                            <i
+                                                class="
+                                        fa-solid
+                                        fa-map-location-dot
+                                    "></i>
+
+                                        </span>
+
+                                        အဝယ်ဒိုင်တည်နေရာ
+
+                                    </div>
+
+
+                                    @if (!empty($station->latitude) && !empty($station->longitude))
+                                        <span
+                                            class="
+                                    station-location-badge
+                                ">
+
+                                            <i
+                                                class="
+                                        fa-solid
+                                        fa-circle-check
+                                        me-1
+                                    "></i>
+
+                                            Location ရှိပါသည်
+
+                                        </span>
+                                    @endif
+
+                                </div>
+
+
+                                {{-- MAP --}}
+                                @if (!empty($station->latitude) && !empty($station->longitude))
+                                    <div id="profileLocationMap"></div>
+
+
+                                    {{-- COORDINATES --}}
+                                    <div class="coordinate-container">
+
+                                        <div class="coordinate-item">
+
+                                            <span class="coordinate-label">
+                                                Latitude
                                             </span>
-                                        @else
-                                            <span class="text-danger"> <i class="ti ti-circle-x me-1"></i> ပိတ်ထားသည်
+
+                                            <div class="coordinate-value">
+                                                {{ $station->latitudeMM }}
+                                            </div>
+
+                                        </div>
+
+
+                                        <div class="coordinate-item">
+
+                                            <span class="coordinate-label">
+                                                Longitude
                                             </span>
-                                        @endif
-                                    </span> </div>
+
+                                            <div class="coordinate-value">
+                                                {{ $station->longitudeMM }}
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                @else
+                                    <div class="station-no-location">
+
+                                        <div>
+
+                                            <i
+                                                class="
+                                        fa-solid
+                                        fa-map-location-dot
+                                    "></i>
+
+                                            <div class="fw-bold mb-1">
+                                                အဝယ်ဒိုင်တည်နေရာ မရှိပါ
+                                            </div>
+
+                                            <small>
+                                                Latitude နှင့် Longitude
+                                                အချက်အလက် မရှိသေးပါ။
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+                                @endif
+
                             </div>
+
                         </div>
-                    </div> {{-- Address --}} <div class="col-12">
-                        <div class="card info-card delay-3">
-                            <div class="info-card-header">
-                                <div class="d-flex align-items-center"> <span class="section-icon icon-orange"> <i
-                                            class="ti ti-map-pin"></i> </span>
-                                    <h5> လိပ်စာအချက်အလက် </h5>
-                                </div>
-                            </div>
-                            <div class="info-card-body">
-                                <div class="row g-3">
-                                    <div class="col-12 col-md-4">
-                                        <div class="info-item"> <span class="info-label"> တိုင်းဒေသကြီး / ပြည်နယ် </span>
-                                            <span class="info-value"> {{ $station->address ?? '-' }} </span> </div>
-                                    </div>
-                                    <div class="col-12 col-md-4">
-                                        <div class="info-item"> <span class="info-label"> မြို့ </span> <span
-                                                class="info-value"> {{ $station->city ?? '-' }} </span> </div>
-                                    </div>
-                                    <div class="col-12 col-md-4">
-                                        <div class="info-item"> <span class="info-label"> မြို့နယ် </span> <span
-                                                class="info-value"> {{ $station->township ?? '-' }} </span> </div>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="info-item"> <span class="info-label"> လိပ်စာ </span> <span
-                                                class="info-value"> {{ $station->address ?? '-' }} </span> </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+
                     </div>
-                </div>
-            @else
-                {{-- Empty State --}} <div class="card border-0 shadow-sm rounded-4">
-                    <div class="card-body text-center py-5">
-                        <div class="mb-3"> <i class="ti ti-user-off" style="font-size: 65px; color:#94a3b8;"></i>
-                        </div>
-                        <h5 class="fw-bold"> အဝယ်ဒိုင်အချက်အလက် မတွေ့ရှိပါ </h5>
-                        <p class="text-muted mb-0"> ပြသရန် အဝယ်ဒိုင်အချက်အလက် မရှိသေးပါ။ </p>
+
+                @empty
+
+                    {{-- =====================================================
+                 EMPTY
+            ====================================================== --}}
+
+                    <div
+                        class="
+                text-center
+                bg-white
+                rounded-4
+                p-5
+                shadow-sm
+            ">
+
+                        <i
+                            class="
+                    fa-solid
+                    fa-building-circle-xmark
+                    fs-1
+                    text-muted
+                    mb-3
+                "></i>
+
+                        <h5 class="fw-bold">
+                            အဝယ်ဒိုင်အချက်အလက် မတွေ့ပါ
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            ပြသရန် အဝယ်ဒိုင်အချက်အလက် မရှိသေးပါ။
+                        </p>
+
                     </div>
-                </div>
-            @endif
+                @endforelse
+
+            </div>
+
         </div>
 
+
+
     </div>
+@endsection
+
+@section('MapJS')
+    <script>
+        // ============================================================
+        // Buying Station Location
+        // ============================================================
+
+        const profileLatitude =
+            @json(isset($accountDetail[0]) ? $accountDetail[0]->latitude : null);
+
+        const profileLongitude =
+            @json(isset($accountDetail[0]) ? $accountDetail[0]->longitude : null);
+
+
+        // ============================================================
+        // Check Buying Station Location
+        // ============================================================
+
+        const hasProfileLocation =
+            profileLatitude !== null &&
+            profileLongitude !== null &&
+            profileLatitude !== '' &&
+            profileLongitude !== '' &&
+            !isNaN(parseFloat(profileLatitude)) &&
+            !isNaN(parseFloat(profileLongitude));
+
+
+        // ============================================================
+        // Create Map Only If Location Exists
+        // ============================================================
+
+        if (hasProfileLocation) {
+
+            const latitude =
+                parseFloat(profileLatitude);
+
+            const longitude =
+                parseFloat(profileLongitude);
+
+
+            console.log(
+                'Buying Station Latitude:',
+                latitude
+            );
+
+            console.log(
+                'Buying Station Longitude:',
+                longitude
+            );
+
+
+            // ========================================================
+            // Create Leaflet Map
+            // ========================================================
+
+            const profileMap =
+                L.map(
+                    'profileLocationMap', {
+
+                        zoomControl: true,
+
+                        attributionControl: true,
+
+                        dragging: true,
+
+                        scrollWheelZoom: true,
+
+                        doubleClickZoom: true,
+
+                        touchZoom: true
+
+                    }
+                );
+
+
+            // ========================================================
+            // OpenStreetMap
+            // ========================================================
+
+            L.tileLayer(
+                'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+
+                    maxZoom: 19,
+
+                    attribution: '&copy; OpenStreetMap contributors'
+
+                }
+            ).addTo(profileMap);
+
+
+            // ========================================================
+            // Set Map Center
+            // ========================================================
+
+            profileMap.setView(
+                [
+                    latitude,
+                    longitude
+                ],
+                17
+            );
+
+
+            // ========================================================
+            // Custom Buying Station Location Icon
+            // ========================================================
+
+            const profileLocationIcon =
+                L.divIcon({
+
+                    className: 'custom-profile-marker',
+
+                    html: `
+
+                    <div class="
+                        profile-marker-wrapper
+                    ">
+
+                        <div class="
+                            profile-marker
+                        ">
+
+                            <i class="
+                                fa-solid
+                                fa-building
+                            "></i>
+
+                        </div>
+
+                    </div>
+
+                `,
+
+                    iconSize: [
+                        70,
+                        70
+                    ],
+
+                    iconAnchor: [
+                        35,
+                        63
+                    ],
+
+                    popupAnchor: [
+                        0,
+                        -60
+                    ]
+
+                });
+
+
+            // ========================================================
+            // Create Marker
+            // ========================================================
+
+            const profileMarker =
+                L.marker(
+                    [
+                        latitude,
+                        longitude
+                    ], {
+
+                        icon: profileLocationIcon,
+
+                        zIndexOffset: 1000
+
+                    }
+                ).addTo(profileMap);
+
+
+            // ========================================================
+            // Marker Popup
+            // ========================================================
+
+            profileMarker.bindPopup(`
+
+            <div style="
+                min-width:240px;
+                text-align:center;
+                padding:8px;
+            ">
+
+                <div style="
+                    color:#2563eb;
+                    font-size:16px;
+                    font-weight:700;
+                    margin-bottom:10px;
+                ">
+
+                    <i class="
+                        fa-solid
+                        fa-building
+                    "></i>
+
+                    အဝယ်ဒိုင်တည်နေရာ
+
+                </div>
+
+
+                <hr style="
+                    margin:8px 0;
+                ">
+
+
+                <div style="
+                    text-align:left;
+                    font-size:13px;
+                    line-height:1.8;
+                    color:#555;
+                ">
+
+                    <div>
+
+                        <strong>
+                            အဝယ်ဒိုင်
+                        </strong>
+
+                        <br>
+
+                        {{ $accountDetail[0]->station_name ?? '—' }}
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            လတ္တီကျု
+                        </strong>
+
+                        <br>
+
+                        ${latitude.toFixed(7)}
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            လောင်ဂျီကျု
+                        </strong>
+
+                        <br>
+
+                        ${longitude.toFixed(7)}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `);
+
+
+            // ========================================================
+            // Open Popup Automatically
+            // ========================================================
+
+            profileMarker.openPopup();
+
+
+            // ========================================================
+            // Fix Leaflet Map Size
+            // ========================================================
+
+            setTimeout(
+                function() {
+
+                    profileMap.invalidateSize();
+
+                },
+                300
+            );
+
+
+            // ========================================================
+            // Window Resize
+            // ========================================================
+
+            window.addEventListener(
+                'resize',
+                function() {
+
+                    profileMap.invalidateSize();
+
+                }
+            );
+
+        } else {
+
+            console.log(
+                'အဝယ်ဒိုင်၏ တည်နေရာ မရှိပါ။'
+            );
+
+        }
+    </script>
 @endsection

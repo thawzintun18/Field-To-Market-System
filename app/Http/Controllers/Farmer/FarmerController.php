@@ -5,8 +5,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Buyer;
 use App\Models\Buying_Station;
 use App\Models\Crop_Expense;
-use App\Models\Farmer_Crop;
 use App\Models\Farmer;
+use App\Models\Farmer_Crop;
 use App\Models\PurchasePayment;
 use App\Models\User;
 use Carbon\Carbon;
@@ -57,13 +57,59 @@ class FarmerController extends Controller
 
         if (! $farmer) {
 
-            return redirect()
-                ->route('farmer#directPage')
-                ->with(
-                    'error',
-                    'လယ်သမားအချက်အလက် မတွေ့ပါ။'
-                );
+            $totalCrops = $this->enToMmNumber(0);
 
+            $farmSize = 0;
+
+            $farmSizeMM = $this->enToMmNumber('0.0');
+
+            $totalExpense   = 0;
+            $totalExpenseMM = $this->enToMmNumber('0');
+
+            $totalIncome   = 0;
+            $totalIncomeMM = $this->enToMmNumber('0');
+
+            $profit   = 0;
+            $profitMM = $this->enToMmNumber('0');
+
+            $plantedCrops     = $this->enToMmNumber(0);
+            $growingCrops     = $this->enToMmNumber(0);
+            $readyToSellCrops = $this->enToMmNumber(0);
+            $harvestedCrops   = $this->enToMmNumber(0);
+            $soldCrops        = $this->enToMmNumber(0);
+
+            $cropDashboard = collect();
+
+            return view(
+                'farmer.dashboard.dashboard',
+                compact(
+                    'station',
+                    'buyer',
+                    'farmer',
+                    'totalFarmers',
+                    'totalCrops',
+
+                    'farmSize',
+                    'farmSizeMM',
+
+                    'totalExpense',
+                    'totalExpenseMM',
+
+                    'totalIncome',
+                    'totalIncomeMM',
+
+                    'profit',
+                    'profitMM',
+
+                    'plantedCrops',
+                    'growingCrops',
+                    'readyToSellCrops',
+                    'harvestedCrops',
+                    'soldCrops',
+
+                    'cropDashboard'
+                )
+            );
         }
 
         $farmerId = $farmer->id;

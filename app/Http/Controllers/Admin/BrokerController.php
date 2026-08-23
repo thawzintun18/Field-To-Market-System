@@ -67,12 +67,16 @@ class BrokerController extends Controller
                 'buying__stations.license_no',
                 'buying__stations.status',
                 'buying__stations.address',
-                'buying__stations.city',
-                'buying__stations.township'
+                'buying__stations.state_region',
+                'buying__stations.township',
+                'buying__stations.latitude',
+                'buying__stations.longitude',
             )
             ->get()
             ->map(function ($item) {
-                $item->phone = $this->enToMmNumber($item->phone);
+                $item->phone       = $this->enToMmNumber($item->phone);
+                $item->latitudeMM  = $this->enToMmNumber($item->latitude);
+                $item->longitudeMM = $this->enToMmNumber($item->longitude);
 
                 return $item;
             });

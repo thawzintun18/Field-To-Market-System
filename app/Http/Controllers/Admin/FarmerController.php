@@ -43,12 +43,22 @@ class FarmerController extends Controller
 
         $farmList = Farmer::leftJoin('users', 'farmers.user_id', 'users.id')
             ->where('farmers.user_id', $id)
-            ->select('farmers.*', 'users.name', 'users.id as user_id')
+            ->select(
+                'farmers.id',
+                'farmers.farm_size_acre',
+                'farmers.image as farm_image',
+                'farmers.address',
+                'farmers.township',
+                'farmers.state_region',
+                'farmers.latitude',
+                'farmers.longitude',
+                'users.name',
+                'users.id as user_id')
             ->orderBy('farmers.created_at', 'desc')
             ->get()
             ->map(function ($item) {
-                $item->latitude       = $this->enToMmNumber($item->latitude);
-                $item->longitude      = $this->enToMmNumber($item->longitude);
+                $item->latitudeMM     = $this->enToMmNumber($item->latitude);
+                $item->longitudeMM    = $this->enToMmNumber($item->longitude);
                 $item->farm_size_acre = $this->enToMmNumber($item->farm_size_acre);
                 return $item;
             });
@@ -558,13 +568,13 @@ class FarmerController extends Controller
 // Myanmar Number
 // ==========================================
 
-        $totalAmountMM = $this->enToMmNumber( number_format((float) $totalAmount, 0));
+        $totalAmountMM = $this->enToMmNumber(number_format((float) $totalAmount, 0));
 
-        $totalPaidMM = $this->enToMmNumber( number_format((float) $totalPaid, 0));
+        $totalPaidMM = $this->enToMmNumber(number_format((float) $totalPaid, 0));
 
-        $remainingAmountMM = $this->enToMmNumber( number_format((float) $remainingAmount, 0));
+        $remainingAmountMM = $this->enToMmNumber(number_format((float) $remainingAmount, 0));
 
-        return view('admin.farmer.purchasePaymentViewTransation', compact('paymentList', 'farmer_id', 'purchase_request_id', 'user_id', 'purchase_id' , 'totalAmountMM' , 'remainingAmountMM' , 'totalPaidMM'));
+        return view('admin.farmer.purchasePaymentViewTransation', compact('paymentList', 'farmer_id', 'purchase_request_id', 'user_id', 'purchase_id', 'totalAmountMM', 'remainingAmountMM', 'totalPaidMM'));
     }
 
     //paymentMethod
@@ -614,11 +624,13 @@ class FarmerController extends Controller
         $farmerDetail = User::leftJoin('user__roles', 'users.id', 'user__roles.user_id')
             ->where('user__roles.role_id', 1)
             ->where('users.id', $user_id)
-            ->select('users.id', 'users.name', 'users.email', 'users.phone', 'users.profile', 'users.address')
+            ->select('users.id', 'users.name', 'users.email', 'users.phone', 'users.profile', 'users.address', 'users.township', 'users.state_region', 'users.latitude', 'users.longitude')
             ->first();
 
         if ($farmerDetail) {
-            $farmerDetail->phone = $this->enToMmNumber($farmerDetail->phone);
+            $farmerDetail->phone       = $this->enToMmNumber($farmerDetail->phone);
+            $farmerDetail->latitudeMM  = $this->enToMmNumber($farmerDetail->latitude);
+            $farmerDetail->longitudeMM = $this->enToMmNumber($farmerDetail->longitude);
         }
 
         // dd($farmerDetail->toarray());

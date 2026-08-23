@@ -3162,3 +3162,2434 @@
     }
 
 }
+
+
+
+/* ============================================================
+   BUYING STATION DETAIL CARD
+============================================================ */
+
+.buying-station-detail-card {
+    position: relative;
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border-radius: 24px;
+
+    border: 1px solid rgba(226, 232, 240, 0.8);
+
+    box-shadow:
+        0 15px 45px rgba(15, 23, 42, 0.08);
+
+    animation: stationCardEnter 0.8s ease forwards;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+
+.buying-station-detail-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 25px 60px rgba(15, 23, 42, 0.13);
+}
+
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.buying-station-header {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 28px 30px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(135deg,
+            #0f766e,
+            #0d9488,
+            #14b8a6);
+
+    overflow: hidden;
+}
+
+
+.buying-station-header::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    right: -70px;
+    top: -130px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.10);
+}
+
+
+.buying-station-header::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    right: 150px;
+    bottom: -120px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+}
+
+
+/* ============================================================
+   HEADER ICON
+============================================================ */
+
+.header-icon-box {
+
+    position: relative;
+
+    z-index: 2;
+
+    min-width: 70px;
+    height: 70px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.18);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    backdrop-filter: blur(10px);
+
+    font-size: 30px;
+
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+
+.header-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    flex: 1;
+}
+
+
+.header-small-title {
+
+    display: block;
+
+    font-size: 13px;
+
+    opacity: 0.85;
+
+    margin-bottom: 4px;
+}
+
+
+.header-content h2 {
+
+    margin: 0;
+
+    font-size: 26px;
+
+    font-weight: 800;
+}
+
+
+.header-content p {
+
+    margin: 6px 0 0;
+
+    font-size: 14px;
+
+    opacity: 0.9;
+}
+
+
+.header-content p i {
+
+    margin-right: 5px;
+}
+
+
+/* ============================================================
+   EDIT BUTTON
+============================================================ */
+
+.header-action {
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+.buying-edit-btn {
+
+    position: relative;
+
+    overflow: hidden;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 12px 19px;
+
+    color: #0f766e;
+
+    background: #ffffff;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.12);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+
+.buying-edit-btn::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -100%;
+
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.5),
+            transparent);
+
+    transition: left 0.5s ease;
+}
+
+
+.buying-edit-btn:hover {
+
+    color: #ffffff;
+
+    background: #115e59;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 25px rgba(15, 118, 110, 0.35);
+}
+
+
+.buying-edit-btn:hover::before {
+
+    left: 100%;
+}
+
+
+.buying-edit-btn:active {
+
+    transform: scale(0.96);
+}
+
+
+/* ============================================================
+   SECTION TITLE
+============================================================ */
+
+.section-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 22px;
+}
+
+
+.section-title-icon {
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    color: #0f766e;
+
+    background:
+        linear-gradient(135deg,
+            #ccfbf1,
+            #99f6e4);
+
+    font-size: 20px;
+}
+
+
+.section-title h4 {
+
+    margin: 0;
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+    color: #0f172a;
+}
+
+
+.section-title span {
+
+    display: block;
+
+    margin-top: 3px;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   INFORMATION ITEM
+============================================================ */
+
+.station-info-wrapper {
+
+    height: 100%;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(145deg,
+            #f8fafc,
+            #ffffff);
+
+    border: 1px solid #e2e8f0;
+}
+
+
+.station-info-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 15px;
+
+    margin-bottom: 12px;
+
+    border-radius: 15px;
+
+    background: #ffffff;
+
+    border: 1px solid #eef2f7;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.station-info-item:hover {
+
+    transform: translateX(7px);
+
+    border-color: #99f6e4;
+
+    box-shadow:
+        0 8px 22px rgba(15, 118, 110, 0.10);
+}
+
+
+/* ============================================================
+   INFO ICON
+============================================================ */
+
+.info-icon {
+
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    font-size: 18px;
+
+    transition:
+        transform 0.3s ease;
+}
+
+
+.station-info-item:hover .info-icon {
+
+    transform: rotate(-5deg) scale(1.08);
+}
+
+
+.station-icon {
+
+    color: #0f766e;
+
+    background: #ccfbf1;
+}
+
+
+.license-icon {
+
+    color: #2563eb;
+
+    background: #dbeafe;
+}
+
+
+.address-icon {
+
+    color: #dc2626;
+
+    background: #fee2e2;
+}
+
+
+.township-icon {
+
+    color: #9333ea;
+
+    background: #f3e8ff;
+}
+
+
+.state-icon {
+
+    color: #d97706;
+
+    background: #fef3c7;
+}
+
+
+/* ============================================================
+   INFO CONTENT
+============================================================ */
+
+.info-content {
+
+    min-width: 0;
+
+    flex: 1;
+}
+
+
+.info-content span {
+
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+
+.info-content strong {
+
+    display: block;
+
+    color: #1e293b;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    word-break: break-word;
+}
+
+
+/* ============================================================
+   COORDINATE BOX
+============================================================ */
+
+.coordinate-box {
+
+    margin-top: 18px;
+
+    padding: 18px;
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(135deg,
+            #ecfeff,
+            #f0fdfa);
+
+    border: 1px solid #ccfbf1;
+}
+
+
+.coordinate-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 13px;
+
+    color: #0f766e;
+
+    font-size: 14px;
+
+    font-weight: 800;
+}
+
+
+.coordinate-item {
+
+    padding: 12px;
+
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.8);
+
+    border: 1px solid rgba(204, 251, 241, 0.8);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.coordinate-item:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 18px rgba(15, 118, 110, 0.10);
+}
+
+
+.coordinate-item span {
+
+    display: block;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    margin-bottom: 4px;
+}
+
+
+.coordinate-item strong {
+
+    color: #0f766e;
+
+    font-size: 14px;
+
+    word-break: break-all;
+}
+
+
+/* ============================================================
+   MAP WRAPPER
+============================================================ */
+
+.station-map-wrapper {
+
+    height: 100%;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.06);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.station-map-wrapper:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 35px rgba(15, 23, 42, 0.10);
+}
+
+
+/* ============================================================
+   MAP HEADER
+============================================================ */
+
+.map-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 18px 20px;
+
+    background:
+        linear-gradient(135deg,
+            #f8fafc,
+            #ffffff);
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+
+.map-header h4 {
+
+    margin: 0;
+
+    color: #0f172a;
+
+    font-size: 17px;
+
+    font-weight: 800;
+}
+
+
+.map-header h4 i {
+
+    color: #0f766e;
+
+    margin-right: 6px;
+}
+
+
+.map-header span {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   MAP STATUS
+============================================================ */
+
+.map-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 12px;
+
+    border-radius: 30px;
+
+    color: #15803d;
+
+    background: #dcfce7;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+
+.status-dot {
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    box-shadow:
+        0 0 0 4px rgba(34, 197, 94, 0.15);
+
+    animation:
+        statusPulse 1.8s infinite;
+}
+
+
+/* ============================================================
+   MAP
+============================================================ */
+
+.buying-station-map {
+
+    width: 100%;
+
+    height: 500px;
+
+    z-index: 1;
+}
+
+
+/* ============================================================
+   MAP FOOTER
+============================================================ */
+
+.map-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 13px 18px;
+
+    background: #f8fafc;
+
+    border-top: 1px solid #e2e8f0;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+
+.map-footer div {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+}
+
+
+.map-footer i {
+
+    color: #0f766e;
+}
+
+
+/* ============================================================
+   CUSTOM LEAFLET MARKER
+============================================================ */
+
+.custom-profile-marker {
+
+    background: transparent !important;
+
+    border: none !important;
+}
+
+
+.profile-marker-wrapper {
+
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+.profile-marker {
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50% 50% 50% 0;
+
+    transform: rotate(-45deg);
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(135deg,
+            #0f766e,
+            #14b8a6);
+
+    border: 4px solid #ffffff;
+
+    box-shadow:
+        0 8px 20px rgba(15, 118, 110, 0.4);
+
+    animation:
+        markerBounce 1.8s ease-in-out infinite;
+}
+
+
+.profile-marker i {
+
+    transform: rotate(45deg);
+
+    font-size: 22px;
+}
+
+
+/* ============================================================
+   POPUP
+============================================================ */
+
+.leaflet-popup-content-wrapper {
+
+    border-radius: 14px !important;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+
+.leaflet-popup-content {
+
+    margin: 12px !important;
+}
+
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+
+@keyframes stationCardEnter {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes iconFloat {
+
+    0%,
+    100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-5px);
+
+    }
+
+}
+
+
+@keyframes markerBounce {
+
+    0%,
+    100% {
+
+        transform:
+            rotate(-45deg) translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            rotate(-45deg) translateY(-7px);
+
+    }
+
+}
+
+
+@keyframes statusPulse {
+
+    0% {
+
+        box-shadow:
+            0 0 0 0 rgba(34, 197, 94, 0.4);
+
+    }
+
+    70% {
+
+        box-shadow:
+            0 0 0 7px rgba(34, 197, 94, 0);
+
+    }
+
+    100% {
+
+        box-shadow:
+            0 0 0 0 rgba(34, 197, 94, 0);
+
+    }
+
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 991px) {
+
+    .buying-station-header {
+
+        align-items: flex-start;
+
+        flex-wrap: wrap;
+
+    }
+
+
+    .header-action {
+
+        width: 100%;
+
+        margin-top: 5px;
+    }
+
+
+    .buying-edit-btn {
+
+        width: 100%;
+
+        justify-content: center;
+    }
+
+
+    .buying-station-map {
+
+        height: 430px;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .buying-station-header {
+
+        padding: 22px 18px;
+    }
+
+
+    .header-icon-box {
+
+        min-width: 58px;
+
+        width: 58px;
+        height: 58px;
+
+        font-size: 24px;
+    }
+
+
+    .header-content h2 {
+
+        font-size: 20px;
+    }
+
+
+    .station-info-wrapper {
+
+        padding: 18px;
+    }
+
+
+    .map-header {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+
+    .map-footer {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+
+    .buying-station-map {
+
+        height: 350px;
+    }
+
+}
+
+
+
+/* ============================================================
+   BUYING STATION EDIT CARD
+============================================================ */
+
+.buying-station-edit-card {
+
+    overflow: hidden;
+
+    border-radius: 28px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow:
+        0 25px 70px rgba(15, 23, 42, 0.09);
+
+    animation:
+        stationCardShow 0.7s ease both;
+}
+
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.station-edit-header {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 30px;
+
+    overflow: hidden;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(135deg,
+            #312e81 0%,
+            #4f46e5 45%,
+            #7c3aed 100%);
+}
+
+
+.station-edit-header::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 330px;
+
+    height: 330px;
+
+    top: -220px;
+
+    right: -80px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.09);
+}
+
+
+.station-edit-header::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+
+    height: 250px;
+
+    left: 35%;
+
+    bottom: -190px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.06);
+}
+
+
+/* ============================================================
+   HEADER ICON
+============================================================ */
+
+.station-header-icon {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 72px;
+
+    height: 72px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 22px;
+
+    background:
+        rgba(255, 255, 255, 0.15);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.25);
+
+    backdrop-filter:
+        blur(12px);
+
+    font-size: 30px;
+
+    animation:
+        stationIconFloat 3s ease-in-out infinite;
+}
+
+
+.station-header-content {
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+.station-small-title {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 12px;
+
+    opacity: 0.75;
+}
+
+
+.station-header-content h2 {
+
+    margin: 0;
+
+    font-size: 26px;
+
+    font-weight: 800;
+}
+
+
+.station-header-content p {
+
+    margin: 7px 0 0;
+
+    font-size: 13px;
+
+    opacity: 0.82;
+}
+
+
+/* ============================================================
+   FORM AREA
+============================================================ */
+
+.station-form-area {
+
+    height: 100%;
+
+    padding: 28px;
+
+    background:
+        linear-gradient(180deg,
+            #ffffff,
+            #f8fafc);
+
+    border-right:
+        1px solid #e2e8f0;
+}
+
+
+/* ============================================================
+   SECTION TITLE
+============================================================ */
+
+.station-section-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    margin-bottom: 22px;
+}
+
+
+.station-section-title.location-title {
+
+    margin-top: 28px;
+
+    padding-top: 25px;
+
+    border-top:
+        1px dashed #e2e8f0;
+}
+
+
+.section-icon {
+
+    width: 46px;
+
+    height: 46px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 14px;
+
+    font-size: 19px;
+}
+
+
+.section-icon.purple {
+
+    color: #6d28d9;
+
+    background:
+        linear-gradient(135deg,
+            #f3e8ff,
+            #ede9fe);
+}
+
+
+.section-icon.green {
+
+    color: #059669;
+
+    background:
+        linear-gradient(135deg,
+            #d1fae5,
+            #ecfdf5);
+}
+
+
+.station-section-title h4 {
+
+    margin: 0;
+
+    color: #1e293b;
+
+    font-size: 17px;
+
+    font-weight: 800;
+}
+
+
+.station-section-title span {
+
+    display: block;
+
+    margin-top: 3px;
+
+    color: #94a3b8;
+
+    font-size: 10px;
+}
+
+
+/* ============================================================
+   INPUT GROUP
+============================================================ */
+
+.station-input-group {
+
+    margin-bottom: 17px;
+}
+
+
+.station-input-group label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-bottom: 8px;
+
+    color: #334155;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+
+.station-input-group label>i {
+
+    color: #6366f1;
+
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   REQUIRED
+============================================================ */
+
+.required-badge {
+
+    margin-left: auto;
+
+    padding: 3px 8px;
+
+    border-radius: 20px;
+
+    color: #dc2626;
+
+    background: #fef2f2;
+
+    font-size: 8px;
+
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   AUTO BADGE
+============================================================ */
+
+.auto-badge {
+
+    margin-left: auto;
+
+    padding: 3px 8px;
+
+    border-radius: 20px;
+
+    color: #059669;
+
+    background: #ecfdf5;
+
+    font-size: 8px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.5px;
+
+    animation:
+        autoBadgePulse 2s infinite;
+}
+
+
+/* ============================================================
+   INPUT WRAPPER
+============================================================ */
+
+.station-input-wrapper {
+
+    position: relative;
+}
+
+
+.station-input-icon {
+
+    position: absolute;
+
+    z-index: 3;
+
+    left: 15px;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    color: #818cf8;
+
+    font-size: 14px;
+
+    transition:
+        all 0.3s ease;
+}
+
+
+.station-lock-icon {
+
+    position: absolute;
+
+    z-index: 3;
+
+    right: 15px;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    color: #cbd5e1;
+
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   INPUT
+============================================================ */
+
+.station-input {
+
+    min-height: 49px;
+
+    padding:
+        10px 42px 10px 42px;
+
+    border-radius: 13px !important;
+
+    border:
+        1px solid #e2e8f0 !important;
+
+    background:
+        #ffffff !important;
+
+    color: #334155 !important;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 3px 12px rgba(15, 23, 42, 0.025);
+
+    transition:
+        all 0.3s ease;
+}
+
+
+.station-input::placeholder {
+
+    color: #cbd5e1;
+
+    font-weight: 500;
+}
+
+
+.station-input:hover {
+
+    border-color:
+        #a5b4fc !important;
+
+    box-shadow:
+        0 7px 20px rgba(99, 102, 241, 0.08);
+}
+
+
+.station-input:focus {
+
+    border-color:
+        #6366f1 !important;
+
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.10),
+        0 8px 22px rgba(99, 102, 241, 0.08);
+
+    outline: none;
+
+    transform:
+        translateY(-1px);
+}
+
+
+.station-input-wrapper:hover .station-input-icon {
+
+    color: #4f46e5;
+
+    transform:
+        translateY(-50%) scale(1.15);
+}
+
+
+/* ============================================================
+   READONLY INPUT
+============================================================ */
+
+.readonly-location-input {
+
+    cursor: not-allowed;
+
+    background:
+        linear-gradient(135deg,
+            #f8fafc,
+            #f1f5f9) !important;
+
+    color: #64748b !important;
+}
+
+
+.readonly-location-input:hover {
+
+    background:
+        linear-gradient(135deg,
+            #f1f5f9,
+            #eef2f7) !important;
+}
+
+
+/* ============================================================
+   COORDINATE
+============================================================ */
+
+.coordinate-input {
+
+    color: #4f46e5 !important;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* ============================================================
+   LOCATION HELP
+============================================================ */
+
+.location-help {
+
+    display: block;
+
+    margin-top: 6px;
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+    line-height: 1.6;
+}
+
+
+.location-help i {
+
+    margin-right: 3px;
+
+    color: #818cf8;
+}
+
+
+/* ============================================================
+   MAP STATUS
+============================================================ */
+
+.station-map-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 5px;
+
+    margin-bottom: 18px;
+
+    padding: 11px 13px;
+
+    border-radius: 12px;
+
+    color: #64748b;
+
+    background: #f8fafc;
+
+    border:
+        1px solid #e2e8f0;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    transition:
+        all 0.3s ease;
+}
+
+
+.station-map-status.active {
+
+    color: #047857;
+
+    background: #ecfdf5;
+
+    border-color: #a7f3d0;
+}
+
+
+.station-map-status.loading {
+
+    color: #b45309;
+
+    background: #fffbeb;
+
+    border-color: #fde68a;
+}
+
+
+/* ============================================================
+   SUBMIT BUTTON
+============================================================ */
+
+.station-submit-btn {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 54px;
+
+    overflow: hidden;
+
+    border: none;
+
+    border-radius: 15px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(135deg,
+            #4f46e5,
+            #7c3aed);
+
+    box-shadow:
+        0 10px 25px rgba(79, 70, 229, 0.25);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    transition:
+        all 0.3s ease;
+}
+
+
+.station-submit-btn::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -110%;
+
+    width: 100%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.25),
+            transparent);
+
+    transition:
+        left 0.55s ease;
+}
+
+
+.station-submit-btn:hover {
+
+    color: #ffffff;
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 16px 32px rgba(79, 70, 229, 0.35);
+}
+
+
+.station-submit-btn:hover::before {
+
+    left: 110%;
+}
+
+
+.station-submit-btn:active {
+
+    transform:
+        scale(0.97);
+}
+
+
+.station-btn-loading {
+
+    display: none;
+}
+
+
+.station-submit-btn.loading .station-btn-content {
+
+    display: none;
+}
+
+
+.station-submit-btn.loading .station-btn-loading {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+/* ============================================================
+   MAP AREA
+============================================================ */
+
+.station-map-area {
+
+    height: 100%;
+
+    min-height: 650px;
+
+    background: #ffffff;
+}
+
+
+.station-map-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    border-bottom:
+        1px solid #e2e8f0;
+
+    background:
+        linear-gradient(135deg,
+            #fafafa,
+            #f8fafc);
+}
+
+
+.map-header-title {
+
+    color: #1e293b;
+
+    font-size: 16px;
+
+    font-weight: 800;
+}
+
+
+.map-header-title i {
+
+    margin-right: 6px;
+
+    color: #4f46e5;
+}
+
+
+.map-header-description {
+
+    margin-top: 5px;
+
+    color: #94a3b8;
+
+    font-size: 10px;
+}
+
+
+/* ============================================================
+   MAP BADGE
+============================================================ */
+
+.map-click-badge {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 8px 12px;
+
+    flex-shrink: 0;
+
+    border-radius: 30px;
+
+    color: #4f46e5;
+
+    background: #eef2ff;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    animation:
+        clickBadgePulse 2s infinite;
+}
+
+
+/* ============================================================
+   MAP
+============================================================ */
+
+.station-location-map {
+
+    width: 100%;
+
+    height: 520px;
+
+    cursor: crosshair;
+}
+
+
+/* ============================================================
+   MAP FOOTER
+============================================================ */
+
+.station-map-footer {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 17px 20px;
+
+    background:
+        linear-gradient(135deg,
+            #f5f3ff,
+            #eef2ff);
+
+    border-top:
+        1px solid #e0e7ff;
+}
+
+
+.map-footer-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    color: #7c3aed;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 5px 14px rgba(124, 58, 237, 0.10);
+}
+
+
+.station-map-footer strong {
+
+    display: block;
+
+    color: #4c1d95;
+
+    font-size: 11px;
+}
+
+
+.station-map-footer p {
+
+    margin: 4px 0 0;
+
+    color: #7c3aed;
+
+    font-size: 9px;
+
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   CUSTOM MARKER
+============================================================ */
+
+.custom-station-marker {
+
+    background: transparent !important;
+
+    border: none !important;
+}
+
+
+.station-marker-wrapper {
+
+    width: 70px;
+
+    height: 70px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+.station-marker {
+
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius:
+        50% 50% 50% 0;
+
+    transform:
+        rotate(-45deg);
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(135deg,
+            #4f46e5,
+            #7c3aed);
+
+    border:
+        4px solid #ffffff;
+
+    box-shadow:
+        0 8px 25px rgba(79, 70, 229, 0.40);
+
+    animation:
+        stationMarkerFloat 1.8s ease-in-out infinite;
+}
+
+
+.station-marker i {
+
+    transform:
+        rotate(45deg);
+
+    font-size: 20px;
+}
+
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+
+@keyframes stationCardShow {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes stationIconFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-6px);
+
+    }
+
+}
+
+
+@keyframes autoBadgePulse {
+
+    0% {
+
+        box-shadow:
+            0 0 0 0 rgba(5, 150, 105, 0.15);
+
+    }
+
+    70% {
+
+        box-shadow:
+            0 0 0 6px rgba(5, 150, 105, 0);
+
+    }
+
+    100% {
+
+        box-shadow:
+            0 0 0 0 rgba(5, 150, 105, 0);
+
+    }
+
+}
+
+
+@keyframes clickBadgePulse {
+
+    0% {
+
+        box-shadow:
+            0 0 0 0 rgba(99, 102, 241, 0.15);
+
+    }
+
+    70% {
+
+        box-shadow:
+            0 0 0 7px rgba(99, 102, 241, 0);
+
+    }
+
+    100% {
+
+        box-shadow:
+            0 0 0 0 rgba(99, 102, 241, 0);
+
+    }
+
+}
+
+
+@keyframes stationMarkerFloat {
+
+    0%,
+    100% {
+
+        transform:
+            rotate(-45deg) translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            rotate(-45deg) translateY(-7px);
+
+    }
+
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 991px) {
+
+    .station-form-area {
+
+        border-right: none;
+
+        border-bottom:
+            1px solid #e2e8f0;
+    }
+
+
+    .station-map-area {
+
+        min-height: auto;
+    }
+
+
+    .station-location-map {
+
+        height: 430px;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .station-edit-header {
+
+        padding: 22px;
+
+    }
+
+
+    .station-header-icon {
+
+        width: 58px;
+
+        height: 58px;
+
+        font-size: 24px;
+
+    }
+
+
+    .station-header-content h2 {
+
+        font-size: 19px;
+
+    }
+
+
+    .station-header-content p {
+
+        font-size: 10px;
+
+    }
+
+
+    .station-form-area {
+
+        padding: 18px;
+
+    }
+
+
+    .station-map-header {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+
+    .station-location-map {
+
+        height: 350px;
+
+    }
+
+}
+
+
+
+.profile-alert-card {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    border-radius: 20px;
+    background: linear-gradient(135deg,
+            #e8f5e9 0%,
+            #f1f8e9 50%,
+            #ffffff 100%);
+    box-shadow: 0 10px 30px rgba(46, 125, 50, 0.12);
+    transition: all 0.4s ease;
+}
+
+.profile-alert-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(46, 125, 50, 0.20);
+}
+
+/* Decorative Circle */
+.profile-alert-card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(76, 175, 80, 0.08);
+    top: -80px;
+    right: -60px;
+    transition: all 0.5s ease;
+}
+
+.profile-alert-card:hover::before {
+    transform: scale(1.3);
+}
+
+.profile-alert-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(139, 195, 74, 0.08);
+    bottom: -50px;
+    left: -30px;
+}
+
+/* Icon */
+.profile-alert-icon {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    border-radius: 18px;
+    background: linear-gradient(135deg,
+            #43a047,
+            #66bb6a);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(67, 160, 71, 0.25);
+    animation: floatingIcon 3s ease-in-out infinite;
+}
+
+.profile-alert-icon i {
+    font-size: 32px;
+}
+
+/* Text */
+.profile-alert-title {
+    color: #2e7d32;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.profile-alert-text {
+    color: #607d60;
+    font-size: 14px;
+    margin-bottom: 0;
+    line-height: 1.7;
+}
+
+/* Button */
+.profile-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg,
+            #2e7d32,
+            #43a047);
+    color: #fff !important;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: 0;
+    box-shadow: 0 6px 15px rgba(46, 125, 50, 0.20);
+    transition: all 0.35s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.profile-edit-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    background: linear-gradient(135deg,
+            #1b5e20,
+            #2e7d32);
+    box-shadow: 0 10px 22px rgba(46, 125, 50, 0.30);
+}
+
+.profile-edit-btn i {
+    transition: transform 0.3s ease;
+}
+
+.profile-edit-btn:hover i {
+    transform: translateX(5px);
+}
+
+/* Progress Line */
+.profile-progress {
+    height: 5px;
+    width: 100%;
+    background: #dceddc;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.profile-progress-bar {
+    width: 30%;
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg,
+            #43a047,
+            #8bc34a);
+    animation: progressAnimation 2s ease-in-out infinite alternate;
+}
+
+/* Animations */
+@keyframes floatingIcon {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes progressAnimation {
+    from {
+        width: 25%;
+    }
+
+    to {
+        width: 45%;
+    }
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+
+    .profile-alert-card {
+        border-radius: 16px;
+    }
+
+    .profile-alert-icon {
+        width: 55px;
+        height: 55px;
+        min-width: 55px;
+    }
+
+    .profile-alert-icon i {
+        font-size: 27px;
+    }
+
+    .profile-alert-title {
+        font-size: 16px;
+    }
+
+    .profile-alert-text {
+        font-size: 13px;
+    }
+
+    .profile-edit-btn {
+        width: 100%;
+        justify-content: center;
+        margin-top: 12px;
+    }
+}

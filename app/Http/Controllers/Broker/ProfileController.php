@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Broker;
 
 use App\Http\Controllers\Controller;
+use App\Models\Buying_Station;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -51,17 +52,17 @@ class ProfileController extends Controller
 
                 if ($request->hasFile('profile')) {
                     $fileName = uniqid() . $request->file('profile')->getClientOriginalName();
-                    $request->file('profile')->move(public_path() . '/BrokerProfileImg/', $fileName);
+                    $request->file('profile')->move(public_path() . '/FarmerProfileImg/', $fileName);
                     $data['profile'] = $fileName;
                 }
 
             } else {
 
-                unlink(public_path('BrokerProfileImg/' . Auth::user()->profile));
+                unlink(public_path('FarmerProfileImg/' . Auth::user()->profile));
 
                 if ($request->hasFile('profile')) {
                     $fileName = uniqid() . $request->file('profile')->getClientOriginalName();
-                    $request->file('profile')->move(public_path() . '/BrokerProfileImg/', $fileName);
+                    $request->file('profile')->move(public_path() . '/FarmerProfileImg/', $fileName);
                     $data['profile'] = $fileName;
                 }
             }
@@ -175,6 +176,97 @@ class ProfileController extends Controller
         //             ->numbers()
         //             ->symbols(), 'same:new_password'],
         // ]);
+
+    }
+
+    //brokerDetail
+    public function brokerDetail()
+    {
+
+        $buyingStation = Buying_Station::where('owner_user_id', Auth::user()->id)
+            ->select(
+                'id',
+                'station_name',
+                'license_no',
+                'address',
+                'township',
+                'state_region',
+                'latitude',
+                'longitude'
+            )
+            ->first();
+
+        $latitudeMM = $this->enToMmNumber($buyingStation->latitude);
+
+        $longitudeMM = $this->enToMmNumber($buyingStation->longitude);
+
+        return view('broker.profile.brokerDetail', compact('buyingStation', 'latitudeMM', 'longitudeMM'));
+    }
+
+    //brokerEdit
+    public function brokerEdit()
+    {
+
+        $buyingStation = Buying_Station::where('owner_user_id', Auth::user()->id)
+            ->select(
+                'id',
+                'station_name',
+                'license_no',
+                'address',
+                'township',
+                'state_region',
+                'latitude',
+                'longitude'
+            )
+            ->first();
+
+        return view('broker.profile.brokerEdit', compact('buyingStation'));
+
+    }
+
+    //brokerUpdate
+    public function brokerUpdate(Request $request)
+    {
+
+        $this->BrokerCheckData($request);
+
+        $data = $this->BrokerGetData($request);
+
+        Buying_Station::where('owner_user_id', Auth::user()->id)
+            ->update($data);
+
+        Alert::success('အောင်မြင်ပါသည်', 'အဝယ်ဒိုင်အချက်အလက်ကို အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ။');
+
+        return to_route('brokerProfile#brokerDetail');
+
+    }
+
+    //BrokerCheckData
+    private function BrokerCheckData($request)
+    {
+        $request->validate([
+            'station_name' => 'required',
+            'license_no'   => 'required',
+            'address'      => 'required',
+            'township'     => 'required',
+            'state_region' => 'required',
+            'latitude'     => 'required',
+            'longitude'    => 'required',
+        ]);
+
+    }
+
+    private function BrokerGetData($request)
+    {
+        return [
+            'station_name' => $request->station_name,
+            'license_no'   => $request->license_no,
+            'address'      => $request->address,
+            'township'     => $request->township,
+            'state_region' => $request->state_region,
+            'latitude'     => $request->latitude,
+            'longitude'    => $request->longitude,
+        ];
 
     }
 

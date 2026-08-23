@@ -23,7 +23,7 @@ class WarehouseController extends Controller
             ->paginate(5);
 
         $warehouse->getCollection()->transform(function ($item) {
-            $item->capacity = $this->enToMmNumber($item->capacity);
+            $item->capacity = $this->enToMmNumber(number_format($item->capacity, 0));
 
             return $item;
         });
@@ -128,10 +128,10 @@ class WarehouseController extends Controller
             ->value('buying__stations.id');
 
         $warehouse = Warehouse::where('buying_station_id', $buying_station_id)
-            ->where('id' , $id)
+            ->where('id', $id)
             ->get()
             ->map(function ($item) {
-                $item->capacity = $this->enToMmNumber($item->capacity);
+                $item->capacity = $this->enToMmNumber(number_format($item->capacity, 0));
 
                 return $item;
             });
@@ -161,7 +161,7 @@ class WarehouseController extends Controller
                 'quality__grades.id'
             )
             ->where('buying__stations.owner_user_id', Auth::id())
-            ->where('warehouses.id' , $id)
+            ->where('warehouses.id', $id)
             ->select(
                 'batches.id',
                 'batches.batch_code',
@@ -175,12 +175,12 @@ class WarehouseController extends Controller
 
         $batchList->getCollection()->transform(function ($item) {
 
-            $item->total_quantity = $this->enToMmNumber( number_format($item->total_quantity , 0) );
+            $item->total_quantity = $this->enToMmNumber(number_format($item->total_quantity, 0));
 
             return $item;
         });
 
-        return view('broker.warehouse.detail', compact('warehouse' , 'batchList'));
+        return view('broker.warehouse.detail', compact('warehouse', 'batchList'));
     }
 
     public function enToMmNumber($number)

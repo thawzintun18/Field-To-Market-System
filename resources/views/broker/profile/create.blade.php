@@ -398,7 +398,7 @@
                                                 @if (Auth::user()->profile)
                                                     {{-- ရှိပြီးသား Profile Image --}}
                                                     <img id="profilePreview"
-                                                        src="{{ asset('BrokerProfileImg/' . Auth::user()->profile) }}"
+                                                        src="{{ asset('FarmerProfileImg/' . Auth::user()->profile) }}"
                                                         alt="Profile Preview" class="profile-preview"
                                                         style="display: block;">
 

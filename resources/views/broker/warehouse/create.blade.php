@@ -152,7 +152,7 @@
                                                             {{ $item->name }}
                                                         </td>
                                                         <td class="border-0">
-                                                            {{ $item->capacity }}
+                                                            {{ $item->capacity }} MT
                                                         </td>
                                                         <td class="border-0">
                                                             {{ $item->city }}
@@ -176,7 +176,8 @@
                                                 @endforeach
                                             @else
                                                 <tr>
-                                                    <td colspan="4" class=" text-center text-primary">ဂိုဒေါင်မရှိသေးပါ</td>
+                                                    <td colspan="4" class=" text-center text-primary">ဂိုဒေါင်မရှိသေးပါ
+                                                    </td>
                                                 </tr>
                                             @endif
                                         </tbody>

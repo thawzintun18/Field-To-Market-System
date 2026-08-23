@@ -71,10 +71,12 @@ class PurchaseRequestController extends Controller
             $item->offered_price      = $this->enToMmNumber($item->offered_price);
             $item->requested_quantity = $this->enToMmNumber($item->requested_quantity);
             $item->total_quantity     = $this->enToMmNumber($item->total_quantity);
-            $item->paymentAccount = FarmerPaymentMethod::where(
+            $item->paymentAccount     = FarmerPaymentMethod::where(
                 'user_id',
                 Auth::user()->id
-            )->exists();
+            )
+                ->where('status', 'active')
+                ->exists();
             return $item;
         });
 
@@ -139,10 +141,19 @@ class PurchaseRequestController extends Controller
             ->select(
                 'users.name',
                 'users.phone',
+                'users.profile',
+                'users.address as userAddress',
+                'users.township as userTownship',
+                'users.state_region as userStateRegion',
+                'users.latitude as userLatitude',
+                'users.longitude as userLongitude',
                 'buying__stations.station_name',
-                'buying__stations.address',
-                'buying__stations.city',
-                'buying__stations.township',
+                'buying__stations.license_no',
+                'buying__stations.address as buyingStationAddress',
+                'buying__stations.state_region as buyingStationStateRegion',
+                'buying__stations.township as buyingStationTownship',
+                'buying__stations.latitude as buyingStationLatitude',
+                'buying__stations.longitude as buyingStationLongitude',
                 'farmers.farm_size_acre',
                 'farmer__crops.total_quantity',
                 'crops.name as crop_name',

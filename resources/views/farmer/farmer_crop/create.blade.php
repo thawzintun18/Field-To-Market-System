@@ -19,7 +19,7 @@
             </div>
         </div>
 
-        <div class="row my-3">
+        {{-- <div class="row my-3">
             <div class="col-md-8 offset-md-2">
                 <div class="card ">
                     <div class="card-body">
@@ -35,7 +35,9 @@
                                         id="">
                                         <option value="">စိုက်ပျိုးမည့်မြေဧက ရွေးချယ်ပါ</option>
                                         @foreach ($farmer as $item)
-                                            <option value="{{ $item->id }}" {{ old('farmer_id' , $selected_farmer_id) == $item->id ? 'selected' : '' }}> {{ $item->farm_size_acre }} ဧက</option>
+                                            <option value="{{ $item->id }}"
+                                                {{ old('farmer_id', $selected_farmer_id) == $item->id ? 'selected' : '' }}>
+                                                {{ $item->farm_size_acre }} ဧက</option>
                                         @endforeach
                                     </select>
                                     @error('farmer_id')
@@ -51,7 +53,9 @@
                                         id="">
                                         <option value="">စိုက်ပျိုးမည့်သီးနှံ ရွေးချယ်ပါ</option>
                                         @foreach ($crop as $item)
-                                            <option value="{{ $item->id }}" {{ old('farmer_id') == $item->id ? 'selected' : '' }}> {{ $item->name }} </option>
+                                            <option value="{{ $item->id }}"
+                                                {{ old('farmer_id') == $item->id ? 'selected' : '' }}> {{ $item->name }}
+                                            </option>
                                         @endforeach
                                     </select>
                                     @error('crop_id')
@@ -90,6 +94,329 @@
                     </div>
                 </div>
             </div>
+        </div> --}}
+        <div class="crop-page-wrapper mb-3">
+
+            <div class="row justify-content-center">
+
+                <div class="col-xl-8 col-lg-9 col-md-10">
+
+                    <div class="crop-create-card">
+
+                        {{-- =====================================================
+                    HEADER
+                ====================================================== --}}
+
+                        <div class="crop-header">
+
+                            <div class="crop-header-icon">
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
+
+                            <div>
+                                <h4>
+                                    သီးနှံစိုက်ပျိုးမှု ထည့်သွင်းရန်
+                                </h4>
+
+                                <p>
+                                    မိမိလယ်ကွင်းတွင် စိုက်ပျိုးမည့် သီးနှံအချက်အလက်များ ထည့်သွင်းပါ
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        {{-- =====================================================
+                    BODY
+                ====================================================== --}}
+
+                        <div class="crop-card-body">
+
+                            <form action="{{ route('farmer-crop#create') }}" method="POST">
+
+                                @csrf
+
+
+                                {{-- =================================================
+                            FARM + CROP
+                        ================================================== --}}
+
+                                @if (Auth::user()->phone == null &&
+                                        Auth::user()->address == null &&
+                                        Auth::user()->township == null &&
+                                        Auth::user()->state_region == null)
+                                    <div class="profile-complete-card my-3">
+
+                                        <div class="profile-complete-content">
+
+                                            <div class="profile-complete-left">
+
+                                                {{-- Icon --}}
+                                                <div class="profile-complete-icon">
+
+                                                    <i class="fa-solid fa-user-pen"></i>
+
+                                                </div>
+
+
+                                                {{-- Text --}}
+                                                <div class="profile-complete-text">
+
+                                                    <p>
+                                                        ကိုယ်ရေးအချက်အလက်များကို ပြည့်စုံအောင်ဖြည့်ပေးပါ
+                                                    </p>
+
+                                                    <span>
+                                                        သင့်အကောင့်အချက်အလက်များကို ပြည့်စုံအောင် ဖြည့်သွင်းထားခြင်းဖြင့်
+                                                        စနစ်ကို ပိုမိုကောင်းမွန်စွာ အသုံးပြုနိုင်ပါသည်။
+                                                    </span>
+
+                                                </div>
+
+                                            </div>
+
+
+                                            {{-- Button --}}
+                                            <a href="{{ route('farmerProfile#edit') }}" class="profile-complete-btn">
+
+                                                <i class="fa-solid fa-user-pen"></i>
+
+                                                ကိုယ်ရေးအချက်အလက်ဖြည့်ရန်
+
+                                                <i class="fa-solid fa-arrow-right"></i>
+
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+                                @endif
+
+                                {{-- <div class="">
+                                    <p>ကိုယ်ရေးအချက်အလက်များကို ပြည့်စုံအောင်ဖြည့်ပေးပါ</p>
+                                    <a href="{{ route('farmerProfile#edit') }}">ကိုယ်ရေးအချက်အလက်ဖြည့်ရန်</a>
+                                </div> --}}
+
+                                <div class="row">
+
+                                    {{-- FARM --}}
+                                    <div class="col-md-6">
+
+                                        <div class="crop-form-group">
+
+                                            <label class="crop-label">
+
+                                                <i class="fa-solid fa-map"></i>
+
+                                                စိုက်ပျိုးမည့် မြေဧက
+
+                                            </label>
+
+
+                                            <select name="farmer_id"
+                                                class="crop-input crop-select
+                                        @error('farmer_id') is-invalid @enderror"
+                                                @if (Auth::user()->phone == null &&
+                                                        Auth::user()->address == null &&
+                                                        Auth::user()->township == null &&
+                                                        Auth::user()->state_region == null) @disabled(true) @endif>
+
+                                                <option value="">
+                                                    စိုက်ပျိုးမည့် မြေဧက ရွေးချယ်ပါ
+                                                </option>
+
+                                                @foreach ($farmer as $item)
+                                                    <option value="{{ $item->id }}"
+                                                        {{ old('farmer_id', $selected_farmer_id) == $item->id ? 'selected' : '' }}>
+
+                                                        {{ $item->farm_size_acre }} ဧက
+
+                                                    </option>
+                                                @endforeach
+
+                                            </select>
+
+
+                                            @error('farmer_id')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+
+                                        </div>
+
+                                    </div>
+
+
+                                    {{-- CROP --}}
+                                    <div class="col-md-6">
+
+                                        <div class="crop-form-group">
+
+                                            <label class="crop-label">
+
+                                                <i class="fa-solid fa-wheat-awn"></i>
+
+                                                စိုက်ပျိုးမည့် သီးနှံ
+
+                                            </label>
+
+
+                                            <select name="crop_id"
+                                                class="crop-input crop-select
+                                        @error('crop_id') is-invalid @enderror"
+                                                @if (Auth::user()->phone == null &&
+                                                        Auth::user()->address == null &&
+                                                        Auth::user()->township == null &&
+                                                        Auth::user()->state_region == null) @disabled(true) @endif>
+
+                                                <option value="">
+                                                    စိုက်ပျိုးမည့် သီးနှံ ရွေးချယ်ပါ
+                                                </option>
+
+                                                @foreach ($crop as $item)
+                                                    <option value="{{ $item->id }}"
+                                                        {{ old('crop_id') == $item->id ? 'selected' : '' }}>
+
+                                                        {{ $item->name }}
+
+                                                    </option>
+                                                @endforeach
+
+                                            </select>
+
+
+                                            @error('crop_id')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                {{-- =================================================
+                            INFORMATION
+                        ================================================== --}}
+
+                                <div class="crop-info-box">
+
+                                    <i class="fa-solid fa-circle-info"></i>
+
+                                    <span>
+                                        လယ်ကွင်းတစ်ခုကို ရွေးချယ်ပြီး သီးနှံအမျိုးအစားနှင့်
+                                        စိုက်ပျိုးမည့်ရက်စွဲများကို ထည့်သွင်းပါ။
+                                    </span>
+
+                                </div>
+
+
+                                {{-- =================================================
+                            DATES
+                        ================================================== --}}
+
+                                <div class="row">
+
+                                    {{-- PLANTING DATE --}}
+                                    <div class="col-md-6">
+
+                                        <div class="crop-form-group">
+
+                                            <label class="crop-label">
+
+                                                <i class="fa-solid fa-calendar-plus"></i>
+
+                                                စိုက်ပျိုးသည့် ရက်စွဲ
+
+                                            </label>
+
+
+                                            <input type="date" name="planting_date" value="{{ old('planting_date') }}"
+                                                class="crop-input
+                                        @error('planting_date') is-invalid @enderror"
+                                                @if (Auth::user()->phone == null &&
+                                                        Auth::user()->address == null &&
+                                                        Auth::user()->township == null &&
+                                                        Auth::user()->state_region == null) @disabled(true) @endif>
+
+
+                                            @error('planting_date')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+
+                                        </div>
+
+                                    </div>
+
+
+                                    {{-- HARVEST DATE --}}
+                                    <div class="col-md-6">
+
+                                        <div class="crop-form-group">
+
+                                            <label class="crop-label">
+
+                                                <i class="fa-solid fa-calendar-check"></i>
+
+                                                ခန့်မှန်း ရိတ်သိမ်းမည့် ရက်စွဲ
+
+                                            </label>
+
+
+                                            <input type="date" name="harvest_date" value="{{ old('harvest_date') }}"
+                                                class="crop-input
+                                        @error('harvest_date') is-invalid @enderror"
+                                                @if (Auth::user()->phone == null &&
+                                                        Auth::user()->address == null &&
+                                                        Auth::user()->township == null &&
+                                                        Auth::user()->state_region == null) @disabled(true) @endif>
+
+
+                                            @error('harvest_date')
+                                                <div class="invalid-feedback">
+                                                    {{ $message }}
+                                                </div>
+                                            @enderror
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                {{-- =================================================
+                            SUBMIT
+                        ================================================== --}}
+
+                                <div class="d-flex justify-content-center mt-2">
+
+                                    <button type="submit" class="crop-submit-btn">
+
+                                        <i class="fa-solid fa-seedling"></i>
+
+                                        သီးနှံစိုက်ပျိုးမှု ထည့်သွင်းမည်
+
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
     </div>
 @endsection

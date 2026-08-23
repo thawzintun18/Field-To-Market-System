@@ -78,8 +78,8 @@
                                         </td>
                                         <td class="text-body">
 
-                                            @if ($item->farmer_total_quantity == 0)
-                                                မရှိတော့ပါ
+                                            @if ($item->farmer_total_quantity == null)
+                                                မရှိသေးပါ
                                             @else
                                                 {{ $item->total_quantity == null ? 'မရှိသေးပါ' : $item->total_quantity }}
                                                 @if ($item->unit == 'basket')
@@ -137,8 +137,8 @@
                                                             class=" mx-1 btn btn-outline-primary w-100 border-0"><i
                                                                 class="fa-solid fa-eye"></i></a>
                                                     </div>
-                                                    @if ($item->farmer_total_quantity == 0)
-                                                        <p class=" mt-2 text-danger">၀ယ်ယူခွင့် တင်မရတော့ပါ</p>
+                                                    @if ($item->farmer_total_quantity == null)
+                                                        <p class=" mt-2 text-danger">၀ယ်ယူခွင့် တင်မရ‌သေးပါ</p>
                                                     @else
                                                         @if ($item->status == 'READY_TO_SELL')
                                                             <div class="">

@@ -99,8 +99,8 @@
                                 </div>
                                 <div class=" row">
                                     <div class="col-8">
-                                        <h5 class=" fw-bold m-2 text-white">ကုန်သည်အဖြစ် ဝင်ရောက်မည်</h5>
-                                        <span class=" ms-2 mt-3 text-white">ကုန်သည်အကောင့်ဖြင့် သီးနှံဝယ်ယူမှုများ၊
+                                        <h5 class=" fw-bold m-2 text-white">ကုမ္ပဏီအဖြစ် ဝင်ရောက်မည်</h5>
+                                        <span class=" ms-2 mt-3 text-white">ကုမ္ပဏီအကောင့်ဖြင့် သီးနှံဝယ်ယူမှုများ၊
                                             အော်ဒါများနှင့်
                                             ကုန်သွယ်ရေးဆိုင်ရာ လုပ်ငန်းများကို စီမံနိုင်ပါသည်။</span>
                                     </div>
@@ -115,7 +115,7 @@
                                         @if ($buyer->status == 'active')
                                             <a href="{{ route('switch.buyer') }}"
                                                 class="btn btn-outline-primary text-white mx-3 mt-3">
-                                                ကုန်သည်အဖြစ် ဝင်ရောက်ရန်
+                                                ကုမ္ပဏီအဖြစ် ဝင်ရောက်ရန်
                                             </a>
                                         @else
                                             <p class=" btn btn-outline-primary text-white mt-4 mx-3"> သင်၏ အကောင့်အား Admin
@@ -137,7 +137,6 @@
 
 @section('DeleteData')
     <script>
-
         function FarmerDeleteData(userId, roleId) {
             Swal.fire({
                 title: "ဤအကောင့်အမျိုးအစားကို ဖျက်ရန် သေချာပါသလား?",

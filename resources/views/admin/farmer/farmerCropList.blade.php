@@ -72,13 +72,17 @@
                             <div class="crop-card"> <!-- Card Header -->
                                 <div class="crop-card-header">
                                     <div class="crop-icon"> <i class="ti ti-seeding"></i> </div>
-                                    <div class="crop-name"> {{ $item->farm_size_acre }}ဧကတွင် စိုက်ပျိုးထားသော <br>
-                                        {{ $item->crop_name }}သီးနှံ </div>
-                                    <div class="farmer-name"> <i class="ti ti-user me-1"></i> {{ $item->name }} </div>
+                                    <div class="crop-name text-white"> {{ $item->farm_size_acre }}ဧကတွင် စိုက်ပျိုးထားသော
+                                        <br>
+                                        {{ $item->crop_name }}သီးနှံ
+                                    </div>
+                                    <div class="farmer-name text-white"> <i class="ti ti-user me-1"></i>
+                                        {{ $item->name }} </div>
                                 </div> <!-- Card Body -->
                                 <div class="crop-card-body">
-                                    <div class="crop-info"> <span class="crop-info-label"> စုစုပေါင်းအထွက်နှုန်း </span>
-                                        <span class="crop-info-value"> {{ $item->total_quantity }} @if ($item->unit == 'basket')
+                                    <div class="crop-info"> <span class="crop-info-label text-white"> စုစုပေါင်းအထွက်နှုန်း
+                                        </span>
+                                        <span class="crop-info-value text-white"> {{ $item->total_quantity }} @if ($item->unit == 'basket')
                                                 တင်း
                                             @elseif ($item->unit == 'viss')
                                                 ပိဿာ
@@ -86,12 +90,17 @@
                                                 ကီလိုဂရမ်
                                             @elseif ($item->unit == 'ton')
                                                 တန်
-                                                @endif </span> </div>
-                                    <div class="crop-info"> <span class="crop-info-label"> စိုက်ပျိုးသည့်ရက် </span> <span
-                                            class="crop-info-value"> {{ $item->planting_date }} </span> </div>
-                                    <div class="crop-info"> <span class="crop-info-label"> ခန့်မှန်းရိတ်သိမ်းရက် </span>
-                                        <span class="crop-info-value"> {{ $item->estimated_harvest_date }} </span> </div>
-                                    <div class="crop-info"> <span class="crop-info-label"> အခြေအနေ </span> <span
+                                            @endif </span>
+                                    </div>
+                                    <div class="crop-info"> <span class="crop-info-label text-white"> စိုက်ပျိုးသည့်ရက်
+                                        </span> <span class="crop-info-value text-white"> {{ $item->planting_date }}
+                                        </span> </div>
+                                    <div class="crop-info"> <span class="crop-info-label text-white"> ခန့်မှန်းရိတ်သိမ်းရက်
+                                        </span>
+                                        <span class="crop-info-value text-white"> {{ $item->estimated_harvest_date }}
+                                        </span>
+                                    </div>
+                                    <div class="crop-info"> <span class="crop-info-label text-white"> အခြေအနေ </span> <span
                                             class="crop-status">
                                             @if ($item->status == 'PLANTED')
                                                 စိုက်ပြီး

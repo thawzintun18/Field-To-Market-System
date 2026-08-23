@@ -1,7 +1,6 @@
 @extends('broker.layout.main')
 
 @section('content')
-
     <div class="container">
 
         {{-- Page Header --}}
@@ -28,8 +27,7 @@
                     </li>
 
                     <li class="breadcrumb-item">
-                        <a href="{{ route('purchase#list') }}"
-                            class="text-decoration-none">
+                        <a href="{{ route('purchase#list') }}" class="text-decoration-none">
 
                             <span class="text-body fs-14 hover">
                                 ဝယ်ယူမှုမှတ်တမ်းများ
@@ -39,8 +37,7 @@
                     </li>
 
                     <li class="breadcrumb-item">
-                        <a href="{{ route('puchasePayment#show' , $purchase->id) }}"
-                            class="text-decoration-none">
+                        <a href="{{ route('puchasePayment#show', $purchase->id) }}" class="text-decoration-none">
 
                             <span class="text-body fs-14 hover">
                                 ငွေပေးချေမှု အခြေအနေ
@@ -64,313 +61,376 @@
 
 
         {{-- Payment Form --}}
-        <div class="card bg-white p-20 rounded-10 border border-white mb-4">
 
-            <div class="row mt-3">
+        <div class="payment-page">
 
-                <div class="col-md-8 offset-md-2">
+            <div class="payment-card">
 
-                    <form action="{{ route('purchasePayment#create') }}"
-                        method="POST"
-                        enctype="multipart/form-data">
+                {{-- =========================================
+             HEADER
+            ========================================== --}}
+                <div class="payment-header">
+
+                    <div class="payment-header-content">
+
+                        <div class="payment-heading">
+
+                            <div class="payment-heading-icon">
+                                <i class="fa-solid fa-money-check-dollar"></i>
+                            </div>
+
+                            <div>
+                                <h3 class=" text-white">
+                                    ငွေပေးချေမှု စာရင်းသွင်းရန်
+                                </h3>
+
+                                <p>
+                                    ဝယ်ယူမှုအတွက် ငွေပေးချေမှု အချက်အလက်များကို ဖြည့်သွင်းပါ
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {{-- =========================================
+             FORM
+            ========================================== --}}
+                <div class="payment-form-area">
+
+                    <form action="{{ route('purchasePayment#create') }}" method="POST" enctype="multipart/form-data">
 
                         @csrf
 
                         {{-- Purchase ID --}}
-                        <input type="hidden"
-                            name="purchaseId"
-                            value="{{ $purchase->id }}">
+                        <input type="hidden" name="purchaseId" value="{{ $purchase->id }}">
 
 
-                        {{-- ========================================= --}}
-                        {{-- 1. Remaining Amount --}}
-                        {{-- ========================================= --}}
-                        <div class="mb-20">
+                        <div class="row">
 
-                            <label class="label fs-16 mb-2">
-                                ပေးချေရန်ကျန်ရှိသောပမာဏ
-                            </label>
+                            {{-- =================================
+                         1. REMAINING AMOUNT
+                    ================================== --}}
+                            <div class="col-md-6">
 
-                            <div class="form-floating">
+                                <div class="payment-field">
 
-                                <input type="text"
-                                    id="totalAmount"
-                                    name="totalAmount"
-                                    readonly
-                                    class="form-control @error('totalAmount') is-invalid @enderror"
-                                    value="{{ old('totalAmount', $purchase->total_amount - $paidAmount) }}">
+                                    <label class="payment-label">
 
-                                <label for="totalAmount">
-                                    ကျန်ရှိသောပမာဏ
-                                </label>
+                                        <i class="fa-solid fa-wallet"></i>
 
-                                @error('totalAmount')
-                                    <div class="invalid-feedback">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
+                                        ပေးချေရန်ကျန်ရှိသောပမာဏ
 
-                            </div>
-
-                        </div>
-
-
-                        {{-- ========================================= --}}
-                        {{-- 2. Paid Amount --}}
-                        {{-- ========================================= --}}
-                        <div class="mb-20">
-
-                            <label class="label fs-16 mb-2">
-                                ပေးချေမည့်ပမာဏ
-                            </label>
-
-                            <div class="form-floating">
-
-                                <input type="number"
-                                    step="0.01"
-                                    min="1"
-                                    id="paidAmount"
-                                    name="paidAmount"
-                                    class="form-control @error('paidAmount') is-invalid @enderror"
-                                    value="{{ old('paidAmount') }}"
-                                    placeholder="ပေးချေမည့်ပမာဏ"
-                                    required>
-
-                                <label for="paidAmount">
-                                    ပေးချေမည့်ပမာဏထည့်ရန်
-                                </label>
-
-                                @error('paidAmount')
-                                    <div class="invalid-feedback">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
-
-                            </div>
-
-                        </div>
-
-
-                        {{-- ========================================= --}}
-                        {{-- 3. Payment Method --}}
-                        {{-- ========================================= --}}
-                        <div class="mb-20">
-
-                            <label class="label fs-16 mb-2">
-                                ငွေပေးချေမှုစနစ်
-                            </label>
-
-                            <div class="form-floating">
-
-                                <select name="farmerPaymentMethodId"
-                                    id="farmerPaymentMethodId"
-                                    class="form-select @error('farmerPaymentMethod') is-invalid @enderror"
-                                    required>
-
-                                    <option value="">
-                                        ငွေပေးချေမှုစနစ်ရွေးချယ်ပါ
-                                    </option>
-
-                                    @foreach ($farmerPaymentMethod as $item)
-
-                                        <option value="{{ $item->id }}"
-                                            data-account="{{ $item->account_number }}"
-                                            data-name="{{ $item->account_name }}"
-                                            {{ old('farmerPaymentMethodId') == $item->id ? 'selected' : '' }}>
-
-                                            {{ $item->method_type }}
-                                            -
-                                            {{ $item->account_name }}
-
-                                        </option>
-
-                                    @endforeach
-
-                                </select>
-
-                                <label for="farmerPaymentMethodId">
-                                    ငွေပေးချေမှုစနစ်ရွေးချယ်ပါ
-                                </label>
-
-                                @error('farmerPaymentMethodId')
-                                    <div class="invalid-feedback">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
-
-                            </div>
-
-                        </div>
-
-                        {{-- ========================================= --}}
-                        {{-- 6. Receiver Account Number --}}
-                        {{-- ========================================= --}}
-                        <div class="mb-20">
-
-                            <label class="label fs-16 mb-2">
-                                ငွေလက်ခံသူ Account Number
-                            </label>
-
-                            <div class="form-floating">
-
-                                <input type="text"
-                                    name="receiverAccountNumber"
-                                    id="receiverAccountNumber"
-                                    class="form-control"
-                                    value="{{ old('receiverAccountNumber') }}"
-                                    placeholder="ငွေလက်ခံသူ Account Number"
-                                    readonly>
-
-                                <label for="receiverAccountNumber">
-                                    ငွေလက်ခံသူ Account Number
-                                </label>
-
-                            </div>
-
-                        </div>
-
-
-                        {{-- ========================================= --}}
-                        {{-- 4. Sender Name --}}
-                        {{-- ========================================= --}}
-                        <div class="mb-20">
-
-                            <label class="label fs-16 mb-2">
-                                ငွေလွှဲသူ၏ အကောင့်အမည်
-                            </label>
-
-                            <div class="form-floating">
-
-                                <input type="text"
-                                    name="senderName"
-                                    id="senderName"
-                                    class="form-control @error('senderName') is-invalid @enderror"
-                                    value="{{ old('senderName') }}"
-                                    placeholder="ငွေလွှဲသူ၏ အကောင့်အမည်"
-                                    required>
-
-                                <label for="senderName">
-                                    ငွေလွှဲသူ၏ အကောင့်အမည်ထည့်ရန်
-                                </label>
-
-                                @error('senderName')
-                                    <div class="invalid-feedback">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
-
-                            </div>
-
-                        </div>
-
-
-                        {{-- ========================================= --}}
-                        {{-- 5. Sender Phone / Account Number --}}
-                        {{-- ========================================= --}}
-                        <div class="mb-20">
-
-                            <label class="label fs-16 mb-2">
-                                ငွေလွှဲသူ၏ အကောင့်နံပါတ်
-                            </label>
-
-                            <div class="form-floating">
-
-                                <input type="text"
-                                    name="senderAccountNumber"
-                                    id="senderAccountNumber"
-                                    class="form-control @error('senderAccountNumber') is-invalid @enderror"
-                                    value="{{ old('senderAccountNumber') }}"
-                                    placeholder="ဖုန်းနံပါတ် / Account Number"
-                                    required>
-
-                                <label for="senderAccountNumber">
-                                    ငွေလွှဲသူ၏ အကောင့်နံပါတ် ထည့်ရန်
-                                </label>
-
-                                @error('senderAccountNumber')
-                                    <div class="invalid-feedback">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
-
-                            </div>
-
-                        </div>
-
-                        {{-- ========================================= --}}
-                        {{-- 8. Payment Date --}}
-                        {{-- ========================================= --}}
-                        <div class="mb-20">
-
-                            <label class="label fs-16 mb-2">
-                                ငွေလွှဲသည့်နေ့
-                            </label>
-
-                            <div class="form-floating">
-
-                                <input type="date"
-                                    name="paymentDate"
-                                    id="paymentDate"
-                                    class="form-control @error('paymentDate') is-invalid @enderror"
-                                    value="{{ old('paymentDate', date('Y-m-d')) }}"
-                                    required>
-
-                                <label for="paymentDate">
-                                    ငွေလွှဲသည့်နေ့ရွေးရန်
-                                </label>
-
-                                @error('paymentDate')
-                                    <div class="invalid-feedback">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
-
-                            </div>
-
-                        </div>
-
-
-                        {{-- ========================================= --}}
-                        {{-- 9. Payment Screenshot --}}
-                        {{-- ========================================= --}}
-                        <div class="mb-20">
-
-                            <label class="label fs-16 mb-2">
-                                ငွေလွှဲအထောက်အထားပုံ
-                            </label>
-
-                            <div class="border rounded-3 p-3">
-
-                                <input type="file"
-                                    name="paymentImage"
-                                    id="paymentImage"
-                                    class="form-control @error('paymentImage') is-invalid @enderror"
-                                    accept="image/jpeg,image/png,image/jpg,image/webp"
-                                    required>
-
-                                <small class="text-muted d-block mt-2">
-                                    JPG, JPEG, PNG, WEBP ပုံများကိုသာ ထည့်နိုင်ပါသည်။
-                                </small>
-
-                                @error('paymentImage')
-                                    <div class="invalid-feedback">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
-
-                                {{-- Image Preview --}}
-                                <div class="mt-3 d-none" id="imagePreviewSection">
-
-                                    <label class="fw-semibold mb-2">
-                                        ပုံ Preview
                                     </label>
 
-                                    <div>
-                                        <img id="imagePreview"
-                                            src=""
-                                            alt="Payment Preview"
-                                            class="img-fluid rounded-3 border"
-                                            style="max-height: 300px;">
+                                    <div class="payment-input-wrapper">
+
+                                        <i class="payment-input-icon fa-solid fa-money-bill-wave"></i>
+
+                                        <input type="text" id="totalAmount" name="totalAmount" readonly
+                                            class="payment-input @error('totalAmount') is-invalid @enderror"
+                                            value="{{ old('totalAmount', $purchase->total_amount - $paidAmount) }}">
+
+                                    </div>
+
+                                    @error('totalAmount')
+                                        <div class="invalid-feedback d-block">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+                            </div>
+
+
+                            {{-- =================================
+                         2. PAID AMOUNT
+                    ================================== --}}
+                            <div class="col-md-6">
+
+                                <div class="payment-field">
+
+                                    <label class="payment-label">
+
+                                        <i class="fa-solid fa-hand-holding-dollar"></i>
+
+                                        ပေးချေမည့်ပမာဏ
+
+                                    </label>
+
+                                    <div class="payment-input-wrapper">
+
+                                        <i class="payment-input-icon fa-solid fa-coins"></i>
+
+                                        <input type="number" step="0.01" min="1" id="paidAmount"
+                                            name="paidAmount"
+                                            class="payment-input @error('paidAmount') is-invalid @enderror"
+                                            value="{{ old('paidAmount') }}" placeholder="ပေးချေမည့်ပမာဏထည့်ပါ" required>
+
+                                    </div>
+
+                                    @error('paidAmount')
+                                        <div class="invalid-feedback d-block">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+                            </div>
+
+
+                            {{-- =================================
+                         3. PAYMENT METHOD
+                    ================================== --}}
+                            <div class="col-md-6">
+
+                                <div class="payment-field">
+
+                                    <label class="payment-label">
+
+                                        <i class="fa-solid fa-building-columns"></i>
+
+                                        ငွေပေးချေမှုစနစ်
+
+                                    </label>
+
+                                    <div class="payment-input-wrapper">
+
+                                        <i class="payment-input-icon fa-solid fa-credit-card"></i>
+
+                                        <select name="farmerPaymentMethodId" id="farmerPaymentMethodId"
+                                            class="payment-select @error('farmerPaymentMethod') is-invalid @enderror"
+                                            required>
+
+                                            <option value="">
+                                                ငွေပေးချေမှုစနစ်ရွေးချယ်ပါ
+                                            </option>
+
+                                            @foreach ($farmerPaymentMethod as $item)
+                                                <option value="{{ $item->id }}"
+                                                    data-account="{{ $item->account_number }}"
+                                                    data-name="{{ $item->account_name }}"
+                                                    {{ old('farmerPaymentMethodId') == $item->id ? 'selected' : '' }}>
+
+                                                    {{ $item->method_type }}
+                                                    -
+                                                    {{ $item->account_name }}
+
+                                                </option>
+                                            @endforeach
+
+                                        </select>
+
+                                    </div>
+
+                                    @error('farmerPaymentMethodId')
+                                        <div class="invalid-feedback d-block">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+                            </div>
+
+
+                            {{-- =================================
+                         4. RECEIVER ACCOUNT
+                    ================================== --}}
+                            <div class="col-md-6">
+
+                                <div class="payment-field">
+
+                                    <label class="payment-label">
+
+                                        <i class="fa-solid fa-building-user"></i>
+
+                                        ငွေလက်ခံသူ Account Number
+
+                                    </label>
+
+                                    <div class="payment-input-wrapper">
+
+                                        <i class="payment-input-icon fa-solid fa-hashtag"></i>
+
+                                        <input type="text" name="receiverAccountNumber" id="receiverAccountNumber"
+                                            class="payment-input" value="{{ old('receiverAccountNumber') }}"
+                                            placeholder="ငွေလက်ခံသူ Account Number" readonly>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            {{-- =================================
+                         5. SENDER NAME
+                    ================================== --}}
+                            <div class="col-md-6">
+
+                                <div class="payment-field">
+
+                                    <label class="payment-label">
+
+                                        <i class="fa-solid fa-user"></i>
+
+                                        ငွေလွှဲသူ၏ အကောင့်အမည်
+
+                                    </label>
+
+                                    <div class="payment-input-wrapper">
+
+                                        <i class="payment-input-icon fa-solid fa-user-circle"></i>
+
+                                        <input type="text" name="senderName" id="senderName"
+                                            class="payment-input @error('senderName') is-invalid @enderror"
+                                            value="{{ old('senderName') }}" placeholder="ငွေလွှဲသူ၏ အကောင့်အမည်ထည့်ပါ"
+                                            required>
+
+                                    </div>
+
+                                    @error('senderName')
+                                        <div class="invalid-feedback d-block">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+                            </div>
+
+
+                            {{-- =================================
+                         6. SENDER ACCOUNT
+                    ================================== --}}
+                            <div class="col-md-6">
+
+                                <div class="payment-field">
+
+                                    <label class="payment-label">
+
+                                        <i class="fa-solid fa-mobile-screen-button"></i>
+
+                                        ငွေလွှဲသူ၏ အကောင့်နံပါတ်
+
+                                    </label>
+
+                                    <div class="payment-input-wrapper">
+
+                                        <i class="payment-input-icon fa-solid fa-phone"></i>
+
+                                        <input type="text" name="senderAccountNumber" id="senderAccountNumber"
+                                            class="payment-input @error('senderAccountNumber') is-invalid @enderror"
+                                            value="{{ old('senderAccountNumber') }}"
+                                            placeholder="ဖုန်းနံပါတ် / Account Number" required>
+
+                                    </div>
+
+                                    @error('senderAccountNumber')
+                                        <div class="invalid-feedback d-block">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+                            </div>
+
+
+                            {{-- =================================
+                         7. PAYMENT DATE
+                    ================================== --}}
+                            <div class="col-md-6">
+
+                                <div class="payment-field">
+
+                                    <label class="payment-label">
+
+                                        <i class="fa-solid fa-calendar-days"></i>
+
+                                        ငွေလွှဲသည့်နေ့
+
+                                    </label>
+
+                                    <div class="payment-input-wrapper">
+
+                                        <i class="payment-input-icon fa-solid fa-calendar-check"></i>
+
+                                        <input type="date" name="paymentDate" id="paymentDate"
+                                            class="payment-input @error('paymentDate') is-invalid @enderror"
+                                            value="{{ old('paymentDate', date('Y-m-d')) }}" required>
+
+                                    </div>
+
+                                    @error('paymentDate')
+                                        <div class="invalid-feedback d-block">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+                            </div>
+
+
+                            {{-- =================================
+                         8. PAYMENT IMAGE
+                    ================================== --}}
+                            <div class="col-12">
+
+                                <div class="payment-field">
+
+                                    <label class="payment-label">
+
+                                        <i class="fa-solid fa-image"></i>
+
+                                        ငွေလွှဲအထောက်အထားပုံ
+
+                                    </label>
+
+                                    <div class="payment-upload">
+
+                                        <div class="payment-upload-icon">
+                                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                                        </div>
+
+                                        <div class="mb-2 fw-semibold">
+                                            ငွေလွှဲအထောက်အထားပုံ တင်ရန်
+                                        </div>
+
+                                        <small class="text-muted d-block mb-3">
+                                            JPG, JPEG, PNG, WEBP ပုံများကိုသာ ထည့်နိုင်ပါသည်။
+                                        </small>
+
+                                        <input type="file" name="paymentImage" id="paymentImage"
+                                            class="form-control payment-file @error('paymentImage') is-invalid @enderror"
+                                            accept="image/jpeg,image/png,image/jpg,image/webp" required>
+
+                                        @error('paymentImage')
+                                            <div class="invalid-feedback d-block">
+                                                {{ $message }}
+                                            </div>
+                                        @enderror
+
+
+                                        {{-- IMAGE PREVIEW --}}
+                                        <div class="payment-preview d-none" id="imagePreviewSection">
+
+                                            <div class="fw-semibold mb-2">
+                                                <i class="fa-solid fa-eye me-1"></i>
+                                                ပုံ Preview
+                                            </div>
+
+                                            <img id="imagePreview" src="" alt="Payment Preview">
+
+                                        </div>
+
                                     </div>
 
                                 </div>
@@ -380,16 +440,14 @@
                         </div>
 
 
-                        {{-- ========================================= --}}
-                        {{-- Submit --}}
-                        {{-- ========================================= --}}
-                        <div class="d-flex justify-content-center gap-2 mt-4">
+                        {{-- =================================
+                     SUBMIT BUTTON
+                ================================== --}}
+                        <div class="d-flex justify-content-center mt-3">
 
-                            <button id="submitBtn"
-                                class="btn btn-primary fw-normal text-white px-4"
-                                type="submit">
+                            <button id="submitBtn" class="payment-submit" type="submit">
 
-                                <i class="ri-bank-card-line me-1"></i>
+                                <i class="fa-solid fa-circle-check"></i>
 
                                 ပေးချေမည်
 
@@ -406,172 +464,167 @@
         </div>
 
     </div>
-
 @endsection
 
 
 @section('js')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
 
-<script>
+            // ==========================================
+            // Payment Method
+            // ==========================================
 
-    document.addEventListener('DOMContentLoaded', function () {
+            const paymentMethod =
+                document.getElementById('farmerPaymentMethodId');
 
-        // ==========================================
-        // Payment Method
-        // ==========================================
-
-        const paymentMethod =
-            document.getElementById('farmerPaymentMethodId');
-
-        const receiverAccount =
-            document.getElementById('receiverAccountNumber');
+            const receiverAccount =
+                document.getElementById('receiverAccountNumber');
 
 
-        paymentMethod.addEventListener('change', function () {
+            paymentMethod.addEventListener('change', function() {
 
-            const selected =
-                this.options[this.selectedIndex];
+                const selected =
+                    this.options[this.selectedIndex];
 
-            const account =
-                selected.dataset.account || '';
+                const account =
+                    selected.dataset.account || '';
 
-            receiverAccount.value = account;
+                receiverAccount.value = account;
 
-        });
-
-
-        // ==========================================
-        // Payment Image Preview
-        // ==========================================
-
-        const paymentImage =
-            document.getElementById('paymentImage');
-
-        const imagePreview =
-            document.getElementById('imagePreview');
-
-        const imagePreviewSection =
-            document.getElementById('imagePreviewSection');
+            });
 
 
-        paymentImage.addEventListener('change', function (event) {
+            // ==========================================
+            // Payment Image Preview
+            // ==========================================
 
-            const file = event.target.files[0];
+            const paymentImage =
+                document.getElementById('paymentImage');
 
-            if (!file) {
+            const imagePreview =
+                document.getElementById('imagePreview');
 
-                imagePreviewSection.classList.add('d-none');
+            const imagePreviewSection =
+                document.getElementById('imagePreviewSection');
 
-                imagePreview.src = '';
 
-                return;
+            paymentImage.addEventListener('change', function(event) {
+
+                const file = event.target.files[0];
+
+                if (!file) {
+
+                    imagePreviewSection.classList.add('d-none');
+
+                    imagePreview.src = '';
+
+                    return;
+                }
+
+
+                // Check image
+                if (!file.type.startsWith('image/')) {
+
+                    paymentImage.value = '';
+
+                    imagePreviewSection.classList.add('d-none');
+
+                    imagePreview.src = '';
+
+                    alert('ပုံဖိုင်ကိုသာ ရွေးချယ်ပေးပါ။');
+
+                    return;
+                }
+
+
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+
+                    imagePreview.src = e.target.result;
+
+                    imagePreviewSection.classList.remove('d-none');
+
+                };
+
+                reader.readAsDataURL(file);
+
+            });
+
+
+            // ==========================================
+            // Paid Amount Validation
+            // ==========================================
+
+            const paidAmount =
+                document.getElementById('paidAmount');
+
+            const totalAmount =
+                document.getElementById('totalAmount');
+
+
+            paidAmount.addEventListener('input', function() {
+
+                const remaining =
+                    parseFloat(totalAmount.value) || 0;
+
+                const paid =
+                    parseFloat(this.value) || 0;
+
+
+                if (paid > remaining) {
+
+                    this.setCustomValidity(
+                        'ပေးချေမည့်ပမာဏသည် ကျန်ရှိသောပမာဏထက် မများရပါ။'
+                    );
+
+                } else {
+
+                    this.setCustomValidity('');
+
+                }
+
+            });
+
+
+            // ==========================================
+            // Submit Button
+            // ==========================================
+
+            const form =
+                document.querySelector('form');
+
+            const submitBtn =
+                document.getElementById('submitBtn');
+
+
+            form.addEventListener('submit', function() {
+
+                submitBtn.disabled = true;
+
+                submitBtn.innerHTML =
+                    '<span class="spinner-border spinner-border-sm me-1"></span>' +
+                    'လုပ်ဆောင်နေပါသည်...';
+
+            });
+
+
+            // ==========================================
+            // Auto Load Receiver Account
+            // When validation error occurs
+            // ==========================================
+
+            if (paymentMethod.value) {
+
+                const selected =
+                    paymentMethod.options[paymentMethod.selectedIndex];
+
+                receiverAccount.value =
+                    selected.dataset.account || '';
+
             }
 
-
-            // Check image
-            if (!file.type.startsWith('image/')) {
-
-                paymentImage.value = '';
-
-                imagePreviewSection.classList.add('d-none');
-
-                imagePreview.src = '';
-
-                alert('ပုံဖိုင်ကိုသာ ရွေးချယ်ပေးပါ။');
-
-                return;
-            }
-
-
-            const reader = new FileReader();
-
-            reader.onload = function (e) {
-
-                imagePreview.src = e.target.result;
-
-                imagePreviewSection.classList.remove('d-none');
-
-            };
-
-            reader.readAsDataURL(file);
-
         });
-
-
-        // ==========================================
-        // Paid Amount Validation
-        // ==========================================
-
-        const paidAmount =
-            document.getElementById('paidAmount');
-
-        const totalAmount =
-            document.getElementById('totalAmount');
-
-
-        paidAmount.addEventListener('input', function () {
-
-            const remaining =
-                parseFloat(totalAmount.value) || 0;
-
-            const paid =
-                parseFloat(this.value) || 0;
-
-
-            if (paid > remaining) {
-
-                this.setCustomValidity(
-                    'ပေးချေမည့်ပမာဏသည် ကျန်ရှိသောပမာဏထက် မများရပါ။'
-                );
-
-            } else {
-
-                this.setCustomValidity('');
-
-            }
-
-        });
-
-
-        // ==========================================
-        // Submit Button
-        // ==========================================
-
-        const form =
-            document.querySelector('form');
-
-        const submitBtn =
-            document.getElementById('submitBtn');
-
-
-        form.addEventListener('submit', function () {
-
-            submitBtn.disabled = true;
-
-            submitBtn.innerHTML =
-                '<span class="spinner-border spinner-border-sm me-1"></span>' +
-                'လုပ်ဆောင်နေပါသည်...';
-
-        });
-
-
-        // ==========================================
-        // Auto Load Receiver Account
-        // When validation error occurs
-        // ==========================================
-
-        if (paymentMethod.value) {
-
-            const selected =
-                paymentMethod.options[paymentMethod.selectedIndex];
-
-            receiverAccount.value =
-                selected.dataset.account || '';
-
-        }
-
-    });
-
-</script>
-
+    </script>
 @endsection

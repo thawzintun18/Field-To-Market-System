@@ -1,0 +1,1077 @@
+/* =========================================================
+       MAIN HEADER
+    ========================================================= */
+
+.station-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 25px 30px;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(135deg,
+            #eff6ff,
+            #f0fdf4);
+
+    border: 1px solid rgba(59, 130, 246, 0.10);
+
+    box-shadow:
+        0 12px 35px rgba(15, 23, 42, 0.06);
+
+    animation: headerFade 0.7s ease;
+}
+
+
+.station-header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 7px 14px;
+
+    border-radius: 50px;
+
+    background: #dbeafe;
+
+    color: #2563eb;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+.station-title {
+    color: #172554;
+
+    font-size: 25px;
+    font-weight: 800;
+
+    letter-spacing: -0.3px;
+}
+
+
+.station-subtitle {
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+       COUNT
+    ========================================================= */
+
+.station-count {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 18px;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 8px 25px rgba(37, 99, 235, 0.08);
+}
+
+
+.count-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #7c3aed);
+
+    color: white;
+
+    font-size: 18px;
+}
+
+
+.station-count span {
+    display: block;
+
+    color: #64748b;
+
+    font-size: 11px;
+}
+
+
+.station-count strong {
+    display: block;
+
+    color: #1e3a8a;
+
+    font-size: 19px;
+}
+
+
+/* =========================================================
+       BUYING STATION CARD
+    ========================================================= */
+
+.buying-station-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    height: 100%;
+
+    padding: 0;
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border: 1px solid rgba(226, 232, 240, 0.8);
+
+    box-shadow:
+        0 10px 35px rgba(15, 23, 42, 0.07);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+
+    animation: cardFadeUp 0.7s ease both;
+}
+
+
+.buying-station-card:hover {
+
+    transform:
+        translateY(-10px);
+
+    border-color:
+        rgba(59, 130, 246, 0.25);
+
+    box-shadow:
+        0 25px 55px rgba(37, 99, 235, 0.15);
+}
+
+
+/* =========================================================
+       TOP GRADIENT
+    ========================================================= */
+
+.card-top-decoration {
+
+    height: 6px;
+
+    background:
+        linear-gradient(90deg,
+            #2563eb,
+            #06b6d4,
+            #22c55e,
+            #8b5cf6);
+
+    background-size: 300% 100%;
+
+    animation:
+        gradientMove 5s ease infinite;
+}
+
+
+/* =========================================================
+       CARD HEADER
+    ========================================================= */
+
+.station-card-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 22px 22px 16px;
+}
+
+
+.station-icon-box {
+
+    min-width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(135deg,
+            #dbeafe,
+            #ede9fe);
+
+    color: #2563eb;
+
+    font-size: 23px;
+
+    transition: 0.4s ease;
+}
+
+
+.buying-station-card:hover .station-icon-box {
+
+    transform:
+        rotate(-8deg) scale(1.08);
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #7c3aed);
+
+    color: white;
+}
+
+
+.station-header-content {
+    min-width: 0;
+    flex: 1;
+}
+
+
+.station-label {
+
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    margin-bottom: 3px;
+}
+
+
+.station-header-content h4 {
+
+    margin: 0;
+
+    color: #172554;
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+       STATUS
+    ========================================================= */
+
+.station-status {
+
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 5px 9px;
+
+    border-radius: 30px;
+
+    background: #ecfdf5;
+
+    color: #059669;
+
+    font-size: 10px;
+
+    font-weight: 700;
+}
+
+
+.station-status span {
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #10b981;
+
+    box-shadow:
+        0 0 0 4px rgba(16, 185, 129, 0.12);
+
+    animation: statusPulse 2s infinite;
+}
+
+
+/* =========================================================
+       INFORMATION
+    ========================================================= */
+
+.station-information {
+
+    padding:
+        0 22px 15px;
+}
+
+
+.station-info-item {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px 0;
+
+    border-bottom:
+        1px dashed #e2e8f0;
+}
+
+
+.station-info-item:last-child {
+    border-bottom: none;
+}
+
+
+.info-icon {
+
+    min-width: 37px;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    font-size: 14px;
+}
+
+
+.owner-icon {
+
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+
+.phone-icon {
+
+    background: #ecfdf5;
+    color: #059669;
+}
+
+
+.location-icon {
+
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+
+.info-content {
+    min-width: 0;
+}
+
+
+.info-content span {
+
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 10px;
+
+    margin-bottom: 2px;
+}
+
+
+.info-content strong {
+
+    display: block;
+
+    color: #334155;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.info-content small {
+
+    display: block;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    margin-top: 2px;
+}
+
+
+/* =========================================================
+       MAP
+    ========================================================= */
+
+.station-map-wrapper {
+
+    position: relative;
+
+    margin: 0 15px;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    border: 1px solid #e2e8f0;
+
+    background: #f8fafc;
+}
+
+
+.station-map {
+
+    width: 100%;
+
+    height: 220px;
+}
+
+
+.map-location-badge {
+
+    position: absolute;
+
+    top: 12px;
+    left: 12px;
+
+    z-index: 500;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 11px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255, 255, 255, 0.92);
+
+    backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 5px 20px rgba(15, 23, 42, 0.12);
+
+    color: #1e40af;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+       CUSTOM MAP MARKER
+    ========================================================= */
+
+.custom-station-marker {
+
+    background: transparent;
+
+    border: none;
+}
+
+
+.station-marker-wrapper {
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        rgba(37, 99, 235, 0.15);
+
+    animation:
+        markerPulse 2s infinite;
+}
+
+
+.station-marker {
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50% 50% 50% 0;
+
+    transform:
+        rotate(-45deg);
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #7c3aed);
+
+    color: white;
+
+    box-shadow:
+        0 5px 15px rgba(37, 99, 235, 0.4);
+}
+
+
+.station-marker i {
+
+    transform:
+        rotate(45deg);
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+       COORDINATES
+    ========================================================= */
+
+.coordinates-box {
+
+    display: flex;
+
+    align-items: center;
+
+    margin: 15px 22px 0;
+
+    padding: 12px;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(135deg,
+            #f8fafc,
+            #eff6ff);
+
+    border: 1px solid #e2e8f0;
+}
+
+
+.coordinate-item {
+
+    flex: 1;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+}
+
+
+.coordinate-item>i {
+
+    color: #2563eb;
+
+    font-size: 13px;
+}
+
+
+.coordinate-item span {
+
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+    text-transform: uppercase;
+}
+
+
+.coordinate-item strong {
+
+    display: block;
+
+    color: #334155;
+
+    font-size: 10px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.coordinate-divider {
+
+    width: 1px;
+
+    height: 30px;
+
+    margin: 0 10px;
+
+    background: #cbd5e1;
+}
+
+
+/* =========================================================
+       NO MAP
+    ========================================================= */
+
+.no-map-location {
+
+    min-height: 150px;
+
+    margin: 0 15px;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    background:
+        linear-gradient(135deg,
+            #f8fafc,
+            #f1f5f9);
+
+    border: 1px dashed #cbd5e1;
+
+    text-align: left;
+}
+
+
+.no-map-icon {
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #e2e8f0;
+
+    color: #64748b;
+
+    font-size: 18px;
+}
+
+
+.no-map-location strong {
+
+    display: block;
+
+    color: #475569;
+
+    font-size: 13px;
+}
+
+
+.no-map-location span {
+
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 10px;
+
+    margin-top: 3px;
+}
+
+
+/* =========================================================
+       FOOTER
+    ========================================================= */
+
+.station-card-footer {
+
+    padding: 18px 22px 22px;
+}
+
+
+.warehouse-btn {
+
+    position: relative;
+
+    overflow: hidden;
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 13px 16px;
+
+    border-radius: 14px;
+
+    text-decoration: none;
+
+    color: white;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #4f46e5);
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.20);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+
+.warehouse-btn::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.25),
+            transparent);
+
+    transition: 0.6s ease;
+}
+
+
+.warehouse-btn:hover::before {
+    left: 120%;
+}
+
+
+.warehouse-btn:hover {
+
+    color: white;
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 13px 28px rgba(37, 99, 235, 0.30);
+}
+
+
+.warehouse-btn span {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+.btn-arrow {
+
+    transition:
+        transform 0.3s ease;
+}
+
+
+.warehouse-btn:hover .btn-arrow {
+
+    transform:
+        translateX(5px);
+}
+
+
+/* =========================================================
+       EMPTY STATE
+    ========================================================= */
+
+.empty-station-card {
+
+    padding: 60px 20px;
+
+    text-align: center;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(135deg,
+            #f8fafc,
+            #eff6ff);
+
+    border: 1px dashed #cbd5e1;
+}
+
+
+.empty-icon {
+
+    width: 75px;
+    height: 75px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 22px;
+
+    background: #dbeafe;
+
+    color: #2563eb;
+
+    font-size: 28px;
+}
+
+
+.empty-station-card h4 {
+
+    color: #334155;
+
+    font-weight: 800;
+}
+
+
+.empty-station-card p {
+
+    color: #94a3b8;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+       ANIMATIONS
+    ========================================================= */
+
+@keyframes cardFadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes headerFade {
+
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes gradientMove {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
+}
+
+
+@keyframes statusPulse {
+
+    0% {
+        box-shadow:
+            0 0 0 0 rgba(16, 185, 129, 0.35);
+    }
+
+    70% {
+        box-shadow:
+            0 0 0 7px rgba(16, 185, 129, 0);
+    }
+
+    100% {
+        box-shadow:
+            0 0 0 0 rgba(16, 185, 129, 0);
+    }
+
+}
+
+
+@keyframes markerPulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* =========================================================
+       RESPONSIVE
+    ========================================================= */
+
+@media (max-width: 767px) {
+
+    .station-list-header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 18px;
+    }
+
+
+    .station-count {
+
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 400px) {
+
+    .station-card-header {
+
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+
+    .station-information {
+
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+
+    .coordinates-box {
+
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+
+    .station-card-footer {
+
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+}
+
+.address-text {
+    display: block !important;
+
+    color: #334155;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    white-space: normal !important;
+
+    overflow-y: auto !important;
+
+    overflow-x: hidden !important;
+
+    text-overflow: unset !important;
+
+    max-height: 65px;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+
+    padding-right: 5px;
+}
+
+
+/* Scrollbar */
+.address-text::-webkit-scrollbar {
+    width: 4px;
+}
+
+.address-text::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+.address-text::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 10px;
+}

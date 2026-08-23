@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Broker;
 use App\Http\Controllers\Controller;
 use App\Models\Farmer_Crop;
 use App\Models\Purchase;
-use App\Models\Purchase_Request;
 use App\Models\PurchasePayment;
+use App\Models\Purchase_Request;
 use App\Models\Quality_Check;
 use App\Models\Quality_Grade;
 use Carbon\Carbon;
@@ -24,7 +24,7 @@ class PurchaseController extends Controller
             ->join('users', 'farmers.user_id', '=', 'users.id')
             ->join('crops', 'farmer__crops.crop_id', 'crops.id')
             ->join('purchase__requests', 'purchase__requests.farmer_crop_id', 'farmer__crops.id')
-            ->select('farmer__crops.*', 'purchase__requests.id as purchase_request_id', 'purchase__requests.requested_quantity', 'users.name as farmer_name', 'users.id as user_id', 'farmers.address', 'farmers.region', 'farmers.latitude', 'farmers.longitude', 'farmers.image', 'farmers.farm_size_acre', 'crops.name',
+            ->select('farmer__crops.*', 'purchase__requests.id as purchase_request_id', 'purchase__requests.requested_quantity', 'users.name as farmer_name', 'users.id as user_id', 'farmers.address', 'farmers.state_region', 'farmers.latitude', 'farmers.longitude', 'farmers.image', 'farmers.farm_size_acre', 'crops.name',
                 DB::raw("
             (
                 SELECT unit
@@ -166,8 +166,8 @@ class PurchaseController extends Controller
             ->paginate(5);
 
         $purchase->getCollection()->transform(function ($item) {
-            $item->net_weight           = $this->enToMmNumber(number_format($item->net_weight , 0));
-            $item->total_amount         = $this->enToMmNumber(number_format($item->total_amount , 0));
+            $item->net_weight           = $this->enToMmNumber(number_format($item->net_weight, 0));
+            $item->total_amount         = $this->enToMmNumber(number_format($item->total_amount, 0));
             $item->purchased_at         = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
             $item->already_qualityCheck = Quality_Check::where(
                 'purchase_id',
@@ -176,7 +176,7 @@ class PurchaseController extends Controller
             $item->already_qualityGrade = Quality_Grade::where('crop_id', $item->crop_id)
                 ->distinct('grade_name')
                 ->count('grade_name') == 3;
-            $item->already_payment = PurchasePayment::where('purchase_id' , $item->purchase_id)->exists();
+            $item->already_payment = PurchasePayment::where('purchase_id', $item->purchase_id)->exists();
             return $item;
         });
 
@@ -259,11 +259,11 @@ class PurchaseController extends Controller
             )
             ->get()
             ->map(function ($item) {
-                $item->total_gross_weight = $this->enToMmNumber( number_format($item->total_gross_weight , 0));
-                $item->total_deduction    = $this->enToMmNumber( number_format($item->total_deduction , 0));
-                $item->net_weight         = $this->enToMmNumber( number_format($item->net_weight , 0));
-                $item->price_per_unit     = $this->enToMmNumber( number_format($item->price_per_unit , 0));
-                $item->total_amount       = $this->enToMmNumber( number_format($item->total_amount , 0));
+                $item->total_gross_weight = $this->enToMmNumber(number_format($item->total_gross_weight, 0));
+                $item->total_deduction    = $this->enToMmNumber(number_format($item->total_deduction, 0));
+                $item->net_weight         = $this->enToMmNumber(number_format($item->net_weight, 0));
+                $item->price_per_unit     = $this->enToMmNumber(number_format($item->price_per_unit, 0));
+                $item->total_amount       = $this->enToMmNumber(number_format($item->total_amount, 0));
                 $item->purchased_at       = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
                 return $item;
             });

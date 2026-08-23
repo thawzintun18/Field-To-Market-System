@@ -108,8 +108,11 @@ Route::group(['prefix' => 'broker', 'middleware' => 'BrokerMiddleware'], functio
         Route::get('detail', [ProfileController::class, 'detail'])->name('brokerProfile#detail');
         Route::get('edit', [ProfileController::class, 'edit'])->name('brokerProfile#edit');
         Route::post('update', [ProfileController::class, 'update'])->name('brokerProfile#update');
-        Route::get('passwordDirect' , [ProfileController::class , 'passwordDirect'])->name('brokerProfile#passwordDirect');
-        Route::post('passwordChange' , [ProfileController::class , 'passwordChange'])->name('brokerProfile#passwordChange');
+        Route::get('passwordDirect', [ProfileController::class, 'passwordDirect'])->name('brokerProfile#passwordDirect');
+        Route::post('passwordChange', [ProfileController::class, 'passwordChange'])->name('brokerProfile#passwordChange');
+        Route::get('brokerDetail', [ProfileController::class, 'brokerDetail'])->name('brokerProfile#brokerDetail');
+        Route::get('brokerEdit', [ProfileController::class, 'brokerEdit'])->name('brokerProfile#brokerEdit');
+        Route::post('brokerUpdate', [ProfileController::class, 'brokerUpdate'])->name('brokerProfile#brokerUpdate');
     });
 
 });

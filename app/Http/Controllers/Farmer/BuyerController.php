@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Farmer;
 
 use App\Http\Controllers\Controller;
@@ -13,12 +12,14 @@ use RealRashid\SweetAlert\Facades\Alert;
 class BuyerController extends Controller
 {
     //directPage
-    public function directPage(){
+    public function directPage()
+    {
         return view('farmer.buyer.create');
     }
 
     //create
-    public function create(Request $request){
+    public function create(Request $request)
+    {
 
         $role_id = Role::where('name', 'Buyer')->value('id');
 
@@ -40,28 +41,35 @@ class BuyerController extends Controller
     }
 
     //CheckData
-    private function CheckData($request){
+    private function CheckData($request)
+    {
         $request->validate([
             'business_name' => 'required',
-            'license_no' => 'required',
-            'phone' => 'required|min:5|max:12',
-            'address' => 'required',
-            'city' => 'required',
-            'township' => 'required'
+            'license_no'    => 'required',
+            'phone'         => 'required|min:5|max:12',
+            'address'       => 'required',
+            'township'      => 'required',
+            'state_region'  => 'required',
+            'latitude'      => 'required',
+            'longitude'     => 'required',
+
         ]);
     }
 
     //GetData
-    private function GetData($request){
+    private function GetData($request)
+    {
         return [
-            'user_id' => Auth::user()->id,
+            'user_id'       => Auth::user()->id,
             'business_name' => $request->business_name,
-            'license_no' => $request->license_no,
-            'phone' => $request->phone,
-            'address' => $request->address,
-            'city' => $request->city,
-            'township' => $request->township,
-            'status' => 'pending'
+            'license_no'    => $request->license_no,
+            'phone'         => $request->phone,
+            'address'       => $request->address,
+            'township'      => $request->township,
+            'state_region'  => $request->state_region,
+            'latitude'      => $request->latitude,
+            'longitude'     => $request->longitude,
+            'status'        => 'pending',
         ];
     }
 }

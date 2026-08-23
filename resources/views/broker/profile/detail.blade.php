@@ -50,7 +50,7 @@
                         <div class="profile-avatar-wrapper">
 
                             @if ($profileDetail->profile)
-                                <img src="{{ asset('BrokerProfileImg/' . $profileDetail->profile) }}" alt="Profile"
+                                <img src="{{ asset('FarmerProfileImg/' . $profileDetail->profile) }}" alt="Profile"
                                     class="profile-avatar">
                             @else
                                 <div class="profile-avatar profile-avatar-default">

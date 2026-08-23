@@ -48,6 +48,30 @@
 
     <link href=" {{ asset('farmer/assets/css/dashboard.css') }} " rel="stylesheet">
 
+    <link href=" {{ asset('farmer/assets/css/broker.css') }} " rel="stylesheet">
+
+    <link href=" {{ asset('farmer/assets/css/crop.css') }} " rel="stylesheet">
+
+    <link href=" {{ asset('farmer/assets/css/purchaserequest.css') }} " rel="stylesheet">
+
+    <link href=" {{ asset('farmer/assets/css/paymentAcc.css') }} " rel="stylesheet">
+
+    <link href=" {{ asset('farmer/assets/css/profile.css') }} " rel="stylesheet">
+
+    <link href=" {{ asset('farmer/assets/css/buyer.css') }} " rel="stylesheet">
+
+
+    {{-- map --}}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    {{-- <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" /> --}}
+
     <!-- =======================================================
   * Template Name: CoreBiz
   * Template URL: https://bootstrapmade.com/corebiz-bootstrap-business-template/
@@ -162,7 +186,7 @@
                                 class="nav-link dropdown-toggle d-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-light shadow-sm"
                                 id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
 
-                                <img src="{{ asset(Auth::user()->profile == null ? 'default/profile.jpg' : 'profile/' . Auth::user()->profile) }}"
+                                <img src="{{ Auth::user()->profile ? asset('FarmerProfileImg/' . Auth::user()->profile) : asset('Image/default.jpg') }}"
                                     class="rounded-circle border border-2 border-success shadow" width="45"
                                     height="45" style="object-fit: cover;">
 
@@ -178,7 +202,7 @@
                                 aria-labelledby="userDropdown" style="min-width:260px;">
 
                                 <li class="text-center pb-3 border-bottom">
-                                    <img src="{{ asset(Auth::user()->profile == null ? 'default/profile.jpg' : 'profile/' . Auth::user()->profile) }}"
+                                    <img src="{{ asset(Auth::user()->profile == null ? 'default/profile.jpg' : 'FarmerProfileImg/' . Auth::user()->profile) }}"
                                         class="rounded-circle border border-3 border-success mb-2" width="70"
                                         height="70" style="object-fit:cover;">
 
@@ -192,14 +216,16 @@
                                 </li>
 
                                 <li class="mt-2">
-                                    <a href="" class="dropdown-item rounded-3 py-2">
+                                    <a href="{{ route('farmerProfile#detail') }}"
+                                        class="dropdown-item rounded-3 py-2">
                                         ကိုယ်ရေးအချက်အလက်
                                         <i class="bi bi-person-circle text-success me-2"></i>
                                     </a>
                                 </li>
 
                                 <li class="mt-2">
-                                    <a href="" class="dropdown-item rounded-3 py-2">
+                                    <a href="{{ route('farmerProfile#passwordDirect') }}"
+                                        class="dropdown-item rounded-3 py-2">
                                         စကားဝှက်ပြောင်းမည်
                                         <i class="bi bi-key text-success me-2"></i>
                                     </a>
@@ -285,6 +311,18 @@
 
     <script src="{{ asset('js/sweetalert2.all.min.js') }}"></script>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+
+    <script src="https://unpkg.com/esri-leaflet@3.0.16/dist/esri-leaflet.js"></script>
+
+    <script src="https://unpkg.com/esri-leaflet-vector@4.2.8/dist/esri-leaflet-vector.js"></script>
+
+    {{-- <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script> --}}
+
     <script>
         function loadFile(event) {
             var output = document.getElementById('output');
@@ -302,6 +340,7 @@
 
     @yield('DeleteData')
     @yield('JS-content')
+    @yield('MapJs')
 </body>
 
 </html>
