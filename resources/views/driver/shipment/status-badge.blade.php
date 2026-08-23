@@ -56,10 +56,24 @@
     @break
 
 
+    {{-- Rejected --}}
+    @case('rejected')
+
+        <span class="badge bg-danger">
+
+            <i class="fa-solid fa-ban me-1"></i>
+
+            ငြင်းပယ်ပြီး
+
+        </span>
+
+    @break
+
+
     {{-- Cancelled --}}
     @case('cancelled')
 
-        <span class="badge bg-danger">
+        <span class="badge bg-dark">
 
             <i class="fa-solid fa-circle-xmark me-1"></i>
 
@@ -70,12 +84,11 @@
     @break
 
 
-    {{-- Unknown Status --}}
     @default
 
         <span class="badge bg-secondary">
 
-            {{ $status }}
+            {{ $status ?? 'Unknown' }}
 
         </span>
 

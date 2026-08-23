@@ -38,7 +38,15 @@ return new class extends Migration
                 'paid',
             ])->default('unpaid');
 
-            $table->string('status')->nullable(); // pending shipped inTransit delivered cancelled
+            $table->enum('status', [
+                'pending',
+                'shipped',
+                'inTransit',
+                'delivered',
+                'rejected',
+                'cancelled',
+            ])->default('pending');
+            $table->text('rejection_reason')->nullable();
             $table->timestamps();
         });
     }

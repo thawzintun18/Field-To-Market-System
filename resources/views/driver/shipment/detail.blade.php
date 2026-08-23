@@ -160,7 +160,7 @@
 
                                     {{ enToMmNumber(number_format($shipment->distance_km)) }}
 
-                                     ကီလိုမီတာ
+                                    ကီလိုမီတာ
 
                                 </div>
 
@@ -238,6 +238,7 @@
 
                     <div class="card-body">
 
+                        {{-- Status Badge --}}
                         <div class="text-center mb-4">
 
                             @include('driver.shipment.status-badge', ['status' => $shipment->status])
@@ -246,35 +247,53 @@
 
 
                         {{-- =========================================================
-        Pending → Shipped
-    ========================================================== --}}
+                            Pending
+                        ========================================================== --}}
                         @if ($shipment->status === 'pending')
-                            <form method="POST" action="{{ route('driver#shipment#status', $shipment->id) }}">
+                            <div class="d-grid gap-2">
 
-                                @csrf
-                                @method('PATCH')
+                                {{-- Accept Shipment --}}
+                                <form method="POST"
+                                    action="{{ route('driver#shipment#status', $shipment->id) }}">
 
-                                <input type="hidden" name="status" value="shipped">
+                                    @csrf
+                                    @method('PATCH')
 
-                                <button type="submit" class="btn btn-primary w-100"
-                                    onclick="return confirm(
-                    'Shipment ကို Shipped အဖြစ် ပြောင်းမလား?'
-                )">
+                                    <input type="hidden" name="status" value="shipped">
 
-                                    <i class="fa-solid fa-box me-2"></i>
+                                    <button type="submit" class="btn btn-primary w-100"
+                                        onclick="return confirm(
+                                            'ဤ Shipment ကို လက်ခံမလား?'
+                                        )">
 
-                                    Shipped အဖြစ်ပြောင်းရန်
+                                        <i class="fa-solid fa-box me-2"></i>
+
+                                        Shipment လက်ခံမည်
+
+                                    </button>
+
+                                </form>
+
+
+                                {{-- Reject Shipment --}}
+                                <button type="button" class="btn btn-outline-danger w-100" data-bs-toggle="modal"
+                                    data-bs-target="#rejectShipmentModal">
+
+                                    <i class="fa-solid fa-ban me-2"></i>
+
+                                    Shipment ငြင်းပယ်မည်
 
                                 </button>
 
-                            </form>
+                            </div>
 
 
                             {{-- =========================================================
-        Shipped → In Transit
-    ========================================================== --}}
+                            Shipped
+                        ========================================================== --}}
                         @elseif ($shipment->status === 'shipped')
-                            <form method="POST" action="{{ route('driver#shipment#status', $shipment->id) }}">
+                            <form method="POST"
+                                action="{{ route('driver#shipment#status', $shipment->id) }}">
 
                                 @csrf
                                 @method('PATCH')
@@ -283,12 +302,12 @@
 
                                 <button type="submit" class="btn btn-info text-white w-100"
                                     onclick="return confirm(
-                    'ပို့ဆောင်မှု စတင်မလား?'
-                )">
+                                        'ပို့ဆောင်မှု စတင်မလား?'
+                                    )">
 
                                     <i class="fa-solid fa-truck-fast me-2"></i>
 
-                                    In Transit စတင်ရန်
+                                    ပို့ဆောင်မှု စတင်ရန်
 
                                 </button>
 
@@ -296,9 +315,8 @@
 
 
                             {{-- =========================================================
-        In Transit
-        Driver cannot make Delivered
-    ========================================================== --}}
+                            In Transit
+                        ========================================================== --}}
                         @elseif ($shipment->status === 'inTransit')
                             <div class="alert alert-info text-center mb-0">
 
@@ -312,8 +330,8 @@
 
                                 <small class="text-muted">
 
-                                    ပစ္စည်းရောက်ရှိပြီးပါက
-                                    Buyer မှ Delivery ကို အတည်ပြုပေးရပါမည်။
+                                    ပစ္စည်းရောက်ရှိပါက Buyer မှ
+                                    Delivery ကို အတည်ပြုပေးရပါမည်။
 
                                 </small>
 
@@ -321,9 +339,8 @@
 
 
                             {{-- =========================================================
-        Delivered
-        Buyer has confirmed
-    ========================================================== --}}
+                            Delivered
+                        ========================================================== --}}
                         @elseif ($shipment->status === 'delivered')
                             <div class="alert alert-success text-center mb-0">
 
@@ -346,21 +363,164 @@
 
 
                             {{-- =========================================================
-        Cancelled
-    ========================================================== --}}
-                        @elseif ($shipment->status === 'cancelled')
+                            Rejected
+                        ========================================================== --}}
+                        @elseif ($shipment->status === 'rejected')
                             <div class="alert alert-danger text-center mb-0">
+
+                                <i class="fa-solid fa-ban fs-3 mb-2"></i>
+
+                                <div class="fw-bold mb-1">
+
+                                    Shipment ကို ငြင်းပယ်ထားပါသည်။
+
+                                </div>
+
+                                @if (!empty($shipment->rejection_reason))
+                                    <hr>
+
+                                    <small>
+
+                                        <strong>
+                                            ငြင်းပယ်ရသည့်အကြောင်းရင်း
+                                        </strong>
+
+                                        <br>
+
+                                        {{ $shipment->rejection_reason }}
+
+                                    </small>
+                                @endif
+
+                            </div>
+
+
+                            {{-- =========================================================
+                            Cancelled
+                        ========================================================== --}}
+                        @elseif ($shipment->status === 'cancelled')
+                            <div class="alert alert-dark text-center mb-0">
 
                                 <i class="fa-solid fa-circle-xmark fs-3 mb-2"></i>
 
                                 <div class="fw-bold">
 
-                                    Shipment ပယ်ဖျက်ထားပါသည်။
+                                    Shipment ကို ပယ်ဖျက်ထားပါသည်။
 
                                 </div>
 
                             </div>
                         @endif
+
+                    </div>
+
+                    <div
+                        class="modal fade"
+                        id="rejectShipmentModal"
+                        tabindex="-1"
+                        aria-hidden="true">
+
+                        <div class="modal-dialog modal-dialog-centered">
+
+                            <div class="modal-content">
+
+                                <div class="modal-header">
+
+                                    <h5 class="modal-title fw-bold">
+
+                                        <i class="fa-solid fa-ban text-danger me-2"></i>
+
+                                        Shipment ငြင်းပယ်ရန်
+
+                                    </h5>
+
+                                    <button
+                                        type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="modal">
+                                    </button>
+
+                                </div>
+
+
+                                <form
+                                    method="POST"
+                                    action="{{ route(
+                                        'driver#shipment#reject',
+                                        $shipment->id
+                                    ) }}">
+
+                                    @csrf
+                                    @method('PATCH')
+
+
+                                    <div class="modal-body">
+
+                                        <div class="alert alert-warning">
+
+                                            <i class="fa-solid fa-triangle-exclamation me-1"></i>
+
+                                            Shipment ကို Reject လုပ်ပြီးပါက
+                                            အခြား Driver ထံ ပြန်လည် Assign
+                                            ပြုလုပ်နိုင်ပါသည်။
+
+                                        </div>
+
+
+                                        <div class="mb-3">
+
+                                            <label class="form-label fw-semibold">
+
+                                                ငြင်းပယ်ရသည့်အကြောင်းရင်း
+
+                                                <span class="text-danger">
+                                                    *
+                                                </span>
+
+                                            </label>
+
+
+                                            <textarea
+                                                name="rejection_reason"
+                                                class="form-control"
+                                                rows="4"
+                                                placeholder="ဘာကြောင့် Shipment ကို Reject လုပ်ရသည်ကို ရေးပေးပါ..."
+                                                required></textarea>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="modal-footer">
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-secondary"
+                                            data-bs-dismiss="modal">
+
+                                            မလုပ်တော့ပါ
+
+                                        </button>
+
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-danger">
+
+                                            <i class="fa-solid fa-ban me-1"></i>
+
+                                            Reject လုပ်မည်
+
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                        </div>
 
                     </div>
 

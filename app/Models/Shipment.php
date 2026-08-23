@@ -17,6 +17,7 @@ class Shipment extends Model
         'to_location',
         'delivery_fee',
         'status',
+        'rejection_reason',
         'shipped_at',
         'delivered_at',
     ];

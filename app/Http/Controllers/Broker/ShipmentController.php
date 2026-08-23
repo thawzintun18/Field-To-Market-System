@@ -29,6 +29,22 @@ class ShipmentController extends Controller
 
         // dd($brokerId);
 
+        $drivers = DB::table('drivers')
+            ->join(
+                'users',
+                'drivers.user_id',
+                '=',
+                'users.id'
+            )
+            ->where('drivers.status', 'approved')
+            ->where('drivers.is_online', true)
+            ->select(
+                'drivers.id',
+                'drivers.phone',
+                'users.name'
+            )
+            ->get();
+
         $shipments = Shipment::leftJoin(
             'buyer_orders',
             'shipments.buyer_order_id',
@@ -60,6 +76,7 @@ class ShipmentController extends Controller
             ->select(
                 // 'shipments.*',
                 'shipments.id',
+                'shipments.buyer_order_id',
                 'shipments.quantity_shipped',
                 'shipments.distance_km',
                 'shipments.from_location',
@@ -90,7 +107,7 @@ class ShipmentController extends Controller
 
         return view(
             'broker.shipment.list',
-            compact('shipments')
+            compact('shipments', 'drivers')
         );
     }
 
@@ -207,12 +224,12 @@ class ShipmentController extends Controller
                 'drivers.vehicle_number'
             )
             ->firstOrFail();
-        
+
         // Driver နဲ့သက်ဆိုင်တဲ့ Payment Methods
         $paymentMethods = Driver_Payment_Method::where(
-                'driver_id',
-                $shipment->driver_id
-            )
+            'driver_id',
+            $shipment->driver_id
+        )
             ->where('status', 'Approved')
             ->get();
 
@@ -222,8 +239,12 @@ class ShipmentController extends Controller
         );
     }
 
-    public function driverList(Request $request, $buyerOrderId)
-    {
+    public function driverList(
+        Request $request,
+        $buyerOrderId,
+        $shipmentId = null
+    ) {
+
         // ============================================================
         // 1. Buyer Order
         // ============================================================
@@ -236,19 +257,12 @@ class ShipmentController extends Controller
         )
             ->select(
                 'buyer_orders.*',
-                // 'buyer_orders.id',
-                // 'buyer_orders.broker_id',
-                // 'buyer_orders.buyer_id',
-                // 'buyer_orders.quantity_required',
-                // 'buyer_orders.unit',
-                // 'buyer_orders.expected_price_range',
-                // 'buyer_orders.quality_requirement',
-                // 'buyer_orders.delivery_location',
-                // 'buyer_orders.needed_by_date',
-                // 'buyer_orders.status',
                 'crops.name as crop_name'
             )
-            ->where('buyer_orders.id', $buyerOrderId)
+            ->where(
+                'buyer_orders.id',
+                $buyerOrderId
+            )
             ->firstOrFail();
 
         // ============================================================
@@ -262,7 +276,31 @@ class ShipmentController extends Controller
         );
 
         // ============================================================
-        // 3. Driver List
+        // 3. Get Rejected Driver
+        // ============================================================
+
+        $rejectedDriverId = null;
+
+        if ($shipmentId) {
+
+            $shipment = DB::table('shipments')
+                ->where('id', $shipmentId)
+                ->where(
+                    'buyer_order_id',
+                    $buyerOrderId
+                )
+                ->first();
+
+            if ($shipment) {
+
+                $rejectedDriverId = $shipment->driver_id;
+
+            }
+
+        }
+
+        // ============================================================
+        // 4. Driver List
         // ============================================================
 
         $driver = Driver::leftJoin(
@@ -287,14 +325,37 @@ class ShipmentController extends Controller
                 'users.name',
                 'drivers.phone'
             )
-            ->where('drivers.status', 'approved')
-            ->where('drivers.is_online', true)
 
+            ->where(
+                'drivers.status',
+                'approved'
+            )
+
+            ->where(
+                'drivers.is_online',
+                true
+            )
+
+        // ========================================================
+        // Reject လုပ်ခဲ့တဲ့ Driver ကို မပြ
+        // ========================================================
+
+            ->when(
+                $rejectedDriverId,
+                function ($query) use ($rejectedDriverId) {
+
+                    $query->where(
+                        'drivers.id',
+                        '!=',
+                        $rejectedDriverId
+                    );
+
+                }
+            )
 
         // ========================================================
         // Driver Load Capacity
-        // DB = Ton
-        // Ton → KG
+        // DB = Ton → KG
         // ========================================================
 
             ->whereRaw(
@@ -306,39 +367,42 @@ class ShipmentController extends Controller
         // Search
         // ========================================================
 
-            ->when($request->search, function ($query) use ($request) {
+            ->when(
+                $request->search,
+                function ($query) use ($request) {
 
-                $search = $request->search;
+                    $search = $request->search;
 
-                $query->where(function ($q) use ($search) {
+                    $query->where(function ($q) use ($search) {
 
-                    $q->where(
-                        'users.name',
-                        'like',
-                        "%{$search}%"
-                    )
-
-                        ->orWhere(
-                            'drivers.phone',
+                        $q->where(
+                            'users.name',
                             'like',
                             "%{$search}%"
                         )
 
-                        ->orWhere(
-                            'drivers.vehicle_number',
-                            'like',
-                            "%{$search}%"
-                        );
+                            ->orWhere(
+                                'drivers.phone',
+                                'like',
+                                "%{$search}%"
+                            )
 
-                });
+                            ->orWhere(
+                                'drivers.vehicle_number',
+                                'like',
+                                "%{$search}%"
+                            );
 
-            })
+                    });
+
+                }
+            )
 
             ->paginate(10)
             ->withQueryString();
 
         // ============================================================
-        // 4. Myanmar Number For Display
+        // 5. Myanmar Number
         // ============================================================
 
         $buyerOrder->quantity_required =
@@ -364,16 +428,99 @@ class ShipmentController extends Controller
         );
 
         // ============================================================
-        // 5. Return View
+        // 6. Return
         // ============================================================
 
-        // dd($buyerOrder->toArray());
         return view(
             'broker.shipment.driverList',
             compact(
                 'buyerOrder',
-                'driver'
+                'driver',
+                'shipmentId'
             )
+        );
+    }
+
+    public function detail($id)
+    {
+        $shipment = DB::table('shipments')
+
+            // Buyer Order
+            ->leftJoin(
+                'buyer_orders',
+                'shipments.buyer_order_id',
+                '=',
+                'buyer_orders.id'
+            )
+
+            // Driver
+            ->leftJoin(
+                'drivers',
+                'shipments.driver_id',
+                '=',
+                'drivers.id'
+            )
+
+            // Driver User
+            ->leftJoin(
+                'users as driver_users',
+                'drivers.user_id',
+                '=',
+                'driver_users.id'
+            )
+
+            // Crop
+            ->leftJoin(
+                'crops',
+                'buyer_orders.crop_id',
+                '=',
+                'crops.id'
+            )
+
+            ->select(
+                'shipments.*',
+
+                // Buyer Order
+                'buyer_orders.quantity_required',
+                'buyer_orders.unit',
+                'buyer_orders.quality_requirement',
+                'buyer_orders.address',
+                'buyer_orders.township',
+                'buyer_orders.state_region',
+                'buyer_orders.needed_by_date',
+
+                // Crop
+                'crops.name as crop_name',
+
+                // Driver
+                'drivers.id as driver_id',
+                'drivers.phone as driver_phone',
+                'drivers.vehicle_type',
+                'drivers.vehicle_brand',
+                'drivers.vehicle_model',
+                'drivers.vehicle_number',
+                'drivers.load_capacity',
+
+                // Driver Name
+                'driver_users.name as driver_name'
+            )
+
+            ->where('shipments.id', $id)
+
+            ->first();
+
+        if (! $shipment) {
+
+            abort(
+                404,
+                'Shipment မတွေ့ရှိပါ။'
+            );
+
+        }
+
+        return view(
+            'broker.shipment.detail',
+            compact('shipment')
         );
     }
 
@@ -499,7 +646,7 @@ class ShipmentController extends Controller
             );
 
             // Driver မရှိ
-            if (!$driver) {
+            if (! $driver) {
 
                 return back()
                     ->withInput()
@@ -508,7 +655,6 @@ class ShipmentController extends Controller
                         'Driver မတွေ့ရှိပါ။'
                     );
             }
-
 
             // Driver Status စစ်ခြင်း
             if ($driver->status !== 'approved') {
@@ -521,9 +667,8 @@ class ShipmentController extends Controller
                     );
             }
 
-
             // Online Status စစ်ခြင်း
-            if (!$driver->is_online) {
+            if (! $driver->is_online) {
 
                 return back()
                     ->withInput()
@@ -1138,42 +1283,42 @@ class ShipmentController extends Controller
     ) {
 
         /*
-    |--------------------------------------------------------------------------
-    | Fuel Required
-    |--------------------------------------------------------------------------
-    */
+        |--------------------------------------------------------------------------
+        | Fuel Required
+        |--------------------------------------------------------------------------
+        */
 
-        $fuelRequired =
-            $distanceKm / $fuelConsumption;
+            $fuelRequired =
+                $distanceKm / $fuelConsumption;
 
-        /*
-    |--------------------------------------------------------------------------
-    | Fuel Cost
-    |--------------------------------------------------------------------------
-    */
+            /*
+        |--------------------------------------------------------------------------
+        | Fuel Cost
+        |--------------------------------------------------------------------------
+        */
 
-        $fuelCost =
-            $fuelRequired * $fuelPrice;
+            $fuelCost =
+                $fuelRequired * $fuelPrice;
 
-        /*
-    |--------------------------------------------------------------------------
-    | Maintenance + Driver + Profit
-    |--------------------------------------------------------------------------
-    */
+            /*
+        |--------------------------------------------------------------------------
+        | Maintenance + Driver + Profit
+        |--------------------------------------------------------------------------
+        */
 
-        $otherCost =
-            $distanceKm * 500;
+            $otherCost =
+                $distanceKm * 500;
 
-        /*
-    |--------------------------------------------------------------------------
-    | Total Delivery Fee
-    |--------------------------------------------------------------------------
-    */
+            /*
+        |--------------------------------------------------------------------------
+        | Total Delivery Fee
+        |--------------------------------------------------------------------------
+        */
 
-        return round(
-            $fuelCost + $otherCost,
-            2
-        );
+            return round(
+                $fuelCost + $otherCost,
+                2
+            );
     }
 
     public function fuelCreate($buyerOrderId, $driver_id)

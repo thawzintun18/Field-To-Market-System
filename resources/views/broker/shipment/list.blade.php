@@ -247,9 +247,9 @@
                                     အခြေအနေ
                                 </th>
 
-                                {{-- <th class="text-center pe-4">
+                                <th class="text-center pe-4">
                                     လုပ်ဆောင်ချက်
-                                </th> --}}
+                                </th>
 
                             </tr>
 
@@ -441,64 +441,68 @@
 
                                         @switch($shipment->status)
                                             @case('pending')
-                                                <span
-                                                    class="badge rounded-pill
-                                                             bg-warning text-dark px-3 py-2">
+                                                <span class="badge rounded-pill bg-warning text-dark px-3 py-2">
 
                                                     <i class="fa-solid fa-clock me-1"></i>
-                                                    စောင့်ဆိုင်နေသည်
+
+                                                    စောင့်ဆိုင်းနေသည်
 
                                                 </span>
                                             @break
 
                                             @case('shipped')
-                                                <span
-                                                    class="badge rounded-pill
-                                                             bg-primary px-3 py-2">
+                                                <span class="badge rounded-pill bg-primary px-3 py-2">
 
                                                     <i class="fa-solid fa-box me-1"></i>
+
                                                     ပို့ဆောင်ရန်ပြင်ဆင်ပြီး
 
                                                 </span>
                                             @break
 
                                             @case('inTransit')
-                                                <span
-                                                    class="badge rounded-pill
-                                                             bg-info text-dark px-3 py-2">
+                                                <span class="badge rounded-pill bg-info text-dark px-3 py-2">
 
                                                     <i class="fa-solid fa-truck-moving me-1"></i>
+
                                                     ပို့ဆောင်နေဆဲ
 
                                                 </span>
                                             @break
 
                                             @case('delivered')
-                                                <span
-                                                    class="badge rounded-pill
-                                                             bg-success px-3 py-2">
+                                                <span class="badge rounded-pill bg-success px-3 py-2">
 
                                                     <i class="fa-solid fa-circle-check me-1"></i>
+
                                                     ပို့ဆောင်ပြီး
 
                                                 </span>
                                             @break
 
+                                            {{-- Rejected --}}
+                                            @case('rejected')
+                                                <span class="badge rounded-pill bg-danger px-3 py-2">
+
+                                                    <i class="fa-solid fa-ban me-1"></i>
+
+                                                    Driver မှ ငြင်းပယ်ထားသည်
+
+                                                </span>
+                                            @break
+
                                             @case('cancelled')
-                                                <span
-                                                    class="badge rounded-pill
-                                                             bg-danger px-3 py-2">
+                                                <span class="badge rounded-pill bg-danger px-3 py-2">
 
                                                     <i class="fa-solid fa-circle-xmark me-1"></i>
+
                                                     ပယ်ဖျက်လိုက်သည်
 
                                                 </span>
                                             @break
 
                                             @default
-                                                <span
-                                                    class="badge rounded-pill
-                                                             bg-secondary px-3 py-2">
+                                                <span class="badge rounded-pill bg-secondary px-3 py-2">
 
                                                     {{ $shipment->status ?? 'Unknown' }}
 
@@ -509,15 +513,40 @@
 
 
                                     {{-- Action --}}
-                                    {{-- <td class="text-center pe-4">
+                                    <td class="text-center pe-4">
 
-                                        <a href="#" class="btn btn-outline-primary btn-sm" title="View Shipment">
+                                        <div class=" d-flex justify-content-center">
+                                            <div>
+                                                {{-- View Shipment --}}
+                                                <a href="{{ route(
+                                                        'broker#shipment#detail',
+                                                        $shipment->id
+                                                    ) }}" class="btn btn-outline-primary btn-sm" title="View Shipment">
 
-                                            <i class="fa-solid fa-eye"></i>
+                                                    <i class="fa-solid fa-eye"></i>
 
-                                        </a>
+                                                </a>
+                                            </div>
 
-                                    </td> --}}
+
+                                            <div class=" ms-1">
+                                                @if ($shipment->status === 'rejected')
+
+                                                <a
+                                                    href="{{ route('broker#driverList', [
+                                                        'buyerOrderId' => $shipment->buyer_order_id,
+                                                        'shipmentId'   => $shipment->id,
+                                                    ]) }}"
+                                                    class="btn btn-warning btn-sm">
+                                                    ReAssign
+
+                                                </a>
+
+                                            @endif
+                                            </div>
+                                        </div>
+
+                                    </td>
 
                                 </tr>
 

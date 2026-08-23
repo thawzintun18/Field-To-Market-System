@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 class DriverShipmentController extends Controller
 {
-    
+
 /**
  * All Assigned Shipments
  */
@@ -140,14 +140,11 @@ class DriverShipmentController extends Controller
     /**
      * Update Shipment Status
      */
-    public function updateStatus(
-        Request $request,
-        $id
-    ) {
-
+    public function updateStatus(Request $request, $id)
+    {
         /*
     |--------------------------------------------------------------------------
-    | Validate Status
+    | Validate
     |--------------------------------------------------------------------------
     */
 
@@ -176,7 +173,7 @@ class DriverShipmentController extends Controller
 
         /*
     |--------------------------------------------------------------------------
-    | Get Driver's Shipment Only
+    | Get Driver's Shipment
     |--------------------------------------------------------------------------
     */
 
@@ -198,16 +195,6 @@ class DriverShipmentController extends Controller
     |--------------------------------------------------------------------------
     | Status Transition
     |--------------------------------------------------------------------------
-    |
-    | Driver can only:
-    |
-    | pending   → shipped
-    | shipped   → inTransit
-    |
-    | Driver CANNOT:
-    |
-    | inTransit → delivered
-    |
     */
 
         $allowedTransitions = [
@@ -223,6 +210,8 @@ class DriverShipmentController extends Controller
             'inTransit' => [],
 
             'delivered' => [],
+
+            'rejected'  => [],
 
             'cancelled' => [],
 
@@ -255,7 +244,7 @@ class DriverShipmentController extends Controller
 
         /*
     |--------------------------------------------------------------------------
-    | Update Shipment Status
+    | Update Shipment
     |--------------------------------------------------------------------------
     */
 
@@ -268,12 +257,8 @@ class DriverShipmentController extends Controller
 
         /*
     |--------------------------------------------------------------------------
-    | Update Order Shipment Status
+    | Sync Order Shipment
     |--------------------------------------------------------------------------
-    |
-    | order_shipments မှာ inTransit မရှိတဲ့အတွက်
-    | shipped အထိပဲ sync လုပ်မယ်။
-    |
     */
 
         if ($newStatus === 'shipped') {
@@ -290,6 +275,124 @@ class DriverShipmentController extends Controller
         return back()->with(
             'success',
             'Shipment Status ကို အောင်မြင်စွာ ပြောင်းလဲပြီးပါပြီ။'
+        );
+    }
+
+
+    public function rejectShipment(Request $request, $id)
+    {
+        /*
+        |--------------------------------------------------------------------------
+        | Validate
+        |--------------------------------------------------------------------------
+        */
+
+        $request->validate([
+            'rejection_reason' => 'required|string|max:1000',
+        ]);
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Get Driver
+        |--------------------------------------------------------------------------
+        */
+
+        $driver = DB::table('drivers')
+            ->where('user_id', Auth::id())
+            ->first();
+
+        if (! $driver) {
+
+            abort(
+                403,
+                'Driver account မတွေ့ရှိပါ။'
+            );
+
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Get Driver's Shipment
+        |--------------------------------------------------------------------------
+        */
+
+        $shipment = DB::table('shipments')
+            ->where('id', $id)
+            ->where('driver_id', $driver->id)
+            ->first();
+
+        if (! $shipment) {
+
+            return back()->with(
+                'error',
+                'ဤ Shipment ကို Reject လုပ်ခွင့်မရှိပါ။'
+            );
+
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Only Pending Shipment Can Be Rejected
+        |--------------------------------------------------------------------------
+        */
+
+        if ($shipment->status !== 'pending') {
+
+            return back()->with(
+                'error',
+                'Pending ဖြစ်နေသော Shipment ကိုသာ Reject လုပ်နိုင်ပါသည်။'
+            );
+
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Reject Shipment
+        |--------------------------------------------------------------------------
+        */
+
+        DB::transaction(function () use (
+            $shipment,
+            $driver,
+            $request
+        ) {
+
+            /*
+            | Update Shipment
+            */
+
+            DB::table('shipments')
+                ->where('id', $shipment->id)
+                ->update([
+                    'status' => 'rejected',
+                    'rejection_reason' => $request->rejection_reason,
+                    'updated_at' => now(),
+                ]);
+
+
+            /*
+            | Reject History
+            */
+
+            DB::table('shipment_rejection_histories')
+                ->insert([
+                    'shipment_id' => $shipment->id,
+                    'driver_id' => $driver->id,
+                    'reason' => $request->rejection_reason,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+
+        });
+
+
+        return back()->with(
+            'success',
+            'Shipment ကို Reject လုပ်ပြီးပါပြီ။'
         );
     }
 
