@@ -134,8 +134,8 @@
 
 
                             {{-- =================================================
-                         CROP
-                    ================================================== --}}
+                            CROP
+                            ================================================== --}}
 
                             <div class="crop-field">
 
@@ -152,8 +152,7 @@
 
                                         <i class="fa-solid fa-leaf"></i>
 
-                                        <select name="crop_id" class="crop-select @error('crop_id') is-invalid @enderror"
-                                            disabled>
+                                        {{-- <select name="crop_id" class="crop-select @error('crop_id') is-invalid @enderror">
 
                                             <option value="">
                                                 စိုက်ပျိုးထားသော သီးနှံ ရွေးချယ်ပါ
@@ -168,7 +167,14 @@
                                                 </option>
                                             @endforeach
 
-                                        </select>
+                                        </select> --}}
+
+                                        <input type="text" name="crop_id" value="{{ $farmer_crop[0]->name }}"
+                                            class="crop-input @error('crop_id') is-invalid @enderror" disabled>
+
+                                        <input type="hidden" name="crop_id"
+                                            value="{{ old('crop_id', $farmer_crop[0]->crop_id) }}"
+                                            class="crop-input @error('crop_id') is-invalid @enderror">
 
                                     </div>
                                 @else
@@ -323,8 +329,8 @@
                                     </div>
                                 @else
                                     {{-- =========================================
-                                 QUANTITY NOT AVAILABLE
-                            ========================================== --}}
+                                    QUANTITY NOT AVAILABLE
+                                    ========================================== --}}
 
                                     <div class="quantity-disabled">
 

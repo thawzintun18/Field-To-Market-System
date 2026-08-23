@@ -56,6 +56,8 @@ class FarmerAndCropController extends Controller
 
         $this->UpdateCheckData($request);
 
+        // dd($request->toArray());
+
         $Updatedata = $this->UpdateGetData($request);
 
         // dd($Updatedata);
@@ -83,6 +85,8 @@ class FarmerAndCropController extends Controller
     //UpdateCheckData
     private function UpdateCheckData($request)
     {
+        // dd($request->toArray());
+
         $request->validate([
             'crop_id'       => 'required',
             'planting_date' => 'required',
@@ -344,10 +348,11 @@ class FarmerAndCropController extends Controller
     public function edit($id)
     {
 
-        $farmer_crop = Farmer_Crop::where('id', $id)
-            ->select('id', 'crop_id', 'planting_date', 'estimated_harvest_date', 'total_quantity')
+        $farmer_crop = Farmer_Crop::where('farmer__crops.id', $id)
+            ->leftJoin('crops', 'farmer__crops.crop_id', 'crops.id')
+            ->select('farmer__crops.id', 'farmer__crops.crop_id', 'farmer__crops.planting_date', 'farmer__crops.estimated_harvest_date', 'farmer__crops.total_quantity', 'crops.name')
             ->get();
-
+        // dd($farmer_crop->toarray());
         $crop = Crop::select('id', 'name')->get();
 
         return view('farmer.farmer_crop.edit', compact('farmer_crop', 'crop'));

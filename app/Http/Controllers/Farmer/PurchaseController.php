@@ -241,7 +241,7 @@ class PurchaseController extends Controller
                 );
 
                 $item->paid_amountMM = $this->enToMmNumber(
-                    $item->paid_amount
+                    number_format($item->paid_amount, 0)
                 );
 
                 $item->payment_date = $this->enToMmNumber(
@@ -276,9 +276,9 @@ class PurchaseController extends Controller
 // Myanmar Number
 // ==========================================
 
-        $totalAmountMM = $this->enToMmNumber($totalAmount);
+        $totalAmountMM = $this->enToMmNumber(number_format($totalAmount, 0));
 
-        $totalPaidMM = $this->enToMmNumber($totalPaid);
+        $totalPaidMM = $this->enToMmNumber(number_format($totalPaid, 0));
 
         $remainingAmountMM = $this->enToMmNumber($remainingAmount);
 

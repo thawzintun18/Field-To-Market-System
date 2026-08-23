@@ -141,20 +141,15 @@
                                 </div>
 
 
-                                @if ($item->status == 'success')
+                                @if ($item->status == 'complete')
                                     <span class="payment-status success">
                                         <i class="fa-solid fa-circle-check"></i>
-                                        အောင်မြင်
+                                        အကုန်ပေးချေပြီး
                                     </span>
-                                @elseif ($item->status == 'pending')
+                                @elseif ($item->status == 'partial')
                                     <span class="payment-status pending">
                                         <i class="fa-solid fa-clock"></i>
-                                        စောင့်ဆိုင်းနေသည်
-                                    </span>
-                                @elseif ($item->status == 'rejected')
-                                    <span class="payment-status rejected">
-                                        <i class="fa-solid fa-circle-xmark"></i>
-                                        ပယ်ချထားသည်
+                                        တစ်စိတ်တပိုင်းပေးချေပြီး
                                     </span>
                                 @else
                                     <span class="payment-status">

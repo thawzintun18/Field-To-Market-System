@@ -561,7 +561,7 @@
 
                                     <div class="map-icon farmer-map-icon">
 
-                                        <i class="fa-solid fa-user-location"></i>
+                                        <i class="fa-solid fa-location-dot"></i>
 
                                     </div>
 
