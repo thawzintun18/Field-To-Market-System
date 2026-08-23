@@ -46,8 +46,10 @@ class BuyingStationController extends Controller
             'station_name' => 'required',
             'license_no'   => 'required',
             'address'      => 'required',
-            'city'         => 'required',
             'township'     => 'required',
+            'state_region' => 'required',
+            'latitude'     => 'required',
+            'longitude'    => 'required',
         ]);
     }
 
@@ -57,11 +59,13 @@ class BuyingStationController extends Controller
         return [
             'station_name'  => $request->station_name,
             'owner_user_id' => Auth::user()->id,
-            'license_no' => $request->license_no,
-            'address' => $request->address,
-            'city' => $request->city,
-            'township' => $request->township,
-            'status' => 'pending'
+            'license_no'    => $request->license_no,
+            'address'       => $request->address,
+            'township'      => $request->township,
+            'state_region'  => $request->state_region,
+            'latitude'      => $request->latitude,
+            'longitude'     => $request->longitude,
+            'status'        => 'pending',
         ];
     }
 }

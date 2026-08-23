@@ -21,7 +21,7 @@ class FarmerCropController extends Controller
     public function create(Request $request)
     {
 
-        $this->CheckData($request, 'create');
+        $this->CheckData($request);
 
         $data = $this->GetData($request);
 
@@ -42,9 +42,10 @@ class FarmerCropController extends Controller
     //update
     public function update(Request $request, $id)
     {
-        $this->CheckData($request, 'update');
 
-        $data = $this->GetData($request);
+        $this->UpdateCheckData($request);
+
+        $data = $this->UpdateGetData($request);
 
         if ($request->hasFile('image')) {
 
@@ -73,17 +74,33 @@ class FarmerCropController extends Controller
     }
 
     // CheckData
-    private function CheckData($request, $action)
+    private function CheckData($request)
     {
+
         $checkData = [
-            'acre'      => 'required|numeric|min:0',
-            'lat'  => 'required|numeric|min:0',
-            'long' => 'required|numeric|min:0',
-            'address'   => 'required',
-            'region'    => 'required',
+            'acre'     => 'required|numeric|min:0',
+            'lat'      => 'required|numeric|min:0',
+            'long'     => 'required|numeric|min:0',
+            'address'  => 'required',
+            'township' => 'required',
+            'region'   => 'required',
+            // 'image'    => 'required | file | mimes: jpg, jpeg, png, svg',
         ];
 
-        $checkData['image'] = $action == 'create' ? 'required|file|mimes:jpg,jpeg,png,svg' : 'file|mimes:jpg,jpeg,png,svg';
+        $request->validate($checkData);
+    }
+
+    private function UpdateCheckData($request)
+    {
+        $checkData = [
+            'farm_size_acre' => 'required|numeric|min:0',
+            'latitude'       => 'required|numeric|min:0',
+            'longitude'      => 'required|numeric|min:0',
+            'address'        => 'required',
+            'township'       => 'required',
+            'state_region'   => 'required',
+
+        ];
 
         $request->validate($checkData);
     }
@@ -91,26 +108,61 @@ class FarmerCropController extends Controller
     // GetData
     private function GetData($request)
     {
+
         return [
             'user_id'        => Auth::user()->id,
+            'address'        => $request->address,
+            'township'       => $request->township,
+            'state_region'   => $request->region,
             'latitude'       => $request->lat,
             'longitude'      => $request->long,
-            'address'        => $request->address,
-            'region'         => $request->region,
             'farm_size_acre' => $request->acre,
-            'image'          => $request->image,
+        ];
+    }
+
+    private function UpdateGetData($request)
+    {
+        return [
+            'address'        => $request->address,
+            'township'       => $request->township,
+            'state_region'   => $request->state_region,
+            'latitude'       => $request->latitude,
+            'longitude'      => $request->longitude,
+            'farm_size_acre' => $request->farm_size_acre,
         ];
     }
 
     //list
     public function list()
     {
-        $farmer = Farmer::where('user_id', Auth::user()->id)
+        $farmer = Farmer::where(
+            'user_id',
+            Auth::user()->id
+        )
+            ->select(
+                'id',
+                'address',
+                'township',
+                'state_region',
+                'latitude',
+                'longitude',
+                'image',
+                'farm_size_acre'
+            )
             ->get()
             ->map(function ($item) {
-                $item->farm_size_acre = $this->enToMmNumber($item->farm_size_acre);
-                $item->latitude = $this->enToMmNumber($item->latitude);
-                $item->longitude = $this->enToMmNumber($item->longitude);
+
+                $item->farm_size_acreMM =
+                $this->enToMmNumber(
+                    number_format(
+                        (float) $item->farm_size_acre,
+                        2
+                    )
+                );
+
+                $item->latitudeMM  = $this->enToMmNumber($item->latitude);
+                $item->longitudeMM = $this->enToMmNumber($item->longitude);
+
                 return $item;
             });
 
@@ -122,13 +174,14 @@ class FarmerCropController extends Controller
     // delete
     public function delete($id)
     {
+
         $image_name = Farmer::where('id', $id)->value('image');
 
         unlink(public_path('FarmerImages/' . $image_name));
 
         Farmer::where('id', $id)->delete();
 
-        return to_route('farmer#list');
+        return back();
 
     }
 
@@ -137,7 +190,26 @@ class FarmerCropController extends Controller
     {
 
         $farmer = Farmer::where('id', $id)
-            ->first();
+            ->where('user_id', Auth::id())
+            ->select(
+                'id',
+                'address',
+                'township',
+                'state_region',
+                'latitude',
+                'longitude',
+                'image',
+                'farm_size_acre'
+            )
+            ->firstOrFail();
+
+        $farmer->farm_size_acreMM =
+        $this->enToMmNumber(
+            number_format(
+                (float) $farmer->farm_size_acre,
+                2
+            )
+        );
 
         return view('farmer.farmer.edit', compact('farmer'));
 

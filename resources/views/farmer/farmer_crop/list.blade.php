@@ -83,11 +83,11 @@
                                                 <i class="fa-solid fa-trash me-2"></i>
                                                 ဖျက်ရန်
                                             </a> --}}
-                                            <button class="dropdown-item text-danger"
+                                            {{-- <button class="dropdown-item text-danger"
                                                 onclick="DeleteData({{ $item->id }})">
                                                 <i class="fa-solid fa-trash me-2"></i>
                                                 ဖျက်ရန်
-                                            </button>
+                                            </button> --}}
                                         </li>
 
                                     </ul>
@@ -178,7 +178,7 @@
                                         </select>
                                     </div>
                                     <div class="col-7">
-                                        @if ($item->status == 'HARVESTED')
+                                        @if ($item->status == 'HARVESTED' || $item->status == 'READY_TO_SELL' || $item->status == 'SOLD')
                                             <a href="{{ route('harvest#list', $item->id) }}"
                                                 class="btn btn-success rounded-5 px-3 w-100">
                                                 ရိတ်သိမ်းမှုစာရင်း ကြည့်ရန်

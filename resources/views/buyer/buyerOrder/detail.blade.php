@@ -225,7 +225,7 @@
                         </p>
 
                         <p class="mb-0">
-                            {{ $buyerOrders[0]->buyer_city }}
+                            {{ $buyerOrders[0]->buyer_township }}
                         </p>
 
                     </div>
@@ -241,7 +241,7 @@
                         </p>
 
                         <p class="mb-0">
-                            {{ $buyerOrders[0]->buying_station_city }}
+                            {{ $buyerOrders[0]->buying_station_township }}
                         </p>
 
                     </div>

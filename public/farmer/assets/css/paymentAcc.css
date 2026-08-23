@@ -1,0 +1,422 @@
+/* =====================================================
+       PAYMENT ACCOUNT CREATE CARD
+    ===================================================== */
+
+.payment-page {
+    position: relative;
+    padding: 25px 0;
+}
+
+.payment-card {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    border-radius: 26px;
+    background: linear-gradient(145deg,
+            #f8f7ff 0%,
+            #ffffff 45%,
+            #eef7ff 100%);
+    box-shadow: 0 20px 55px rgba(79, 70, 229, 0.12);
+    transition: all 0.45s ease;
+    animation: paymentFadeIn 0.7s ease both;
+}
+
+.payment-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 28px 65px rgba(79, 70, 229, 0.18);
+}
+
+
+/* =====================================================
+       DECORATIVE BACKGROUND
+    ===================================================== */
+
+.payment-card::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: rgba(99, 102, 241, 0.08);
+    top: -130px;
+    right: -90px;
+    animation: floatingCircle 6s ease-in-out infinite;
+}
+
+.payment-card::after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: rgba(14, 165, 233, 0.07);
+    bottom: -100px;
+    left: -70px;
+}
+
+
+/* =====================================================
+       HEADER
+    ===================================================== */
+
+.payment-header {
+    position: relative;
+    z-index: 2;
+    padding: 24px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,
+            #4f46e5,
+            #6366f1,
+            #0ea5e9);
+    color: #fff;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(79, 70, 229, 0.22);
+}
+
+.payment-header::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    right: -45px;
+    top: -70px;
+}
+
+.payment-header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.payment-header-icon {
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    backdrop-filter: blur(8px);
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+.payment-header-icon i {
+    font-size: 31px;
+}
+
+.payment-title {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.payment-subtitle {
+    font-size: 13px;
+    opacity: 0.85;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+       FORM AREA
+    ===================================================== */
+
+.payment-form {
+    position: relative;
+    z-index: 2;
+    padding: 8px 8px 15px;
+}
+
+.payment-form-group {
+    margin-bottom: 24px;
+    animation: fieldSlideUp 0.6s ease both;
+}
+
+.payment-form-group:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.payment-form-group:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+
+/* =====================================================
+       LABEL
+    ===================================================== */
+
+.payment-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.payment-label-icon {
+    width: 31px;
+    height: 31px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef2ff;
+    color: #4f46e5;
+    transition: all 0.3s ease;
+}
+
+.payment-form-group:hover .payment-label-icon {
+    transform: rotate(-8deg) scale(1.08);
+    background: #e0e7ff;
+}
+
+
+/* =====================================================
+       INPUT / SELECT
+    ===================================================== */
+
+.payment-input-wrapper {
+    position: relative;
+}
+
+.payment-input,
+.payment-select {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 17px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.90);
+    color: #334155;
+    font-size: 14px;
+    outline: none;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+    transition: all 0.35s ease;
+}
+
+.payment-input::placeholder {
+    color: #a1aab8;
+    transition: all 0.3s ease;
+}
+
+.payment-input:hover,
+.payment-select:hover {
+    border-color: #a5b4fc;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.08);
+}
+
+.payment-input:focus,
+.payment-select:focus {
+    border-color: #6366f1;
+    background: #fff;
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.10),
+        0 10px 25px rgba(79, 70, 229, 0.08);
+    transform: translateY(-1px);
+}
+
+.payment-input:focus::placeholder {
+    opacity: 0.4;
+    transform: translateX(5px);
+}
+
+.payment-select {
+    cursor: pointer;
+    appearance: auto;
+}
+
+
+/* =====================================================
+       ERROR
+    ===================================================== */
+
+.payment-input.is-invalid,
+.payment-select.is-invalid {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.07);
+}
+
+.payment-error {
+    margin-top: 7px;
+    padding-left: 4px;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* =====================================================
+       SUBMIT BUTTON
+    ===================================================== */
+
+.payment-submit-wrapper {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    padding-top: 5px;
+}
+
+.payment-submit-btn {
+    position: relative;
+    overflow: hidden;
+    min-width: 190px;
+    padding: 13px 28px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg,
+            #4f46e5,
+            #6366f1,
+            #0ea5e9);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.22);
+    transition: all 0.35s ease;
+}
+
+.payment-submit-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, .30),
+            transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.payment-submit-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 16px 32px rgba(79, 70, 229, 0.30);
+    background: linear-gradient(135deg,
+            #4338ca,
+            #4f46e5,
+            #0284c7);
+}
+
+.payment-submit-btn:hover::before {
+    left: 140%;
+}
+
+.payment-submit-btn:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.payment-submit-btn i {
+    transition: transform 0.3s ease;
+}
+
+.payment-submit-btn:hover i {
+    transform: translateX(5px);
+}
+
+
+/* =====================================================
+       ANIMATIONS
+    ===================================================== */
+
+@keyframes paymentFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fieldSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes iconFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes floatingCircle {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-15px, 15px);
+    }
+}
+
+
+/* =====================================================
+       MOBILE
+    ===================================================== */
+
+@media (max-width: 767px) {
+
+    .payment-page {
+        padding: 10px 0;
+    }
+
+    .payment-card {
+        border-radius: 19px;
+    }
+
+    .payment-header {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .payment-header-icon {
+        width: 54px;
+        height: 54px;
+        min-width: 54px;
+    }
+
+    .payment-header-icon i {
+        font-size: 26px;
+    }
+
+    .payment-title {
+        font-size: 18px;
+    }
+
+    .payment-subtitle {
+        font-size: 12px;
+    }
+
+    .payment-form {
+        padding: 5px 0;
+    }
+
+    .payment-submit-btn {
+        width: 100%;
+    }
+}

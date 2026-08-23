@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Broker;
 use App\Http\Controllers\Controller;
 use App\Models\Farmer_Crop;
 use App\Models\Purchase;
-use App\Models\Purchase_Request;
 use App\Models\PurchasePayment;
+use App\Models\Purchase_Request;
 use App\Models\Quality_Check;
 use App\Models\Quality_Grade;
 use Carbon\Carbon;
@@ -24,7 +24,7 @@ class PurchaseController extends Controller
             ->join('users', 'farmers.user_id', '=', 'users.id')
             ->join('crops', 'farmer__crops.crop_id', 'crops.id')
             ->join('purchase__requests', 'purchase__requests.farmer_crop_id', 'farmer__crops.id')
-            ->select('farmer__crops.*', 'purchase__requests.id as purchase_request_id', 'purchase__requests.requested_quantity', 'users.name as farmer_name', 'users.id as user_id', 'farmers.address', 'farmers.region', 'farmers.latitude', 'farmers.longitude', 'farmers.image', 'farmers.farm_size_acre', 'crops.name',
+            ->select('farmer__crops.*', 'purchase__requests.id as purchase_request_id', 'purchase__requests.requested_quantity', 'users.name as farmer_name', 'users.id as user_id', 'farmers.address', 'farmers.state_region', 'farmers.latitude', 'farmers.longitude', 'farmers.image', 'farmers.farm_size_acre', 'crops.name',
                 DB::raw("
             (
                 SELECT unit
@@ -200,7 +200,7 @@ class PurchaseController extends Controller
             $item->already_qualityGrade = Quality_Grade::where('crop_id', $item->crop_id)
                 ->distinct('grade_name')
                 ->count('grade_name') == 3;
-            $item->already_payment = PurchasePayment::where('purchase_id' , $item->purchase_id)->exists();
+            $item->already_payment = PurchasePayment::where('purchase_id', $item->purchase_id)->exists();
             return $item;
         });
 

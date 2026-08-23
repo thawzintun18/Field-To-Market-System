@@ -24,23 +24,6 @@ class ProfileController extends Controller
 
         $data = $this->GetData($request);
 
-        // if ($request->hasFile('profile_image')) {
-
-        //     $image_name = User::where('id', Auth::user()->id)->value('profile');
-
-        //     unlink(public_path('AdminProfileImg/' . $image_name));
-
-        //     $fileName = uniqid() . $request->file('profile_image')->getClientOriginalName();
-        //     $request->file('profile_image')->move(public_path() . '/AdminProfileImg/', $fileName);
-        //     $data['profile'] = $fileName;
-
-        // } else {
-
-        //     $image_name = User::where('id', Auth::user()->id)->value('profile');
-
-        //     $data['profile'] = $image_name;
-        // }
-
         if ($request->hasFile('profile_image')) {
 
             if (Auth::user()->profile == null) {
@@ -138,8 +121,6 @@ class ProfileController extends Controller
     //passwordChange
     public function passwordChange(Request $request)
     {
-
-        $this->PasswordCheckData($request);
 
         if (Hash::check($request->old_password, Auth::user()->password)) {
 

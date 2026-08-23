@@ -10,8 +10,10 @@ class Buying_Station extends Model
         'owner_user_id',
         'license_no',
         'address',
-        'city',
         'township',
+        'state_region',
+        'latitude',
+        'longitude',
         'status',
     ];
 

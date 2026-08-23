@@ -14,10 +14,11 @@ return new class extends Migration
         Schema::create('farmers', function (Blueprint $table) {
             $table->id();
             $table->integer('user_id')->nullable();
-            $table->decimal('latitude')->nullable();
-            $table->decimal('longitude')->nullable();
-            $table->text('address')->nullable();
-            $table->string('region')->nullable();
+            $table->string('address')->nullable();
+            $table->string('township')->nullable();
+            $table->string('state_region')->nullable();
+            $table->string('latitude')->nullable();
+            $table->string('longitude')->nullable();
             $table->decimal('farm_size_acre')->nullable();
             $table->string('image')->nullable();
             $table->timestamps();

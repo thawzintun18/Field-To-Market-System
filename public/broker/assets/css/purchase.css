@@ -1,0 +1,818 @@
+/* =========================================================
+       PURCHASE REQUEST PAGE
+    ========================================================= */
+
+.purchase-page {
+    min-height: 100vh;
+    padding: 35px 15px;
+    background:
+        radial-gradient(circle at top left, rgba(59, 130, 246, .12), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(16, 185, 129, .12), transparent 35%),
+        #f6f9fc;
+}
+
+/* =========================================================
+       MAIN CARD
+    ========================================================= */
+
+.purchase-card {
+    max-width: 850px;
+    margin: auto;
+    overflow: hidden;
+    border: 0;
+    border-radius: 28px;
+    background: #ffffff;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, .10);
+    animation: cardAppear .7s ease;
+    transition: .35s ease;
+}
+
+.purchase-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 28px 70px rgba(15, 23, 42, .15);
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+       HEADER
+    ========================================================= */
+
+.purchase-header {
+    position: relative;
+    padding: 35px 35px 45px;
+    color: white;
+    overflow: hidden;
+    background:
+        linear-gradient(135deg,
+            #2563eb 0%,
+            #4f46e5 50%,
+            #7c3aed 100%);
+}
+
+.purchase-header::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .08);
+    top: -110px;
+    right: -60px;
+}
+
+.purchase-header::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .06);
+    bottom: -90px;
+    left: -40px;
+}
+
+.purchase-header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.purchase-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .18);
+    backdrop-filter: blur(8px);
+    font-size: 28px;
+    margin-bottom: 18px;
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.purchase-title {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.purchase-subtitle {
+    margin-top: 8px;
+    margin-bottom: 0;
+    opacity: .88;
+    font-size: 14px;
+}
+
+/* =========================================================
+       CROP SUMMARY
+    ========================================================= */
+
+.crop-summary {
+    margin: -25px 30px 0;
+    position: relative;
+    z-index: 5;
+    padding: 20px;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .10);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    animation: summaryAppear .8s ease .15s both;
+}
+
+@keyframes summaryAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.crop-summary-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+    color: #15803d;
+    font-size: 24px;
+}
+
+.crop-summary-label {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.crop-summary-value {
+    margin: 3px 0 0;
+    color: #172033;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+/* =========================================================
+       FORM AREA
+    ========================================================= */
+
+.purchase-body {
+    padding: 40px 35px 35px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    color: #172033;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.section-title i {
+    color: #4f46e5;
+}
+
+/* =========================================================
+       FORM GROUP
+    ========================================================= */
+
+.purchase-form-group {
+    margin-bottom: 25px;
+    animation: formSlide .6s ease both;
+}
+
+.purchase-form-group:nth-child(2) {
+    animation-delay: .1s;
+}
+
+.purchase-form-group:nth-child(3) {
+    animation-delay: .2s;
+}
+
+@keyframes formSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.purchase-label {
+    display: block;
+    margin-bottom: 9px;
+    color: #334155;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.purchase-label i {
+    margin-right: 7px;
+    color: #6366f1;
+}
+
+/* =========================================================
+       INPUT
+    ========================================================= */
+
+.purchase-input-wrapper {
+    position: relative;
+}
+
+.purchase-input-icon {
+    position: absolute;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 17px;
+    z-index: 3;
+    transition: .3s ease;
+}
+
+.purchase-input {
+    width: 100%;
+    height: 58px;
+    padding: 10px 18px 10px 48px;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    outline: none;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 15px;
+    transition: .3s ease;
+}
+
+.purchase-input:hover {
+    border-color: #a5b4fc;
+    background: #ffffff;
+}
+
+.purchase-input:focus {
+    border-color: #6366f1;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, .10);
+    transform: translateY(-2px);
+}
+
+.purchase-input:focus+.purchase-input-icon {
+    color: #6366f1;
+}
+
+/* =========================================================
+       HELP TEXT
+    ========================================================= */
+
+.input-help {
+    margin-top: 7px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* =========================================================
+       SUBMIT BUTTON
+    ========================================================= */
+
+.purchase-submit {
+    position: relative;
+    overflow: hidden;
+    min-width: 220px;
+    padding: 14px 28px;
+    border: 0;
+    border-radius: 15px;
+    color: white;
+    background: linear-gradient(135deg,
+            #2563eb,
+            #6366f1,
+            #7c3aed);
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, .25);
+    transition: .35s ease;
+}
+
+.purchase-submit::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, .3),
+            transparent);
+    transform: skewX(-20deg);
+    transition: .6s ease;
+}
+
+.purchase-submit:hover::before {
+    left: 130%;
+}
+
+.purchase-submit:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 35px rgba(79, 70, 229, .35);
+}
+
+.purchase-submit:active {
+    transform: scale(.97);
+}
+
+.purchase-submit i {
+    margin-right: 8px;
+}
+
+/* =========================================================
+       ERROR
+    ========================================================= */
+
+.purchase-input.is-invalid {
+    border-color: #ef4444;
+    background: #fffafa;
+}
+
+.invalid-feedback {
+    font-size: 13px;
+}
+
+/* =========================================================
+       RESPONSIVE
+    ========================================================= */
+
+@media (max-width: 576px) {
+
+    .purchase-page {
+        padding: 20px 10px;
+    }
+
+    .purchase-header {
+        padding: 28px 22px 40px;
+    }
+
+    .purchase-title {
+        font-size: 20px;
+    }
+
+    .purchase-body {
+        padding: 35px 20px 25px;
+    }
+
+    .crop-summary {
+        margin-left: 18px;
+        margin-right: 18px;
+    }
+
+    .purchase-submit {
+        width: 100%;
+    }
+}
+
+
+
+
+
+
+/* ================================
+           PURCHASE CREATE CARD
+        ================================= */
+.purchase-create-wrapper {
+    position: relative;
+    padding: 30px 15px;
+    overflow: hidden;
+    border-radius: 28px;
+    background: linear-gradient(135deg,
+            #eef7ff 0%,
+            #f8fbff 45%,
+            #f2fff9 100%);
+}
+
+.purchase-create-wrapper::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(13, 110, 253, 0.08);
+    top: -80px;
+    right: -60px;
+    animation: floatingCircle 6s ease-in-out infinite;
+}
+
+.purchase-create-wrapper::after {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(25, 135, 84, 0.07);
+    bottom: -70px;
+    left: -50px;
+    animation: floatingCircle 7s ease-in-out infinite reverse;
+}
+
+@keyframes floatingCircle {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(20px) scale(1.08);
+    }
+}
+
+/* ================================
+           MAIN CARD
+        ================================= */
+.purchase-card {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    margin: auto;
+    overflow: hidden;
+    border: 0;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow:
+        0 20px 60px rgba(31, 67, 109, 0.12),
+        0 5px 20px rgba(31, 67, 109, 0.06);
+    animation: cardAppear 0.7s ease;
+    transition: all 0.4s ease;
+}
+
+.purchase-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 28px 70px rgba(31, 67, 109, 0.16),
+        0 8px 25px rgba(31, 67, 109, 0.08);
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================
+           CARD HEADER
+        ================================= */
+.purchase-header {
+    position: relative;
+    padding: 30px 35px;
+    color: #fff;
+    background: linear-gradient(135deg,
+            #0d6efd,
+            #1769d1,
+            #087f5b);
+    overflow: hidden;
+}
+
+.purchase-header::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 35px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+    right: -100px;
+    top: -130px;
+}
+
+.purchase-header::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 25px solid rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+    left: -90px;
+    bottom: -120px;
+}
+
+.purchase-header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.purchase-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.purchase-title-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    font-size: 25px;
+    animation: iconPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+.purchase-title h3 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.purchase-description {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ================================
+           CROP SUMMARY
+        ================================= */
+.crop-summary {
+    margin: 25px 35px 5px;
+    padding: 18px;
+    border-radius: 17px;
+    background: linear-gradient(135deg,
+            #f0f7ff,
+            #f5fff9);
+    border: 1px solid rgba(13, 110, 253, 0.08);
+    transition: all 0.3s ease;
+}
+
+.crop-summary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(13, 110, 253, 0.08);
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.summary-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: #0d6efd;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.08);
+    font-size: 18px;
+}
+
+.summary-label {
+    display: block;
+    color: #7a8795;
+    font-size: 12px;
+    margin-bottom: 2px;
+}
+
+.summary-value {
+    display: block;
+    color: #1e293b;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* ================================
+           FORM AREA
+        ================================= */
+.purchase-form {
+    padding: 25px 35px 35px;
+}
+
+.form-group-custom {
+    margin-bottom: 22px;
+}
+
+.custom-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 9px;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.custom-label i {
+    color: #0d6efd;
+    font-size: 16px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    color: #94a3b8;
+    font-size: 17px;
+    transition: all 0.3s ease;
+}
+
+.custom-input {
+    width: 100%;
+    height: 56px;
+    padding: 0 18px 0 48px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.custom-input:hover {
+    border-color: #9fc5ff;
+    background: #fff;
+}
+
+.custom-input:focus {
+    border-color: #0d6efd;
+    background: #fff;
+    box-shadow:
+        0 0 0 4px rgba(13, 110, 253, 0.10),
+        0 8px 20px rgba(13, 110, 253, 0.06);
+    transform: translateY(-1px);
+}
+
+.custom-input:focus+.input-icon {
+    color: #0d6efd;
+}
+
+.custom-input::placeholder {
+    color: #a8b3c2;
+}
+
+.invalid-feedback {
+    margin-top: 7px;
+    padding-left: 5px;
+    font-size: 12px;
+}
+
+/* ================================
+           SUBMIT BUTTON
+        ================================= */
+.purchase-submit {
+    position: relative;
+    min-width: 250px;
+    height: 55px;
+    border: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    background: linear-gradient(135deg,
+            #0d6efd,
+            #087f5b);
+    box-shadow:
+        0 10px 25px rgba(13, 110, 253, 0.25);
+    transition: all 0.35s ease;
+}
+
+.purchase-submit::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.28),
+            transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.purchase-submit:hover::before {
+    left: 140%;
+}
+
+.purchase-submit:hover {
+    color: #fff;
+    transform: translateY(-4px);
+    box-shadow:
+        0 15px 35px rgba(13, 110, 253, 0.30);
+}
+
+.purchase-submit:active {
+    transform: translateY(-1px);
+}
+
+.purchase-submit i {
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+}
+
+.purchase-submit:hover i {
+    transform: translateX(4px);
+}
+
+/* ================================
+           RESPONSIVE
+        ================================= */
+@media (max-width: 768px) {
+
+    .purchase-create-wrapper {
+        padding: 15px 8px;
+    }
+
+    .purchase-header {
+        padding: 25px 20px;
+    }
+
+    .purchase-title h3 {
+        font-size: 17px;
+    }
+
+    .purchase-title-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .crop-summary {
+        margin: 20px 20px 5px;
+    }
+
+    .purchase-form {
+        padding: 20px;
+    }
+
+    .purchase-submit {
+        width: 100%;
+    }
+}

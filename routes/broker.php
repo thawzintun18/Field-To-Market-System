@@ -6,7 +6,7 @@ use App\Http\Controllers\Broker\BrokerPaymentController;
 use App\Http\Controllers\Broker\BrokerPaymentMethod;
 use App\Http\Controllers\Broker\BuyerOrderController;
 use App\Http\Controllers\Broker\InvoiceController;
-use App\Http\Controllers\Broker\OrderShipmentController;
+use App\Http\Controllers\Broker\ProfileController;
 use App\Http\Controllers\Broker\PurchaseController;
 use App\Http\Controllers\Broker\PurchasePaymentController;
 use App\Http\Controllers\Broker\PurchaseRequestController;
@@ -14,7 +14,7 @@ use App\Http\Controllers\Broker\QualityCheckController;
 use App\Http\Controllers\Broker\QualityGradeController;
 use App\Http\Controllers\Broker\ShipmentController;
 use App\Http\Controllers\Broker\WarehouseController;
-use App\Http\Controllers\Buyer\BuyerShipmentController;
+// use App\Http\Controllers\Buyer\BuyerShipmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'broker', 'middleware' => 'BrokerMiddleware'], function () {
@@ -94,16 +94,27 @@ Route::group(['prefix' => 'broker', 'middleware' => 'BrokerMiddleware'], functio
         Route::post('create', [PurchasePaymentController::class, 'create'])->name('purchasePayment#create');
     });
 
-    Route::group(['prefix' => 'brokerPaymentMethod'] , function(){
-        Route::get('directPage' , [BrokerPaymentMethod::class , 'directPage'])->name('brokerPaymentMethod#directPage');
-        Route::post('create' , [BrokerPaymentMethod::class , 'create'])->name('brokerPaymentMethod#create');
-        Route::get('delete/{id}' , [BrokerPaymentMethod::class , 'delete'])->name('brokerPaymentMethod#delete');
-        Route::get('edit/{id}' , [BrokerPaymentMethod::class , 'edit'])->name('brokerPaymentMethod#edit');
-        Route::post('update/{id}' , [BrokerPaymentMethod::class , 'update'])->name('brokerPaymentMethod#update');
+    Route::group(['prefix' => 'brokerPaymentMethod'], function () {
+        Route::get('directPage', [BrokerPaymentMethod::class, 'directPage'])->name('brokerPaymentMethod#directPage');
+        Route::post('create', [BrokerPaymentMethod::class, 'create'])->name('brokerPaymentMethod#create');
+        Route::get('delete/{id}', [BrokerPaymentMethod::class, 'delete'])->name('brokerPaymentMethod#delete');
+        Route::get('edit/{id}', [BrokerPaymentMethod::class, 'edit'])->name('brokerPaymentMethod#edit');
+        Route::post('update/{id}', [BrokerPaymentMethod::class, 'update'])->name('brokerPaymentMethod#update');
     });
 
     Route::group(['prefix' => 'brokerPayment'], function () {
         Route::get('list/{id}', [BrokerPaymentController::class, 'list'])->name('brokerPayment#list');
+    });
+
+    Route::group(['prefix' => 'brokerProfile'], function () {
+        Route::get('detail', [ProfileController::class, 'detail'])->name('brokerProfile#detail');
+        Route::get('edit', [ProfileController::class, 'edit'])->name('brokerProfile#edit');
+        Route::post('update', [ProfileController::class, 'update'])->name('brokerProfile#update');
+        Route::get('passwordDirect', [ProfileController::class, 'passwordDirect'])->name('brokerProfile#passwordDirect');
+        Route::post('passwordChange', [ProfileController::class, 'passwordChange'])->name('brokerProfile#passwordChange');
+        Route::get('brokerDetail', [ProfileController::class, 'brokerDetail'])->name('brokerProfile#brokerDetail');
+        Route::get('brokerEdit', [ProfileController::class, 'brokerEdit'])->name('brokerProfile#brokerEdit');
+        Route::post('brokerUpdate', [ProfileController::class, 'brokerUpdate'])->name('brokerProfile#brokerUpdate');
     });
 
     Route::group(['prefix' => 'fuel'], function(){

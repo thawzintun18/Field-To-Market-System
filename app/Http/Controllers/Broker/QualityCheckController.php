@@ -25,8 +25,8 @@ class QualityCheckController extends Controller
         $quality_grade = Quality_Grade::where('crop_id', $purchase->crop_id)
             ->get()
             ->map(function ($item) {
-                $item->max_moisture = $this->enToMmNumber($item->max_moisture);
-                $item->max_impurity = $this->enToMmNumber($item->max_impurity);
+                $item->max_moisture = $this->enToMmNumber(number_format($item->max_moisture, 0));
+                $item->max_impurity = $this->enToMmNumber(number_format($item->max_impurity, 0));
                 return $item;
             });
 
@@ -177,9 +177,9 @@ class QualityCheckController extends Controller
 
         $QualityCheck->getCollection()->transform(function ($item) {
 
-            $item->net_weight          = $this->enToMmNumber(number_format($item->net_weight , 0));
-            $item->moisture_percentage = $this->enToMmNumber(number_format($item->moisture_percentage , 0));
-            $item->impurity_percentage = $this->enToMmNumber(number_format($item->impurity_percentage , 0));
+            $item->net_weight          = $this->enToMmNumber(number_format($item->net_weight, 0));
+            $item->moisture_percentage = $this->enToMmNumber(number_format($item->moisture_percentage, 0));
+            $item->impurity_percentage = $this->enToMmNumber(number_format($item->impurity_percentage, 0));
             $item->purchased_at        = $this->enToMmNumber(
                 Carbon::parse($item->purchased_at)->format('d-m-Y')
             );
@@ -216,8 +216,8 @@ class QualityCheckController extends Controller
         $quality_grade = Quality_Grade::where('crop_id', $purchase->crop_id)
             ->get()
             ->map(function ($item) {
-                $item->max_moisture = $this->enToMmNumber( number_format($item->max_moisture , 0) );
-                $item->max_impurity = $this->enToMmNumber( number_format($item->max_impurity , 0) );
+                $item->max_moisture = $this->enToMmNumber(number_format($item->max_moisture, 0));
+                $item->max_impurity = $this->enToMmNumber(number_format($item->max_impurity, 0));
                 return $item;
             });
 

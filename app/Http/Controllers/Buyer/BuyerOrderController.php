@@ -22,12 +22,16 @@ class BuyerOrderController extends Controller
     {
 
         $buyer = Buying_Station::leftJoin('users', 'buying__stations.owner_user_id', 'users.id')
-            ->select('users.name', 'users.phone', 'buying__stations.id', 'buying__stations.station_name', 'buying__stations.city')
+            ->select('users.name', 'users.phone', 'buying__stations.id', 'buying__stations.station_name', 'buying__stations.address', 'buying__stations.state_region', 'buying__stations.township', 'buying__stations.latitude', 'buying__stations.longitude')
             ->get()
             ->map(function ($item) {
-                $item->phone = $this->enToMmNumber($item->phone);
+                $item->phone       = $this->enToMmNumber($item->phone);
+                $item->latitudeMM  = $this->enToMmNumber($item->latitude);
+                $item->longitudeMM = $this->enToMmNumber($item->longitude);
                 return $item;
             });
+
+        // dd($buyer->toarray());
 
         return view('buyer.buyerOrder.brokerList', compact('buyer'));
     }
@@ -99,7 +103,7 @@ class BuyerOrderController extends Controller
 
         $batchList->getCollection()->transform(function ($item) {
 
-            $item->total_quantity = $this->enToMmNumber($item->total_quantity);
+            $item->total_quantity = $this->enToMmNumber(number_format($item->total_quantity, 0));
             return $item;
         });
 
@@ -141,27 +145,17 @@ class BuyerOrderController extends Controller
         // dd($request->toArray());
         $this->CheckData($request);
 
-        $batch = Batch::find($request->batch_id);
+        // $batch = Batch::find($request->batch_id);
 
-        if (! $batch) {
+        // if ($request->quantity_required > $batch->total_quantity) {
 
-            Alert::error(
-                'အော်ဒါတင်၍ မရပါ',
-                'ရွေးချယ်ထားသော Batch မရှိပါ။'
-            );
+        //     Alert::error(
+        //         'အော်ဒါတင်၍ မရပါ',
+        //         'လိုအပ်သောပမာဏသည် Batch တွင်ရှိသော ပမာဏထက် များနေပါသည်။'
+        //     );
 
-            return back()->withInput();
-        }
-
-        if ($request->quantity_required > $batch->total_quantity) {
-
-            Alert::error(
-                'အော်ဒါတင်၍ မရပါ',
-                'လိုအပ်သောပမာဏသည် Batch တွင်ရှိသော ပမာဏထက် များနေပါသည်။'
-            );
-
-            return back()->withInput();
-        }
+        //     return back()->withInput();
+        // }
 
         $buyer_id = Buyer::leftJoin(
             'users',
@@ -273,17 +267,22 @@ class BuyerOrderController extends Controller
                 '=',
                 'buyers.id'
             )
+            ->leftJoin('users', 'buying__stations.owner_user_id', 'users.id')
             ->where('buyer_orders.buyer_id', $buyerId)
             ->where('buyer_orders.id', $id)
             ->select(
-                'buyers.business_name',
-                'buyers.city as buyer_city',
-                'buying__stations.city as buying_station_city',
-                'buyer_orders.id',
+                'buyers.township as buyer_township',
+                'users.phone as buying_station_phone',
+                'buying__stations.address as buying_station_address',
+                'buying__stations.township as buying_station_township',
+                'buying__stations.state_region as buying_station_stateRegion',
+                'buying__stations.latitude',
+                'buying__stations.longitude',
                 'buyer_orders.broker_id as broker_id',
                 'buying__stations.station_name',
                 'crops.name as crop_name',
                 'buyer_orders.quantity_required',
+                'buyer_orders.id',
                 'buyer_orders.unit',
                 'buyer_orders.quality_requirement',
                 'buyer_orders.expected_price_range',
@@ -297,8 +296,9 @@ class BuyerOrderController extends Controller
             ->orderByDesc('buyer_orders.created_at')
             ->get()
             ->map(function ($item) {
-                $item->quantity_required    = $this->enToMmNumber($item->quantity_required);
-                $item->expected_price_range = $this->enToMmNumber($item->expected_price_range);
+                $item->quantity_required    = $this->enToMmNumber(number_format($item->quantity_required, 0));
+                $item->expected_price_range = $this->enToMmNumber(number_format($item->expected_price_range, 0));
+                $item->buying_station_phone = $this->enToMmNumber($item->buying_station_phone);
                 $item->needed_by_date       = $this->enToMmNumber(Carbon::parse($item->needed_by_date)->format('d-m-Y'));
                 return $item;
             });

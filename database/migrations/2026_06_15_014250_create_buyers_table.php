@@ -18,8 +18,10 @@ return new class extends Migration
             $table->string('license_no')->nullable();
             $table->string('phone')->nullable();
             $table->string('address')->nullable();
-            $table->string('city')->nullable();
             $table->string('township')->nullable();
+            $table->string('state_region')->nullable();
+            $table->string('latitude')->nullable();
+            $table->string('longitude')->nullable();
             $table->string('status')->nullable();
             $table->timestamps();
         });

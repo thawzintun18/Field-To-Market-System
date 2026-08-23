@@ -55,7 +55,7 @@
                 </div>
             </div>
             <hr>
-            <div class="row g-5">
+            {{-- <div class="row g-5">
 
                 @if ($farmer->count() > 0)
                     @foreach ($farmer as $item)
@@ -102,6 +102,192 @@
                     </div>
                 @endif
 
+            </div> --}}
+
+            <div class="row g-4">
+
+                @forelse ($farmer as $farm)
+                    <div class="col-lg-6 col-md-6">
+
+                        <div class="farm-card">
+
+                            {{-- IMAGE --}}
+                            <div class="farm-image-wrapper">
+
+                                <img src="{{ asset('FarmerImages/' . $farm->image) }}" class="farm-image"
+                                    alt="စိုက်ပျိုးမြေ">
+
+                                <div class="farm-image-overlay">
+
+                                    <span>
+                                        <i class="fa-solid fa-seedling"></i>
+                                        စိုက်ပျိုးမြေ
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="farm-content">
+
+                                {{-- TITLE --}}
+                                <div class="farm-title">
+
+                                    <div class="farm-icon">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+
+                                    <div>
+                                        <h5>လယ်မြေတည်နေရာ</h5>
+
+                                        <small>
+                                            {{ $farm->township ?: 'မြို့နယ် မရှိပါ' }}
+                                        </small>
+                                    </div>
+
+                                </div>
+
+
+                                {{-- ADDRESS --}}
+                                <div class="farm-info-item">
+
+                                    <i class="fa-solid fa-map-location-dot"></i>
+
+                                    <div>
+                                        <span>လိပ်စာ</span>
+
+                                        <strong>
+                                            {{ $farm->address ?: 'မရှိပါ' }}
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+
+                                {{-- TOWNSHIP --}}
+                                <div class="farm-info-item">
+
+                                    <i class="fa-solid fa-city"></i>
+
+                                    <div>
+                                        <span>မြို့နယ်</span>
+
+                                        <strong>
+                                            {{ $farm->township ?: 'မရှိပါ' }}
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+
+                                {{-- REGION --}}
+                                <div class="farm-info-item">
+
+                                    <i class="fa-solid fa-map"></i>
+
+                                    <div>
+                                        <span>တိုင်းဒေသကြီး / ပြည်နယ်</span>
+
+                                        <strong>
+                                            {{ $farm->state_region ?: 'မရှိပါ' }}
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+
+                                {{-- FARM SIZE --}}
+                                <div class="farm-info-item">
+
+                                    <i class="fa-solid fa-ruler-combined"></i>
+
+                                    <div>
+                                        <span>လယ်မြေအကျယ်အဝန်း</span>
+
+                                        <strong>
+                                            {{ $farm->farm_size_acreMM }} ဧက
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+
+                                {{-- COORDINATES --}}
+                                <div class="coordinate-box">
+
+                                    <div>
+                                        <span>လတ္တီကျု</span>
+
+                                        <strong>
+                                            {{ $farm->latitudeMM }}
+                                        </strong>
+                                    </div>
+
+                                    <div>
+                                        <span>လောင်ဂျီကျု</span>
+
+                                        <strong>
+                                            {{ $farm->longitudeMM }}
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+
+                                {{-- MAP --}}
+                                <div class="farm-map" id="farm-map-{{ $farm->id }}" data-lat="{{ $farm->latitude }}"
+                                    data-lng="{{ $farm->longitude }}">
+                                </div>
+
+                                <div class="coordinate-box d-flex justify-content-center">
+
+                                    <div class=" d-flex justify-content-center my-2">
+                                        <a href="{{ route('farmer#edit', $farm->id) }}"
+                                            class="mx-1 btn btn-outline-secondary"><i
+                                                class="fa-solid fa-pen-to-square fs-md-5 fs-4"></i></a>
+                                        <button class="mx-1 btn btn-outline-danger"
+                                            onclick="DeleteData({{ $farm->id }})"><i
+                                                class="fa-solid fa-trash fs-md-5 fs-5"></i></button>
+                                    </div>
+
+                                </div>
+
+                                {{-- <div class="coordinate-box d-flex justify-content-center"> --}}
+
+                                <a href="{{ route('farmer-crop#directPage', ['farmer_id' => $farm->id]) }}"
+                                    class="service-link">
+                                    <span>သီးနှံများစိုက်ပျိုးရန်</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+
+                                {{-- </div> --}}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                @empty
+
+                    <div class="col-12">
+
+                        <div class="empty-farm">
+
+                            <i class="fa-solid fa-tractor"></i>
+
+                            <h5>လယ်မြေကွက် မရှိသေးပါ</h5>
+
+                            <p>
+                                သင်၏ လယ်မြေကွက်ကို ထည့်သွင်းနိုင်ပါသည်။
+                            </p>
+
+                        </div>
+
+                    </div>
+                @endforelse
+
             </div>
 
         </div>
@@ -130,12 +316,659 @@
                         text: "စိုက်ပျိုးမြေ အချက်အလက်ကို အောင်မြင်စွာ ဖျက်ပြီးပါပြီ။",
                         icon: "success"
                     }).then(() => {
-                        location.href = '/farmer/farmer/delete/' + id;
+                        location.href = '/farmer/field/delete/' + id;
                     });
 
                 }
 
             });
         }
+    </script>
+@endsection
+
+@section('MapJs')
+    {{-- <script>
+        document.addEventListener(
+            'DOMContentLoaded',
+            function() {
+
+
+                // =========================================================
+                // ESRI SATELLITE
+                // =========================================================
+
+                const esriSatellite =
+                    L.tileLayer(
+                        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                            maxZoom: 19,
+
+                            attribution: '&copy; Esri'
+                        }
+                    );
+
+
+                // =========================================================
+                // ESRI PLACE LABELS
+                // =========================================================
+
+                const esriLabels =
+                    L.tileLayer(
+                        'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+                            maxZoom: 19,
+
+                            attribution: '&copy; Esri'
+                        }
+                    );
+
+
+                // =========================================================
+                // CUSTOM FARM MARKER
+                // =========================================================
+
+                const farmIcon =
+                    L.divIcon({
+
+                        className: 'farm-custom-marker',
+
+                        html: `
+
+                        <div class="farm-marker-wrapper">
+
+                            <div class="farm-marker-pulse"></div>
+
+                            <div class="farm-marker">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                            </div>
+
+                        </div>
+
+                    `,
+
+                        iconSize: [
+                            52,
+                            52
+                        ],
+
+                        iconAnchor: [
+                            26,
+                            50
+                        ],
+
+                        popupAnchor: [
+                            0,
+                            -48
+                        ]
+
+                    });
+
+
+                // =========================================================
+                // FIND ALL FARM MAPS
+                // =========================================================
+
+                const maps =
+                    document.querySelectorAll(
+                        '.farm-map'
+                    );
+
+
+                maps.forEach(
+                    function(mapElement) {
+
+
+                        // =================================================
+                        // DATA
+                        // =================================================
+
+                        const lat =
+                            parseFloat(
+                                mapElement.dataset.lat
+                            );
+
+
+                        const lng =
+                            parseFloat(
+                                mapElement.dataset.lng
+                            );
+
+
+                        const address =
+                            mapElement.dataset.address ||
+                            'မရှိပါ';
+
+
+                        const township =
+                            mapElement.dataset.township ||
+                            'မရှိပါ';
+
+
+                        const region =
+                            mapElement.dataset.region ||
+                            'မရှိပါ';
+
+
+                        const acre =
+                            mapElement.dataset.acre ||
+                            '၀';
+
+
+                        // =================================================
+                        // INVALID COORDINATE
+                        // =================================================
+
+                        if (
+                            isNaN(lat) ||
+                            isNaN(lng)
+                        ) {
+
+                            mapElement.innerHTML = `
+
+                            <div style="
+                                height:100%;
+                                min-height:350px;
+                                display:flex;
+                                align-items:center;
+                                justify-content:center;
+                                text-align:center;
+                                background:#f8fafc;
+                                color:#64748b;
+                            ">
+
+                                <div>
+
+                                    <i
+                                        class="fa-solid fa-location-crosshairs"
+                                        style="
+                                            font-size:40px;
+                                            margin-bottom:12px;
+                                        "
+                                    ></i>
+
+                                    <div>
+                                        တည်နေရာအချက်အလက်
+                                        မရှိပါ
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        `;
+
+                            return;
+
+                        }
+
+
+                        // =================================================
+                        // CREATE MAP
+                        // =================================================
+
+                        const map =
+                            L.map(
+                                mapElement, {
+                                    zoomControl: true
+                                }
+                            ).setView(
+                                [
+                                    lat,
+                                    lng
+                                ],
+                                16
+                            );
+
+
+                        // =================================================
+                        // SATELLITE
+                        // =================================================
+
+                        esriSatellite
+                            .addTo(map);
+
+
+                        // =================================================
+                        // LABELS
+                        // =================================================
+
+                        esriLabels
+                            .addTo(map);
+
+
+                        // =================================================
+                        // MARKER
+                        // =================================================
+
+                        const marker =
+                            L.marker(
+                                [
+                                    lat,
+                                    lng
+                                ], {
+                                    icon: farmIcon,
+
+                                    zIndexOffset: 1000
+                                }
+                            )
+                            .addTo(map);
+
+
+                        // =================================================
+                        // POPUP
+                        // =================================================
+
+                        marker.bindPopup(`
+
+                        <div style="
+                            width:250px;
+                            padding:8px;
+                        ">
+
+                            <div style="
+                                text-align:center;
+                                color:#15803d;
+                                font-size:16px;
+                                font-weight:800;
+                                margin-bottom:10px;
+                            ">
+
+                                <i class="
+                                    fa-solid
+                                    fa-wheat-awn
+                                "></i>
+
+                                စိုက်ပျိုးမြေကွက်
+
+                            </div>
+
+                            <hr>
+
+                            <div style="
+                                font-size:13px;
+                                line-height:1.9;
+                                color:#334155;
+                            ">
+
+                                <div>
+
+                                    <strong>
+                                        <i class="
+                                            fa-solid
+                                            fa-location-dot
+                                        "></i>
+
+                                        တည်နေရာ
+                                    </strong>
+
+                                    <br>
+
+                                    ${address}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        မြို့နယ် -
+                                    </strong>
+
+                                    ${township}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        တိုင်း / ပြည်နယ် -
+                                    </strong>
+
+                                    ${region}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        အကျယ် -
+                                    </strong>
+
+                                    ${acre}
+                                    ဧက
+
+                                </div>
+
+
+                                <hr>
+
+
+                                <div>
+
+                                    <strong>
+                                        လတ္တီကျု -
+                                    </strong>
+
+                                    ${lat.toFixed(7)}
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        လောင်ဂျီကျု -
+                                    </strong>
+
+                                    ${lng.toFixed(7)}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    `);
+
+
+                        // =================================================
+                        // OPEN POPUP
+                        // =================================================
+
+                        marker.on(
+                            'click',
+                            function() {
+
+                                marker.openPopup();
+
+                            }
+                        );
+
+
+                        // =================================================
+                        // MAP RESIZE
+                        // =================================================
+
+                        setTimeout(
+                            function() {
+
+                                map.invalidateSize();
+
+                            },
+                            400
+                        );
+
+                    }
+                );
+
+            }
+
+        );
+    </script> --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const mapElements =
+                document.querySelectorAll('.farm-map');
+
+
+            mapElements.forEach(function(mapElement, index) {
+
+                // =====================================================
+                // GET LOCATION
+                // =====================================================
+
+                const lat =
+                    parseFloat(
+                        mapElement.getAttribute('data-lat')
+                    );
+
+                const lng =
+                    parseFloat(
+                        mapElement.getAttribute('data-lng')
+                    );
+
+
+                console.log(
+                    'Farm Map:',
+                    index + 1,
+                    'Lat:',
+                    lat,
+                    'Lng:',
+                    lng
+                );
+
+
+                // =====================================================
+                // CHECK LAT / LNG
+                // =====================================================
+
+                if (
+                    isNaN(lat) ||
+                    isNaN(lng)
+                ) {
+
+                    mapElement.innerHTML = `
+                <div class="d-flex
+                            align-items-center
+                            justify-content-center
+                            h-100">
+
+                    <div class="text-center text-muted">
+
+                        <i class="fa-solid
+                                  fa-location-crosshairs
+                                  fs-2
+                                  mb-2">
+                        </i>
+
+                        <div>
+                            တည်နေရာ မရှိပါ
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+
+                    return;
+                }
+
+
+                // =====================================================
+                // CREATE MAP
+                // =====================================================
+
+                const farmMap =
+                    L.map(
+                        mapElement, {
+                            zoomControl: true
+                        }
+                    );
+
+
+                // =====================================================
+                // SET VIEW
+                // =====================================================
+
+                farmMap.setView(
+                    [lat, lng],
+                    16
+                );
+
+
+                // =====================================================
+                // ESRI SATELLITE
+                // =====================================================
+
+                L.tileLayer(
+
+                    'https://server.arcgisonline.com/' +
+                    'ArcGIS/rest/services/' +
+                    'World_Imagery/MapServer/tile/{z}/{y}/{x}',
+
+                    {
+                        maxZoom: 19,
+
+                        attribution: 'Tiles © Esri'
+                    }
+
+                ).addTo(farmMap);
+
+
+                // =====================================================
+                // MARKER ICON
+                // =====================================================
+
+                const farmIcon =
+                    L.divIcon({
+
+                        className: 'farm-location-marker',
+
+                        html: `
+
+                    <div class="farm-marker-pulse">
+
+                        <div class="farm-marker">
+
+                            <i class="
+                                fa-solid
+                                fa-location-dot
+                            "></i>
+
+                        </div>
+
+                    </div>
+
+                `,
+
+                        iconSize: [
+                            50,
+                            50
+                        ],
+
+                        iconAnchor: [
+                            25,
+                            45
+                        ]
+
+                    });
+
+
+                // =====================================================
+                // MARKER
+                // =====================================================
+
+                const marker =
+                    L.marker(
+                        [lat, lng], {
+                            icon: farmIcon
+                        }
+                    ).addTo(farmMap);
+
+
+                // =====================================================
+                // POPUP
+                // =====================================================
+
+                marker.bindPopup(`
+
+            <div style="
+                min-width:220px;
+                text-align:center;
+                padding:8px;
+            ">
+
+                <div style="
+                    font-size:16px;
+                    font-weight:700;
+                    color:#16a34a;
+                    margin-bottom:10px;
+                ">
+
+                    <i class="
+                        fa-solid
+                        fa-seedling
+                    "></i>
+
+                    လယ်မြေတည်နေရာ
+
+                </div>
+
+                <hr>
+
+                <div style="
+                    text-align:left;
+                    font-size:13px;
+                    line-height:1.8;
+                ">
+
+                    <div>
+                        <strong>
+                            လတ္တီကျု
+                        </strong>
+
+                        <br>
+
+                        ${lat.toFixed(7)}
+                    </div>
+
+                    <div>
+                        <strong>
+                            လောင်ဂျီကျု
+                        </strong>
+
+                        <br>
+
+                        ${lng.toFixed(7)}
+                    </div>
+
+                </div>
+
+            </div>
+
+        `);
+
+
+                // =====================================================
+                // INVALIDATE SIZE
+                // =====================================================
+
+                setTimeout(function() {
+
+                    farmMap.invalidateSize(true);
+
+                }, 300);
+
+
+                // =====================================================
+                // SECOND RESIZE
+                // =====================================================
+
+                setTimeout(function() {
+
+                    farmMap.invalidateSize(true);
+
+                }, 1000);
+
+
+                // =====================================================
+                // WINDOW RESIZE
+                // =====================================================
+
+                window.addEventListener(
+                    'resize',
+                    function() {
+
+                        farmMap.invalidateSize(true);
+
+                    }
+                );
+
+            });
+
+        });
     </script>
 @endsection

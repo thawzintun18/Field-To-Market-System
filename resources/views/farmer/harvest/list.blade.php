@@ -19,7 +19,13 @@
                 <div class="d-md-flex justify-content-end mt-1">
                     <div class=" me-2 mt-2">
                         <a href="{{ route('harvest#directPage', $farmer_crop_id) }}" class=" add-btn"><i
-                                class=" me-2 fa-solid fa-plus"></i>ရိတ်သိမ်းမှုအသစ်ထည့်ရန်</a>
+                                class=" me-2 fa-solid fa-plus"></i>ရိတ်သိမ်းမှုအသစ်ထည့်ရန်</a> <br>
+                        @if ($farmer_crop[0]->status == 'READY_TO_SELL' || $farmer_crop[0]->status == 'SOLD')
+                            <small class=" d-block text-danger mt-3" style="line-height: 30px">ဤသီးနှံသည်
+                                ဝယ်ယူနိုင်သောအခြေအနေသို့ <br>
+                                ရောက်ရှိပြီးဖြစ်သောကြောင့်
+                                ရိတ်သိမ်းစာရင်း <br> ထပ်မံထည့်သွင်း၍ မရတော့ပါ။</small>
+                        @endif
                     </div>
                     <div class=" mt-md-0 mt-3">
                         <a href="{{ route('farmer-crop#list') }}" class=" btn btn-success rounded-5 px-3">နောက်သို့</a>
@@ -79,12 +85,22 @@
                                         </td>
                                         <td> {{ $item->notes }} </td>
                                         <td>
-                                            <a href="{{ route('harvest#edit', $item->id) }}"
-                                                class="mx-1 btn btn-outline-secondary"><i
-                                                    class="fa-solid fa-pen-to-square fs-md-5 fs-4"></i></a>
-                                            <button class="mx-1 btn btn-outline-danger"
-                                                onclick="DeleteData({{ $item->id }})"><i
-                                                    class="fa-solid fa-trash fs-md-5 fs-5"></i></button>
+
+                                            @if ($farmer_crop[0]->status == 'READY_TO_SELL' || $farmer_crop[0]->status == 'SOLD')
+                                                @if ($farmer_crop[0]->status == 'READY_TO_SELL')
+                                                    <p>ဝယ်လို့ရပြီ</p>
+                                                @elseif($farmer_crop[0]->status == 'SOLD')
+                                                    <p>ရောင်းချပြီးပြီ</p>
+                                                @endif
+                                            @else
+                                                <a href="{{ route('harvest#edit', $item->id) }}"
+                                                    class="mx-1 btn btn-outline-secondary"><i
+                                                        class="fa-solid fa-pen-to-square fs-md-5 fs-4"></i></a>
+                                                <button class="mx-1 btn btn-outline-danger"
+                                                    onclick="DeleteData({{ $item->id }})"><i
+                                                        class="fa-solid fa-trash fs-md-5 fs-5"></i></button>
+                                            @endif
+
                                         </td>
                                     </tr>
                                 @endforeach

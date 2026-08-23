@@ -87,7 +87,7 @@
                             </div>
 
                             <div>
-                                <strong> {{ $totalFarmers }} ယောက် </strong>
+                                <strong> {{ $totalFarmers ?? 'မရှိသေးပါ' }} ယောက် </strong>
                                 <span>မှတ်ပုံတင်ထားသော<br>လယ်သမားများ</span>
                             </div>
 
@@ -101,7 +101,7 @@
                             </div>
 
                             <div>
-                                <strong>{{ $farmSizeMM }} ဧက</strong>
+                                <strong>{{ $farmSizeMM ?? 'မရှိသေးပါ' }} ဧက</strong>
                                 <span>စီမံခန့်ခွဲနေသော<br>လယ်ယာ</span>
                             </div>
 

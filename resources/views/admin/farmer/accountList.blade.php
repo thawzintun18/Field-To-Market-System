@@ -35,7 +35,7 @@
                             @foreach ($accountList as $item)
                                 <tr class="text-center">
                                     <td> <img
-                                            src="{{ $item->profile == null ? asset('Image/default.jpg') : asset('FarmerAccImg/' . $item->profile) }}"
+                                            src="{{ $item->profile == null ? asset('Image/default.jpg') : asset('FarmerProfileImg/' . $item->profile) }}"
                                             class="img-thumbnail rounded-circle profile-img" alt="Profile Image"> </td>
                                     <td> {{ $item->name }} </td>
                                     <td>
@@ -44,9 +44,11 @@
                                         {{ $item->phone == null ? '...' : $item->phone }} </td>
                                     <td>
                                         <div class="action-buttons">
-                                            <a href="{{ route('farmer#farmerDetail' , $item->id) }}" class="btn btn-outline-info border-0" title="ကြည့်ရန်"> <i
+                                            <a href="{{ route('farmer#farmerDetail', $item->id) }}"
+                                                class="btn btn-outline-info border-0" title="ကြည့်ရန်"> <i
                                                     class="fa-solid fa-eye"></i> </a>
-                                            <a href=" {{ route('farmer#farmList' , $item->id) }} " class="btn btn-primary"> စိုက်ခင်းမြေကြည့်ရန် </a>
+                                            <a href=" {{ route('farmer#farmList', $item->id) }} " class="btn btn-primary">
+                                                စိုက်ခင်းမြေကြည့်ရန် </a>
                                         </div>
                                     </td>
                                 </tr>

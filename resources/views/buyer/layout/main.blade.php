@@ -22,6 +22,9 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 
+    {{-- map link  --}}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
     <!-- endinject -->
     <!-- Plugin css for this page -->
     <link rel="stylesheet" href=" {{ asset('buyer/assets/vendors/font-awesome/css/font-awesome.min.css') }} " />
@@ -35,6 +38,9 @@
     <link rel="stylesheet" href=" {{ asset('buyer/assets/css/table.css') }} ">
     <link rel="stylesheet" href=" {{ asset('buyer/assets/css/invoice.css') }} ">
     <link rel="stylesheet" href=" {{ asset('buyer/assets/css/dashboard.css') }} ">
+    <link rel="stylesheet" href=" {{ asset('buyer/assets/css/profile.css') }} ">
+    <link rel="stylesheet" href=" {{ asset('buyer/assets/css/broker.css') }} ">
+
     <!-- End layout styles -->
 </head>
 
@@ -64,23 +70,31 @@
                         </div>
                     </form>
                 </div>
-                <ul class="navbar-nav navbar-nav-right">
+                <ul class="navbar-nav navbar-nav-right me-5">
                     <li class="nav-item nav-profile dropdown">
                         <a class="nav-link dropdown-toggle" id="profileDropdown" href="#"
                             data-bs-toggle="dropdown" aria-expanded="false">
                             <div class="nav-profile-img">
-                                <img src=" {{ asset('buyer/assets/images/faces/face1.jpg') }}" class="profile"
-                                    alt="image">
+                                <img src=" {{ Auth::user()->profile ? asset('FarmerProfileImg/' . Auth::user()->profile) : asset('Image/default.jpg') }}"
+                                    class="profile" alt="image">
                                 <span class="availability-status online"></span>
                             </div>
                             <div class="nav-profile-text">
-                                <p class="mb-1 text-black">David Greymaax</p>
+                                <p class="mb-1 text-black">{{ Auth::user()->name }}</p>
                             </div>
                         </a>
                         <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
-                            <a class="dropdown-item" href="#">
-                                <i class="mdi mdi-cached me-2 text-success"></i> Activity Log </a>
+                            <a class="dropdown-item" href="{{ route('BuyerProfile#detail') }}">
+                                <i class="mdi mdi-account-details me-2 text-success"></i> ကိုယ်ရေးအချက်အလက်ကြည့်ရန် </a>
                             <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="{{ route('BuyerProfile#buyerDetail') }}">
+                                <i class="mdi mdi-office-building-outline me-2 text-primary"></i>
+                                ကုမ္ပဏီအချက်အလက်ကြည့်ရန် </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="{{ route('BuyerProfile#passwordDirect') }}">
+                                <i class="mdi mdi-lock-reset me-2 text-success"></i> စကားဝှက် ပြောင်းလဲရန် </a>
+                            <div class="dropdown-divider"></div>
+
                             <a class="dropdown-item" href="#">
                                 <form action="{{ route('logout') }}" method="POST">
                                     @csrf
@@ -101,14 +115,14 @@
                     <li class="nav-item nav-profile">
                         <a href="#" class="nav-link">
                             <div class="nav-profile-image">
-                                <img src="assets/images/faces/face1.jpg" width="50px" height="50px"
-                                    class=" rounded-circle" alt="profile" />
+                                <img src="{{ Auth::user()->profile ? asset('FarmerProfileImg/' . Auth::user()->profile) : asset('Image/default.jpg') }}"
+                                    width="50px" height="50px" class=" rounded-circle" alt="profile" />
                                 <span class="login-status online"></span>
                                 <!--change to offline or busy as needed-->
                             </div> 
                             <div class="nav-profile-text d-flex flex-column">
-                                <span class="font-weight-bold mb-2">David Grey. H</span>
-                                <span class="text-secondary text-small">Project Manager</span>
+                                <span class="font-weight-bold mb-2">{{ Auth::user()->name }}</span>
+                                {{-- <span class="text-secondary text-small">Project Manager</span> --}}
                             </div>
                             <i class="mdi mdi-bookmark-check text-success nav-profile-badge"></i>
                         </a>
@@ -122,7 +136,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('buyer-order#brokerList') ? 'text-primary' : '' }}"
+                        <a class="nav-link {{ request()->routeIs('buyer-order#brokerList') ? 'active' : '' }}"
                             href="{{ route('buyer-order#brokerList') }}">
                             <span class="menu-title">အဝယ်ဒိုင်စာရင်း</span>
                             <i class="fa-solid fa-store menu-icon"></i>
@@ -130,7 +144,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('buyer-order#list') ? 'text-primary' : '' }}"
+                        <a class="nav-link {{ request()->routeIs('buyer-order#list') ? 'active' : '' }}"
                             href="{{ route('buyer-order#list') }}">
                             <span class="menu-title">ဝယ်ယူအော်ဒါများ</span>
                             <i class="fa-solid fa-clipboard-list menu-icon"></i>
@@ -138,7 +152,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('brokerPayment#paymentlist') ? 'text-primary' : '' }}"
+                        <a class="nav-link {{ request()->routeIs('brokerPayment#paymentlist') ? 'active' : '' }}"
                             href="{{ route('brokerPayment#paymentlist') }}">
                             <span class="menu-title">ငွေပေးချေမှုမှတ်တမ်း</span>
                             <i class="fa-solid fa-money-bill-transfer menu-icon"></i>
@@ -194,9 +208,13 @@
 
     <script src="{{ asset('js/sweetalert2.all.min.js') }}"></script>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
     @yield('DeleteData')
 
     @yield('JS-content')
+
+    @yield('MapJS')
 </body>
 
 </html>

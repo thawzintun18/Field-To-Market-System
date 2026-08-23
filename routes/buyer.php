@@ -4,6 +4,7 @@ use App\Http\Controllers\Buyer\BrokerPaymentController;
 use App\Http\Controllers\Buyer\BuyerController;
 use App\Http\Controllers\Buyer\BuyerOrderController;
 use App\Http\Controllers\Buyer\BuyerShipmentController;
+use App\Http\Controllers\Buyer\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'buyer', 'middleware' => 'BuyerMiddleware'], function () {
@@ -37,5 +38,16 @@ Route::group(['prefix' => 'buyer', 'middleware' => 'BuyerMiddleware'], function 
         Route::get('list', [BuyerShipmentController::class, 'shipmentList'])->name('shipments.list');
         Route::get('{id}/detail', [BuyerShipmentController::class, 'shipmentDetail'])->name('shipments.detail');
         Route::post('{id}/confirm-delivery', [BuyerShipmentController::class, 'confirmDelivery'])->name('shipments.confirmDelivery');
+    });
+
+    Route::group(['prefix' => 'BuyerProfile'], function () {
+        Route::get('detail', [ProfileController::class, 'detail'])->name('BuyerProfile#detail');
+        Route::get('edit', [ProfileController::class, 'edit'])->name('BuyerProfile#edit');
+        Route::post('update', [ProfileController::class, 'update'])->name('BuyerProfile#update');
+        Route::get('passwordDirect', [ProfileController::class, 'passwordDirect'])->name('BuyerProfile#passwordDirect');
+        Route::post('passwordChange', [ProfileController::class, 'passwordChange'])->name('BuyerProfile#passwordChange');
+        Route::get('buyerDetail', [ProfileController::class, 'buyerDetail'])->name('BuyerProfile#buyerDetail');
+        Route::get('buyerEdit', [ProfileController::class, 'buyerEdit'])->name('BuyerProfile#buyerEdit');
+        Route::post('buyerUpdate', [ProfileController::class, 'buyerUpdate'])->name('BuyerProfile#buyerUpdate');
     });
 });

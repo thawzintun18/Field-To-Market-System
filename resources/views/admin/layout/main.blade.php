@@ -37,6 +37,8 @@
     <link rel="stylesheet" href="{{ asset('admin/assets/css/broker.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/assets/css/dashboard.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/assets/css/profile.css') }}">
+    <link rel="stylesheet" href="{{ asset('admin/assets/css/farmerDetail.css') }}">
+    <link rel="stylesheet" href="{{ asset('admin/assets/css/brokerDetail.css') }}">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
         integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
@@ -45,9 +47,15 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 
     {{-- map link  --}}
+    {{-- <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" /> --}}
+
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
     @yield('css')
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
 </head>
 <!-- [Head] end -->
 
@@ -227,20 +235,21 @@
             <!-- [Mobile Media Block end] -->
             <div class="ms-auto">
                 <ul class="list-unstyled">
-        
+
                     <li class="dropdown pc-h-item header-user-profile">
                         <a class="pc-head-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown"
                             href="#" role="button" aria-haspopup="false" data-bs-auto-close="outside"
                             aria-expanded="false">
-                            <img src=" {{ Auth::user()->profile ? asset('AdminProfileImg/' . Auth::user()->profile) : asset('Image/default.jpg') }} " alt="user-image" class="user-avtar">
+                            <img src=" {{ Auth::user()->profile ? asset('AdminProfileImg/' . Auth::user()->profile) : asset('Image/default.jpg') }} "
+                                alt="user-image" class="user-avtar">
                             <span> {{ Auth::user()->name }} </span>
                         </a>
                         <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">
                             <div class="dropdown-header">
                                 <div class="d-flex mb-1">
                                     <div class="flex-shrink-0">
-                                        <img src="{{ Auth::user()->profile ? asset('AdminProfileImg/' . Auth::user()->profile) : asset('Image/default.jpg') }}" alt="user-image"
-                                            class="user-avtar wid-35">
+                                        <img src="{{ Auth::user()->profile ? asset('AdminProfileImg/' . Auth::user()->profile) : asset('Image/default.jpg') }}"
+                                            alt="user-image" class="user-avtar wid-35">
                                     </div>
                                     <div class="flex-grow-1 ms-3">
                                         <h6 class="mb-1">{{ Auth::user()->name }}</h6>
@@ -347,7 +356,17 @@
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 {{-- map link --}}
+{{-- <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script> --}}
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+
+<script src="https://unpkg.com/esri-leaflet@3.0.16/dist/esri-leaflet.js"></script>
+
+<script src="https://unpkg.com/esri-leaflet-vector@4.2.8/dist/esri-leaflet-vector.js"></script>
 
 <script src="{{ asset('js/sweetalert2.all.min.js') }}"></script>
 <script>

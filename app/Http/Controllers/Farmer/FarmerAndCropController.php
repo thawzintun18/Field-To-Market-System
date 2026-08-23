@@ -56,6 +56,8 @@ class FarmerAndCropController extends Controller
 
         $this->UpdateCheckData($request);
 
+        // dd($request->toArray());
+
         $Updatedata = $this->UpdateGetData($request);
 
         // dd($Updatedata);
@@ -83,6 +85,8 @@ class FarmerAndCropController extends Controller
     //UpdateCheckData
     private function UpdateCheckData($request)
     {
+        // dd($request->toArray());
+
         $request->validate([
             'crop_id'       => 'required',
             'planting_date' => 'required',
@@ -109,6 +113,7 @@ class FarmerAndCropController extends Controller
             'crop_id'                => $request->crop_id,
             'planting_date'          => $request->planting_date,
             'estimated_harvest_date' => $request->harvest_date,
+            'total_quantity'         => $request->total_quantity,
         ];
     }
 
@@ -150,38 +155,135 @@ class FarmerAndCropController extends Controller
     public function detail($id)
     {
 
-        $farmer_crop = Farmer_Crop::leftJoin('farmers', 'farmer__crops.farmer_id', 'farmers.id')
-            ->leftJoin('crops', 'farmer__crops.crop_id', 'crops.id')
-            ->leftJoin('harvests', 'farmer__crops.id', 'harvests.farmer_crop_id')
-            ->select('farmer__crops.*', 'farmers.farm_size_acre', 'farmers.image', 'farmers.latitude', 'farmers.longitude', 'farmers.address', 'farmers.region', 'crops.name', 'harvests.unit')
-            ->where('farmer__crops.id', $id)
-            ->get()
-            ->map(function ($item) {
-                $item->farm_size_acre         = $this->enToMmNumber($item->farm_size_acre);
-                $item->latitude               = $this->enToMmNumber($item->latitude);
-                $item->longitude              = $this->enToMmNumber($item->longitude);
-                $item->total_quantity         = $this->enToMmNumber($item->total_quantity);
-                $item->planting_date          = $this->enToMmNumber(Carbon::parse($item->planting_date)->format('d-m-Y'));
-                $item->estimated_harvest_date = $this->enToMmNumber(Carbon::parse($item->estimated_harvest_date)->format('d-m-Y'));
-                return $item;
-            });
+        $farmer_crop = Farmer_Crop::leftJoin(
+            'farmers',
+            'farmer__crops.farmer_id',
+            'farmers.id'
+        )
+
+            ->leftJoin(
+                'crops',
+                'farmer__crops.crop_id',
+                'crops.id'
+            )
+
+            ->leftJoin(
+                'harvests',
+                'farmer__crops.id',
+                'harvests.farmer_crop_id'
+            )
+
+            ->select(
+
+                'farmer__crops.id',
+
+                'farmer__crops.planting_date',
+
+                'farmer__crops.estimated_harvest_date',
+
+                'farmer__crops.total_quantity',
+
+                'farmer__crops.status',
+
+                'farmers.farm_size_acre',
+
+                'farmers.image',
+
+                'farmers.latitude',
+
+                'farmers.longitude',
+
+                'crops.name',
+
+                'harvests.unit'
+
+            )
+
+            ->where(
+                'farmer__crops.id',
+                $id
+            )
+
+            ->first();
+
+        if ($farmer_crop) {
+
+            $farmer_crop->farm_size_acre =
+            $this->enToMmNumber(
+                $farmer_crop->farm_size_acre
+            );
+
+            $farmer_crop->latitude =
+            $this->enToMmNumber(
+                $farmer_crop->latitude
+            );
+
+            $farmer_crop->longitude =
+            $this->enToMmNumber(
+                $farmer_crop->longitude
+            );
+
+            $farmer_crop->total_quantity =
+            $this->enToMmNumber(
+                $farmer_crop->total_quantity
+            );
+
+            $farmer_crop->planting_date =
+            $this->enToMmNumber(
+                Carbon::parse(
+                    $farmer_crop->planting_date
+                )->format('d-m-Y')
+            );
+
+            $farmer_crop->estimated_harvest_date =
+            $this->enToMmNumber(
+                Carbon::parse(
+                    $farmer_crop->estimated_harvest_date
+                )->format('d-m-Y')
+            );
+        }
 
         $cropExpense = Crop_Expense::where('farmer_crop_id', $id)
-            ->paginate(1);
+            ->select(
+                'id',
+                'farmer_crop_id',
+                'expense_type',
+                'description',
+                'amount',
+                'expense_date',
+                'receipt_image'
+            )
+            ->get();
 
-        $cropExpense->getCollection()->transform(function ($item) {
-            $item->amount       = $this->enToMmNumber($item->amount);
+        $cropExpense->transform(function ($item) {
+
+            $item->amount = $this->enToMmNumber(
+                number_format(
+                    (float) $item->amount,
+                    0
+                )
+            );
+
             $item->expense_date = $this->enToMmNumber(
-                Carbon::parse($item->expense_date)->format('d-m-Y')
+                Carbon::parse(
+                    $item->expense_date
+                )->format('d-m-Y')
             );
 
             return $item;
         });
 
-        $totalExpense = Crop_Expense::where('farmer_crop_id', $id)
-            ->sum('amount');
+        $totalExpense = Crop_Expense::where(
+            'farmer_crop_id',
+            $id
+        )->sum('amount');
 
-        $totalExpense = $this->enToMmNumber($totalExpense);
+        $totalExpense = $this->enToMmNumber(
+            number_format(
+                (float) $totalExpense,
+                0
+            )
+        );
 
         // dd($totalExpense);
 
@@ -246,10 +348,11 @@ class FarmerAndCropController extends Controller
     public function edit($id)
     {
 
-        $farmer_crop = Farmer_Crop::where('id', $id)
-            ->select('id', 'crop_id', 'planting_date', 'estimated_harvest_date')
+        $farmer_crop = Farmer_Crop::where('farmer__crops.id', $id)
+            ->leftJoin('crops', 'farmer__crops.crop_id', 'crops.id')
+            ->select('farmer__crops.id', 'farmer__crops.crop_id', 'farmer__crops.planting_date', 'farmer__crops.estimated_harvest_date', 'farmer__crops.total_quantity', 'crops.name')
             ->get();
-
+        // dd($farmer_crop->toarray());
         $crop = Crop::select('id', 'name')->get();
 
         return view('farmer.farmer_crop.edit', compact('farmer_crop', 'crop'));

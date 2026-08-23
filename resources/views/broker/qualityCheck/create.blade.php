@@ -64,10 +64,10 @@
                                                         Grade {{ $item->grade_name }}
                                                     </td>
                                                     <td class="text-body border-0">
-                                                        {{ $item->max_moisture }}
+                                                        {{ $item->max_moisture }}%
                                                     </td>
                                                     <td class="border-0">
-                                                        {{ $item->max_impurity }}
+                                                        {{ $item->max_impurity }}%
                                                     </td>
                                                 </tr>
                                             @endforeach

@@ -49,7 +49,7 @@
                                     <tr>
                                         <td> {{ $item->name }} </td>
                                         <td> {{ $item->crop_name }} </td>
-                                        <td> {{ $item->grade_name }} </td>
+                                        <td> Grade{{ $item->grade_name }} </td>
                                         <td> {{ $item->total_quantity }}
                                             @if ($item->unit == 'basket')
                                                 တင်း
@@ -62,7 +62,8 @@
                                             @endif
                                         </td>
                                         <td>
-                                            <a href="{{ route('buyer-order#directPage' ,  [$item->broker_id, $item->batch_id]) }}" class=" text-decoration-none text-gradient-success w-100 mt-2">အော်ဒါတင်ရန်</a>
+                                            <a href="{{ route('buyer-order#directPage', [$item->broker_id, $item->batch_id]) }}"
+                                                class=" text-decoration-none text-gradient-success w-100 mt-2">အော်ဒါတင်ရန်</a>
                                         </td>
 
                                     </tr>

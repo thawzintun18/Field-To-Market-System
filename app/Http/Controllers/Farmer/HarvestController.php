@@ -18,6 +18,20 @@ class HarvestController extends Controller
 
         $harvest = Harvest::where('farmer_crop_id', $farmer_crop_id)->first();
 
+        $farmerCrop = Farmer_Crop::findOrFail($farmer_crop_id);
+
+        // ရိတ်သိမ်းစာရင်း ထပ်ထည့်ခွင့်မရှိတော့သော Status များ
+        if (in_array($farmerCrop->status, [
+            'READY_TO_SELL',
+            'SOLD',
+            'CANCELLED',
+        ])) {
+
+            return redirect()
+                ->back()
+                ->with('error', 'ဤသီးနှံသည် ဝယ်ယူနိုင်သောအခြေအနေသို့ ရောက်ရှိပြီးဖြစ်သောကြောင့် ရိတ်သိမ်းစာရင်း ထပ်မံထည့်သွင်း၍ မရတော့ပါ။');
+        }
+
         return view('farmer.harvest.create', compact('farmer_crop_id', 'harvest'));
     }
 

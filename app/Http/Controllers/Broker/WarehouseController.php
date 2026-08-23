@@ -23,7 +23,7 @@ class WarehouseController extends Controller
             ->paginate(5);
 
         $warehouse->getCollection()->transform(function ($item) {
-            $item->capacity = $this->enToMmNumber($item->capacity);
+            $item->capacity = $this->enToMmNumber(number_format($item->capacity, 0));
 
             return $item;
         });
@@ -133,7 +133,7 @@ class WarehouseController extends Controller
             ->where('id', $id)
             ->get()
             ->map(function ($item) {
-                $item->capacity = $this->enToMmNumber($item->capacity);
+                $item->capacity = $this->enToMmNumber(number_format($item->capacity, 0));
 
                 return $item;
             });

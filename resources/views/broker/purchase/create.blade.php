@@ -34,7 +34,7 @@
             </nav>
         </div>
 
-        <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+        {{-- <div class="card bg-white p-20 rounded-10 border border-white mb-4">
             <h3 class=" my-3" style="text-align: justify; line-height: 30px;"> {{ $farmer_crop[0]->farmer_name }} ၏
                 စိုက်ပျိုးမြေ {{ $farmer_crop[0]->farm_size_acre }}
                 ဧကတွင် စိုက်ပျိုးထားသော {{ $farmer_crop[0]->name }} သီးနှံ၏ စုစုပေါင်းအထွက်နှုန်း
@@ -174,6 +174,327 @@
                     </form>
                 </div>
             </div>
+        </div> --}}
+
+
+
+
+        <div class="purchase-create-wrapper">
+
+            <div class="purchase-card">
+
+                {{-- =========================
+             HEADER
+        ========================== --}}
+                <div class="purchase-header">
+
+                    <div class="purchase-header-content">
+
+                        <div class="purchase-title">
+
+                            <div class="purchase-title-icon">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </div>
+
+                            <h3 class=" text-white">
+                                ဝယ်ယူမှု စာရင်းသွင်းရန်
+                            </h3>
+
+                        </div>
+
+                        <p class="purchase-description">
+                            တောင်သူထံမှ ဝယ်ယူမည့် သီးနှံအချက်အလက်များနှင့်
+                            ဝယ်ယူမှုအသေးစိတ်များကို ဖြည့်သွင်းပေးပါ။
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                {{-- =========================
+             CROP SUMMARY
+        ========================== --}}
+                <div class="crop-summary">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-4">
+
+                            <div class="summary-item">
+
+                                <div class="summary-icon">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+
+                                <div>
+                                    <span class="summary-label">
+                                        တောင်သူ
+                                    </span>
+
+                                    <span class="summary-value">
+                                        {{ $farmer_crop[0]->farmer_name }}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4">
+
+                            <div class="summary-item">
+
+                                <div class="summary-icon">
+                                    <i class="fa-solid fa-seedling"></i>
+                                </div>
+
+                                <div>
+                                    <span class="summary-label">
+                                        သီးနှံ
+                                    </span>
+
+                                    <span class="summary-value">
+                                        {{ $farmer_crop[0]->name }}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4">
+
+                            <div class="summary-item">
+
+                                <div class="summary-icon">
+                                    <i class="fa-solid fa-weight-hanging"></i>
+                                </div>
+
+                                <div>
+                                    <span class="summary-label">
+                                        စုစုပေါင်းအထွက်နှုန်း
+                                    </span>
+
+                                    <span class="summary-value">
+
+                                        {{ $farmer_crop[0]->total_quantity }}
+
+                                        @if ($farmer_crop[0]->unit == 'basket')
+                                            တင်း
+                                        @elseif ($farmer_crop[0]->unit == 'viss')
+                                            ပိဿာ
+                                        @elseif ($farmer_crop[0]->unit == 'kg')
+                                            ကီလိုဂရမ်
+                                        @elseif ($farmer_crop[0]->unit == 'ton')
+                                            တန်
+                                        @endif
+
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {{-- =========================
+             FORM
+        ========================== --}}
+                <div class="purchase-form">
+
+                    <form action="{{ route('purchase#create') }}" method="post">
+
+                        @csrf
+
+                        <input type="hidden" name="farmer_crop_id" value="{{ $farmer_crop[0]->id }}">
+
+                        <input type="hidden" name="purchase_request_id" value="{{ $farmer_crop[0]->purchase_request_id }}">
+
+
+                        <div class="row">
+
+                            {{-- TOTAL GROSS WEIGHT --}}
+                            <div class="col-md-6">
+
+                                <div class="form-group-custom">
+
+                                    <label class="custom-label">
+
+                                        <i class="fa-solid fa-weight-scale"></i>
+
+                                        စုစုပေါင်း အလေးချိန်
+
+                                    </label>
+
+                                    <div class="input-wrapper">
+
+                                        <i class="input-icon fa-solid fa-weight-hanging"></i>
+
+                                        <input type="number" step="0.01" name="total_gross_weight"
+                                            value="{{ old('total_gross_weight') }}"
+                                            class="custom-input @error('total_gross_weight') is-invalid @enderror"
+                                            placeholder="စုစုပေါင်း အလေးချိန်ထည့်ပါ">
+
+                                    </div>
+
+                                    @error('total_gross_weight')
+                                        <div class="invalid-feedback d-block">
+                                            <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+                            </div>
+
+
+                            {{-- DEDUCTION --}}
+                            <div class="col-md-6">
+
+                                <div class="form-group-custom">
+
+                                    <label class="custom-label">
+
+                                        <i class="fa-solid fa-scale-unbalanced"></i>
+
+                                        လျော့ချအလေးချိန်
+
+                                    </label>
+
+                                    <div class="input-wrapper">
+
+                                        <i class="input-icon fa-solid fa-minus"></i>
+
+                                        <input type="number" step="0.01" name="total_deduction"
+                                            value="{{ old('total_deduction') }}"
+                                            class="custom-input @error('total_deduction') is-invalid @enderror"
+                                            placeholder="လျော့ချအလေးချိန်ထည့်ပါ">
+
+                                    </div>
+
+                                    @error('total_deduction')
+                                        <div class="invalid-feedback d-block">
+                                            <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+                            </div>
+
+
+                            {{-- PRICE --}}
+                            <div class="col-md-6">
+
+                                <div class="form-group-custom">
+
+                                    <label class="custom-label">
+
+                                        <i class="fa-solid fa-money-bill-wave"></i>
+
+                                        တစ်
+                                        @if ($farmer_crop[0]->unit == 'basket')
+                                            တင်း
+                                        @elseif ($farmer_crop[0]->unit == 'viss')
+                                            ပိဿာ
+                                        @elseif ($farmer_crop[0]->unit == 'kg')
+                                            ကီလိုဂရမ်
+                                        @elseif ($farmer_crop[0]->unit == 'ton')
+                                            တန်
+                                        @endif
+                                        လျှင် ဈေးနှုန်း
+
+                                    </label>
+
+                                    <div class="input-wrapper">
+
+                                        <i class="input-icon fa-solid fa-coins"></i>
+
+                                        <input type="number" step="0.01" name="price_per_unit"
+                                            value="{{ old('price_per_unit') }}"
+                                            class="custom-input @error('price_per_unit') is-invalid @enderror"
+                                            placeholder="တစ်ယူနစ် ဈေးနှုန်းထည့်ပါ">
+
+                                    </div>
+
+                                    @error('price_per_unit')
+                                        <div class="invalid-feedback d-block">
+                                            <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+                            </div>
+
+
+                            {{-- PURCHASE DATE --}}
+                            <div class="col-md-6">
+
+                                <div class="form-group-custom">
+
+                                    <label class="custom-label">
+
+                                        <i class="fa-solid fa-calendar-days"></i>
+
+                                        ဝယ်ယူသည့် ရက်စွဲ
+
+                                    </label>
+
+                                    <div class="input-wrapper">
+
+                                        <i class="input-icon fa-solid fa-calendar-check"></i>
+
+                                        <input type="date" name="purchased_at" value="{{ old('purchased_at') }}"
+                                            class="custom-input @error('purchased_at') is-invalid @enderror">
+
+                                    </div>
+
+                                    @error('purchased_at')
+                                        <div class="invalid-feedback d-block">
+                                            <i class="fa-solid fa-circle-exclamation me-1"></i>
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        {{-- =========================
+                     SUBMIT BUTTON
+                ========================== --}}
+                        <div class="text-center mt-3">
+
+                            <button type="submit" class="purchase-submit">
+
+                                <i class="fa-solid fa-cart-plus"></i>
+
+                                ဝယ်ယူမှု စာရင်းသွင်းမည်
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
         </div>
     </div>
 @endsection

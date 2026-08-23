@@ -8,10 +8,11 @@ class Farmer extends Model
 {
     protected $fillable = [
         'user_id',
+        'address',
+        'township',
+        'state_region',
         'latitude',
         'longitude',
-        'address',
-        'region',
         'farm_size_acre',
         'image',
 

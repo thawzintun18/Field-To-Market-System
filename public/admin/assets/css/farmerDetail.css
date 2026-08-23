@@ -1,0 +1,1350 @@
+/* =========================================================
+       FARMER DETAIL PAGE
+    ========================================================= */
+
+.farmer-detail-section {
+    padding: 30px 0;
+    background:
+        radial-gradient(circle at top left, #e0f2fe 0%, transparent 30%),
+        radial-gradient(circle at bottom right, #dcfce7 0%, transparent 30%),
+        #f8fafc;
+    min-height: 100vh;
+}
+
+/* Main Card */
+.farmer-detail-card {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    border-radius: 28px;
+    background: #ffffff;
+    box-shadow: 0 20px 55px rgba(15, 23, 42, 0.10);
+    animation: farmerCardIn .7s ease both;
+}
+
+@keyframes farmerCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+       HEADER
+    ========================================================= */
+
+.farmer-header {
+    position: relative;
+    padding: 35px;
+    background:
+        linear-gradient(135deg,
+            #064e3b,
+            #047857,
+            #10b981);
+    color: #fff;
+    overflow: hidden;
+}
+
+.farmer-header::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .08);
+    top: -100px;
+    right: -60px;
+    animation: floatingCircle 5s ease-in-out infinite;
+}
+
+.farmer-header::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .06);
+    bottom: -80px;
+    left: 20%;
+}
+
+@keyframes floatingCircle {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(15px);
+    }
+}
+
+.farmer-header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.farmer-title-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .16);
+    backdrop-filter: blur(8px);
+    font-size: 28px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .12);
+}
+
+.farmer-header h3 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.farmer-header p {
+    margin: 8px 0 0;
+    color: rgba(255, 255, 255, .82);
+    font-size: 14px;
+}
+
+/* =========================================================
+       PROFILE AREA
+    ========================================================= */
+
+.farmer-profile-area {
+    padding: 35px;
+}
+
+.farmer-profile-box {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 22px;
+    border-radius: 22px;
+    background:
+        linear-gradient(135deg,
+            #f0fdf4,
+            #ecfeff);
+    border: 1px solid #d1fae5;
+    transition: all .35s ease;
+}
+
+.farmer-profile-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(16, 185, 129, .12);
+}
+
+.farmer-image-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.farmer-image {
+    width: 105px;
+    height: 105px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #ffffff;
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, .15);
+}
+
+.farmer-image-default {
+    width: 105px;
+    height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg,
+            #10b981,
+            #059669);
+    color: white;
+    font-size: 42px;
+    border: 5px solid white;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .15);
+}
+
+.farmer-online-dot {
+    position: absolute;
+    right: 7px;
+    bottom: 8px;
+    width: 19px;
+    height: 19px;
+    background: #22c55e;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    animation: pulseDot 1.8s infinite;
+}
+
+@keyframes pulseDot {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, .5);
+    }
+
+    70% {
+        box-shadow: 0 0 0 9px rgba(34, 197, 94, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+}
+
+.farmer-profile-name {
+    font-size: 22px;
+    font-weight: 800;
+    color: #064e3b;
+    margin-bottom: 6px;
+}
+
+.farmer-profile-role {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.farmer-profile-role i {
+    color: #10b981;
+    margin-right: 5px;
+}
+
+/* =========================================================
+       INFORMATION GRID
+    ========================================================= */
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 32px 0 18px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.section-title-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #dcfce7;
+    color: #059669;
+}
+
+.info-item {
+    height: 100%;
+    padding: 19px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    transition: all .35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.info-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg,
+            #10b981,
+            #06b6d4);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform .35s ease;
+}
+
+.info-item:hover {
+    transform: translateY(-5px);
+    border-color: #a7f3d0;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, .08);
+}
+
+.info-item:hover::before {
+    transform: scaleY(1);
+}
+
+.info-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #ecfdf5;
+    color: #059669;
+    font-size: 18px;
+    margin-bottom: 12px;
+    transition: all .3s ease;
+}
+
+.info-item:hover .info-icon {
+    transform: rotate(8deg) scale(1.08);
+    background: #059669;
+    color: #fff;
+}
+
+.info-label {
+    display: block;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 5px;
+}
+
+.info-value {
+    color: #1e293b;
+    font-size: 15px;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+/* =========================================================
+       LOCATION
+    ========================================================= */
+
+.location-card {
+    margin-top: 28px;
+    padding: 20px;
+    border-radius: 22px;
+    background: linear-gradient(135deg,
+            #eff6ff,
+            #f0fdf4);
+    border: 1px solid #dbeafe;
+}
+
+.location-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.location-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.location-title i {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.location-badge {
+    padding: 7px 13px;
+    border-radius: 30px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#profileLocationMap {
+    width: 100%;
+    height: 390px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 4px solid #fff;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .12);
+}
+
+.no-location {
+    padding: 55px 20px;
+    text-align: center;
+    border-radius: 18px;
+    background: #fff;
+    color: #94a3b8;
+}
+
+.no-location i {
+    font-size: 45px;
+    margin-bottom: 12px;
+    color: #cbd5e1;
+}
+
+/* =========================================================
+       MAP MARKER
+    ========================================================= */
+
+.custom-profile-marker {
+    background: transparent !important;
+    border: none !important;
+}
+
+.profile-marker-wrapper {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-marker {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50% 50% 50% 0;
+    background: linear-gradient(135deg,
+            #2563eb,
+            #1d4ed8);
+    color: #fff;
+    font-size: 21px;
+    transform: rotate(-45deg);
+    border: 4px solid #fff;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, .35);
+    animation: markerBounce 2s ease-in-out infinite;
+}
+
+.profile-marker i {
+    transform: rotate(45deg);
+}
+
+@keyframes markerBounce {
+
+    0%,
+    100% {
+        transform: rotate(-45deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(-45deg) translateY(-7px);
+    }
+}
+
+/* =========================================================
+       BUTTON
+    ========================================================= */
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 13px;
+    border: 0;
+    background: #0f172a;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all .3s ease;
+}
+
+.back-button:hover {
+    color: #fff;
+    background: #059669;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(5, 150, 105, .25);
+}
+
+/* =========================================================
+       RESPONSIVE
+    ========================================================= */
+
+@media (max-width: 767px) {
+
+    .farmer-header {
+        padding: 25px;
+    }
+
+    .farmer-profile-area {
+        padding: 22px;
+    }
+
+    .farmer-profile-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .farmer-header h3 {
+        font-size: 21px;
+    }
+
+    #profileLocationMap {
+        height: 320px;
+    }
+
+    .location-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* =========================================================
+       FARM LIST SECTION
+    ========================================================= */
+
+.farm-list-section {
+    padding: 30px 0;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at 10% 10%,
+            rgba(34, 197, 94, .12),
+            transparent 28%),
+        radial-gradient(circle at 90% 90%,
+            rgba(14, 165, 233, .10),
+            transparent 28%),
+        #f8fafc;
+}
+
+
+/* =========================================================
+       FARM CARD
+    ========================================================= */
+
+.farm-detail-card {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+
+    border-radius: 26px;
+
+    background: rgba(255, 255, 255, .92);
+
+    border: 1px solid rgba(226, 232, 240, .8);
+
+    box-shadow:
+        0 15px 40px rgba(15, 23, 42, .07);
+
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease,
+        border-color .4s ease;
+
+    animation:
+        farmCardAppear .65s ease both;
+}
+
+
+@keyframes farmCardAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+.farm-detail-card:hover {
+
+    transform: translateY(-8px);
+
+    border-color: rgba(34, 197, 94, .35);
+
+    box-shadow:
+        0 25px 60px rgba(15, 23, 42, .13);
+
+}
+
+
+/* =========================================================
+       TOP COLOR BAR
+    ========================================================= */
+
+.farm-top-bar {
+
+    height: 6px;
+
+    background:
+        linear-gradient(90deg,
+            #15803d,
+            #22c55e,
+            #14b8a6,
+            #0ea5e9);
+
+}
+
+
+/* =========================================================
+       MAP
+    ========================================================= */
+
+.farm-map-wrapper {
+
+    position: relative;
+
+    padding: 15px 15px 0;
+}
+
+
+.farm-map {
+
+    width: 100%;
+    height: 270px;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    background: #e2e8f0;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, .8),
+        0 8px 25px rgba(15, 23, 42, .08);
+
+    transition:
+        transform .45s ease;
+}
+
+
+.farm-detail-card:hover .farm-map {
+
+    transform: scale(1.015);
+
+}
+
+
+/* =========================================================
+       MAP BADGE
+    ========================================================= */
+
+.farm-map-badge {
+
+    position: absolute;
+
+    top: 28px;
+    left: 28px;
+
+    z-index: 500;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 8px 13px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255, 255, 255, .93);
+
+    backdrop-filter:
+        blur(8px);
+
+    color: #166534;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 8px 20px rgba(15, 23, 42, .12);
+
+}
+
+
+.farm-map-badge i {
+
+    color: #16a34a;
+
+    animation:
+        locationPulse 1.8s infinite;
+
+}
+
+
+@keyframes locationPulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.25);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* =========================================================
+       CARD BODY
+    ========================================================= */
+
+.farm-card-body {
+
+    padding: 22px 22px 24px;
+
+}
+
+
+/* =========================================================
+       FARMER HEADER
+    ========================================================= */
+
+.farmer-mini-profile {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.farmer-avatar {
+
+    width: 54px;
+    height: 54px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(135deg,
+            #dcfce7,
+            #d1fae5);
+
+    color: #15803d;
+
+    font-size: 22px;
+
+    box-shadow:
+        0 8px 20px rgba(22, 101, 52, .10);
+
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        color .35s ease;
+
+}
+
+
+.farm-detail-card:hover .farmer-avatar {
+
+    transform:
+        rotate(-6deg) scale(1.08);
+
+    background:
+        linear-gradient(135deg,
+            #16a34a,
+            #059669);
+
+    color: #fff;
+
+}
+
+
+.farmer-label {
+
+    font-size: 11px;
+
+    color: #94a3b8;
+
+    margin-bottom: 3px;
+
+}
+
+
+.farmer-name {
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+    color: #14532d;
+
+    line-height: 1.4;
+
+}
+
+
+/* =========================================================
+       FARM ID BADGE
+    ========================================================= */
+
+.farm-id-badge {
+
+    margin-left: auto;
+
+    padding: 7px 11px;
+
+    border-radius: 10px;
+
+    background: #f0fdf4;
+
+    color: #15803d;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================================
+       INFORMATION GRID
+    ========================================================= */
+
+.farm-info-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.farm-info-box {
+
+    min-height: 82px;
+
+    padding: 13px;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(135deg,
+            #f8fafc,
+            #f0fdf4);
+
+    border: 1px solid #e2e8f0;
+
+    transition:
+        all .3s ease;
+
+}
+
+
+.farm-info-box:hover {
+
+    transform: translateY(-3px);
+
+    background: #ffffff;
+
+    border-color: #bbf7d0;
+
+    box-shadow:
+        0 8px 20px rgba(15, 23, 42, .06);
+
+}
+
+
+.farm-info-icon {
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #dcfce7;
+
+    color: #16a34a;
+
+    font-size: 15px;
+
+    margin-bottom: 7px;
+
+}
+
+
+.farm-info-label {
+
+    display: block;
+
+    font-size: 10px;
+
+    color: #94a3b8;
+
+    margin-bottom: 3px;
+
+}
+
+
+.farm-info-value {
+
+    color: #334155;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    word-break: break-word;
+
+    line-height: 1.5;
+
+}
+
+
+/* =========================================================
+       LOCATION COORDINATES
+    ========================================================= */
+
+.coordinate-row {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.coordinate-box {
+
+    flex: 1;
+
+    padding: 11px 13px;
+
+    border-radius: 14px;
+
+    background: #f8fafc;
+
+    border: 1px dashed #cbd5e1;
+
+    transition: all .3s ease;
+
+}
+
+
+.coordinate-box:hover {
+
+    border-color: #86efac;
+
+    background: #f0fdf4;
+
+}
+
+
+.coordinate-label {
+
+    display: block;
+
+    font-size: 10px;
+
+    color: #94a3b8;
+
+    margin-bottom: 3px;
+
+}
+
+
+.coordinate-value {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    color: #334155;
+
+    word-break: break-all;
+
+}
+
+
+/* =========================================================
+       BUTTON AREA
+    ========================================================= */
+
+.farm-action-buttons {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    padding-top: 5px;
+
+}
+
+
+.farm-btn {
+
+    position: relative;
+
+    overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    min-height: 46px;
+
+    padding: 10px 12px;
+
+    border-radius: 14px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+
+}
+
+
+.farm-btn::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, .35),
+            transparent);
+
+    transform: skewX(-20deg);
+
+    transition:
+        left .55s ease;
+
+}
+
+
+.farm-btn:hover::before {
+
+    left: 140%;
+
+}
+
+
+.farm-btn:hover {
+
+    transform: translateY(-4px);
+
+}
+
+
+.btn-arrow {
+
+    margin-left: auto;
+
+    transition:
+        transform .3s ease;
+
+}
+
+
+.farm-btn:hover .btn-arrow {
+
+    transform:
+        translateX(4px);
+
+}
+
+
+/* =========================================================
+       CROP BUTTON
+    ========================================================= */
+
+.crop-btn {
+
+    background:
+        linear-gradient(135deg,
+            #15803d,
+            #16a34a);
+
+    color: #fff;
+
+    box-shadow:
+        0 8px 18px rgba(22, 163, 74, .20);
+
+}
+
+
+.crop-btn:hover {
+
+    color: #fff;
+
+    background:
+        linear-gradient(135deg,
+            #166534,
+            #15803d);
+
+    box-shadow:
+        0 12px 25px rgba(22, 163, 74, .30);
+
+}
+
+
+/* =========================================================
+       PAYMENT BUTTON
+    ========================================================= */
+
+.payment-method-btn {
+
+    background:
+        linear-gradient(135deg,
+            #0369a1,
+            #0284c7);
+
+    color: #fff;
+
+    box-shadow:
+        0 8px 18px rgba(2, 132, 199, .18);
+
+}
+
+
+.payment-method-btn:hover {
+
+    color: #fff;
+
+    background:
+        linear-gradient(135deg,
+            #075985,
+            #0369a1);
+
+    box-shadow:
+        0 12px 25px rgba(2, 132, 199, .28);
+
+}
+
+
+/* =========================================================
+       MAP MARKER
+    ========================================================= */
+
+.farm-location-marker {
+
+    background: transparent !important;
+
+    border: none !important;
+
+}
+
+
+.farm-marker-pulse {
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    animation:
+        farmMarkerPulse 1.8s infinite;
+
+}
+
+
+.farm-marker {
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50% 50% 50% 0;
+
+    background:
+        linear-gradient(135deg,
+            #16a34a,
+            #15803d);
+
+    color: white;
+
+    font-size: 17px;
+
+    transform:
+        rotate(-45deg);
+
+    border:
+        3px solid white;
+
+    box-shadow:
+        0 6px 18px rgba(22, 163, 74, .45);
+
+}
+
+
+.farm-marker i {
+
+    transform:
+        rotate(45deg);
+
+}
+
+
+@keyframes farmMarkerPulse {
+
+    0% {
+
+        box-shadow:
+            0 0 0 0 rgba(34, 197, 94, .45);
+
+    }
+
+    70% {
+
+        box-shadow:
+            0 0 0 13px rgba(34, 197, 94, 0);
+
+    }
+
+    100% {
+
+        box-shadow:
+            0 0 0 0 rgba(34, 197, 94, 0);
+
+    }
+
+}
+
+
+/* =========================================================
+       NO LOCATION
+    ========================================================= */
+
+.farm-no-location {
+
+    height: 270px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(135deg,
+            #f8fafc,
+            #f1f5f9);
+
+    color: #94a3b8;
+
+}
+
+
+.farm-no-location i {
+
+    display: block;
+
+    font-size: 40px;
+
+    margin-bottom: 10px;
+
+    color: #cbd5e1;
+
+}
+
+
+/* =========================================================
+       RESPONSIVE
+    ========================================================= */
+
+@media (max-width: 575px) {
+
+    .farm-info-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+    .farm-action-buttons {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+    .coordinate-row {
+
+        flex-direction: column;
+
+    }
+
+    .farmer-name {
+
+        font-size: 17px;
+
+    }
+
+    .farm-map {
+
+        height: 240px;
+
+    }
+
+}
