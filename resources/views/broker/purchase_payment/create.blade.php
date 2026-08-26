@@ -128,7 +128,7 @@
 
                                     <div class="payment-input-wrapper">
 
-                                        <i class="payment-input-icon fa-solid fa-money-bill-wave"></i>
+                                        {{-- <i class="payment-input-icon fa-solid fa-money-bill-wave"></i> --}}
 
                                         <input type="text" id="totalAmount" name="totalAmount" readonly
                                             class="payment-input @error('totalAmount') is-invalid @enderror"
@@ -164,7 +164,7 @@
 
                                     <div class="payment-input-wrapper">
 
-                                        <i class="payment-input-icon fa-solid fa-coins"></i>
+                                        {{-- <i class="payment-input-icon fa-solid fa-coins"></i> --}}
 
                                         <input type="number" step="0.01" min="1" id="paidAmount"
                                             name="paidAmount"
@@ -201,7 +201,7 @@
 
                                     <div class="payment-input-wrapper">
 
-                                        <i class="payment-input-icon fa-solid fa-credit-card"></i>
+                                        {{-- <i class="payment-input-icon fa-solid fa-credit-card"></i> --}}
 
                                         <select name="farmerPaymentMethodId" id="farmerPaymentMethodId"
                                             class="payment-select @error('farmerPaymentMethod') is-invalid @enderror"
@@ -256,7 +256,7 @@
 
                                     <div class="payment-input-wrapper">
 
-                                        <i class="payment-input-icon fa-solid fa-hashtag"></i>
+                                        {{-- <i class="payment-input-icon fa-solid fa-hashtag"></i> --}}
 
                                         <input type="text" name="receiverAccountNumber" id="receiverAccountNumber"
                                             class="payment-input" value="{{ old('receiverAccountNumber') }}"
@@ -286,7 +286,7 @@
 
                                     <div class="payment-input-wrapper">
 
-                                        <i class="payment-input-icon fa-solid fa-user-circle"></i>
+                                        {{-- <i class="payment-input-icon fa-solid fa-user-circle"></i> --}}
 
                                         <input type="text" name="senderName" id="senderName"
                                             class="payment-input @error('senderName') is-invalid @enderror"
@@ -323,7 +323,7 @@
 
                                     <div class="payment-input-wrapper">
 
-                                        <i class="payment-input-icon fa-solid fa-phone"></i>
+                                        {{-- <i class="payment-input-icon fa-solid fa-phone"></i> --}}
 
                                         <input type="text" name="senderAccountNumber" id="senderAccountNumber"
                                             class="payment-input @error('senderAccountNumber') is-invalid @enderror"
@@ -360,7 +360,7 @@
 
                                     <div class="payment-input-wrapper">
 
-                                        <i class="payment-input-icon fa-solid fa-calendar-check"></i>
+                                        {{-- <i class="payment-input-icon fa-solid fa-calendar-check"></i> --}}
 
                                         <input type="date" name="paymentDate" id="paymentDate"
                                             class="payment-input @error('paymentDate') is-invalid @enderror"
