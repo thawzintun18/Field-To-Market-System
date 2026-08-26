@@ -22,7 +22,7 @@
 
         {{-- =========================================================
      BROKER NAVIGATION
-========================================================= --}}
+        ========================================================= --}}
 
         <div class="broker-navigation">
 
@@ -78,7 +78,7 @@
 
 
                 {{-- Warehouse --}}
-                <a href="{{ route('broker#warehouseList' , [$user_id, $broker_id]) }}" class="broker-nav-item">
+                <a href="{{ route('broker#warehouseList', [$user_id, $broker_id]) }}" class="broker-nav-item">
 
                     <div class="broker-nav-icon warehouse-icon-bg">
                         <i class="ti ti-building-warehouse"></i>
@@ -102,7 +102,7 @@
 
 
                 {{-- Buyer Order --}}
-                <a href="{{ route('broker#buyerOrderList' , [$user_id, $broker_id]) }}" class="broker-nav-item">
+                <a href="{{ route('broker#buyerOrderList', [$user_id, $broker_id]) }}" class="broker-nav-item">
 
                     <div class="broker-nav-icon buyer-icon-bg">
                         <i class="ti ti-shopping-bag"></i>
@@ -487,7 +487,8 @@
 
                             <div class="purchase-action">
 
-                                <a href="{{ route('broker#farmerPaymentList' , [$user_id , $broker_id , $item->purchase_id]) }}" class="payment-btn">
+                                <a href="{{ route('broker#farmerPaymentList', [$user_id, $broker_id, $item->purchase_id]) }}"
+                                    class="payment-btn">
 
                                     <span class="payment-btn-icon">
 

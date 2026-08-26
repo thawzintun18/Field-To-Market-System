@@ -159,6 +159,7 @@ class ShipmentController extends Controller
                 'shipments.to_location',
                 'shipments.delivery_fee',
                 'shipments.status as shipment_status',
+                'shipments.delivery_fee_status as shipment_delivery_fee_status',
 
                 'buyer_orders.unit',
                 'buyer_orders.address',
@@ -184,59 +185,351 @@ class ShipmentController extends Controller
 
     }
 
-    public function deliFreePayment($shipment_id)
+    // public function deliFreePayment($shipment_id)
+    // {
+    //     $shipment = Shipment::leftJoin(
+    //         'buyer_orders',
+    //         'shipments.buyer_order_id',
+    //         '=',
+    //         'buyer_orders.id'
+    //     )
+    //         ->leftJoin(
+    //             'drivers',
+    //             'shipments.driver_id',
+    //             '=',
+    //             'drivers.id'
+    //         )
+    //         ->leftJoin(
+    //             'users',
+    //             'drivers.user_id',
+    //             '=',
+    //             'users.id'
+    //         )
+    //         ->where('shipments.id', $shipment_id)
+    //         ->select(
+    //             'shipments.id as shipment_id',
+    //             'shipments.delivery_fee',
+    //             'shipments.quantity_shipped',
+    //             'shipments.distance_km',
+    //             'shipments.from_location',
+    //             'shipments.to_location',
+    //             'shipments.status',
+
+    //             'buyer_orders.id as buyer_order_id',
+    //             'buyer_orders.address',
+    //             'buyer_orders.township',
+    //             'buyer_orders.state_region',
+
+    //             'users.name as driver_name',
+    //             'drivers.phone as driver_phone',
+    //             'drivers.vehicle_number'
+    //         )
+    //         ->firstOrFail();
+
+    //     // Driver နဲ့သက်ဆိုင်တဲ့ Payment Methods
+    //     $paymentMethods = Driver_Payment_Method::where(
+    //         'driver_id',
+    //         $shipment->driver_id
+    //     )
+    //         ->where('status', 'Approved')
+    //         ->get();
+
+    //     return view(
+    //         'broker.orderShipment.deliveryFeePayment',
+    //         compact('shipment', 'paymentMethods')
+    //     );
+    // }
+
+    public function deliveryFeePage($id)
     {
-        $shipment = Shipment::leftJoin(
-            'buyer_orders',
-            'shipments.buyer_order_id',
-            '=',
-            'buyer_orders.id'
-        )
+        $shipment = DB::table('shipments')
+
+            ->leftJoin(
+                'buyer_orders',
+                'shipments.buyer_order_id',
+                '=',
+                'buyer_orders.id'
+            )
+
             ->leftJoin(
                 'drivers',
                 'shipments.driver_id',
                 '=',
                 'drivers.id'
             )
+
             ->leftJoin(
-                'users',
+                'users as driver_users',
                 'drivers.user_id',
                 '=',
-                'users.id'
+                'driver_users.id'
             )
-            ->where('shipments.id', $shipment_id)
+
+            ->leftJoin(
+                'crops',
+                'buyer_orders.crop_id',
+                '=',
+                'crops.id'
+            )
+
             ->select(
-                'shipments.id as shipment_id',
-                'shipments.delivery_fee',
-                'shipments.quantity_shipped',
-                'shipments.distance_km',
-                'shipments.from_location',
-                'shipments.to_location',
-                'shipments.status',
+                'shipments.*',
 
-                'buyer_orders.id as buyer_order_id',
-                'buyer_orders.address',
-                'buyer_orders.township',
-                'buyer_orders.state_region',
+                'buyer_orders.quantity_required',
+                'buyer_orders.unit',
 
-                'users.name as driver_name',
+                'crops.name as crop_name',
+
                 'drivers.phone as driver_phone',
-                'drivers.vehicle_number'
+                'drivers.vehicle_number',
+
+                'driver_users.name as driver_name'
             )
-            ->firstOrFail();
 
-        // Driver နဲ့သက်ဆိုင်တဲ့ Payment Methods
-        $paymentMethods = Driver_Payment_Method::where(
-            'driver_id',
-            $shipment->driver_id
-        )
-            ->where('status', 'Approved')
+            ->where('shipments.id', $id)
+
+            ->first();
+        if (! $shipment) {
+
+            abort(
+                404,
+                'Shipment အချက်အလက်ကို ရှာမတွေ့ပါ။'
+            );
+
+        }
+        if (! $shipment->driver_id) {
+
+            return redirect()
+                ->back()
+                ->with(
+                    'error',
+                    'ဒီ Shipment အတွက် Driver သတ်မှတ်ထားခြင်း မရှိသေးပါ။'
+                );
+
+        }
+        $paymentMethods = DB::table('driver_payment_methods')
+
+            ->where(
+                'driver_id',
+                $shipment->driver_id
+            )
+
+            ->where(
+                'status',
+                'Approved'
+            )
+
+            ->orderBy(
+                'method_type'
+            )
+
             ->get();
-
         return view(
-            'broker.orderShipment.deliveryFeePayment',
-            compact('shipment', 'paymentMethods')
+            'broker.orderShipment.deliveryFee',
+            compact(
+                'shipment',
+                'paymentMethods'
+            )
         );
+    }
+
+    public function storeDeliveryFeePayment(
+        Request $request,
+        $id
+    ) {
+        $shipment = DB::table('shipments')
+            ->where('id', $id)
+            ->first();
+
+        if (! $shipment) {
+
+            return back()
+                ->withInput()
+                ->with(
+                    'error',
+                    'Shipment အချက်အလက်ကို ရှာမတွေ့ပါ။'
+                );
+
+        }
+        if (
+            $shipment->delivery_fee === null ||
+            $shipment->delivery_fee <= 0
+        ) {
+
+            return back()
+                ->withInput()
+                ->with(
+                    'error',
+                    'ဒီ Shipment အတွက် ပေးချေရမည့် ပို့ဆောင်ခ မရှိပါ။'
+                );
+
+        }
+
+        $alreadyPaid = DB::table('shipment_payments')
+            ->where(
+                'shipment_id',
+                $shipment->id
+            )
+            ->exists();
+
+        if ($alreadyPaid) {
+
+            return back()
+                ->with(
+                    'error',
+                    'ဒီ Shipment အတွက် ပို့ဆောင်ခ ပေးချေပြီးသား ဖြစ်ပါသည်။'
+                );
+
+        }
+
+        $validated = $request->validate(
+
+            [
+
+                'payment_method_id' => [
+                    'required',
+                    'integer',
+                    'exists:driver_payment_methods,id',
+                ],
+
+                'account_name'      => [
+                    'required',
+                    'string',
+                    'max:255',
+                ],
+
+                'account_number'    => [
+                    'required',
+                    'string',
+                    'max:100',
+                ],
+
+                'image'             => [
+                    'required',
+                    'image',
+                    'mimes:jpg,jpeg,png,webp',
+                    'max:5120',
+                ],
+
+            ],
+
+            [
+
+                'payment_method_id.required' =>
+                'ငွေလက်ခံမည့် ငွေပေးချေမှုနည်းလမ်းကို ရွေးချယ်ပေးပါ။',
+
+                'payment_method_id.exists'   =>
+                'ရွေးချယ်ထားသော ငွေပေးချေမှုနည်းလမ်း မမှန်ကန်ပါ။',
+
+                'account_name.required'      =>
+                'ငွေလွှဲသူအမည်ကို ထည့်သွင်းပေးပါ။',
+
+                'account_name.max'           =>
+                'ငွေလွှဲသူအမည်သည် စာလုံးရေ ၂၅၅ ထက် မပိုရပါ။',
+
+                'account_number.required'    =>
+                'ငွေလွှဲသူ Account Number ကို ထည့်သွင်းပေးပါ။',
+
+                'account_number.max'         =>
+                'Account Number သည် စာလုံးရေ ၁၀၀ ထက် မပိုရပါ။',
+
+                'image.required'             =>
+                'ငွေလွှဲပြေစာပုံကို တင်ပေးပါ။',
+
+                'image.image'                =>
+                'တင်ထားသောဖိုင်သည် ပုံဖိုင်ဖြစ်ရပါမည်။',
+
+                'image.mimes'                =>
+                'ငွေလွှဲပြေစာသည် JPG, JPEG, PNG သို့မဟုတ် WEBP ဖိုင်ဖြစ်ရပါမည်။',
+
+                'image.max'                  =>
+                'ငွေလွှဲပြေစာပုံသည် 5MB ထက် မပိုရပါ။',
+
+            ]
+
+        );
+
+        $paymentMethod = DB::table('driver_payment_methods')
+
+            ->where(
+                'id',
+                $validated['payment_method_id']
+            )
+
+            ->where(
+                'driver_id',
+                $shipment->driver_id
+            )
+
+            ->where(
+                'status',
+                'Approved'
+            )
+
+            ->first();
+
+        if (! $paymentMethod) {
+
+            return back()
+                ->withInput()
+                ->with(
+                    'error',
+                    'ရွေးချယ်ထားသော ငွေလက်ခံအကောင့်သည် ဒီ Driver နှင့် မသက်ဆိုင်ပါ။'
+                );
+
+        }
+
+        $imagePath = null;
+        if ($request->hasFile('image')) {
+
+            $imagePath = $request
+                ->file('image')
+                ->store(
+                    'shipment-payments',
+                    'public'
+                );
+
+        }
+        DB::table('shipment_payments')
+            ->insert([
+
+                'shipment_id'    => $shipment->id,
+                // Shipment ထဲကတွက်ပြီးသား Delivery Fee
+                'amount'         => $shipment->delivery_fee,
+                // Driver Payment Method
+                'payment_method' =>
+                $paymentMethod->method_type,
+                // ငွေလွှဲသူ
+                'account_name'   =>
+                $validated['account_name'],
+                'account_number' =>
+                $validated['account_number'],
+                'image'          =>
+                $imagePath,
+                'created_at'     => now(),
+                'updated_at'     => now(),
+            ]);
+
+        // Shipment Payment Status ပြောင်း
+        DB::table('shipments')
+            ->where('id', $shipment->id)
+            ->update([
+
+                'delivery_fee_status' => 'paid',
+
+                'updated_at'          => now(),
+
+            ]);
+
+        return redirect()
+            ->route(
+                'broker#shipment#detail',
+                $shipment->id
+            )
+            ->with(
+                'success',
+                'ပို့ဆောင်ခ ပေးချေမှုကို အောင်မြင်စွာ တင်သွင်းပြီးပါပြီ။'
+            );
     }
 
     public function driverList(
@@ -445,7 +738,7 @@ class ShipmentController extends Controller
     {
         $shipment = DB::table('shipments')
 
-            // Buyer Order
+        // Buyer Order
             ->leftJoin(
                 'buyer_orders',
                 'shipments.buyer_order_id',
@@ -453,7 +746,7 @@ class ShipmentController extends Controller
                 'buyer_orders.id'
             )
 
-            // Driver
+        // Driver
             ->leftJoin(
                 'drivers',
                 'shipments.driver_id',
@@ -461,7 +754,7 @@ class ShipmentController extends Controller
                 'drivers.id'
             )
 
-            // Driver User
+        // Driver User
             ->leftJoin(
                 'users as driver_users',
                 'drivers.user_id',
@@ -469,7 +762,7 @@ class ShipmentController extends Controller
                 'driver_users.id'
             )
 
-            // Crop
+        // Crop
             ->leftJoin(
                 'crops',
                 'buyer_orders.crop_id',
@@ -1288,37 +1581,37 @@ class ShipmentController extends Controller
         |--------------------------------------------------------------------------
         */
 
-            $fuelRequired =
-                $distanceKm / $fuelConsumption;
+        $fuelRequired =
+            $distanceKm / $fuelConsumption;
 
-            /*
+        /*
         |--------------------------------------------------------------------------
         | Fuel Cost
         |--------------------------------------------------------------------------
         */
 
-            $fuelCost =
-                $fuelRequired * $fuelPrice;
+        $fuelCost =
+            $fuelRequired * $fuelPrice;
 
-            /*
+        /*
         |--------------------------------------------------------------------------
         | Maintenance + Driver + Profit
         |--------------------------------------------------------------------------
         */
 
-            $otherCost =
-                $distanceKm * 500;
+        $otherCost =
+            $distanceKm * 500;
 
-            /*
+        /*
         |--------------------------------------------------------------------------
         | Total Delivery Fee
         |--------------------------------------------------------------------------
         */
 
-            return round(
-                $fuelCost + $otherCost,
-                2
-            );
+        return round(
+            $fuelCost + $otherCost,
+            2
+        );
     }
 
     public function fuelCreate($buyerOrderId, $driver_id)

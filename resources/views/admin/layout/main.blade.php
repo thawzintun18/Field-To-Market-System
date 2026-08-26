@@ -13,6 +13,7 @@
     <meta name="keywords"
         content="Mantis, Dashboard UI Kit, Bootstrap 5, Admin Template, Admin Dashboard, CRM, CMS, Bootstrap Admin Template">
     <meta name="author" content="CodedThemes">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- [Favicon] icon -->
     {{-- <link rel="icon" href="{{ asset('admin/assets/images/favicon.svg') }}" type="image/x-icon"> --}}
@@ -110,6 +111,12 @@
                         <a href="{{ route('broker#accountList') }}" class="pc-link">
                             <span class="pc-micon"><i class="ti ti-building-store"></i></span>
                             <span class="pc-mtext">အ၀ယ်ဒိုင်စာရင်း</span>
+                        </a>
+                    </li>
+                    <li class="pc-item">
+                        <a href="{{ route('buyer#accountList') }}" class="pc-link">
+                            <span class="pc-micon"><i class="fa-solid fa-building"></i></span>
+                            <span class="pc-mtext">ကုမ္ပဏီစာရင်း</span>
                         </a>
                     </li>
                     <li class="pc-item">

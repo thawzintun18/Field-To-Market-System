@@ -125,12 +125,16 @@ Route::group(['prefix' => 'broker', 'middleware' => 'BrokerMiddleware'], functio
     Route::group(['prefix' => 'shipment'], function () {
         Route::get('list', [ShipmentController::class, 'shipmentList'])->name('broker#shipment#list');
         Route::get('orderShipment', [ShipmentController::class, 'orderShipmentList'])->name('broker#orderShipment#list');
-        Route::get('deliFeePayment/{shipment_id}', [ShipmentController::class, 'deliFreePayment'])->name('broker#deliFree#payment');
         Route::get('driverList/{buyerOrderId}/{shipmentId?}', [ShipmentController::class, 'driverList'])->name('broker#driverList');
         Route::get('detail/{id}',[ShipmentController::class, 'detail'])->name('broker#shipment#detail');
         // Route::get('directShipmentPage/{buyerOrderId}', [ShipmentController::class, 'directShipmentPage'])->name('broker#directShipment');
         Route::get('create/{buyerOrderId}/{driver_id}', [ShipmentController::class, 'create'])->name('broker#shipment#create');
         Route::post('store', [ShipmentController::class, 'store'])->name('broker#shipment#store');
+
+        // Delivery Fee Payment Page
+        Route::get('shipment/{id}/delivery-fee',[ShipmentController::class, 'deliveryFeePage'])->name('broker#shipment#deliveryFee');
+        // Submit Delivery Fee Payment
+        Route::post('shipment/{id}/delivery-fee/payment',[ShipmentController::class, 'storeDeliveryFeePayment'])->name('broker#shipment#storeDeliveryFeePayment');
 
     });
 

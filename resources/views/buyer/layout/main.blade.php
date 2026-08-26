@@ -41,8 +41,10 @@
     <link rel="stylesheet" href=" {{ asset('buyer/assets/css/profile.css') }} ">
     <link rel="stylesheet" href=" {{ asset('buyer/assets/css/broker.css') }} ">
 
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
     <!-- End layout styles -->
 </head>
+@yield('css')
 
 <body>
     <div class="container-scroller">
@@ -119,7 +121,7 @@
                                     width="50px" height="50px" class=" rounded-circle" alt="profile" />
                                 <span class="login-status online"></span>
                                 <!--change to offline or busy as needed-->
-                            </div> 
+                            </div>
                             <div class="nav-profile-text d-flex flex-column">
                                 <span class="font-weight-bold mb-2">{{ Auth::user()->name }}</span>
                                 {{-- <span class="text-secondary text-small">Project Manager</span> --}}

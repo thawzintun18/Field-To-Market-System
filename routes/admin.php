@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminDriverController;
 use App\Http\Controllers\Admin\BrokerController;
+use App\Http\Controllers\Admin\BuyerController;
 use App\Http\Controllers\Admin\FarmerController;
 use App\Http\Controllers\Admin\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -40,6 +41,16 @@ Route::group(['prefix' => 'admin', 'middleware' => 'AdminMiddleware'], function 
         Route::get('invoiceList/{user_id}/{broker_id}/{buyer_order_id}', [BrokerController::class, 'invoiceList'])->name('broker#invoiceList');
         Route::get('brokerPaymentList/{user_id}/{broker_id}/{invoice_id}', [BrokerController::class, 'brokerPaymentList'])->name('broker#brokerPaymentList');
         Route::get('farmerPaymentList/{user_id}/{broker_id}/{purchase_id}', [BrokerController::class, 'farmerPaymentList'])->name('broker#farmerPaymentList');
+    });
+
+    Route::group(['prefix' => 'buyer'], function(){
+        Route::get('accountList', [BuyerController::class, 'accountList'])->name('buyer#accountList');
+        // Change Status
+        Route::post('/change-status',[BuyerController::class, 'changeStatus'])->name('buyer#changeStatus');;
+        // Account Detail
+        Route::get('/account-detail/{user_id}',[BuyerController::class, 'accountDetail'])->name('buyer#accountDetail');;
+        // Buyer Order List
+        Route::get('/orders/{buyer_id}',[BuyerController::class, 'orderList'])->name('buyer#orderList');
     });
 
     Route::group(['prefix' => 'driver'], function(){

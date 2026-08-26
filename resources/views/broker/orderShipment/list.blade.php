@@ -431,13 +431,29 @@
                                 </div>
 
 
-                                <a href="" class="btn btn-primary w-100"> {{-- {{ route('broker#deliFree#payment', $item->shipment_id) }} --}}
-
+                                {{-- <a href="{{ route('broker#shipment#deliveryFee', $item->shipment_id) }}"
+                                    class="btn btn-primary w-100">
                                     <i class="fa-solid fa-money-bill-wave me-1"></i>
-
                                     ပို့ဆောင်ခ ပေးချေရန်
+                                </a> --}}
+                                @if ($item->shipment_delivery_fee_status === 'unpaid')
+                                    <a href="{{ route('broker#shipment#deliveryFee', $item->shipment_id) }}"
+                                        class="btn btn-success w-100">
 
-                                </a>
+                                        <i class="fa-solid fa-money-bill-transfer me-2"></i>
+
+                                        ပို့ဆောင်ခ ပေးချေရန်
+
+                                    </a>
+                                @elseif ($item->shipment_delivery_fee_status === 'paid')
+                                    <span class="badge bg-success rounded-pill px-3 py-2">
+
+                                        <i class="fa-solid fa-circle-check me-1"></i>
+
+                                        ပို့ဆောင်ခ ပေးချေပြီး
+
+                                    </span>
+                                @endif
 
                             </div>
 
