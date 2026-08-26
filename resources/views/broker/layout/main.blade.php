@@ -21,6 +21,8 @@
     <link href=" {{ asset('broker/assets/css/purchase.css') }} " rel="stylesheet" />
     <link href=" {{ asset('broker/assets/css/farmerdetail.css') }} " rel="stylesheet" />
     <link href=" {{ asset('broker/assets/css/payment.css') }} " rel="stylesheet" />
+    <link href=" {{ asset('broker/assets/css/quality.css') }} " rel="stylesheet" />
+    <link href=" {{ asset('broker/assets/css/paymentMethod.css') }} " rel="stylesheet" />
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 

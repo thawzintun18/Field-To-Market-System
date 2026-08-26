@@ -3,8 +3,8 @@
 @section('css')
     <style>
         /* =========================================================
-                               DRIVER MANAGEMENT PAGE
-                            ========================================================= */
+                                   DRIVER MANAGEMENT PAGE
+                                ========================================================= */
 
         .driver-page {
             min-height: 100vh;
@@ -26,8 +26,8 @@
 
 
         /* =========================================================
-                               PAGE HEADER
-                            ========================================================= */
+                                   PAGE HEADER
+                                ========================================================= */
 
         .driver-header {
             position: relative;
@@ -114,8 +114,8 @@
 
 
         /* =========================================================
-                               COMMON CARD
-                            ========================================================= */
+                                   COMMON CARD
+                                ========================================================= */
 
         .modern-card {
 
@@ -149,8 +149,8 @@
 
 
         /* =========================================================
-                               SUMMARY CARDS
-                            ========================================================= */
+                                   SUMMARY CARDS
+                                ========================================================= */
 
         .summary-card {
 
@@ -416,8 +416,8 @@
 
 
         /* =========================================================
-                               FILTER
-                            ========================================================= */
+                                   FILTER
+                                ========================================================= */
 
         .filter-card {
 
@@ -496,8 +496,8 @@
 
 
         /* =========================================================
-                               FILTER BUTTON
-                            ========================================================= */
+                                   FILTER BUTTON
+                                ========================================================= */
 
         .filter-btn {
 
@@ -540,8 +540,8 @@
 
 
         /* =========================================================
-                               ALERT
-                            ========================================================= */
+                                   ALERT
+                                ========================================================= */
 
         .modern-alert {
 
@@ -559,8 +559,8 @@
 
 
         /* =========================================================
-                               TABLE
-                            ========================================================= */
+                                   TABLE
+                                ========================================================= */
 
         .driver-table {
 
@@ -667,8 +667,8 @@
 
 
         /* =========================================================
-                               DRIVER AVATAR
-                            ========================================================= */
+                                   DRIVER AVATAR
+                                ========================================================= */
 
         .driver-avatar {
 
@@ -713,8 +713,8 @@
 
 
         /* =========================================================
-                               STATUS BADGES
-                            ========================================================= */
+                                   STATUS BADGES
+                                ========================================================= */
 
         .status-badge {
 
@@ -845,8 +845,8 @@
 
 
         /* =========================================================
-                               ACTION BUTTONS
-                            ========================================================= */
+                                   ACTION BUTTONS
+                                ========================================================= */
 
         .action-btn {
 
@@ -880,8 +880,8 @@
 
 
         /* =========================================================
-                               PAGINATION
-                            ========================================================= */
+                                   PAGINATION
+                                ========================================================= */
 
         .pagination {
 
@@ -940,8 +940,8 @@
 
 
         /* =========================================================
-                               EMPTY STATE
-                            ========================================================= */
+                                   EMPTY STATE
+                                ========================================================= */
 
         .empty-state {
 
@@ -990,8 +990,8 @@
 
 
         /* =========================================================
-                               ANIMATIONS
-                            ========================================================= */
+                                   ANIMATIONS
+                                ========================================================= */
 
         @keyframes pageFadeIn {
 
@@ -1199,8 +1199,8 @@
 
 
         /* =========================================================
-                               RESPONSIVE
-                            ========================================================= */
+                                   RESPONSIVE
+                                ========================================================= */
 
         @media (max-width: 768px) {
 
@@ -1283,270 +1283,268 @@
         }
 
 
-    /* ================================
-       Driver Table Wrapper
-    ================================= */
-
-    .driver-table-wrapper {
-        width: 100%;
-        overflow-x: auto;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
-    }
-
-
-    /* ================================
-       Main Table
-    ================================= */
-
-    .driver-table {
-        width: 100%;
-        min-width: 1450px;
-        table-layout: auto;
-        white-space: nowrap;
-    }
-
-
-    /* ================================
-       Table Header
-    ================================= */
-
-    .driver-table thead th {
-
-        white-space: nowrap;
-
-        vertical-align: middle;
-
-        padding: 14px 12px;
-
-        font-size: 14px;
-
-        font-weight: 700;
-
-    }
-
-
-    /* ================================
-       Table Body
-    ================================= */
-
-    .driver-table tbody td {
-
-        white-space: nowrap;
-
-        vertical-align: middle;
-
-        padding: 14px 12px;
-
-    }
-
-
-    /* ================================
-       Column Width
-    ================================= */
-
-    .driver-id-col {
-        width: 60px;
-    }
-
-    .driver-name-col {
-        min-width: 230px;
-    }
-
-    .driver-phone-col {
-        min-width: 150px;
-    }
-
-    .driver-nrc-col {
-        min-width: 160px;
-    }
-
-    .driver-license-col {
-        min-width: 180px;
-    }
-
-    .driver-vehicle-col {
-        min-width: 190px;
-    }
-
-    .driver-status-col {
-        min-width: 170px;
-    }
-
-    .driver-online-col {
-        min-width: 150px;
-    }
-
-    .driver-action-col {
-        min-width: 230px;
-    }
-
-
-    /* ================================
-       Driver Information
-    ================================= */
-
-    .driver-info {
-        min-width: 210px;
-    }
-
-
-    .driver-text {
-        min-width: 0;
-    }
-
-
-    .driver-text small,
-    .driver-text div {
-        white-space: nowrap;
-    }
-
-
-    /* ================================
-       Avatar
-    ================================= */
-
-    .driver-avatar {
-        width: 42px;
-        height: 42px;
-
-        min-width: 42px;
-
-        display: flex;
-
-        align-items: center;
-
-        justify-content: center;
-
-        border-radius: 50%;
-
-        font-weight: 700;
-
-        font-size: 16px;
-    }
-
-
-    /* ================================
-       Status
-    ================================= */
-
-    .status-badge-custom {
-
-        display: inline-flex;
-
-        align-items: center;
-
-        justify-content: center;
-
-        white-space: nowrap;
-
-        min-width: max-content;
-
-        padding: 7px 10px;
-
-        line-height: 1.2;
-
-    }
-
-
-    /* ================================
-       Online Status
-    ================================= */
-
-    .status-badge {
-
-        display: inline-flex;
-
-        align-items: center;
-
-        justify-content: center;
-
-        gap: 5px;
-
-        white-space: nowrap;
-
-        min-width: max-content;
-
-    }
-
-
-    /* ================================
-       Action Buttons
-    ================================= */
-
-    .driver-actions {
-
-        display: flex;
-
-        align-items: center;
-
-        justify-content: center;
-
-        min-width: max-content;
-
-    }
-
-
-    .driver-actions form {
-
-        margin: 0;
-
-        flex-shrink: 0;
-
-    }
-
-
-    .driver-actions .btn {
-
-        white-space: nowrap;
-
-        min-width: max-content;
-
-    }
-
-
-    /* ================================
-       Badge
-    ================================= */
-
-    .driver-table .badge {
-
-        white-space: nowrap;
-
-        display: inline-flex;
-
-        align-items: center;
-
-    }
-
-
-    /* ================================
-       Mobile / Small Screen
-    ================================= */
-
-    @media (max-width: 1200px) {
+        /* ================================
+           Driver Table Wrapper
+        ================================= */
+
+        .driver-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+
+        /* ================================
+           Main Table
+        ================================= */
 
         .driver-table {
+            width: 100%;
             min-width: 1450px;
+            table-layout: auto;
+            white-space: nowrap;
         }
 
-    }
 
+        /* ================================
+           Table Header
+        ================================= */
 
-    @media (max-width: 768px) {
+        .driver-table thead th {
 
-        .driver-table {
-            min-width: 1400px;
+            white-space: nowrap;
+
+            vertical-align: middle;
+
+            padding: 14px 12px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
         }
 
-        .driver-table thead th,
+
+        /* ================================
+           Table Body
+        ================================= */
+
         .driver-table tbody td {
-            padding: 12px 10px;
+
+            white-space: nowrap;
+
+            vertical-align: middle;
+
+            padding: 14px 12px;
+
         }
 
-    }
 
-    
+        /* ================================
+           Column Width
+        ================================= */
+
+        .driver-id-col {
+            width: 60px;
+        }
+
+        .driver-name-col {
+            min-width: 230px;
+        }
+
+        .driver-phone-col {
+            min-width: 150px;
+        }
+
+        .driver-nrc-col {
+            min-width: 160px;
+        }
+
+        .driver-license-col {
+            min-width: 180px;
+        }
+
+        .driver-vehicle-col {
+            min-width: 190px;
+        }
+
+        .driver-status-col {
+            min-width: 170px;
+        }
+
+        .driver-online-col {
+            min-width: 150px;
+        }
+
+        .driver-action-col {
+            min-width: 230px;
+        }
+
+
+        /* ================================
+           Driver Information
+        ================================= */
+
+        .driver-info {
+            min-width: 210px;
+        }
+
+
+        .driver-text {
+            min-width: 0;
+        }
+
+
+        .driver-text small,
+        .driver-text div {
+            white-space: nowrap;
+        }
+
+
+        /* ================================
+           Avatar
+        ================================= */
+
+        .driver-avatar {
+            width: 42px;
+            height: 42px;
+
+            min-width: 42px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            font-weight: 700;
+
+            font-size: 16px;
+        }
+
+
+        /* ================================
+           Status
+        ================================= */
+
+        .status-badge-custom {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            white-space: nowrap;
+
+            min-width: max-content;
+
+            padding: 7px 10px;
+
+            line-height: 1.2;
+
+        }
+
+
+        /* ================================
+           Online Status
+        ================================= */
+
+        .status-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 5px;
+
+            white-space: nowrap;
+
+            min-width: max-content;
+
+        }
+
+
+        /* ================================
+           Action Buttons
+        ================================= */
+
+        .driver-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-width: max-content;
+
+        }
+
+
+        .driver-actions form {
+
+            margin: 0;
+
+            flex-shrink: 0;
+
+        }
+
+
+        .driver-actions .btn {
+
+            white-space: nowrap;
+
+            min-width: max-content;
+
+        }
+
+
+        /* ================================
+           Badge
+        ================================= */
+
+        .driver-table .badge {
+
+            white-space: nowrap;
+
+            display: inline-flex;
+
+            align-items: center;
+
+        }
+
+
+        /* ================================
+           Mobile / Small Screen
+        ================================= */
+
+        @media (max-width: 1200px) {
+
+            .driver-table {
+                min-width: 1450px;
+            }
+
+        }
+
+
+        @media (max-width: 768px) {
+
+            .driver-table {
+                min-width: 1400px;
+            }
+
+            .driver-table thead th,
+            .driver-table tbody td {
+                padding: 12px 10px;
+            }
+
+        }
     </style>
 @endsection
 @section('content')
@@ -1691,7 +1689,7 @@
 
                         <h3 class="summary-number">
 
-                            {{ enToMmNumber($driverSummary['approved']) }}
+                            {{-- {{ enToMmNumber($driverSummary['approved']) }} --}}
 
                         </h3>
 
@@ -1966,436 +1964,409 @@
 
                 <div class="table-responsive">
 
-{{-- Driver Table --}}
-<div class="table-responsive driver-table-wrapper">
+                    {{-- Driver Table --}}
+                    <div class="table-responsive driver-table-wrapper">
 
-    <table class="table driver-table align-middle mb-0">
+                        <table class="table driver-table align-middle mb-0">
 
-        <thead>
-            <tr>
+                            <thead>
+                                <tr>
 
-                <th class="px-3 text-center driver-id-col">
-                    #
-                </th>
+                                    <th class="px-3 text-center driver-id-col">
+                                        #
+                                    </th>
 
-                <th class="driver-name-col">
-                    ယာဉ်မောင်း
-                </th>
+                                    <th class="driver-name-col">
+                                        ယာဉ်မောင်း
+                                    </th>
 
-                <th class="driver-phone-col">
-                    ဖုန်းနံပါတ်
-                </th>
+                                    <th class="driver-phone-col">
+                                        ဖုန်းနံပါတ်
+                                    </th>
 
-                <th class="driver-nrc-col">
-                    မှတ်ပုံတင်အမှတ်
-                </th>
+                                    <th class="driver-nrc-col">
+                                        မှတ်ပုံတင်အမှတ်
+                                    </th>
 
-                <th class="driver-license-col">
-                    ယာဉ်မောင်းလိုင်စင်
-                </th>
+                                    <th class="driver-license-col">
+                                        ယာဉ်မောင်းလိုင်စင်
+                                    </th>
 
-                <th class="driver-vehicle-col">
-                    ယာဉ်အချက်အလက်
-                </th>
+                                    <th class="driver-vehicle-col">
+                                        ယာဉ်အချက်အလက်
+                                    </th>
 
-                <th class="driver-status-col text-center">
-                    အခြေအနေ
-                </th>
+                                    <th class="driver-status-col text-center">
+                                        အခြေအနေ
+                                    </th>
 
-                <th class="driver-online-col text-center">
-                    အွန်လိုင်းအခြေအနေ
-                </th>
+                                    <th class="driver-online-col text-center">
+                                        အွန်လိုင်းအခြေအနေ
+                                    </th>
 
-                <th class="driver-action-col text-center">
-                    လုပ်ဆောင်ချက်
-                </th>
+                                    <th class="driver-action-col text-center">
+                                        လုပ်ဆောင်ချက်
+                                    </th>
 
-            </tr>
-        </thead>
-
-
-        <tbody>
-
-            @forelse($drivers as $driver)
-
-                <tr>
-
-                    {{-- ID --}}
-                    <td class="px-3 fw-semibold text-muted text-center">
-
-                        {{ enToMmNumber($driver->id) }}
-
-                    </td>
+                                </tr>
+                            </thead>
 
 
-                    {{-- Driver --}}
-                    <td>
+                            <tbody>
 
-                        <div class="d-flex align-items-center driver-info">
+                                @forelse($drivers as $driver)
+                                    <tr>
 
-                            <div class="driver-avatar me-3 flex-shrink-0">
+                                        {{-- ID --}}
+                                        <td class="px-3 fw-semibold text-muted text-center">
 
-                                {{ strtoupper(substr($driver->name, 0, 1)) }}
+                                            {{ enToMmNumber($driver->id) }}
 
-                            </div>
+                                        </td>
 
-                            <div class="driver-text">
 
-                                <div class="fw-semibold text-nowrap">
+                                        {{-- Driver --}}
+                                        <td>
 
-                                    {{ $driver->name }}
+                                            <div class="d-flex align-items-center driver-info">
 
-                                </div>
+                                                <div class="driver-avatar me-3 flex-shrink-0">
 
-                                <small class="text-muted text-nowrap">
+                                                    {{ strtoupper(substr($driver->name, 0, 1)) }}
 
-                                    {{ $driver->email }}
+                                                </div>
 
-                                </small>
+                                                <div class="driver-text">
 
-                            </div>
+                                                    <div class="fw-semibold text-nowrap">
+
+                                                        {{ $driver->name }}
+
+                                                    </div>
+
+                                                    <small class="text-muted text-nowrap">
+
+                                                        {{ $driver->email }}
+
+                                                    </small>
+
+                                                </div>
+
+                                            </div>
+
+                                        </td>
+
+
+                                        {{-- Phone --}}
+                                        <td>
+
+                                            <span class="text-nowrap">
+
+                                                <i class="fa-solid fa-phone text-muted me-1"></i>
+
+                                                {{ $driver->phone }}
+
+                                            </span>
+
+                                        </td>
+
+
+                                        {{-- NRC --}}
+                                        <td>
+
+                                            <span class="text-muted text-nowrap">
+
+                                                {{ $driver->nrc }}
+
+                                            </span>
+
+                                        </td>
+
+
+                                        {{-- License --}}
+                                        <td>
+
+                                            <span class="badge bg-light text-dark border text-nowrap">
+
+                                                <i class="fa-solid fa-id-card me-1"></i>
+
+                                                {{ $driver->license_number }}
+
+                                            </span>
+
+                                        </td>
+
+
+                                        {{-- Vehicle --}}
+                                        <td>
+
+                                            <div class="fw-semibold text-nowrap">
+
+                                                <i class="fa-solid fa-car text-primary me-1"></i>
+
+                                                {{ $driver->vehicle_brand }}
+
+                                                {{ $driver->vehicle_model }}
+
+                                            </div>
+
+                                            <small class="text-muted text-nowrap">
+
+                                                {{ $driver->vehicle_type }}
+
+                                            </small>
+
+                                        </td>
+
+
+                                        {{-- Status --}}
+                                        <td class="text-center">
+
+                                            @switch($driver->status)
+                                                @case('pending')
+                                                    <span class="badge bg-warning text-dark status-badge-custom">
+
+                                                        <i class="fa-solid fa-clock me-1"></i>
+
+                                                        စောင့်ဆိုင်းနေသည်
+
+                                                    </span>
+                                                @break
+
+                                                @case('approved')
+                                                    <span class="badge bg-success status-badge-custom">
+
+                                                        <i class="fa-solid fa-circle-check me-1"></i>
+
+                                                        အတည်ပြုပြီး
+
+                                                    </span>
+                                                @break
+
+                                                @case('rejected')
+                                                    <span class="badge bg-danger status-badge-custom">
+
+                                                        <i class="fa-solid fa-circle-xmark me-1"></i>
+
+                                                        ပယ်ချထားသည်
+
+                                                    </span>
+                                                @break
+
+                                                @case('suspended')
+                                                    <span class="badge bg-secondary status-badge-custom">
+
+                                                        <i class="fa-solid fa-ban me-1"></i>
+
+                                                        ယာယီရပ်ဆိုင်းထားသည်
+
+                                                    </span>
+                                                @break
+                                            @endswitch
+
+                                        </td>
+
+
+                                        {{-- Online --}}
+                                        <td class="text-center">
+
+                                            @if ($driver->is_online)
+                                                <span class="status-badge status-online text-nowrap">
+
+                                                    <span class="status-dot online-dot"></span>
+
+                                                    အွန်လိုင်း
+
+                                                </span>
+                                            @else
+                                                <span class="status-badge status-offline text-nowrap">
+
+                                                    <span class="status-dot"></span>
+
+                                                    အော့ဖ်လိုင်း
+
+                                                </span>
+                                            @endif
+
+                                        </td>
+
+
+                                        {{-- Action --}}
+                                        <td class="text-center">
+
+                                            <div class="driver-actions">
+
+                                                {{-- Pending --}}
+                                                @if ($driver->status === 'pending')
+                                                    <div class="d-flex gap-1 justify-content-center flex-nowrap">
+
+                                                        {{-- Approve --}}
+                                                        <form method="POST"
+                                                            action="{{ route('admin#driver#approve', $driver->id) }}">
+
+                                                            @csrf
+                                                            @method('PATCH')
+
+                                                            <button type="submit"
+                                                                class="btn btn-sm btn-success text-nowrap"
+                                                                onclick="return confirm('ဒီ Driver ကို Approve လုပ်မလား?')">
+
+                                                                <i class="fa-solid fa-check me-1"></i>
+
+                                                                အတည်ပြုရန်
+
+                                                            </button>
+
+                                                        </form>
+
+
+                                                        {{-- Reject --}}
+                                                        <form method="POST"
+                                                            action="{{ route('admin#driver#reject', $driver->id) }}">
+
+                                                            @csrf
+                                                            @method('PATCH')
+
+                                                            <button type="submit"
+                                                                class="btn btn-sm btn-danger text-nowrap"
+                                                                onclick="return confirm('ဒီ Driver ကို Reject လုပ်မလား?')">
+
+                                                                <i class="fa-solid fa-xmark me-1"></i>
+
+                                                                ပယ်ချရန်
+
+                                                            </button>
+
+                                                        </form>
+
+                                                    </div>
+
+
+                                                    {{-- Rejected --}}
+                                                @elseif($driver->status === 'rejected')
+                                                    <form method="POST"
+                                                        action="{{ route('admin#driver#approve', $driver->id) }}">
+
+                                                        @csrf
+                                                        @method('PATCH')
+
+                                                        <button type="submit" class="btn btn-sm btn-success text-nowrap"
+                                                            onclick="return confirm('ဒီ Rejected Driver ကို ပြန် Approve လုပ်မလား?')">
+
+                                                            <i class="fa-solid fa-rotate-right me-1"></i>
+
+                                                            တစ်ဖန်အတည်ပြုမည်
+
+                                                        </button>
+
+                                                    </form>
+
+
+                                                    {{-- Approved --}}
+                                                @elseif($driver->status === 'approved')
+                                                    <form method="POST"
+                                                        action="{{ route('admin#driver#suspend', $driver->id) }}">
+
+                                                        @csrf
+                                                        @method('PATCH')
+
+                                                        <button type="submit" class="btn btn-sm btn-warning text-nowrap"
+                                                            onclick="return confirm('ဒီ Driver ကို Suspend လုပ်မလား?')">
+
+                                                            <i class="fa-solid fa-ban me-1"></i>
+
+                                                            ယာယီရပ်ဆိုင်းရန်
+
+                                                        </button>
+
+                                                    </form>
+
+
+                                                    {{-- Suspended --}}
+                                                @elseif($driver->status === 'suspended')
+                                                    <form method="POST"
+                                                        action="{{ route('admin#driver#unsuspend', $driver->id) }}">
+
+                                                        @csrf
+                                                        @method('PATCH')
+
+                                                        <button type="submit" class="btn btn-sm btn-primary text-nowrap"
+                                                            onclick="return confirm('ဒီ Driver ကို ပြန်လည်အသုံးပြုခွင့်ပေးမလား?')">
+
+                                                            <i class="fa-solid fa-unlock me-1"></i>
+
+                                                            ပြန်ဖွင့်ရန်
+
+                                                        </button>
+
+                                                    </form>
+                                                @endif
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+
+
+                                    @empty
+
+                                        <tr>
+
+                                            <td colspan="9" class="text-center">
+
+                                                <div class="empty-state">
+
+                                                    <div class="empty-icon mb-3">
+
+                                                        <i class="fa-solid fa-users-slash"></i>
+
+                                                    </div>
+
+                                                    <h6 class="fw-bold text-dark">
+
+                                                        ယာဉ်မောင်း မရှိသေးပါ
+
+                                                    </h6>
+
+                                                    <p class="text-muted mb-0">
+
+                                                        လက်ရှိရှာဖွေမှုအရ ယာဉ်မောင်း မတွေ့ပါ။
+
+                                                    </p>
+
+                                                </div>
+
+                                            </td>
+
+                                        </tr>
+                                    @endforelse
+
+                                </tbody>
+
+                            </table>
 
                         </div>
 
-                    </td>
 
 
-                    {{-- Phone --}}
-                    <td>
 
-                        <span class="text-nowrap">
+                    </div>
 
-                            <i class="fa-solid fa-phone text-muted me-1"></i>
 
-                            {{ $driver->phone }}
-
-                        </span>
-
-                    </td>
-
-
-                    {{-- NRC --}}
-                    <td>
-
-                        <span class="text-muted text-nowrap">
-
-                            {{ $driver->nrc }}
-
-                        </span>
-
-                    </td>
-
-
-                    {{-- License --}}
-                    <td>
-
-                        <span class="badge bg-light text-dark border text-nowrap">
-
-                            <i class="fa-solid fa-id-card me-1"></i>
-
-                            {{ $driver->license_number }}
-
-                        </span>
-
-                    </td>
-
-
-                    {{-- Vehicle --}}
-                    <td>
-
-                        <div class="fw-semibold text-nowrap">
-
-                            <i class="fa-solid fa-car text-primary me-1"></i>
-
-                            {{ $driver->vehicle_brand }}
-
-                            {{ $driver->vehicle_model }}
-
-                        </div>
-
-                        <small class="text-muted text-nowrap">
-
-                            {{ $driver->vehicle_type }}
-
-                        </small>
-
-                    </td>
-
-
-                    {{-- Status --}}
-                    <td class="text-center">
-
-                        @switch($driver->status)
-
-                            @case('pending')
-
-                                <span class="badge bg-warning text-dark status-badge-custom">
-
-                                    <i class="fa-solid fa-clock me-1"></i>
-
-                                    စောင့်ဆိုင်းနေသည်
-
-                                </span>
-
-                            @break
-
-
-                            @case('approved')
-
-                                <span class="badge bg-success status-badge-custom">
-
-                                    <i class="fa-solid fa-circle-check me-1"></i>
-
-                                    အတည်ပြုပြီး
-
-                                </span>
-
-                            @break
-
-
-                            @case('rejected')
-
-                                <span class="badge bg-danger status-badge-custom">
-
-                                    <i class="fa-solid fa-circle-xmark me-1"></i>
-
-                                    ပယ်ချထားသည်
-
-                                </span>
-
-                            @break
-
-
-                            @case('suspended')
-
-                                <span class="badge bg-secondary status-badge-custom">
-
-                                    <i class="fa-solid fa-ban me-1"></i>
-
-                                    ယာယီရပ်ဆိုင်းထားသည်
-
-                                </span>
-
-                            @break
-
-                        @endswitch
-
-                    </td>
-
-
-                    {{-- Online --}}
-                    <td class="text-center">
-
-                        @if ($driver->is_online)
-
-                            <span class="status-badge status-online text-nowrap">
-
-                                <span class="status-dot online-dot"></span>
-
-                                အွန်လိုင်း
-
-                            </span>
-
-                        @else
-
-                            <span class="status-badge status-offline text-nowrap">
-
-                                <span class="status-dot"></span>
-
-                                အော့ဖ်လိုင်း
-
-                            </span>
-
-                        @endif
-
-                    </td>
-
-
-                    {{-- Action --}}
-                    <td class="text-center">
-
-                        <div class="driver-actions">
-
-                            {{-- Pending --}}
-                            @if ($driver->status === 'pending')
-
-                                <div class="d-flex gap-1 justify-content-center flex-nowrap">
-
-                                    {{-- Approve --}}
-                                    <form method="POST"
-                                        action="{{ route('admin#driver#approve', $driver->id) }}">
-
-                                        @csrf
-                                        @method('PATCH')
-
-                                        <button type="submit"
-                                            class="btn btn-sm btn-success text-nowrap"
-                                            onclick="return confirm('ဒီ Driver ကို Approve လုပ်မလား?')">
-
-                                            <i class="fa-solid fa-check me-1"></i>
-
-                                            အတည်ပြုရန်
-
-                                        </button>
-
-                                    </form>
-
-
-                                    {{-- Reject --}}
-                                    <form method="POST"
-                                        action="{{ route('admin#driver#reject', $driver->id) }}">
-
-                                        @csrf
-                                        @method('PATCH')
-
-                                        <button type="submit"
-                                            class="btn btn-sm btn-danger text-nowrap"
-                                            onclick="return confirm('ဒီ Driver ကို Reject လုပ်မလား?')">
-
-                                            <i class="fa-solid fa-xmark me-1"></i>
-
-                                            ပယ်ချရန်
-
-                                        </button>
-
-                                    </form>
-
-                                </div>
-
-
-                            {{-- Rejected --}}
-                            @elseif($driver->status === 'rejected')
-
-                                <form method="POST"
-                                    action="{{ route('admin#driver#approve', $driver->id) }}">
-
-                                    @csrf
-                                    @method('PATCH')
-
-                                    <button type="submit"
-                                        class="btn btn-sm btn-success text-nowrap"
-                                        onclick="return confirm('ဒီ Rejected Driver ကို ပြန် Approve လုပ်မလား?')">
-
-                                        <i class="fa-solid fa-rotate-right me-1"></i>
-
-                                        တစ်ဖန်အတည်ပြုမည်
-
-                                    </button>
-
-                                </form>
-
-
-                            {{-- Approved --}}
-                            @elseif($driver->status === 'approved')
-
-                                <form method="POST"
-                                    action="{{ route('admin#driver#suspend', $driver->id) }}">
-
-                                    @csrf
-                                    @method('PATCH')
-
-                                    <button type="submit"
-                                        class="btn btn-sm btn-warning text-nowrap"
-                                        onclick="return confirm('ဒီ Driver ကို Suspend လုပ်မလား?')">
-
-                                        <i class="fa-solid fa-ban me-1"></i>
-
-                                        ယာယီရပ်ဆိုင်းရန်
-
-                                    </button>
-
-                                </form>
-
-
-                            {{-- Suspended --}}
-                            @elseif($driver->status === 'suspended')
-
-                                <form method="POST"
-                                    action="{{ route('admin#driver#unsuspend', $driver->id) }}">
-
-                                    @csrf
-                                    @method('PATCH')
-
-                                    <button type="submit"
-                                        class="btn btn-sm btn-primary text-nowrap"
-                                        onclick="return confirm('ဒီ Driver ကို ပြန်လည်အသုံးပြုခွင့်ပေးမလား?')">
-
-                                        <i class="fa-solid fa-unlock me-1"></i>
-
-                                        ပြန်ဖွင့်ရန်
-
-                                    </button>
-
-                                </form>
-
-                            @endif
-
-                        </div>
-
-                    </td>
-
-                </tr>
-
-
-            @empty
-
-                <tr>
-
-                    <td colspan="9" class="text-center">
-
-                        <div class="empty-state">
-
-                            <div class="empty-icon mb-3">
-
-                                <i class="fa-solid fa-users-slash"></i>
-
-                            </div>
-
-                            <h6 class="fw-bold text-dark">
-
-                                ယာဉ်မောင်း မရှိသေးပါ
-
-                            </h6>
-
-                            <p class="text-muted mb-0">
-
-                                လက်ရှိရှာဖွေမှုအရ ယာဉ်မောင်း မတွေ့ပါ။
-
-                            </p>
-
-                        </div>
-
-                    </td>
-
-                </tr>
-
-            @endforelse
-
-        </tbody>
-
-    </table>
-
-</div>
-
-
-
-
-                </div>
-
-
-                {{-- =================================================
+                    {{-- =================================================
             PAGINATION
         ================================================== --}}
 
-                @if ($drivers->hasPages())
-                    <div class="card-footer bg-white border-0 py-3">
+                    @if ($drivers->hasPages())
+                        <div class="card-footer bg-white border-0 py-3">
 
-                        {{ $drivers->links() }}
+                            {{ $drivers->links() }}
 
-                    </div>
-                @endif
+                        </div>
+                    @endif
+
+                </div>
 
             </div>
-
-        </div>
-    @endsection
+        @endsection

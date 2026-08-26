@@ -29,7 +29,7 @@
 
         <div class="card bg-white rounded-10 border border-white mb-4">
             <div class="d-flex justify-content-end align-items-center flex-wrap gap-3 p-20">
-                <form action="" method="get">
+                <form action="{{ route('purchase_request#farmer_crop_list') }}" method="get">
                     <div class="input-group">
                         <input type="text" name="searchKey" value="{{ request('searchKey') }}" class=" form-control"
                             placeholder="Enter Search Key...">
@@ -78,10 +78,12 @@
                                         </td>
                                         <td class="text-body">
 
-                                            @if ($item->farmer_total_quantity == null)
-                                                မရှိသေးပါ
+                                            @if ($item->total_quantity == null)
+                                                <p class=" text-warning">သီးနှံမရိတ်သိမ်းရသေးပါ</p>
+                                            @elseif($item->farmer_total_quantity == 0)
+                                                <p class=" text-danger">မရှိတော့ပါ</p>
                                             @else
-                                                {{ $item->total_quantity == null ? 'မရှိသေးပါ' : $item->total_quantity }}
+                                                {{ $item->total_quantity }}
                                                 @if ($item->unit == 'basket')
                                                     တင်း
                                                 @elseif ($item->unit == 'viss')
@@ -137,8 +139,10 @@
                                                             class=" mx-1 btn btn-outline-primary w-100 border-0"><i
                                                                 class="fa-solid fa-eye"></i></a>
                                                     </div>
-                                                    @if ($item->farmer_total_quantity == null)
-                                                        <p class=" mt-2 text-danger">၀ယ်ယူခွင့် တင်မရ‌သေးပါ</p>
+                                                    @if ($item->total_quantity == null)
+                                                        <p class=" mt-2 text-warning">၀ယ်ယူခွင့် တင်မရ‌သေးပါ</p>
+                                                    @elseif($item->farmer_total_quantity == 0)
+                                                        <p class=" mt-2 text-danger">၀ယ်ယူခွင့် တင်မရတော့ပါ</p>
                                                     @else
                                                         @if ($item->status == 'READY_TO_SELL')
                                                             <div class="">

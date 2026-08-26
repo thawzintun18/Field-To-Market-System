@@ -39,37 +39,183 @@ class HarvestController extends Controller
     public function create(Request $request, $farmer_crop_id)
     {
 
-        $farmer_crop_id = Farmer_Crop::where('id', $farmer_crop_id)->value('id');
+        // Farmer Crop ရှိ/မရှိ စစ်ခြင်း
+        $farmerCrop = Farmer_Crop::find($farmer_crop_id);
 
+        if (! $farmerCrop) {
+            Alert::error(
+                'Error',
+                'သီးနှံအချက်အလက် မတွေ့ရှိပါ။'
+            );
+
+            return back();
+
+        }
+
+// Validation
         $this->CheckData($request);
+
+/*
+    |--------------------------------------------------------------------------
+    | Estimated Harvest Date
+    |--------------------------------------------------------------------------
+    */
+
+        $estimatedHarvestDate = Carbon::parse(
+            $farmerCrop->estimated_harvest_date
+        );
+
+        $harvestDate = Carbon::parse(
+            $request->harvest_date
+        );
+
+// အနည်းဆုံး 7 ရက်စောနိုင်
+        $minimumHarvestDate = $estimatedHarvestDate->copy()->subDays(7);
+
+// အများဆုံး 30 ရက်နောက်ကျနိုင်
+        $maximumHarvestDate = $estimatedHarvestDate->copy()->addDays(30);
+
+/*
+    |--------------------------------------------------------------------------
+    | Harvest Date Validation
+    |--------------------------------------------------------------------------
+    */
+
+        if (
+            $harvestDate->lt($minimumHarvestDate) ||
+            $harvestDate->gt($maximumHarvestDate)
+        ) {
+
+            Alert::error(
+                'ရိတ်သိမ်းရက် မမှန်ကန်ပါ',
+                'ရိတ်သိမ်းရက်သည် ခန့်မှန်းရိတ်သိမ်းရက်ထက် ၇ ရက်ထက်ပို၍ စော၍မရပါ၊ ၃၀ ရက်ထက်ပို၍ နောက်ကျ၍မရပါ။'
+            );
+
+            return back()->withInput();
+
+        }
+
+/*
+    |--------------------------------------------------------------------------
+    | Create Harvest
+    |--------------------------------------------------------------------------
+    */
 
         $data = $this->GetData($request);
 
         Harvest::create($data);
 
-        $totalQuantity = Harvest::where('farmer_crop_id', $farmer_crop_id)
-            ->sum('quantity');
+/*
+    |--------------------------------------------------------------------------
+    | Update Total Quantity
+    |--------------------------------------------------------------------------
+    */
+
+        $totalQuantity = Harvest::where(
+            'farmer_crop_id',
+            $farmer_crop_id
+        )->sum('quantity');
 
         Farmer_Crop::where('id', $farmer_crop_id)
             ->update([
                 'total_quantity' => $totalQuantity,
             ]);
 
-        Alert::success('Success Title', 'ရိတ်သိမ်းမှု အောင်မြင်စွာ ထည့်သွင်းပြီးပါပြီ။');
+        Alert::success(
+            'Success Title',
+            'ရိတ်သိမ်းမှု အောင်မြင်စွာ ထည့်သွင်းပြီးပါပြီ။'
+        );
 
-        // return view('farmer.harvest.list', compact('farmer_crop_id'));
-
-        return redirect()->route('harvest#list', $farmer_crop_id);
+        return redirect()->route(
+            'harvest#list',
+            $farmer_crop_id
+        );
 
     }
 
     //update
     public function update(Request $request, $id)
     {
+        // လက်ရှိ Harvest ကိုရှာခြင်း
+        $harvest = Harvest::find($id);
 
-        $farmer_crop_id = Harvest::where('id', $id)->value('farmer_crop_id');
+        if (! $harvest) {
 
+            Alert::error(
+                'Error',
+                'ရိတ်သိမ်းမှုအချက်အလက် မတွေ့ရှိပါ။'
+            );
+
+            return back();
+        }
+
+        // Farmer Crop ID
+        $farmer_crop_id = $harvest->farmer_crop_id;
+
+        // Farmer Crop ကိုရှာခြင်း
+        $farmerCrop = Farmer_Crop::find($farmer_crop_id);
+
+        if (! $farmerCrop) {
+
+            Alert::error(
+                'Error',
+                'သီးနှံအချက်အလက် မတွေ့ရှိပါ။'
+            );
+
+            return back();
+        }
+
+        // Normal validation
         $this->UpdateCheckData($request);
+
+        /*
+    |--------------------------------------------------------------------------
+    | Estimated Harvest Date
+    |--------------------------------------------------------------------------
+    */
+
+        $estimatedHarvestDate = Carbon::parse(
+            $farmerCrop->estimated_harvest_date
+        );
+
+        $harvestDate = Carbon::parse(
+            $request->harvest_date
+        );
+
+        // ခန့်မှန်းရိတ်သိမ်းရက်ထက် 7 ရက်အထိ စောနိုင်
+        $minimumHarvestDate = $estimatedHarvestDate
+            ->copy()
+            ->subDays(7);
+
+        // ခန့်မှန်းရိတ်သိမ်းရက်ထက် 30 ရက်အထိ နောက်ကျနိုင်
+        $maximumHarvestDate = $estimatedHarvestDate
+            ->copy()
+            ->addDays(30);
+
+        /*
+    |--------------------------------------------------------------------------
+    | Harvest Date Validation
+    |--------------------------------------------------------------------------
+    */
+
+        if (
+            $harvestDate->lt($minimumHarvestDate) ||
+            $harvestDate->gt($maximumHarvestDate)
+        ) {
+
+            Alert::error(
+                'ရိတ်သိမ်းရက် မမှန်ကန်ပါ',
+                'ရိတ်သိမ်းရက်သည် ခန့်မှန်းရိတ်သိမ်းရက်ထက် ၇ ရက်ထက်ပို၍ စော၍မရပါ၊ ၃၀ ရက်ထက်ပို၍ နောက်ကျ၍မရပါ။'
+            );
+
+            return back()->withInput();
+        }
+
+        /*
+    |--------------------------------------------------------------------------
+    | Update Data
+    |--------------------------------------------------------------------------
+    */
 
         $data = $this->GetData($request);
 
@@ -77,27 +223,54 @@ class HarvestController extends Controller
             unset($data['unit']);
         }
 
-        Harvest::where('id', $id)->update($data);
+        Harvest::where('id', $id)
+            ->update($data);
+
+        /*
+    |--------------------------------------------------------------------------
+    | Update Unit
+    |--------------------------------------------------------------------------
+    */
 
         if (! empty($request->unit)) {
+
             Harvest::where('farmer_crop_id', $farmer_crop_id)
                 ->update([
                     'unit' => $request->unit,
                 ]);
         }
 
-        $totalQuantity = Harvest::where('farmer_crop_id', $farmer_crop_id)
-            ->sum('quantity');
+        /*
+    |--------------------------------------------------------------------------
+    | Recalculate Total Quantity
+    |--------------------------------------------------------------------------
+    */
+
+        $totalQuantity = Harvest::where(
+            'farmer_crop_id',
+            $farmer_crop_id
+        )->sum('quantity');
 
         Farmer_Crop::where('id', $farmer_crop_id)
             ->update([
                 'total_quantity' => $totalQuantity,
             ]);
 
-        Alert::success('Success Title', 'သီးနှံရိတ်သိမ်းမှုအချက်အလက်များကို အောင်မြင်စွာ ပြင်ဆင်ပြီးပါပြီ။');
+        /*
+            |--------------------------------------------------------------------------
+        | Success Alert
+        |--------------------------------------------------------------------------
+    */
 
-        return redirect()->route('harvest#list', $farmer_crop_id);
+        Alert::success(
+            'Success Title',
+            'သီးနှံရိတ်သိမ်းမှုအချက်အလက်များကို အောင်မြင်စွာ ပြင်ဆင်ပြီးပါပြီ။'
+        );
 
+        return redirect()->route(
+            'harvest#list',
+            $farmer_crop_id
+        );
     }
 
     //CheckData

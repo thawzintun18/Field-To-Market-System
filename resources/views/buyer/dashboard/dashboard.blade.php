@@ -395,8 +395,8 @@
 
                         <div>
                             <small>ပို့ဆောင်မှု စုစုပေါင်း</small>
-                            {{-- <h3>{{ $totalShipments }}</h3> --}}
-                            <h3>totalShipments</h3>
+                            <h3>{{ $totalShipments }}</h3>
+
                         </div>
 
                     </div>
@@ -415,8 +415,8 @@
 
                         <div>
                             <small>ပို့ဆောင်နေဆဲ</small>
-                            {{-- <h3>{{ $inTransitShipments }}</h3> --}}
-                            <h3>inTransitShipments</h3>
+                            <h3>{{ $inTransitShipments }}</h3>
+
                         </div>
 
                     </div>
@@ -435,8 +435,8 @@
 
                         <div>
                             <small>ပို့ဆောင်ပြီးစီးမှု</small>
-                            {{-- <h3>{{ $deliveredShipments }}</h3> --}}
-                            <h3>deliveredShipments</h3>
+                            <h3>{{ $deliveredShipments }}</h3>
+
                         </div>
 
                     </div>
@@ -456,8 +456,8 @@
                         <div>
                             <small>ခရီးအကွာအဝေး စုစုပေါင်း</small>
                             <h3>
-                                {{-- {{ number_format($totalDistance, 1) }} --}}
-                                totalDistance
+                                {{ $totalDistance }}
+
                                 <small>KM</small>
                             </h3>
                         </div>

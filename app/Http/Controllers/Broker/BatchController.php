@@ -104,6 +104,8 @@ class BatchController extends Controller
 
             $data = $this->GetData($request, $purchaseIds);
 
+            // dd($data);
+
             $batch = Batch::create($data);
 
             CropConversion::updateOrCreate(
@@ -142,8 +144,12 @@ class BatchController extends Controller
             ->join('quality__checks', 'quality__checks.purchase_id', '=', 'purchases.id')
             ->join('farmer__crops', 'farmer__crops.id', '=', 'purchases.farmer_crops_id')
             ->join('quality__grades', 'quality__checks.assigned_grade_id', '=', 'quality__grades.id')
-            ->where('farmer__crops.crop_id', $request->crop_id)
+            ->where('farmer__crops.crop_id', $request->crop_id) //farmer__crops
             ->where('quality__grades.grade_name', $request->grade_name)
+            ->where(
+                'quality__grades.crop_id',
+                $request->crop_id
+            )
             ->whereExists(function ($query) use ($request) {
                 $query->select(DB::raw(1))
                     ->from('harvests')
@@ -175,7 +181,11 @@ class BatchController extends Controller
         $totalQuantity = Purchase::whereIn('id', $purchaseIds)
             ->sum('net_weight');
 
-        $grade_id = Quality_Grade::where('grade_name', $request->grade_name)->value('id');
+        // $grade_id = Quality_Grade::where('grade_name', $request->grade_name)->value('id');
+
+        $grade_id = Quality_Grade::where('grade_name', $request->grade_name)->where('crop_id', $request->crop_id)->value('id');
+
+        // dd($grade_id);
 
         return [
             'batch_code'     => 'BATCH-' . date('Y') . '-' . str_pad(Batch::count() + 1, 4, '0', STR_PAD_LEFT),
@@ -258,7 +268,7 @@ class BatchController extends Controller
 
         $purchaseList->getCollection()->transform(function ($item) {
             $item->purchased_at = $this->enToMmNumber(Carbon::parse($item->purchased_at)->format('d-m-Y'));
-            $item->net_weight   = $this->enToMmNumber( number_format($item->net_weight , 0) );
+            $item->net_weight   = $this->enToMmNumber(number_format($item->net_weight, 0));
 
             return $item;
         });

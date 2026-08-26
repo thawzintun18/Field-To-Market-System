@@ -33,7 +33,7 @@ Route::group(['prefix' => 'broker', 'middleware' => 'BrokerMiddleware'], functio
     });
 
     Route::group(['prefix' => 'purchase'], function () {
-        Route::get('directPage/{id}', [PurchaseController::class, 'directPage'])->name('purchase#directPage');
+        Route::get('directPage/{id}/{purchase_request_id}', [PurchaseController::class, 'directPage'])->name('purchase#directPage');
         Route::post('create', [PurchaseController::class, 'create'])->name('purchase#create');
         Route::get('list', [PurchaseController::class, 'list'])->name('purchase#list');
         Route::get('delete/{id}', [PurchaseController::class, 'delete'])->name('purchase#delete');
@@ -117,7 +117,7 @@ Route::group(['prefix' => 'broker', 'middleware' => 'BrokerMiddleware'], functio
         Route::post('brokerUpdate', [ProfileController::class, 'brokerUpdate'])->name('brokerProfile#brokerUpdate');
     });
 
-    Route::group(['prefix' => 'fuel'], function(){
+    Route::group(['prefix' => 'fuel'], function () {
         Route::get('create/{buyerOrderId}/{driver_id}', [ShipmentController::class, 'fuelCreate'])->name('broker#fuel#create');
         Route::post('store', [ShipmentController::class, 'fuelStore'])->name('broker#fuel#store');
     });
@@ -127,7 +127,7 @@ Route::group(['prefix' => 'broker', 'middleware' => 'BrokerMiddleware'], functio
         Route::get('orderShipment', [ShipmentController::class, 'orderShipmentList'])->name('broker#orderShipment#list');
         Route::get('deliFeePayment/{shipment_id}', [ShipmentController::class, 'deliFreePayment'])->name('broker#deliFree#payment');
         Route::get('driverList/{buyerOrderId}/{shipmentId?}', [ShipmentController::class, 'driverList'])->name('broker#driverList');
-        Route::get('detail/{id}',[ShipmentController::class, 'detail'])->name('broker#shipment#detail');
+        Route::get('detail/{id}', [ShipmentController::class, 'detail'])->name('broker#shipment#detail');
         // Route::get('directShipmentPage/{buyerOrderId}', [ShipmentController::class, 'directShipmentPage'])->name('broker#directShipment');
         Route::get('create/{buyerOrderId}/{driver_id}', [ShipmentController::class, 'create'])->name('broker#shipment#create');
         Route::post('store', [ShipmentController::class, 'store'])->name('broker#shipment#store');

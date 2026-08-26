@@ -41,6 +41,20 @@ class FarmerAndCropController extends Controller
 
         $data = $this->GetData($request);
 
+        $plantingDate = Carbon::parse($request->planting_date);
+        $harvestDate  = Carbon::parse($request->harvest_date);
+
+        $minimumHarvestDate = $plantingDate->copy()->addMonths(2);
+
+        if ($harvestDate->lt($minimumHarvestDate)) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'estimated_harvest_date' =>
+                    'ခန့်မှန်းရိတ်သိမ်းရက်သည် စိုက်ပျိုးသည့်ရက်မှ အနည်းဆုံး ၂ လကြာပြီးမှ ဖြစ်ရပါမည်။',
+                ]);
+        }
+
         Farmer_Crop::create($data);
 
         Alert::success('Success Title', 'သီးနှံစိုက်ပျိုးမှု အောင်မြင်စွာ ထည့်သွင်းပြီးပါပြီ။');
@@ -77,8 +91,8 @@ class FarmerAndCropController extends Controller
         $request->validate([
             'farmer_id'     => 'required',
             'crop_id'       => 'required',
-            'planting_date' => 'required',
-            'harvest_date'  => 'required',
+            'planting_date' => 'required|date',
+            'harvest_date'  => 'required|date',
         ]);
     }
 

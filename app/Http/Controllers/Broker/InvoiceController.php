@@ -46,6 +46,7 @@ class InvoiceController extends Controller
                 'buyer_orders.quantity_required',
                 'buyer_orders.unit',
                 'buyer_orders.expected_price_range',
+                'buyer_orders.created_at'
             )
             ->orderByDesc('buyer_orders.created_at')
             ->get()
@@ -160,9 +161,10 @@ class InvoiceController extends Controller
     }
 
     //delete
-    public function delete($id){
+    public function delete($id)
+    {
 
-        Invoice::where('id' , $id)->delete();
+        Invoice::where('id', $id)->delete();
 
         return back();
 

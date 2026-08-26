@@ -29,7 +29,7 @@
 
         <div class="card bg-white rounded-10 border border-white mb-4">
             <div class="d-flex justify-content-end align-items-center flex-wrap gap-3 p-20">
-                <form action="" method="get">
+                <form action="{{ route('purchase#list') }}" method="get">
                     <div class="input-group">
                         <input type="text" name="searchKey" value="{{ request('searchKey') }}" class=" form-control"
                             placeholder="Enter Search Key...">

@@ -125,6 +125,26 @@
 
                         </div>
 
+                        @if ($errors->has('estimated_harvest_date'))
+                            <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0 rounded-3"
+                                role="alert">
+
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-circle-exclamation fs-5 me-2"></i>
+
+                                    <div>
+                                        <strong>သတိပေးချက်!</strong>
+                                        <div class="mt-1">
+                                            {{ $errors->first('estimated_harvest_date') }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                                </button>
+                            </div>
+                        @endif
+
 
                         {{-- =====================================================
                     BODY

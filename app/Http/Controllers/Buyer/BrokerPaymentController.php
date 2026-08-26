@@ -17,7 +17,7 @@ class BrokerPaymentController extends Controller
     {
 
         $invoice = Invoice::where('buyer_order_id', $buyer_order_id)
-            ->select('id', 'total_amount')
+            ->select('id', 'total_amount', 'created_at')
             ->first();
 
         $method_type = BrokerPaymentMethod::where('broker_id', $broker_id)
@@ -46,7 +46,7 @@ class BrokerPaymentController extends Controller
 
         if ($request->hasFile('my_receipt_image')) {
             $fileName = uniqid() . $request->file('my_receipt_image')->getClientOriginalName();
-            $request->file('my_receipt_image')->move(public_path() . '/ReceiptImage/' , $fileName);
+            $request->file('my_receipt_image')->move(public_path() . '/ReceiptImage/', $fileName);
             $data['receipt_image'] = $fileName;
         }
 
@@ -69,7 +69,7 @@ class BrokerPaymentController extends Controller
 
         Alert::success('အောင်မြင်ပါသည်', 'ငွေပေးချေမှုကို အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ။');
 
-        return to_route('buyer-order#detail', $invoice->buyer_order_id );
+        return to_route('buyer-order#detail', $invoice->buyer_order_id);
 
     }
 
@@ -174,13 +174,13 @@ class BrokerPaymentController extends Controller
             ->paginate(5);
 
         $brokerPayment->getCollection()->transform(function ($item) {
-            $item->amount  = $this->enToMmNumber($item->amount);
+            $item->amount  = $this->enToMmNumber(number_format($item->amount, 0));
             $item->paid_at = $this->enToMmNumber(Carbon::parse($item->paid_at)->format('d-m-Y'));
             return $item;
         });
         // dd($brokerPayment->toarray());
 
-        return view('buyer.brokerPayment.list' , compact('brokerPayment'));
+        return view('buyer.brokerPayment.list', compact('brokerPayment'));
 
     }
 

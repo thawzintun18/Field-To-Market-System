@@ -217,9 +217,9 @@
         ========================== --}}
                 <div class="crop-summary">
 
-                    <div class="row g-3">
+                    <div class=" d-flex  g-3">
 
-                        <div class="col-md-4">
+                        <div class=" mx-2">
 
                             <div class="summary-item">
 
@@ -242,7 +242,7 @@
                         </div>
 
 
-                        <div class="col-md-4">
+                        <div class=" mx-2">
 
                             <div class="summary-item">
 
@@ -265,7 +265,7 @@
                         </div>
 
 
-                        <div class="col-md-4">
+                        <div class=" mx-2">
 
                             <div class="summary-item">
 
@@ -315,8 +315,7 @@
 
                         <input type="hidden" name="farmer_crop_id" value="{{ $farmer_crop[0]->id }}">
 
-                        <input type="hidden" name="purchase_request_id" value="{{ $farmer_crop[0]->purchase_request_id }}">
-
+                        <input type="hidden" name="purchase_request_id" value="{{ $purchase_request_id }}">
 
                         <div class="row">
 

@@ -80,18 +80,47 @@ class PurchasePaymentController extends Controller
 
         $this->checkData($request);
 
-        // dd($request->toarray());
-
         $data = $this->getData($request);
-        // dd($data);
+
+        // =====================================================
+// Purchase ကိုရှာမယ်
+// =====================================================
+
+        $purchase = Purchase::find($data['purchase_id']);
+
+        if (! $purchase) {
+
+            Alert::error(
+                'မအောင်မြင်ပါ',
+                'ဝယ်ယူမှုမှတ်တမ်းကို ရှာမတွေ့ပါ။'
+            );
+
+            return back()->withInput();
+        }
+
+// =====================================================
+// Payment Date နှင့် Purchase Date စစ်မယ်
+// =====================================================
+
+        $purchaseDate = Carbon::parse($purchase->purchased_at);
+        $paymentDate  = Carbon::parse($data['payment_date']);
+
+        // Payment Date သည် Purchase Date ထက် ငယ်လို့မရ
+        if ($paymentDate->lt($purchaseDate)) {
+
+            Alert::error(
+                'ငွေပေးချေလို့မရပါ',
+                'ငွေပေးချေသည့်ရက်သည် ဝယ်ယူသည့်ရက်ထက် မစောရပါ။'
+            );
+
+            return back()->withInput();
+        }
 
         if (($data['total_amount']) - ($data['paid_amount']) != 0) {
             $data['status'] = 'partial';
         } else {
             $data['status'] = 'complete';
         }
-
-        // dd($data);
 
         PurchasePayment::create($data);
 

@@ -6,6 +6,7 @@ use App\Models\BrokerPayment;
 use App\Models\Buyer;
 use App\Models\BuyerOrder;
 use App\Models\Invoice;
+use App\Models\Shipment;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -179,43 +180,43 @@ class BuyerController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        // $shipmentQuery = Shipment::query()
-        //     ->join(
-        //         'buyer_orders',
-        //         'shipments.buyer_order_id',
-        //         '=',
-        //         'buyer_orders.id'
-        //     )
-        //     ->where('buyer_orders.buyer_id', $buyerId)
-        //     ->select('shipments.*');
+        $shipmentQuery = Shipment::query()
+            ->join(
+                'buyer_orders',
+                'shipments.buyer_order_id',
+                '=',
+                'buyer_orders.id'
+            )
+            ->where('buyer_orders.buyer_id', $buyerId)
+            ->select('shipments.*');
 
-        // $totalShipments = (clone $shipmentQuery)->count();
+        $totalShipments = (clone $shipmentQuery)->count();
 
-        // $totalShipments = $this->enToMmNumber($totalShipments);
+        $totalShipments = $this->enToMmNumber($totalShipments);
 
-        // $pendingShipments = (clone $shipmentQuery)
-        //     ->where('shipments.status', 'pending')
-        //     ->count();
+        $pendingShipments = (clone $shipmentQuery)
+            ->where('shipments.status', 'pending')
+            ->count();
 
-        // $shippedShipments = (clone $shipmentQuery)
-        //     ->where('shipments.status', 'shipped')
-        //     ->count();
+        $shippedShipments = (clone $shipmentQuery)
+            ->where('shipments.status', 'shipped')
+            ->count();
 
-        // $inTransitShipments = (clone $shipmentQuery)
-        //     ->where('shipments.status', 'inTransit')
-        //     ->count();
+        $inTransitShipments = (clone $shipmentQuery)
+            ->where('shipments.status', 'inTransit')
+            ->count();
 
-        // $inTransitShipments = $this->enToMmNumber($inTransitShipments);
+        $inTransitShipments = $this->enToMmNumber($inTransitShipments);
 
-        // $deliveredShipments = (clone $shipmentQuery)
-        //     ->where('shipments.status', 'delivered')
-        //     ->count();
+        $deliveredShipments = (clone $shipmentQuery)
+            ->where('shipments.status', 'delivered')
+            ->count();
 
-        // $deliveredShipments = $this->enToMmNumber($deliveredShipments);
+        $deliveredShipments = $this->enToMmNumber($deliveredShipments);
 
-        // $cancelledShipments = (clone $shipmentQuery)
-        //     ->where('shipments.status', 'cancelled')
-        //     ->count();
+        $cancelledShipments = (clone $shipmentQuery)
+            ->where('shipments.status', 'cancelled')
+            ->count();
 
         // /*
         // |--------------------------------------------------------------------------
@@ -223,8 +224,8 @@ class BuyerController extends Controller
         // |--------------------------------------------------------------------------
         // */
 
-        // $totalDeliveryFee = (clone $shipmentQuery)
-        //     ->sum('shipments.delivery_fee');
+        $totalDeliveryFee = (clone $shipmentQuery)
+            ->sum('shipments.delivery_fee');
 
         // /*
         // |--------------------------------------------------------------------------
@@ -232,10 +233,10 @@ class BuyerController extends Controller
         // |--------------------------------------------------------------------------
         // */
 
-        // $totalDistance = (clone $shipmentQuery)
-        //     ->sum('shipments.distance_km');
+        $totalDistance = (clone $shipmentQuery)
+            ->sum('shipments.distance_km');
 
-        // $totalDistance = $this->enToMmNumber(number_format($totalDistance));
+        $totalDistance = $this->enToMmNumber(number_format($totalDistance));
 
         /*
         |--------------------------------------------------------------------------
@@ -250,7 +251,7 @@ class BuyerController extends Controller
             ->map(function ($item) {
                 $item->quantity_required    = $this->enToMmNumber(number_format($item->quantity_required, 0));
                 $item->expected_price_range = $this->enToMmNumber(number_format($item->expected_price_range, 0));
-                $item->needed_by_date  = $this->enToMmNumber(Carbon::parse($item->needed_by_date)->format('d-M-Y'));
+                $item->needed_by_date       = $this->enToMmNumber(Carbon::parse($item->needed_by_date)->format('d-M-Y'));
                 return $item;
             });
 
@@ -341,14 +342,14 @@ class BuyerController extends Controller
                 'outstandingAmount',
 
                 // // Shipment
-                // 'totalShipments',
-                // 'pendingShipments',
-                // 'shippedShipments',
-                // 'inTransitShipments',
-                // 'deliveredShipments',
-                // 'cancelledShipments',
-                // 'totalDeliveryFee',
-                // 'totalDistance',
+                'totalShipments',
+                'pendingShipments',
+                'shippedShipments',
+                'inTransitShipments',
+                'deliveredShipments',
+                'cancelledShipments',
+                'totalDeliveryFee',
+                'totalDistance',
 
                 // Lists
                 'recentOrders',

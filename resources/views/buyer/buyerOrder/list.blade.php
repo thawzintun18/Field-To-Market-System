@@ -73,16 +73,30 @@
                                             @elseif($item->status == 'cancelled')
                                                 ပယ်ဖျက်လိုက်သည်
                                             @endif
+                                            <br>
+
+                                            @if ($item->is_needed_date_expired)
+                                                <span
+                                                    class="badge bg-danger-subtle text-danger border border-danger rounded-pill px-3 py-2 mt-2">
+                                                    <i class="fas fa-calendar-xmark me-1"></i>
+                                                    လိုအပ်သည့်ရက် ကျော်လွန်နေပါသည်
+                                                </span>
+                                                <div class="small text-danger mt-1" style="line-height: 30px;">
+                                                    ဆက်လက်မှာယူလိုပါကပြင်နိုင်ပါသည်
+                                                </div>
+                                            @elseif ($item->is_needed_date_expired)
+                                                အော်ဒါပို့ဆောင်လိုက်ပါသည်
+                                            @endif
                                         </td>
                                         <td>
                                             <a href="{{ route('buyer-order#detail', $item->id) }}" class=" mx-1"><i
                                                     class="fa-solid fa-eye text-info fs-4"></i></a>
-                                            @if ($item->status == 'pending')
+                                            @if ($item->status == 'pending' || $item->is_needed_date_expired)
                                                 <a href="{{ route('buyer-order#edit', [$item->id, $item->broker_id]) }}"
                                                     class="mx-1"><i
                                                         class="fa-solid fa-pen-to-square text-primary fs-4"></i></a>
                                             @endif
-                                            @if ($item->status == 'pending')
+                                            @if ($item->status == 'pending' || $item->is_needed_date_expired)
                                                 <button class="mx-1 border-0 bg-transparent"
                                                     onclick="DeleteData({{ $item->id }})"><i
                                                         class="fa-solid fa-trash text-danger fs-4"></i></button>

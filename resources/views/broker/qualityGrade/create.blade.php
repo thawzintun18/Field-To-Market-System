@@ -34,7 +34,7 @@
             </nav>
         </div>
 
-        <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+        {{-- <div class="card bg-white p-20 rounded-10 border border-white mb-4">
             <div class="row mt-3">
                 <div class="col-md-6 offset-md-3">
                     <form action="{{ route('quality_grade#create') }}" method="post">
@@ -130,6 +130,215 @@
                     </form>
                 </div>
             </div>
+        </div> --}}
+
+
+
+
+        <div class="card quality-card p-20 mb-4">
+
+            <div class="quality-card-content">
+
+                <!-- Header -->
+                <div class="quality-header">
+
+                    <div class="quality-icon">
+                        <i class="fa-solid fa-ranking-star"></i>
+                    </div>
+
+                    <h4>အရည်အသွေးအဆင့် သတ်မှတ်ခြင်း</h4>
+
+                    <p>
+                        သီးနှံအလိုက် အရည်အသွေးစံနှုန်းများကို သတ်မှတ်ပေးပါ
+                    </p>
+
+                </div>
+
+
+                <div class="row mt-3">
+
+                    <div class="col-md-6 offset-md-3">
+
+                        <form action="{{ route('quality_grade#create') }}" method="post">
+
+                            @csrf
+
+
+                            <!-- Crop -->
+                            <div class="quality-form-group">
+
+                                <div class="quality-label">
+                                    <i class="fa-solid fa-seedling"></i>
+                                    <span>သီးနှံအမျိုးအစား</span>
+                                </div>
+
+                                <div class="form-floating quality-floating">
+
+                                    <select name="crop_id" id="crop_id"
+                                        class="form-select form-control @error('crop_id') is-invalid @enderror"
+                                        id="floatingSelect7" aria-label="Floating label select example">
+
+                                        <option value="">
+                                            သီးနှံအမျိုးအစားရွေးချယ်ပါ
+                                        </option>
+
+                                        @foreach ($crop as $item)
+                                            <option value="{{ $item->id }}"
+                                                {{ old('crop_id') == $item->id ? 'selected' : '' }}>
+                                                {{ $item->name }}
+                                            </option>
+                                        @endforeach
+
+                                    </select>
+
+                                    <label for="floatingSelect7">
+                                        သီးနှံအမျိုးအစား
+                                    </label>
+
+                                    @error('crop_id')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Grade -->
+                            <div class="quality-form-group">
+
+                                <div class="quality-label">
+                                    <i class="fa-solid fa-medal"></i>
+                                    <span>အရည်အသွေးအဆင့်</span>
+                                </div>
+
+                                <div class="form-floating quality-floating">
+
+                                    <select name="grade_name" id="grade_name"
+                                        class="form-select form-control @error('grade_name') is-invalid @enderror"
+                                        id="floatingSelect7" aria-label="Floating label select example">
+
+                                        <option value="">
+                                            အရည်အသွေးအဆင့်ရွေးချယ်ပါ
+                                        </option>
+
+                                        <option value="A" {{ old('grade_name') == 'A' ? 'selected' : '' }}>
+                                            Grade A
+                                        </option>
+
+                                        <option value="B" {{ old('grade_name') == 'B' ? 'selected' : '' }}>
+                                            Grade B
+                                        </option>
+
+                                        <option value="C" {{ old('grade_name') == 'C' ? 'selected' : '' }}>
+                                            Grade C
+                                        </option>
+
+                                    </select>
+
+                                    <label for="floatingSelect7">
+                                        အရည်အသွေးအဆင့်
+                                    </label>
+
+                                    @error('grade_name')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Grade Message -->
+                            <div id="gradeMessage" class="alert alert-warning d-none">
+                            </div>
+
+
+                            <!-- Max Moisture -->
+                            <div class="quality-form-group">
+
+                                <div class="quality-label">
+                                    <i class="fa-solid fa-droplet"></i>
+                                    <span>အများဆုံး အစိုဓာတ် (%)</span>
+                                </div>
+
+                                <div class="form-floating quality-floating">
+
+                                    <input id="max_moisture"
+                                        class="form-control @error('max_moisture') is-invalid @enderror" name="max_moisture"
+                                        value="{{ old('max_moisture') }}" id="floatingInput1" placeholder="Event name"
+                                        type="text" />
+
+                                    <label for="floatingInput1">
+                                        အများဆုံး အစိုဓာတ်ထည့်ရန်
+                                    </label>
+
+                                    @error('max_moisture')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Max Impurity -->
+                            <div class="quality-form-group">
+
+                                <div class="quality-label">
+                                    <i class="fa-solid fa-filter"></i>
+                                    <span>အများဆုံး အညစ်အကြေးပါ၀င်မှု (%)</span>
+                                </div>
+
+                                <div class="form-floating quality-floating">
+
+                                    <input id="max_impurity"
+                                        class="form-control @error('max_impurity') is-invalid @enderror" name="max_impurity"
+                                        value="{{ old('max_impurity') }}" id="floatingInput1" placeholder="Event name"
+                                        type="text" />
+
+                                    <label for="floatingInput1">
+                                        အများဆုံး အညစ်အကြေးပါ၀င်မှုထည့်ရန်
+                                    </label>
+
+                                    @error('max_impurity')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Submit -->
+                            <div class="quality-submit-wrapper">
+
+                                <button id="submitBtn" class="btn quality-submit-btn fw-normal text-white" type="submit">
+
+                                    <i class="fa-solid fa-circle-check"></i>
+
+                                    အရည်အသွေးအဆင့် ထည့်သွင်းမည်
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
     </div>
 @endsection

@@ -91,10 +91,10 @@ section {
 }
 
 ::placeholder {
-  color: #fff;
+    color: #fff;
 }
 
-.input_box .error{
+.input_box .error {
     position: absolute;
     display: block;
 

@@ -6,6 +6,7 @@ use App\Models\Batch;
 use App\Models\BuyerOrder;
 use App\Models\Buying_Station;
 use App\Models\Driver;
+use App\Models\DriverPaymentMethod;
 use App\Models\FuelPrice;
 use App\Models\OrderShipment;
 use App\Models\Shipment;
@@ -226,7 +227,7 @@ class ShipmentController extends Controller
             ->firstOrFail();
 
         // Driver နဲ့သက်ဆိုင်တဲ့ Payment Methods
-        $paymentMethods = Driver_Payment_Method::where(
+        $paymentMethods = DriverPaymentMethod::where(
             'driver_id',
             $shipment->driver_id
         )
@@ -445,7 +446,7 @@ class ShipmentController extends Controller
     {
         $shipment = DB::table('shipments')
 
-            // Buyer Order
+        // Buyer Order
             ->leftJoin(
                 'buyer_orders',
                 'shipments.buyer_order_id',
@@ -453,7 +454,7 @@ class ShipmentController extends Controller
                 'buyer_orders.id'
             )
 
-            // Driver
+        // Driver
             ->leftJoin(
                 'drivers',
                 'shipments.driver_id',
@@ -461,7 +462,7 @@ class ShipmentController extends Controller
                 'drivers.id'
             )
 
-            // Driver User
+        // Driver User
             ->leftJoin(
                 'users as driver_users',
                 'drivers.user_id',
@@ -469,7 +470,7 @@ class ShipmentController extends Controller
                 'driver_users.id'
             )
 
-            // Crop
+        // Crop
             ->leftJoin(
                 'crops',
                 'buyer_orders.crop_id',
@@ -1288,37 +1289,37 @@ class ShipmentController extends Controller
         |--------------------------------------------------------------------------
         */
 
-            $fuelRequired =
-                $distanceKm / $fuelConsumption;
+        $fuelRequired =
+            $distanceKm / $fuelConsumption;
 
-            /*
+        /*
         |--------------------------------------------------------------------------
         | Fuel Cost
         |--------------------------------------------------------------------------
         */
 
-            $fuelCost =
-                $fuelRequired * $fuelPrice;
+        $fuelCost =
+            $fuelRequired * $fuelPrice;
 
-            /*
+        /*
         |--------------------------------------------------------------------------
         | Maintenance + Driver + Profit
         |--------------------------------------------------------------------------
         */
 
-            $otherCost =
-                $distanceKm * 500;
+        $otherCost =
+            $distanceKm * 500;
 
-            /*
+        /*
         |--------------------------------------------------------------------------
         | Total Delivery Fee
         |--------------------------------------------------------------------------
         */
 
-            return round(
-                $fuelCost + $otherCost,
-                2
-            );
+        return round(
+            $fuelCost + $otherCost,
+            2
+        );
     }
 
     public function fuelCreate($buyerOrderId, $driver_id)

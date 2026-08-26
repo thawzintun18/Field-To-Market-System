@@ -34,7 +34,7 @@
             </nav>
         </div>
 
-        <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+        {{-- <div class="card bg-white p-20 rounded-10 border border-white mb-4">
             <h3 class="mb-0">
                 ဂိုဒေါင်အချက်အလက်
             </h3>
@@ -81,6 +81,169 @@
 
                 </div>
             </div>
+        </div> --}}
+
+
+
+
+        <div class="warehouse-detail-card mb-4">
+
+            {{-- =========================================
+         HEADER
+    ========================================== --}}
+
+            <div class="warehouse-detail-header">
+
+                <div class="warehouse-detail-icon">
+
+                    <i class="fa-solid fa-warehouse"></i>
+
+                </div>
+
+                <div>
+
+                    <h3 class="warehouse-detail-title">
+                        ဂိုဒေါင်အချက်အလက်
+                    </h3>
+
+                    <p class="warehouse-detail-subtitle">
+                        ဂိုဒေါင်၏ အခြေခံအချက်အလက်များ
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-body p-0 mt-4">
+
+                <div class="row g-4">
+
+
+                    {{-- =========================================
+                 WAREHOUSE NAME
+            ========================================== --}}
+
+                    <div class="col-md-6">
+
+                        <div class="warehouse-info-box warehouse-info-orange">
+
+                            <div class="warehouse-info-icon warehouse-icon-orange">
+
+                                <i class="fa-solid fa-signature"></i>
+
+                            </div>
+
+                            <span class="warehouse-info-label">
+                                ဂိုဒေါင်အမည်
+                            </span>
+
+                            <div class="warehouse-info-value">
+                                {{ $warehouse[0]->name }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    {{-- =========================================
+                 CITY
+            ========================================== --}}
+
+                    <div class="col-md-6">
+
+                        <div class="warehouse-info-box warehouse-info-blue">
+
+                            <div class="warehouse-info-icon warehouse-icon-blue">
+
+                                <i class="fa-solid fa-city"></i>
+
+                            </div>
+
+                            <span class="warehouse-info-label">
+                                မြို့
+                            </span>
+
+                            <div class="warehouse-info-value">
+                                {{ $warehouse[0]->city }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    {{-- =========================================
+                 LOCATION
+            ========================================== --}}
+
+                    <div class="col-md-12">
+
+                        <div class="warehouse-location-box">
+
+                            <div class="warehouse-location-icon">
+
+                                <i class="fa-solid fa-location-dot"></i>
+
+                            </div>
+
+                            <div>
+
+                                <span class="warehouse-info-label mb-1">
+                                    ဂိုဒေါင်တည်နေရာ
+                                </span>
+
+                                <div class="warehouse-info-value">
+                                    {{ $warehouse[0]->location }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    {{-- =========================================
+                 CAPACITY
+            ========================================== --}}
+
+                    <div class="col-md-12">
+
+                        <div class="warehouse-info-box warehouse-info-green">
+
+                            <div class="warehouse-info-icon warehouse-icon-green">
+
+                                <i class="fa-solid fa-boxes-stacked"></i>
+
+                            </div>
+
+                            <span class="warehouse-info-label">
+                                ဂိုဒေါင်သိုလှောင်နိုင်စွမ်း
+                            </span>
+
+                            <div>
+
+                                <span class="warehouse-capacity-value">
+
+                                    <i class="fa-solid fa-weight-hanging"></i>
+
+                                    {{ $warehouse[0]->capacity }} MT
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
         </div>
 
         <div class="card bg-white rounded-10 border border-white mb-4">

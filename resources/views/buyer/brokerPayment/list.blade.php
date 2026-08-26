@@ -56,7 +56,8 @@
                                         <td>
 
                                             <img src="{{ asset('ReceiptImage/' . $item->receipt_image) }}"
-                                                class="receipt_image" width="200px" height="300px" alt="">
+                                                class="receipt_image js-payment-image" width="70" height="100"
+                                                alt="Payment Receipt">
 
                                         </td>
                                         <td>
@@ -78,6 +79,21 @@
 
                 </div>
 
+
+                <div id="paymentImageModal">
+
+                    <div class="payment-image-modal-content">
+
+                        <button type="button" class="payment-image-close" aria-label="Close">
+                            <i class="fas fa-times"></i>
+                        </button>
+
+                        <img id="paymentImagePreview" src="" alt="Payment Receipt">
+
+                    </div>
+
+                </div>
+
                 <div
                     class="d-flex justify-content-center justify-content-sm-end align-items-center text-center flex-wrap gap-2 showing-wrap pt-15 p-20">
                     <span>{{ $brokerPayment->links() }}</span>
@@ -88,4 +104,89 @@
         </div>
     </div>
 
+@endsection
+
+
+@section('JS-content')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const paymentImages =
+                document.querySelectorAll('.js-payment-image');
+
+            const modal =
+                document.getElementById('paymentImageModal');
+
+            const previewImage =
+                document.getElementById('paymentImagePreview');
+
+            const closeButton =
+                document.querySelector('.payment-image-close');
+
+
+            // ==============================
+            // Open Image
+            // ==============================
+
+            paymentImages.forEach(function(image) {
+
+                image.addEventListener('click', function() {
+
+                    previewImage.src = this.src;
+
+                    modal.style.display = 'flex';
+
+                });
+
+            });
+
+
+            // ==============================
+            // Close Image
+            // ==============================
+
+            closeButton.addEventListener('click', function() {
+
+                modal.style.display = 'none';
+
+                previewImage.src = '';
+
+            });
+
+
+            // ==============================
+            // Click Outside Image
+            // ==============================
+
+            modal.addEventListener('click', function(event) {
+
+                if (event.target === modal) {
+
+                    modal.style.display = 'none';
+
+                    previewImage.src = '';
+
+                }
+
+            });
+
+
+            // ==============================
+            // ESC Key Close
+            // ==============================
+
+            document.addEventListener('keydown', function(event) {
+
+                if (event.key === 'Escape') {
+
+                    modal.style.display = 'none';
+
+                    previewImage.src = '';
+
+                }
+
+            });
+
+        });
+    </script>
 @endsection
