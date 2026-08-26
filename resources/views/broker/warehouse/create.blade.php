@@ -52,9 +52,12 @@
         </div>
 
 
-        <div class="card bg-white p-4 rounded-10 border border-white mb-4">
 
-            <div class="row mt-3">
+
+
+        <div class="warehouse-main-card p-3 p-md-4 mb-4">
+
+            <div class="row g-4 mt-1">
 
                 {{-- ================================= --}}
                 {{-- CREATE --}}
@@ -62,105 +65,46 @@
 
                 <div class="col-md-5">
 
-                    <h5 class="fw-bold mb-4">
-                        ဂိုဒေါင်အသစ်ထည့်ရန်
-                    </h5>
+                    <div class="warehouse-create-card">
 
-                    <form action="{{ route('warehouse#create') }}" method="POST">
+                        {{-- Header --}}
+                        <div class="warehouse-title">
 
-                        @csrf
+                            <div class="warehouse-title-icon">
+                                <i class="fa-solid fa-warehouse"></i>
+                            </div>
 
+                            <div>
+                                <h5>
+                                    ဂိုဒေါင်အသစ်ထည့်ရန်
+                                </h5>
 
-                        {{-- Name --}}
-                        <div class="mb-20">
-
-                            <label class="label fs-16 mb-2">
-                                ဂိုဒေါင်အမည်
-                            </label>
-
-                            <input type="text" name="name" value="{{ old('name') }}"
-                                class="form-control @error('name') is-invalid @enderror" placeholder="ဂိုဒေါင်အမည်ထည့်ရန်">
-
-                            @error('name')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
-                            @enderror
+                                <p>
+                                    ဂိုဒေါင်အချက်အလက်များကို ဖြည့်သွင်းပါ
+                                </p>
+                            </div>
 
                         </div>
 
 
-                        {{-- Capacity --}}
-                        <div class="mb-20">
+                        <form action="{{ route('warehouse#create') }}" method="POST">
 
-                            <label class="label fs-16 mb-2">
-                                ဂိုဒေါင်သိုလှောင်နိုင်စွမ်း (MT)
-                            </label>
-
-                            <input type="number" name="capacity" value="{{ old('capacity') }}" step="0.01"
-                                min="0" class="form-control @error('capacity') is-invalid @enderror"
-                                placeholder="သိုလှောင်နိုင်စွမ်းထည့်ရန်">
-
-                            @error('capacity')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
-                            @enderror
-
-                        </div>
+                            @csrf
 
 
-                        {{-- City --}}
-                        <div class="mb-20">
+                            {{-- Name --}}
+                            <div class="warehouse-form-group">
 
-                            <label class="label fs-16 mb-2">
-                                ဂိုဒေါင်တည်ရှိသည့်မြို့
-                            </label>
-
-                            <input type="text" name="city" id="city" value="{{ old('city') }}"
-                                class="form-control @error('city') is-invalid @enderror" placeholder="Map မှရွေးချယ်ပါ"
-                                readonly>
-                            @error('city')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
-                            @enderror
-
-                        </div>
-
-
-                        {{-- Location --}}
-                        <div class="mb-20">
-
-                            <label class="label fs-16 mb-2">
-                                ဂိုဒေါင်တည်နေရာ
-                            </label>
-
-                            <input type="text" name="location" value="{{ old('location') }}" id="location"
-                                class="form-control @error('location') is-invalid @enderror" placeholder="Map မှရွေးချယ်ပါ"
-                                readonly>
-                            @error('location')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
-                            @enderror
-
-                        </div>
-
-
-                        {{-- Latitude / Longitude --}}
-                        <div class="row">
-
-                            <div class="col-md-6 mb-20">
-
-                                <label class="label fs-16 mb-2">
-                                    Latitude
+                                <label class="warehouse-form-label">
+                                    <i class="fa-solid fa-signature"></i>
+                                    ဂိုဒေါင်အမည်
                                 </label>
 
-                                <input type="text" name="latitude" id="latitude" value="{{ old('latitude') }}"
-                                    class="form-control @error('latitude') is-invalid @enderror" readonly>
+                                <input type="text" name="name" value="{{ old('name') }}"
+                                    class="form-control warehouse-input @error('name') is-invalid @enderror"
+                                    placeholder="ဂိုဒေါင်အမည်ထည့်ရန်">
 
-                                @error('latitude')
+                                @error('name')
                                     <div class="invalid-feedback">
                                         {{ $message }}
                                     </div>
@@ -169,16 +113,20 @@
                             </div>
 
 
-                            <div class="col-md-6 mb-20">
+                            {{-- Capacity --}}
+                            <div class="warehouse-form-group">
 
-                                <label class="label fs-16 mb-2">
-                                    Longitude
+                                <label class="warehouse-form-label">
+                                    <i class="fa-solid fa-weight-hanging"></i>
+                                    ဂိုဒေါင်သိုလှောင်နိုင်စွမ်း (MT)
                                 </label>
 
-                                <input type="text" name="longitude" id="longitude" value="{{ old('longitude') }}"
-                                    class="form-control @error('longitude') is-invalid @enderror" readonly>
+                                <input type="number" name="capacity" value="{{ old('capacity') }}" step="0.01"
+                                    min="0"
+                                    class="form-control warehouse-input @error('capacity') is-invalid @enderror"
+                                    placeholder="သိုလှောင်နိုင်စွမ်းထည့်ရန်">
 
-                                @error('longitude')
+                                @error('capacity')
                                     <div class="invalid-feedback">
                                         {{ $message }}
                                     </div>
@@ -186,40 +134,130 @@
 
                             </div>
 
-                        </div>
+
+                            {{-- City --}}
+                            <div class="warehouse-form-group">
+
+                                <label class="warehouse-form-label">
+                                    <i class="fa-solid fa-city"></i>
+                                    ဂိုဒေါင်တည်ရှိသည့်မြို့
+                                </label>
+
+                                <input type="text" name="city" id="city" value="{{ old('city') }}"
+                                    class="form-control warehouse-input @error('city') is-invalid @enderror"
+                                    placeholder="Map မှရွေးချယ်ပါ" readonly>
+
+                                @error('city')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+
+                            </div>
 
 
-                        {{-- Map --}}
-                        <div class="mb-20">
+                            {{-- Location --}}
+                            <div class="warehouse-form-group">
 
-                            <label class="label fs-16 mb-2">
-                                Map ပေါ်မှ ဂိုဒေါင်တည်နေရာရွေးပါ
-                            </label>
+                                <label class="warehouse-form-label">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    ဂိုဒေါင်တည်နေရာ
+                                </label>
 
-                            <div id="warehouseMap"></div>
+                                <input type="text" name="location" value="{{ old('location') }}" id="location"
+                                    class="form-control warehouse-input @error('location') is-invalid @enderror"
+                                    placeholder="Map မှရွေးချယ်ပါ" readonly>
 
-                            <small class="text-muted">
-                                Map ပေါ်တွင် ဂိုဒေါင်တည်နေရာကို
-                                နှိပ်၍ ရွေးချယ်ပါ။
-                            </small>
+                                @error('location')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
 
-                        </div>
+                            </div>
 
 
-                        {{-- Submit --}}
-                        <div class="d-flex justify-content-center">
+                            {{-- Latitude / Longitude --}}
+                            <div class="row">
 
-                            <button type="submit" class="btn btn-primary text-white">
+                                <div class="col-md-6 warehouse-form-group">
 
-                                <i class="fa-solid fa-warehouse me-1"></i>
+                                    <label class="warehouse-form-label">
+                                        <i class="fa-solid fa-globe"></i>
+                                        Latitude
+                                    </label>
 
-                                ဂိုဒေါင်ထည့်သွင်းမည်
+                                    <input type="text" name="latitude" id="latitude" value="{{ old('latitude') }}"
+                                        class="form-control warehouse-input @error('latitude') is-invalid @enderror"
+                                        readonly>
 
-                            </button>
+                                    @error('latitude')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
 
-                        </div>
+                                </div>
 
-                    </form>
+
+                                <div class="col-md-6 warehouse-form-group">
+
+                                    <label class="warehouse-form-label">
+                                        <i class="fa-solid fa-globe"></i>
+                                        Longitude
+                                    </label>
+
+                                    <input type="text" name="longitude" id="longitude" value="{{ old('longitude') }}"
+                                        class="form-control warehouse-input @error('longitude') is-invalid @enderror"
+                                        readonly>
+
+                                    @error('longitude')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+                            </div>
+
+
+                            {{-- Map --}}
+                            <div class="warehouse-form-group">
+
+                                <label class="warehouse-form-label">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                    Map ပေါ်မှ ဂိုဒေါင်တည်နေရာရွေးပါ
+                                </label>
+
+                                <div id="warehouseMap"></div>
+
+                                <small class="warehouse-map-help">
+                                    <i class="fa-solid fa-circle-info me-1 text-primary"></i>
+
+                                    Map ပေါ်တွင် ဂိုဒေါင်တည်နေရာကို
+                                    နှိပ်၍ ရွေးချယ်ပါ။
+                                </small>
+
+                            </div>
+
+
+                            {{-- Submit --}}
+                            <div class="d-flex justify-content-center mt-4">
+
+                                <button type="submit" class="btn warehouse-submit-btn text-white">
+
+                                    <i class="fa-solid fa-warehouse me-2"></i>
+
+                                    ဂိုဒေါင်ထည့်သွင်းမည်
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
 
                 </div>
 
@@ -230,29 +268,49 @@
 
                 <div class="col-md-7">
 
-                    <div class="card bg-white rounded-10 border border-white mb-4 mt-3 mt-md-0">
+                    <div class="warehouse-list-card">
+
+                        {{-- Table Header --}}
+                        <div class="warehouse-table-header">
+
+                            <div class="warehouse-table-title">
+
+                                <i class="fa-solid fa-warehouse"></i>
+
+                                <span>
+                                    ဂိုဒေါင်စာရင်း
+                                </span>
+
+                            </div>
+
+                        </div>
+
 
                         <div class="table-responsive">
 
-                            <table class="table align-middle w-100">
+                            <table class="table warehouse-table align-middle w-100">
 
                                 <thead>
 
                                     <tr>
 
                                         <th>
+                                            <i class="fa-solid fa-warehouse me-1"></i>
                                             ဂိုဒေါင်အမည်
                                         </th>
 
                                         <th>
+                                            <i class="fa-solid fa-weight-hanging me-1"></i>
                                             သိုလှောင်နိုင်စွမ်း
                                         </th>
 
                                         <th>
+                                            <i class="fa-solid fa-city me-1"></i>
                                             မြို့
                                         </th>
 
                                         <th>
+                                            <i class="fa-solid fa-gear me-1"></i>
                                             လုပ်ဆောင်ချက်
                                         </th>
 
@@ -266,35 +324,66 @@
                                         <tr>
 
                                             <td>
-                                                {{ $item->name }}
+
+                                                <span class="warehouse-name">
+                                                    {{ $item->name }}
+                                                </span>
+
                                             </td>
 
-                                            <td>
-                                                {{ $item->capacity }} MT
-                                            </td>
-
-                                            <td>
-                                                {{ $item->city }}
-                                            </td>
 
                                             <td>
 
-                                                <a href="{{ route('warehouse#detail', $item->id) }}" class="mx-1">
+                                                <span class="warehouse-capacity">
 
-                                                    <i class="fa-solid fa-eye text-secondary fs-4"></i>
+                                                    <i class="fa-solid fa-boxes-stacked"></i>
+
+                                                    {{ $item->capacity }} MT
+
+                                                </span>
+
+                                            </td>
+
+
+                                            <td>
+
+                                                <span class="warehouse-city">
+
+                                                    <i class="fa-solid fa-location-dot"></i>
+
+                                                    {{ $item->city }}
+
+                                                </span>
+
+                                            </td>
+
+
+                                            <td>
+
+                                                {{-- View --}}
+                                                <a href="{{ route('warehouse#detail', $item->id) }}"
+                                                    class="warehouse-action warehouse-action-view"
+                                                    title="အသေးစိတ်ကြည့်ရန်">
+
+                                                    <i class="fa-solid fa-eye"></i>
 
                                                 </a>
 
-                                                <a href="{{ route('warehouse#edit', $item->id) }}" class="mx-1">
 
-                                                    <i class="fa-solid fa-pen-to-square text-primary fs-4"></i>
+                                                {{-- Edit --}}
+                                                <a href="{{ route('warehouse#edit', $item->id) }}"
+                                                    class="warehouse-action warehouse-action-edit" title="ပြင်ဆင်ရန်">
+
+                                                    <i class="fa-solid fa-pen-to-square"></i>
 
                                                 </a>
 
-                                                <button type="button" class="border-0 bg-transparent mx-1"
-                                                    onclick="DeleteData({{ $item->id }})">
 
-                                                    <i class="fa-solid fa-trash text-danger fs-4"></i>
+                                                {{-- Delete --}}
+                                                <button type="button" class="warehouse-action warehouse-action-delete"
+                                                    onclick="DeleteData({{ $item->id }})" title="ဖျက်ရန်">
+
+                                                    <i class="fa-solid fa-trash-can"></i>
 
                                                 </button>
 
@@ -306,7 +395,9 @@
 
                                         <tr>
 
-                                            <td colspan="4" class="text-center text-primary">
+                                            <td colspan="4" class="warehouse-empty">
+
+                                                <i class="fa-solid fa-warehouse"></i>
 
                                                 ဂိုဒေါင်မရှိသေးပါ
 
@@ -324,7 +415,8 @@
                     </div>
 
 
-                    <div class="d-flex justify-content-end">
+                    {{-- Pagination --}}
+                    <div class="d-flex justify-content-end mt-3">
 
                         {{ $warehouse->links() }}
 

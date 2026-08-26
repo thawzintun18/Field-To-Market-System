@@ -28,180 +28,333 @@
             </nav>
         </div>
 
-        <div class="card bg-white p-20 rounded-10 border border-white mb-4">
-            <div class="row mt-3">
-                <div class="row">
-                    <div class="col-md-4">
+
+
+
+        <div class="payment-page">
+
+            <div class="row g-4">
+
+                {{-- ================================
+             ADD PAYMENT METHOD
+        ================================= --}}
+                <div class="col-md-4">
+
+                    <div class="payment-card payment-form-card">
+
+                        <div class="payment-title">
+                            <div class="payment-title-icon">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+
+                            <div>
+                                <h4>ငွေလက်ခံအကောင့်</h4>
+                                <p>ငွေလက်ခံနည်းလမ်း ထည့်သွင်းရန်</p>
+                            </div>
+                        </div>
+
                         <form action="{{ route('brokerPaymentMethod#create') }}" method="post">
                             @csrf
 
-                            {{-- <input type="hidden" name="purchase_id" value="{{ $purchase->id }}"> --}}
-                            <div class="mb-20">
-                                <label class="label fs-16 mb-2">
+                            {{-- Payment Method --}}
+                            <div class="payment-form-group">
+
+                                <label class="form-label">
+                                    <i class="fa-solid fa-credit-card"></i>
                                     ငွေလက်ခံနည်းလမ်း
                                 </label>
-                                <div class="form-floating">
-                                    <select name="method_type" id="method_type"
-                                        class="form-select form-control @error('method_type')
-                                    is-invalid
-                                @enderror"
-                                        id="floatingSelect7" aria-label="Floating label select example">
-                                        <option value="">ငွေလက်ခံနည်းလမ်း ရွေးချယ်ပါ</option>
-                                        <option value="KBZPay" {{ old('method_type') == 'KBZPay' ? 'selected' : '' }}>KBZ
-                                            Pay
-                                        </option>
-                                        <option value="WavePay" {{ old('method_type') == 'WavePay' ? 'selected' : '' }}>Wave
-                                            Pay
-                                        </option>
-                                        <option value="AYAPay" {{ old('method_type') == 'AYAPay' ? 'selected' : '' }}>AYA
-                                            Pay
-                                        </option>
-                                        <option value="YomaBank" {{ old('method_type') == 'YomaBank' ? 'selected' : '' }}>
-                                            Yoma Bank
-                                        </option>
-                                        <option value="CBBank" {{ old('method_type') == 'CBBank' ? 'selected' : '' }}>CB
-                                            Bank
-                                        </option>
-                                    </select>
-                                    <label for="floatingSelect7">
-                                        ဂိုဒေါင်အမည်ထည့်ရန်
-                                    </label>
-                                    @error('method_type')
-                                        <div class="invalid-feedback"> {{ $message }} </div>
-                                    @enderror
-                                </div>
+
+                                <select name="method_type" id="method_type"
+                                    class="payment-select @error('method_type') is-invalid @enderror">
+
+                                    <option value="">
+                                        ငွေလက်ခံနည်းလမ်း ရွေးချယ်ပါ
+                                    </option>
+
+                                    <option value="KBZPay" {{ old('method_type') == 'KBZPay' ? 'selected' : '' }}>
+                                        KBZ Pay
+                                    </option>
+
+                                    <option value="WavePay" {{ old('method_type') == 'WavePay' ? 'selected' : '' }}>
+                                        Wave Pay
+                                    </option>
+
+                                    <option value="AYAPay" {{ old('method_type') == 'AYAPay' ? 'selected' : '' }}>
+                                        AYA Pay
+                                    </option>
+
+                                    <option value="YomaBank" {{ old('method_type') == 'YomaBank' ? 'selected' : '' }}>
+                                        Yoma Bank
+                                    </option>
+
+                                    <option value="CBBank" {{ old('method_type') == 'CBBank' ? 'selected' : '' }}>
+                                        CB Bank
+                                    </option>
+
+                                </select>
+
+                                @error('method_type')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+
                             </div>
 
-                            <div class="mb-20">
-                                <label class="label fs-16 mb-2">
+
+                            {{-- Account Name --}}
+                            <div class="payment-form-group">
+
+                                <label class="form-label">
+                                    <i class="fa-solid fa-user"></i>
                                     အကောင့်အမည်
                                 </label>
-                                <div class="form-floating">
-                                    <input
-                                        class="form-control @error('account_name')
-                                    is-invalid
-                                @enderror"
-                                        name="account_name" value="{{ old('account_name') }}" id="floatingInput1"
-                                        placeholder="Event name" type="text" />
-                                    <label for="floatingInput1">
-                                        အကောင့်အမည်ထည့်ရန်
-                                    </label>
-                                    @error('account_name')
-                                        <div class="invalid-feedback"> {{ $message }} </div>
-                                    @enderror
-                                </div>
+
+                                <input type="text" name="account_name" value="{{ old('account_name') }}"
+                                    class="payment-input @error('account_name') is-invalid @enderror"
+                                    placeholder="အကောင့်အမည်ထည့်ရန်" />
+
+                                @error('account_name')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+
                             </div>
 
-                            <div class="mb-20">
-                                <label class="label fs-16 mb-2">
+
+                            {{-- Account Number --}}
+                            <div class="payment-form-group">
+
+                                <label class="form-label">
+                                    <i class="fa-solid fa-hashtag"></i>
                                     အကောင့်နံပါတ်
                                 </label>
-                                <div class="form-floating">
-                                    <input
-                                        class="form-control @error('account_number')
-                                    is-invalid
-                                @enderror"
-                                        name="account_number" value="{{ old('account_number') }}" id="floatingInput1"
-                                        placeholder="Event name" type="text" />
-                                    <label for="floatingInput1">
-                                        အကောင့်နံပါတ်ထည့်ရန်
-                                    </label>
-                                    @error('account_number')
-                                        <div class="invalid-feedback"> {{ $message }} </div>
-                                    @enderror
-                                </div>
+
+                                <input type="text" name="account_number" value="{{ old('account_number') }}"
+                                    class="payment-input @error('account_number') is-invalid @enderror"
+                                    placeholder="အကောင့်နံပါတ်ထည့်ရန်" />
+
+                                @error('account_number')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+
                             </div>
 
-                            <div class="d-flex justify-content-center">
-                                <button id="submitBtn" class="btn btn-primary fw-normal text-white" type="submit">
+
+                            {{-- Submit --}}
+                            <div class="mt-4">
+
+                                <button id="submitBtn" class="payment-submit" type="submit">
+                                    <i class="fa-solid fa-circle-plus"></i>
                                     ငွေလက်ခံအကောင့် ထည့်သွင်းမည်
                                 </button>
+
                             </div>
+
                         </form>
+
                     </div>
-                    <div class="col-md-8">
-                        <div class="card bg-white rounded-10 border border-white mb-4 mt-3 mt-md-0">
-                            <div class="default-table-area mx-minus-1 table-team-members">
-                                <div class="table-responsive">
-                                    <table class="table align-middle w-100">
-                                        <thead>
-                                            <tr>
-                                                <th class="fw-medium" scope="col">
-                                                    ငွေလက်ခံနည်းလမ်း
-                                                </th>
-                                                <th class="fw-medium" scope="col">
-                                                    အကောင့်အမည်
-                                                </th>
-                                                <th class="fw-medium text-start" scope="col">
-                                                    အကောင့်နံပါတ်
-                                                </th>
-                                                <th class="fw-medium text-start" scope="col">
-                                                    အခြေအနေ
-                                                </th>
-                                                <th class="fw-medium text-start" scope="col">
-                                                    လုပ်ဆောင်ချက်
-                                                </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @if ($brokerPayment->count() > 0)
-                                                @foreach ($brokerPayment as $item)
-                                                    <tr>
-                                                        <td class="border-0">
-                                                            {{ $item->method_type }}
-                                                        </td>
-                                                        <td class="border-0">
-                                                            {{ $item->account_name }}
-                                                        </td>
-                                                        <td class="border-0">
-                                                            {{ $item->account_number }}
-                                                        </td>
-                                                        <td class="border-0">
-                                                            @if ($item->status == 'pending')
-                                                                <p class=" text-warning">Admin ခွင့်ပြုချက်ကို <br> စောင့်ဆိုင်းနေသည်</p>
-                                                            @elseif($item->status == 'active')
-                                                                <p class=" text-success">အသုံးပြုနေသည်</p>
-                                                            @elseif($item->status == 'inactive')
-                                                                <p class=" text-primary">အသုံးမပြုပါ</p>
-                                                            @elseif($item->status == 'rejected')
-                                                                <p class=" text-danger">ငြင်းပယ်ထားသည်</p>
-                                                            @endif
-                                                        </td>
-                                                        <td class="border-0">
-                                                            <div class="d-flex justify-content-end" style="gap: 12px;">
-                                                                <div class=" d-flex justify-content-center">
-                                                                    <a href="{{ route('brokerPaymentMethod#edit', $item->id) }}"
-                                                                        class="mx-1"><i
-                                                                            class="fa-solid fa-pen-to-square text-primary fs-4"></i></a>
-                                                                    <button class="mx-1 border-0 bg-transparent"
-                                                                        onclick="DeleteData({{ $item->id }})"><i
-                                                                            class="fa-solid fa-trash text-danger fs-4"></i></button>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                @endforeach
-                                            @else
-                                                <tr>
-                                                    <td colspan="5" class=" text-center text-primary">
-                                                        ငွေလက်ခံအကောင့်မရှိသေးပါ
-                                                    </td>
-                                                </tr>
-                                            @endif
-                                        </tbody>
-                                    </table>
+
+                </div>
+
+
+                {{-- ================================
+             PAYMENT ACCOUNT TABLE
+        ================================= --}}
+                <div class="col-md-8">
+
+                    <div class="payment-card payment-table-card">
+
+                        {{-- Table Header --}}
+                        <div class="payment-table-header">
+
+                            <div class="payment-table-title">
+
+                                <div class="payment-table-title-icon">
+                                    <i class="fa-solid fa-building-columns"></i>
                                 </div>
+
+                                <div>
+                                    <h5>ငွေလက်ခံအကောင့်များ</h5>
+                                    <span>ထည့်သွင်းထားသော ငွေလက်ခံအကောင့်များ</span>
+                                </div>
+
                             </div>
+
                         </div>
-                        <div
-                            class="d-flex justify-content-center justify-content-sm-end align-items-center text-center flex-wrap gap-2 showing-wrap pt-15 p-20">
-                            <span>{{ $brokerPayment->links() }}</span>
+
+
+                        {{-- Table --}}
+                        <div class="payment-table-wrapper">
+
+                            <div class="table-responsive">
+
+                                <table class="table payment-table align-middle w-100">
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>
+                                                ငွေလက်ခံနည်းလမ်း
+                                            </th>
+
+                                            <th>
+                                                အကောင့်အမည်
+                                            </th>
+
+                                            <th>
+                                                အကောင့်နံပါတ်
+                                            </th>
+
+                                            <th>
+                                                အခြေအနေ
+                                            </th>
+
+                                            <th class="text-end">
+                                                လုပ်ဆောင်ချက်
+                                            </th>
+
+                                        </tr>
+
+                                    </thead>
+
+
+                                    <tbody>
+
+                                        @if ($brokerPayment->count() > 0)
+                                            @foreach ($brokerPayment as $item)
+                                                <tr>
+
+                                                    {{-- Method --}}
+                                                    <td>
+
+                                                        <span class="method-badge">
+
+                                                            @if ($item->method_type == 'KBZPay')
+                                                                <i class="fa-solid fa-mobile-screen-button"></i>
+                                                            @elseif($item->method_type == 'WavePay')
+                                                                <i class="fa-solid fa-wave-square"></i>
+                                                            @elseif($item->method_type == 'AYAPay')
+                                                                <i class="fa-solid fa-mobile-screen-button"></i>
+                                                            @else
+                                                                <i class="fa-solid fa-building-columns"></i>
+                                                            @endif
+
+                                                            {{ $item->method_type }}
+
+                                                        </span>
+
+                                                    </td>
+
+
+                                                    {{-- Account Name --}}
+                                                    <td>
+                                                        <strong>
+                                                            {{ $item->account_name }}
+                                                        </strong>
+                                                    </td>
+
+
+                                                    {{-- Account Number --}}
+                                                    <td>
+                                                        {{ $item->account_number }}
+                                                    </td>
+
+
+                                                    {{-- Status --}}
+                                                    <td>
+
+                                                        @if ($item->status == 'pending')
+                                                            <span class="payment-status status-pending">
+                                                                Admin ခွင့်ပြုချက်ကို စောင့်ဆိုင်းနေသည်
+                                                            </span>
+                                                        @elseif($item->status == 'active')
+                                                            <span class="payment-status status-active">
+                                                                အသုံးပြုနေသည်
+                                                            </span>
+                                                        @elseif($item->status == 'inactive')
+                                                            <span class="payment-status status-inactive">
+                                                                အသုံးမပြုပါ
+                                                            </span>
+                                                        @elseif($item->status == 'rejected')
+                                                            <span class="payment-status status-rejected">
+                                                                ငြင်းပယ်ထားသည်
+                                                            </span>
+                                                        @endif
+
+                                                    </td>
+
+
+                                                    {{-- Actions --}}
+                                                    <td>
+
+                                                        <div class="payment-actions">
+
+                                                            <a href="{{ route('brokerPaymentMethod#edit', $item->id) }}"
+                                                                class="payment-action payment-edit" title="ပြင်ဆင်ရန်">
+                                                                <i class="fa-solid fa-pen-to-square"></i>
+                                                            </a>
+
+
+                                                            <button type="button" class="payment-action payment-delete"
+                                                                onclick="DeleteData({{ $item->id }})" title="ဖျက်ရန်">
+                                                                <i class="fa-solid fa-trash"></i>
+                                                            </button>
+
+                                                        </div>
+
+                                                    </td>
+
+                                                </tr>
+                                            @endforeach
+                                        @else
+                                            <tr>
+
+                                                <td colspan="5" class="payment-empty">
+
+                                                    <div class="payment-empty-icon">
+                                                        <i class="fa-solid fa-wallet"></i>
+                                                    </div>
+
+                                                    <div class="payment-empty-text">
+                                                        ငွေလက်ခံအကောင့်မရှိသေးပါ
+                                                    </div>
+
+                                                </td>
+
+                                            </tr>
+                                        @endif
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
                         </div>
+
+
+                        {{-- Pagination --}}
+                        <div class="payment-pagination d-flex justify-content-center justify-content-sm-end">
+
+                            <span>
+                                {{ $brokerPayment->links() }}
+                            </span>
+
+                        </div>
+
                     </div>
+
                 </div>
 
             </div>
+
         </div>
+
     </div>
 @endsection
 

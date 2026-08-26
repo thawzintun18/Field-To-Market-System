@@ -20,202 +20,509 @@
         </div>
         <hr>
 
-        <div class="row">
-            <div class="col-md-6 offset-md-3 ">
-                <div class="card">
-                    <div class="card-body">
-                        <form action="{{ route('buyer-order#create') }}" method="POST">
-                            @csrf
 
-                            <input type="hidden" name="broker_id" value="{{ $broker_id }}">
-                            <input type="hidden" name="batch_id" value="{{ $batch_id }}">
-                            <div class="form-group">
-                                <label for="exampleInputUsername1">သီးနှံအမျိုးအစား</label>
-                                <select name="crop_id"
-                                    class=" form-select @error('crop_id')
-                                    is-invalid
-                                @enderror"
-                                    id="">
-                                    <option value="">သီးနှံအမျိုးအစားရွေးချယ်ပါ</option>
-                                    @foreach ($crop_name as $item)
-                                        <option value="{{ $item->crop_id }}"
-                                            {{ old('crop_id') == $item->crop_id ? 'selected' : '' }}>{{ $item->crop_name }}
+
+
+        <div class="buyer-order-wrapper">
+
+            <div class="row">
+
+                <div class="col-md-6 offset-md-3">
+
+                    <div class="card buyer-order-card">
+
+                        {{-- ==========================================
+                     HEADER
+                =========================================== --}}
+
+                        <div class="buyer-order-header">
+
+                            <div class="buyer-order-header-icon">
+
+                                <i class="fa-solid fa-cart-shopping"></i>
+
+                            </div>
+
+                            <h3>
+                                ဝယ်ယူအော်ဒါတင်ရန်
+                            </h3>
+
+                            <p>
+                                လိုအပ်သော သီးနှံနှင့် ပို့ဆောင်မည့်အချက်အလက်များ ဖြည့်သွင်းပါ
+                            </p>
+
+                        </div>
+
+
+                        <div class="card-body buyer-order-body">
+
+                            <form action="{{ route('buyer-order#create') }}" method="POST">
+
+                                @csrf
+
+
+                                <input type="hidden" name="broker_id" value="{{ $broker_id }}">
+
+                                <input type="hidden" name="batch_id" value="{{ $batch_id }}">
+
+
+                                @if (Auth::user()->phone == null &&
+                                        Auth::user()->address == null &&
+                                        Auth::user()->township == null &&
+                                        Auth::user()->state_region == null)
+                                    <div class="profile-complete-alert">
+
+                                        <div class="profile-alert-icon">
+                                            <i class="mdi mdi-account-edit-outline"></i>
+                                        </div>
+
+                                        <div class="profile-alert-content">
+
+                                            <span class="profile-alert-badge">
+                                                <i class="mdi mdi-information-outline"></i>
+                                                ကိုယ်ရေးအချက်အလက်
+                                            </span>
+
+                                            <h5>
+                                                ကိုယ်ရေးအချက်အလက်များကို ပြည့်စုံအောင် ဖြည့်ပေးပါ
+                                            </h5>
+
+                                            <p>
+                                                အော်ဒါတင်ခြင်းနှင့် စနစ်၏ဝန်ဆောင်မှုများကို
+                                                အပြည့်အဝအသုံးပြုနိုင်ရန် ကိုယ်ရေးအချက်အလက်များကို
+                                                ဦးစွာဖြည့်သွင်းပေးပါ။
+                                            </p>
+
+                                            <a href="{{ route('BuyerProfile#edit') }}" class="profile-complete-btn">
+
+                                                <i class="mdi mdi-account-edit"></i>
+
+                                                <span>
+                                                    ကိုယ်ရေးအချက်အလက် ဖြည့်ရန်
+                                                </span>
+
+                                                <i class="mdi mdi-arrow-right"></i>
+
+                                            </a>
+
+                                        </div>
+
+                                        <div class="profile-alert-decoration decoration-one"></div>
+                                        <div class="profile-alert-decoration decoration-two"></div>
+
+                                    </div>
+                                @endif
+
+                                {{-- ==========================================
+                             CROP
+                        =========================================== --}}
+
+                                <div class="form-group buyer-order-field">
+
+                                    <label for="exampleInputUsername1" class="buyer-order-label">
+
+                                        <i class="fa-solid fa-seedling"></i>
+
+                                        သီးနှံအမျိုးအစား
+
+                                    </label>
+
+                                    <select name="crop_id"
+                                        class="form-select buyer-order-select @error('crop_id') is-invalid @enderror"
+                                        id=""
+                                        @if (Auth::user()->phone == null &&
+                                                Auth::user()->address == null &&
+                                                Auth::user()->township == null &&
+                                                Auth::user()->state_region == null) @disabled(true) @endif>
+
+                                        <option value="">
+                                            သီးနှံအမျိုးအစားရွေးချယ်ပါ
                                         </option>
-                                    @endforeach
-                                </select>
-                                @error('crop_id')
-                                    <div class="invalid-feedback"> {{ $message }} </div>
-                                @enderror
-                            </div>
 
-                            <div class="form-group">
-                                <label for="exampleInputUsername1">လိုအပ်သော အရေအတွက်</label>
-                                <input type="text" name="quantity_required" value="{{ old('quantity_required') }}"
-                                    class="form-control @error('quantity_required')
-                                    is-invalid
-                                @enderror"
-                                    id="exampleInputUsername1" placeholder="လိုအပ်သော အရေအတွက်ထည့်ရန်">
-                                @error('quantity_required')
-                                    <div class="invalid-feedback"> {{ $message }} </div>
-                                @enderror
-                            </div>
+                                        @foreach ($crop_name as $item)
+                                            <option value="{{ $item->crop_id }}"
+                                                {{ old('crop_id') == $item->crop_id ? 'selected' : '' }}>
 
-                            <div class="form-group">
-                                <label for="exampleInputUsername1">မျှော်မှန်းဈေးနှုန်း(တစ်ယူနစ်ဈေးနှုန်း)</label>
-                                <input type="text" name="expected_price_range" value="{{ old('expected_price_range') }}"
-                                    class="form-control @error('expected_price_range')
-                                    is-invalid
-                                @enderror"
-                                    id="exampleInputUsername1" placeholder="မျှော်မှန်းဈေးနှုန်းထည့်ရန်">
-                                @error('expected_price_range')
-                                    <div class="invalid-feedback"> {{ $message }} </div>
-                                @enderror
-                            </div>
+                                                {{ $item->crop_name }}
 
-                            <div class="form-group">
-                                <label for="exampleInputUsername1">အလေးချိန်ယူနစ်</label>
-                                <select name="unit"
-                                    class=" form-select @error('unit')
-                                        is-invalid
-                                    @enderror"
-                                    id="">
-                                    <option value="">ယူနစ် ရွေးချယ်ပါ</option>
-                                    <option value="basket" {{ old('unit') == 'basket' ? 'selected' : '' }}>တင်း</option>
-                                    <option value="viss" {{ old('unit') == 'viss' ? 'selected' : '' }}>ပိဿာ</option>
-                                    <option value="kg" {{ old('unit') == 'kg' ? 'selected' : '' }}>ကီလိုဂရမ်</option>
-                                    <option value="ton" {{ old('unit') == 'ton' ? 'selected' : '' }}>တန်</option>
-                                </select>
-                                @error('unit')
-                                    <div class="invalid-feedback"> {{ $message }} </div>
-                                @enderror
-                            </div>
+                                            </option>
+                                        @endforeach
 
-                            <div class="form-group">
-                                <label for="exampleInputUsername1">လိုအပ်သော အရည်အသွေးသတ်မှတ်ချက်</label>
-                                <select name="quality_requirement" id="quality_requirement"
-                                    class="form-select form-control @error('quality_requirement')
-                                    is-invalid
-                                @enderror"
-                                    id="floatingSelect7" aria-label="Floating label select example">
-                                    <option value="">အရည်အသွေးအဆင့်ရွေးချယ်ပါ</option>
-                                    <option value="A" {{ old('quality_requirement') == 'A' ? 'selected' : '' }}>Grade
-                                        A
-                                    </option>
-                                    <option value="B" {{ old('quality_requirement') == 'B' ? 'selected' : '' }}>Grade
-                                        B
-                                    </option>
-                                    <option value="C" {{ old('quality_requirement') == 'C' ? 'selected' : '' }}>Grade
-                                        C
-                                    </option>
-                                </select>
-                                @error('quality_requirement')
-                                    <div class="invalid-feedback"> {{ $message }} </div>
-                                @enderror
-                            </div>
+                                    </select>
 
-                            {{-- Address --}}
-                            <div class="form-group mb-3">
+                                    @error('crop_id')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
 
-                                <label class="form-label fw-semibold">
-                                    လိပ်စာ
-                                </label>
-
-                                <textarea name="address" id="address" class="form-control @error('address') is-invalid @enderror" rows="3"
-                                    readonly placeholder="Map ပေါ်မှာ နေရာရွေးပါ">{{ old('address') }}</textarea>
-
-                                @error('address')
-                                    <div class="invalid-feedback">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
-
-                            </div>
-                            {{-- Township --}}
-                            <div class="form-group mb-3">
-
-                                <label class="form-label fw-semibold">
-                                    မြို့နယ်
-                                </label>
-
-                                <input type="text" name="township" id="township"
-                                    class="form-control @error('township') is-invalid @enderror"
-                                    value="{{ old('township') }}" readonly placeholder="Map မှ အလိုအလျောက် ဖြည့်ပေးပါမည်">
-
-                                @error('township')
-                                    <div class="invalid-feedback">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
-
-                            </div>
-                            {{-- State / Region --}}
-                            <div class="form-group mb-3">
-
-                                <label class="form-label fw-semibold">
-                                    ပြည်နယ် / တိုင်းဒေသကြီး
-                                </label>
-
-                                <input type="text" name="state_region" id="state_region"
-                                    class="form-control @error('state_region') is-invalid @enderror"
-                                    value="{{ old('state_region') }}" readonly
-                                    placeholder="Map မှ အလိုအလျောက် ဖြည့်ပေးပါမည်">
-
-                                @error('state_region')
-                                    <div class="invalid-feedback">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
-
-                            </div>
-
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold">
-                                    Map မှ ပို့ဆောင်မည့်နေရာရွေးပါ
-                                </label>
-                                <div id="map" style="height:400px; width:100%; border-radius:10px;">
                                 </div>
-                            </div>
 
-                            <div class="row">
 
-                                <div class="col-md-6">
-                                    <label class="form-label">
-                                        Latitude
+                                {{-- ==========================================
+                             QUANTITY
+                        =========================================== --}}
+
+                                <div class="form-group buyer-order-field">
+
+                                    <label for="exampleInputUsername1" class="buyer-order-label">
+
+                                        <i class="fa-solid fa-boxes-stacked"></i>
+
+                                        လိုအပ်သော အရေအတွက်
+
                                     </label>
 
-                                    <input type="text" name="latitude" id="latitude" class="form-control" readonly>
+                                    <input type="text" name="quantity_required" value="{{ old('quantity_required') }}"
+                                        class="form-control buyer-order-input @error('quantity_required') is-invalid @enderror"
+                                        id="exampleInputUsername1" placeholder="လိုအပ်သော အရေအတွက်ထည့်ရန်"
+                                        @if (Auth::user()->phone == null &&
+                                                Auth::user()->address == null &&
+                                                Auth::user()->township == null &&
+                                                Auth::user()->state_region == null) @disabled(true) @endif>
+
+                                    @error('quantity_required')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
                                 </div>
 
-                                <div class="col-md-6">
-                                    <label class="form-label">
-                                        Longitude
+
+                                {{-- ==========================================
+                             EXPECTED PRICE
+                        =========================================== --}}
+
+                                <div class="form-group buyer-order-field">
+
+                                    <label for="exampleInputUsername1" class="buyer-order-label">
+
+                                        <i class="fa-solid fa-money-bill-wave"></i>
+
+                                        မျှော်မှန်းဈေးနှုန်း(တစ်ယူနစ်ဈေးနှုန်း)
+
                                     </label>
 
-                                    <input type="text" name="longitude" id="longitude" class="form-control" readonly>
+                                    <input type="text" name="expected_price_range"
+                                        value="{{ old('expected_price_range') }}"
+                                        class="form-control buyer-order-input @error('expected_price_range') is-invalid @enderror"
+                                        id="exampleInputUsername1" placeholder="မျှော်မှန်းဈေးနှုန်းထည့်ရန်"
+                                        @if (Auth::user()->phone == null &&
+                                                Auth::user()->address == null &&
+                                                Auth::user()->township == null &&
+                                                Auth::user()->state_region == null) @disabled(true) @endif>
+
+                                    @error('expected_price_range')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
                                 </div>
 
-                            </div>
+
+                                {{-- ==========================================
+                             UNIT
+                        =========================================== --}}
+
+                                <div class="form-group buyer-order-field">
+
+                                    <label for="exampleInputUsername1" class="buyer-order-label">
+
+                                        <i class="fa-solid fa-scale-balanced"></i>
+
+                                        အလေးချိန်ယူနစ်
+
+                                    </label>
+
+                                    <select name="unit"
+                                        class="form-select buyer-order-select @error('unit') is-invalid @enderror"
+                                        id=""
+                                        @if (Auth::user()->phone == null &&
+                                                Auth::user()->address == null &&
+                                                Auth::user()->township == null &&
+                                                Auth::user()->state_region == null) @disabled(true) @endif>
+
+                                        <option value="">
+                                            ယူနစ် ရွေးချယ်ပါ
+                                        </option>
+
+                                        <option value="basket" {{ old('unit') == 'basket' ? 'selected' : '' }}>
+                                            တင်း
+                                        </option>
+
+                                        <option value="viss" {{ old('unit') == 'viss' ? 'selected' : '' }}>
+                                            ပိဿာ
+                                        </option>
+
+                                        <option value="kg" {{ old('unit') == 'kg' ? 'selected' : '' }}>
+                                            ကီလိုဂရမ်
+                                        </option>
+
+                                        <option value="ton" {{ old('unit') == 'ton' ? 'selected' : '' }}>
+                                            တန်
+                                        </option>
+
+                                    </select>
+
+                                    @error('unit')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
 
 
+                                {{-- ==========================================
+                             QUALITY
+                        =========================================== --}}
 
-                            <div class="form-group">
-                                <label for="exampleInputUsername1">လိုအပ်သည့် နေ့ရက်</label>
-                                <input type="date" name="needed_by_date" value="needed_by_date"
-                                    class="form-control @error('needed_by_date')
-                                    is-invalid
-                                @enderror"
-                                    id="exampleInputUsername1" placeholder="လိုအပ်သည့် နေ့ရက်ထည့်ရန်">
-                                @error('needed_by_date')
-                                    <div class="invalid-feedback"> {{ $message }} </div>
-                                @enderror
-                            </div>
+                                <div class="form-group buyer-order-field">
 
-                            <button class="btn btn-gradient-primary btn-rounded w-100 py-3">ဝယ်ယူအော်ဒါတင်မည်</button>
+                                    <label for="quality_requirement" class="buyer-order-label">
 
-                        </form>
+                                        <i class="fa-solid fa-ranking-star"></i>
+
+                                        လိုအပ်သော အရည်အသွေးသတ်မှတ်ချက်
+
+                                    </label>
+
+                                    <select name="quality_requirement" id="quality_requirement"
+                                        class="form-select form-control buyer-order-select @error('quality_requirement') is-invalid @enderror"
+                                        id="floatingSelect7" aria-label="Floating label select example"
+                                        @if (Auth::user()->phone == null &&
+                                                Auth::user()->address == null &&
+                                                Auth::user()->township == null &&
+                                                Auth::user()->state_region == null) @disabled(true) @endif>
+
+                                        <option value="">
+                                            အရည်အသွေးအဆင့်ရွေးချယ်ပါ
+                                        </option>
+
+                                        <option value="A" {{ old('quality_requirement') == 'A' ? 'selected' : '' }}>
+                                            Grade A
+                                        </option>
+
+                                        <option value="B" {{ old('quality_requirement') == 'B' ? 'selected' : '' }}>
+                                            Grade B
+                                        </option>
+
+                                        <option value="C" {{ old('quality_requirement') == 'C' ? 'selected' : '' }}>
+                                            Grade C
+                                        </option>
+
+                                    </select>
+
+                                    @error('quality_requirement')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+
+                                {{-- ==========================================
+                             ADDRESS
+                        =========================================== --}}
+
+                                <div class="form-group buyer-order-field">
+
+                                    <label class="buyer-order-label">
+
+                                        <i class="fa-solid fa-location-dot"></i>
+
+                                        လိပ်စာ
+
+                                    </label>
+
+                                    <textarea name="address" id="address"
+                                        class="form-control buyer-order-textarea @error('address') is-invalid @enderror" rows="3" readonly
+                                        placeholder="Map ပေါ်မှာ နေရာရွေးပါ">{{ old('address') }}</textarea>
+
+                                    @error('address')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+
+                                {{-- ==========================================
+                             TOWNSHIP
+                        =========================================== --}}
+
+                                <div class="form-group buyer-order-field">
+
+                                    <label class="buyer-order-label">
+
+                                        <i class="fa-solid fa-city"></i>
+
+                                        မြို့နယ်
+
+                                    </label>
+
+                                    <input type="text" name="township" id="township"
+                                        class="form-control buyer-order-input @error('township') is-invalid @enderror"
+                                        value="{{ old('township') }}" readonly
+                                        placeholder="Map မှ အလိုအလျောက် ဖြည့်ပေးပါမည်">
+
+                                    @error('township')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+
+                                {{-- ==========================================
+                             STATE / REGION
+                        =========================================== --}}
+
+                                <div class="form-group buyer-order-field">
+
+                                    <label class="buyer-order-label">
+
+                                        <i class="fa-solid fa-map"></i>
+
+                                        ပြည်နယ် / တိုင်းဒေသကြီး
+
+                                    </label>
+
+                                    <input type="text" name="state_region" id="state_region"
+                                        class="form-control buyer-order-input @error('state_region') is-invalid @enderror"
+                                        value="{{ old('state_region') }}" readonly
+                                        placeholder="Map မှ အလိုအလျောက် ဖြည့်ပေးပါမည်">
+
+                                    @error('state_region')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+
+                                {{-- ==========================================
+                             MAP
+                        =========================================== --}}
+
+                                <div class="buyer-map-section mb-4">
+
+                                    <div class="buyer-map-title">
+
+                                        <i class="fa-solid fa-map-location-dot"></i>
+
+                                        <span>
+                                            Map မှ ပို့ဆောင်မည့်နေရာရွေးပါ
+                                        </span>
+
+                                    </div>
+
+                                    <div id="map"></div>
+
+
+                                    {{-- Coordinates --}}
+
+                                    <div class="row g-3 buyer-coordinate-box">
+
+                                        <div class="col-md-6">
+
+                                            <label class="buyer-coordinate-label">
+
+                                                <i class="fa-solid fa-location-crosshairs"></i>
+
+                                                Latitude
+
+                                            </label>
+
+                                            <input type="text" name="latitude" id="latitude"
+                                                class="form-control buyer-order-input" readonly>
+
+                                        </div>
+
+
+                                        <div class="col-md-6">
+
+                                            <label class="buyer-coordinate-label">
+
+                                                <i class="fa-solid fa-location-crosshairs"></i>
+
+                                                Longitude
+
+                                            </label>
+
+                                            <input type="text" name="longitude" id="longitude"
+                                                class="form-control buyer-order-input" readonly>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                {{-- ==========================================
+                             NEEDED DATE
+                        =========================================== --}}
+
+                                <div class="form-group buyer-order-field">
+
+                                    <label for="exampleInputUsername1" class="buyer-order-label">
+
+                                        <i class="fa-solid fa-calendar-days"></i>
+
+                                        လိုအပ်သည့် နေ့ရက်
+
+                                    </label>
+
+                                    <div class="buyer-date-wrapper">
+
+                                        <input type="date" name="needed_by_date" value="needed_by_date"
+                                            class="form-control buyer-order-input @error('needed_by_date') is-invalid @enderror"
+                                            id="exampleInputUsername1" placeholder="လိုအပ်သည့် နေ့ရက်ထည့်ရန်">
+
+                                    </div>
+
+                                    @error('needed_by_date')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+
+                                </div>
+
+
+                                {{-- ==========================================
+                             SUBMIT
+                        =========================================== --}}
+
+                                <div class="buyer-submit-wrapper">
+
+                                    <button class="btn buyer-submit-btn" type="submit">
+
+                                        <i class="fa-solid fa-cart-plus me-2"></i>
+
+                                        ဝယ်ယူအော်ဒါတင်မည်
+
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
                     </div>
+
                 </div>
+
             </div>
+
         </div>
     </div>
 @endsection

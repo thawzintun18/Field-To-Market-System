@@ -7,9 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Field To Market</title>
 
-{{-- Leaflet CSS --}}
-<link rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    {{-- Leaflet CSS --}}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
     <!-- plugins:css -->
     <link rel="stylesheet" href=" {{ asset('buyer/assets/vendors/mdi/css/materialdesignicons.min.css') }} ">
@@ -40,6 +39,8 @@
     <link rel="stylesheet" href=" {{ asset('buyer/assets/css/dashboard.css') }} ">
     <link rel="stylesheet" href=" {{ asset('buyer/assets/css/profile.css') }} ">
     <link rel="stylesheet" href=" {{ asset('buyer/assets/css/broker.css') }} ">
+    <link rel="stylesheet" href=" {{ asset('buyer/assets/css/batch.css') }} ">
+    <link rel="stylesheet" href=" {{ asset('buyer/assets/css/warehouse.css') }} ">
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
     <!-- End layout styles -->

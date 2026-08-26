@@ -172,6 +172,22 @@ class QualityCheckController extends Controller
             ) as unit
         ")
             )
+            ->when(
+                request('searchKey'),
+                function ($query) {
+                    $query->whereAny(
+                        [
+                            'quality__grades.grade_name',
+                            'quality__checks.moisture_percentage',
+                            'quality__checks.impurity_percentage',
+                            'purchases.net_weight',
+                            'purchases.purchased_at',
+                            'crops.name'],
+                        'like',
+                        '%' . request('searchKey') . '%'
+                    );
+                }
+            )
             ->orderByDesc('quality__checks.id')
             ->paginate(5);
 

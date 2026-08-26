@@ -3,6 +3,7 @@ namespace App\Http\Controllers\Broker;
 
 use App\Http\Controllers\Controller;
 use App\Models\Farmer_Crop;
+use App\Models\Harvest;
 use App\Models\Purchase;
 use App\Models\PurchasePayment;
 use App\Models\Purchase_Request;
@@ -17,8 +18,11 @@ use RealRashid\SweetAlert\Facades\Alert;
 class PurchaseController extends Controller
 {
     //directPage
-    public function directPage($id)
+    public function directPage($id, $purchase_request_id)
     {
+        // dd($purchase_request_id);
+
+        // dd($id);
 
         $farmer_crop = Farmer_Crop::join('farmers', 'farmer__crops.farmer_id', '=', 'farmers.id')
             ->join('users', 'farmers.user_id', '=', 'users.id')
@@ -43,7 +47,9 @@ class PurchaseController extends Controller
                 return $item;
             });
 
-        return view('broker.purchase.create', compact('farmer_crop'));
+        // dd($farmer_crop[0]->id);
+
+        return view('broker.purchase.create', compact('farmer_crop', 'purchase_request_id'));
     }
 
     //create
@@ -53,6 +59,8 @@ class PurchaseController extends Controller
 
         $data = $this->GetData($request);
 
+        // dd($data);
+
         // Purchase မဖန်တီးခင် Farmer Crop ကိုရှာမယ်
         $farmerCrop = Farmer_Crop::find($data['farmer_crops_id']);
 
@@ -61,6 +69,46 @@ class PurchaseController extends Controller
             Alert::error(
                 'မအောင်မြင်ပါ',
                 'Farmer Crop မှတ်တမ်းကို ရှာမတွေ့ပါ။'
+            );
+
+            return back()->withInput();
+        }
+
+        // =====================================================
+// နောက်ဆုံး Harvest Date ကိုရှာမယ်
+// =====================================================
+
+        $lastHarvestDate = Harvest::where(
+            'farmer_crop_id',
+            $data['farmer_crops_id']
+        )
+            ->max('harvest_date');
+
+// Harvest record မရှိရင် Purchase မလုပ်ခိုင်းဘူး
+        if (! $lastHarvestDate) {
+
+            Alert::error(
+                'ဝယ်ယူ၍မရပါ',
+                'ဤသီးနှံအတွက် ရိတ်သိမ်းမှုမှတ်တမ်း မရှိသေးပါ။'
+            );
+
+            return back()->withInput();
+        }
+
+// =====================================================
+// Purchased Date နဲ့ Last Harvest Date စစ်မယ်
+// =====================================================
+
+        $lastHarvestDate = Carbon::parse($lastHarvestDate);
+        $purchasedAt     = Carbon::parse($data['purchased_at']);
+
+// Purchased date သည် Last Harvest Date ထက်
+// နောက်ကျရမည်
+        if ($purchasedAt->lte($lastHarvestDate)) {
+
+            Alert::error(
+                'ဝယ်ယူ၍မရပါ',
+                'ဝယ်ယူသည့်ရက်သည် နောက်ဆုံးရိတ်သိမ်းသည့်ရက်ထက် နောက်ကျရပါမည်။'
             );
 
             return back()->withInput();
@@ -87,6 +135,11 @@ class PurchaseController extends Controller
 
             $farmerCrop->total_quantity =
             $farmerCrop->total_quantity - $purchase->total_gross_weight;
+
+            if ($farmerCrop->total_quantity == 0) {
+
+                $farmerCrop->status = 'SOLD';
+            }
 
             $farmerCrop->save();
 
@@ -186,6 +239,20 @@ class PurchaseController extends Controller
                 LIMIT 1
             ) as unit
         ")
+            )
+            ->when(
+                request('searchKey'),
+                function ($query) {
+                    $query->whereAny(
+                        [
+                            'purchases.net_weight',
+                            'purchases.total_amount',
+                            'purchases.purchased_at',
+                            'users.name', 'crops.name'],
+                        'like',
+                        '%' . request('searchKey') . '%'
+                    );
+                }
             )
             ->paginate(5);
 

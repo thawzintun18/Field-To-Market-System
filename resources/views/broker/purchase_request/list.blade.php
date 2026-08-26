@@ -29,7 +29,7 @@
 
         <div class="card bg-white rounded-10 border border-white mb-4">
             <div class="d-flex justify-content-end align-items-center flex-wrap gap-3 p-20">
-                <form action="" method="get">
+                <form action="{{ route('purchase_request#list') }}" method="get">
                     <div class="input-group">
                         <input type="text" name="searchKey" value="{{ request('searchKey') }}" class=" form-control"
                             placeholder="Enter Search Key...">
@@ -54,13 +54,13 @@
                                 </th>
                                 <th class="fw-medium" scope="col">
                                     ကမ်းလှမ်းဈေး(တစ်
-                                    @if ($purchaseRequests['unit'] == 'basket')
+                                    @if ($purchaseRequests[0]['unit'] == 'basket')
                                         တင်း
-                                    @elseif ($purchaseRequests['unit'] == 'viss')
+                                    @elseif ($purchaseRequests[0]['unit'] == 'viss')
                                         ပိဿာ
-                                    @elseif ($purchaseRequests['unit'] == 'kg')
+                                    @elseif ($purchaseRequests[0]['unit'] == 'kg')
                                         ကီလိုဂရမ်
-                                    @elseif ($purchaseRequests['unit'] == 'ton')
+                                    @elseif ($purchaseRequests[0]['unit'] == 'ton')
                                         တန်
                                     @endif
                                     လျှင်)
@@ -134,7 +134,7 @@
                                                         @if ($item->already_purchase)
                                                             <p class=" text-success">ဝယ်ယူမှု ပြုလုပ်ပြီးပါပြီ</p>
                                                         @else
-                                                            <a href="{{ route('purchase#directPage', $item->farmer_crop_id) }}"
+                                                            <a href="{{ route('purchase#directPage', [$item->farmer_crop_id, $item->id]) }}"
                                                                 class=" text-primary text-decoration-none">ဝယ်ယူမှု
                                                                 ပြုလုပ်ရန်</a>
                                                         @endif

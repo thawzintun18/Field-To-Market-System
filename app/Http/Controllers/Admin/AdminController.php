@@ -7,9 +7,11 @@ use App\Models\Buyer;
 use App\Models\BuyerOrder;
 use App\Models\Buying_Station;
 use App\Models\Crop;
+use App\Models\Driver;
 use App\Models\Purchase;
 use App\Models\PurchasePayment;
 use App\Models\Purchase_Request;
+use App\Models\Shipment;
 use App\Models\User;
 use App\Models\Warehouse;
 
@@ -42,9 +44,9 @@ class AdminController extends Controller
 
         $totalBuyers = $this->enToMmNumber($totalBuyers);
 
-        // $totalDrivers = Driver::count();
+        $totalDrivers = Driver::count();
 
-        // $totalDrivers = $this->enToMmNumber($totalDrivers);
+        $totalDrivers = $this->enToMmNumber($totalDrivers);
 
         $totalCrops = Crop::count();
 
@@ -56,9 +58,9 @@ class AdminController extends Controller
 
         $totalWarehouses = $this->enToMmNumber($totalWarehouses);
 
-        // $totalShipments = Shipment::count();
+        $totalShipments = Shipment::count();
 
-        // $totalShipments = $this->enToMmNumber($totalShipments);
+        $totalShipments = $this->enToMmNumber($totalShipments);
 
         // ==========================================
         // PURCHASE REQUEST
@@ -200,8 +202,8 @@ class AdminController extends Controller
                 'totalCrops',
                 'totalBatches',
                 'totalWarehouses',
-                // 'totalDrivers',
-                // 'totalShipments',
+                'totalDrivers',
+                'totalShipments',
 
                 'pendingPurchaseRequests',
                 'acceptedPurchaseRequests',

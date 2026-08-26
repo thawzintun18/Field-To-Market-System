@@ -132,7 +132,12 @@ class FarmerController extends Controller
         // စုစုပေါင်း farm size ဖြစ်ပါတယ်။
         // =====================================================
 
-        $farmSize = $farmer->farm_size_acre ?? 0;
+        $totalFarmsize = Farmer::where(
+            'user_id',
+            $userId
+        )->sum('farm_size_acre');
+
+        $farmSize = $totalFarmsize ?? 0;
 
         // =====================================================
         // 3. TOTAL EXPENSE
@@ -275,18 +280,24 @@ class FarmerController extends Controller
         //
         // =====================================================
 
+        $farmerIds = Farmer::where(
+            'user_id',
+            Auth::user()->id
+        )->pluck('id');
+
         $cropDashboard = Farmer_Crop::leftJoin(
             'crops',
             'farmer__crops.crop_id',
             '=',
             'crops.id'
         )
-            ->where(
+            ->whereIn(
                 'farmer__crops.farmer_id',
-                $farmerId
+                $farmerIds
             )
             ->select(
                 'farmer__crops.id',
+                'farmer__crops.farmer_id',
                 'farmer__crops.crop_id',
                 'farmer__crops.planting_date',
                 'farmer__crops.estimated_harvest_date',
@@ -296,8 +307,21 @@ class FarmerController extends Controller
             )
             ->get()
             ->map(function ($item) {
-                $item->planting_date          = $this->enToMmNumber(Carbon::parse($item->planting_date)->format('d-m-Y'));
-                $item->estimated_harvest_date = $this->enToMmNumber(Carbon::parse($item->estimated_harvest_date)->format('d-m-Y'));
+
+                if ($item->planting_date) {
+                    $item->planting_date = $this->enToMmNumber(
+                        Carbon::parse($item->planting_date)
+                            ->format('d-m-Y')
+                    );
+                }
+
+                if ($item->estimated_harvest_date) {
+                    $item->estimated_harvest_date = $this->enToMmNumber(
+                        Carbon::parse($item->estimated_harvest_date)
+                            ->format('d-m-Y')
+                    );
+                }
+
                 return $item;
             });
 

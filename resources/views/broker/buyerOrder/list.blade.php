@@ -29,7 +29,7 @@
 
         <div class="card bg-white rounded-10 border border-white mb-4">
             <div class="d-flex justify-content-end align-items-center flex-wrap gap-3 p-20">
-                <form action="" method="get">
+                <form action="{{ route('buyerOrder#list') }}" method="get">
                     <div class="input-group">
                         <input type="text" name="searchKey" value="{{ request('searchKey') }}" class=" form-control"
                             placeholder="Enter Search Key...">
@@ -77,7 +77,7 @@
                                             {{ $item->crop_name }}
                                         </td>
                                         <td class="text-secondary">
-                                            {{ $item->quality_requirement }}
+                                            Grade{{ $item->quality_requirement }}
                                         </td>
                                         <td class="text-body">
                                             {{ $item->quantity_required }}
@@ -96,48 +96,45 @@
                                         </td>
                                         <td>
 
-                                            {{-- <select
-                                                class=" form-select status-change border border-2 border-success rounded-5"
-                                                data-id="{{ $item->id }}">
-                                                <option value="pending" {{ $item->status == 'pending' ? 'selected' : '' }}>
-                                                    အော်ဒါအသစ်
-                                                </option>
-                                                <option value="processing"
-                                                    {{ $item->status == 'processing' ? 'selected' : '' }}>
-                                                    ဝယ်ယူဆောင်ရွက်နေသည်</option>
-                                                <option value="partial" {{ $item->status == 'partial' ? 'selected' : '' }}>
-                                                    တစ်စိတ်တစ်ပိုင်း ဖြည့်ဆည်းထားသည်</option>
-                                                <option value="fulfilled"
-                                                    {{ $item->status == 'fulfilled' ? 'selected' : '' }}>
-                                                    အော်ဒါပြည့်စုံပြီး</option>
-                                                <option value="cancelled"
-                                                    {{ $item->status == 'cancelled' ? 'selected' : '' }}>
-                                                    အော်ဒါပယ်ဖျက်ထားသည်</option>
-                                            </select> --}}
+                                            @if ($item->is_needed_date_expired)
+                                                <div class="mt-2">
+                                                    <span
+                                                        class="badge bg-danger-subtle text-danger border border-danger rounded-pill px-3 py-2">
+                                                        <i class="fas fa-calendar-xmark me-1"></i>
+                                                        လိုအပ်သည့်ရက် ကျော်လွန်နေပါသည်
+                                                    </span>
 
-                                            <select
-                                                class="form-select status-change border border-2 border-success rounded-5"
-                                                data-id="{{ $item->buyer_order_id }}">
+                                                    <div class="small text-danger mt-1" style="line-height: 30px;">
+                                                        ကုမ္ပဏီဘက်မှ ရက်စွဲပြန်ပြင်ပေးခြင်းကို <br> စောင့်ရန်လိုအပ်ပါသည်။
+                                                    </div>
+                                                </div>
+                                            @else
+                                                <select
+                                                    class="form-select status-change border border-2 border-success rounded-5"
+                                                    data-id="{{ $item->buyer_order_id }}">
 
-                                                @if ($item->status == 'pending')
-                                                    <option value="pending" selected>အော်ဒါအသစ်</option>
-                                                    <option value="processing">ဝယ်ယူဆောင်ရွက်နေသည်</option>
-                                                    <option value="cancelled">အော်ဒါပယ်ဖျက်ထားသည်</option>
-                                                @elseif($item->status == 'processing')
-                                                    <option value="processing" selected>ဝယ်ယူဆောင်ရွက်နေသည်</option>
-                                                    <option value="partial">တစ်စိတ်တစ်ပိုင်း ဖြည့်ဆည်းထားသည်</option>
-                                                    <option value="cancelled">အော်ဒါပယ်ဖျက်ထားသည်</option>
-                                                @elseif($item->status == 'partial')
-                                                    <option value="partial" selected>တစ်စိတ်တစ်ပိုင်း ဖြည့်ဆည်းထားသည်
-                                                    </option>
-                                                    <option value="fulfilled">အော်ဒါပြည့်စုံပြီး</option>
-                                                @elseif($item->status == 'fulfilled')
-                                                    <option value="fulfilled" selected>အော်ဒါပြည့်စုံပြီး</option>
-                                                @elseif($item->status == 'cancelled')
-                                                    <option value="cancelled" selected>အော်ဒါပယ်ဖျက်ထားသည်</option>
-                                                @endif
+                                                    @if ($item->status == 'pending')
+                                                        <option value="pending" selected>အော်ဒါအသစ်</option>
+                                                        <option value="processing">ဝယ်ယူဆောင်ရွက်နေသည်</option>
+                                                        <option value="cancelled">အော်ဒါပယ်ဖျက်ထားသည်</option>
+                                                    @elseif($item->status == 'processing')
+                                                        <option value="processing" selected>ဝယ်ယူဆောင်ရွက်နေသည်</option>
+                                                        <option value="partial">တစ်စိတ်တစ်ပိုင်း ဖြည့်ဆည်းထားသည်</option>
+                                                        <option value="cancelled">အော်ဒါပယ်ဖျက်ထားသည်</option>
+                                                    @elseif($item->status == 'partial')
+                                                        <option value="partial" selected>တစ်စိတ်တစ်ပိုင်း ဖြည့်ဆည်းထားသည်
+                                                        </option>
+                                                        <option value="fulfilled">အော်ဒါပြည့်စုံပြီး</option>
+                                                    @elseif($item->status == 'fulfilled')
+                                                        <option value="fulfilled" selected>အော်ဒါပြည့်စုံပြီး</option>
+                                                    @elseif($item->status == 'cancelled')
+                                                        <option value="cancelled" selected>အော်ဒါပယ်ဖျက်ထားသည်</option>
+                                                    @endif
 
-                                            </select>
+                                                </select>
+                                            @endif
+
+
 
                                         </td>
                                         <td>
@@ -211,6 +208,14 @@
                             Swal.fire({
                                 icon: 'success',
                                 title: 'အောင်မြင်ပါသည်',
+                                text: response.message
+                            }).then(() => {
+                                location.reload();
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'မအောင်မြင်ပါသည်',
                                 text: response.message
                             }).then(() => {
                                 location.reload();

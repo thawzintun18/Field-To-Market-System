@@ -9,6 +9,7 @@ use App\Models\BuyerOrder;
 use App\Models\Buying_Station;
 use App\Models\Invoice;
 use App\Models\Purchase;
+use App\Models\Shipment;
 use App\Models\Warehouse;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -43,8 +44,24 @@ class BuyerOrderController extends Controller
         $warehouse = Warehouse::leftJoin('buying__stations', 'warehouses.buying_station_id', 'buying__stations.id')
             ->leftJoin('users', 'buying__stations.owner_user_id', 'users.id')
             ->where('warehouses.buying_station_id', $id)
-            ->select('warehouses.*', 'users.name')
-            ->get();
+            ->select(
+                'warehouses.id',
+                'warehouses.name',
+                'warehouses.location',
+                'warehouses.city',
+                'warehouses.capacity',
+                'warehouses.latitude',
+                'warehouses.longitude',
+                'users.name as broker_name')
+            ->get()
+            ->map(function ($item) {
+                $item->latitudeMM  = $this->enToMmNumber($item->latitude);
+                $item->longitudeMM = $this->enToMMNumber($item->longitude);
+
+                return $item;
+            });
+
+        // dd($warehouse->toarray());
 
         return view('buyer.buyerOrder.warehouseList', compact('warehouse'));
 
@@ -130,7 +147,7 @@ class BuyerOrderController extends Controller
             ->where('buying__stations.id', $broker_id)
             ->select(
                 'crops.id as crop_id',
-                'crops.name as crop_name'
+                'crops.name as crop_name',
             )
             ->distinct()
             ->get();
@@ -145,18 +162,6 @@ class BuyerOrderController extends Controller
         // dd($request->toArray());
         $this->CheckData($request);
 
-        // $batch = Batch::find($request->batch_id);
-
-        // if ($request->quantity_required > $batch->total_quantity) {
-
-        //     Alert::error(
-        //         'အော်ဒါတင်၍ မရပါ',
-        //         'လိုအပ်သောပမာဏသည် Batch တွင်ရှိသော ပမာဏထက် များနေပါသည်။'
-        //     );
-
-        //     return back()->withInput();
-        // }
-
         $buyer_id = Buyer::leftJoin(
             'users',
             'buyers.user_id',
@@ -165,6 +170,53 @@ class BuyerOrderController extends Controller
         )
             ->where('users.id', Auth::user()->id)
             ->value('buyers.id');
+
+        $purchase = Purchase::join(
+            'farmer__crops',
+            'purchases.farmer_crops_id',
+            '=',
+            'farmer__crops.id'
+        )
+            ->where('farmer__crops.crop_id', $request->crop_id)
+            ->whereNotNull('purchases.purchased_at')
+            ->orderByDesc('purchases.purchased_at')
+            ->select(
+                'purchases.purchased_at'
+            )
+            ->first();
+
+/*
+    |--------------------------------------------------------------------------
+    | If Purchase Found
+    |--------------------------------------------------------------------------
+    */
+
+        if ($purchase) {
+
+            $purchasedAt = Carbon::parse(
+                $purchase->purchased_at
+            );
+
+            $neededByDate = Carbon::parse(
+                $request->needed_by_date
+            );
+
+            /*
+        | needed_by_date must be
+        | equal to OR greater than purchased_at
+        */
+
+            if ($neededByDate->lt($purchasedAt)) {
+
+                Alert::error(
+                    'မအောင်မြင်ပါ',
+                    'လိုအပ်သည့်ရက်သည် အဝယ်ဒိုင်မှ ဝယ်ယူထားသောရက်ထက် စော၍မရပါ။'
+                );
+
+                return back()
+                    ->withInput();
+            }
+        }
 
         $data = $this->GetData(
             $request,
@@ -218,14 +270,27 @@ class BuyerOrderController extends Controller
                 'buyer_orders.unit',
                 'buyer_orders.quality_requirement',
                 'buyer_orders.expected_price_range',
-                'buyer_orders.status'
+                'buyer_orders.status',
+                'buyer_orders.needed_by_date'
             )
             ->orderByDesc('buyer_orders.created_at')
             ->paginate(5);
 
         $buyerOrders->getCollection()->transform(function ($item) {
-            $item->quantity_required    = $this->enToMmNumber($item->quantity_required);
-            $item->expected_price_range = $this->enToMmNumber($item->expected_price_range);
+
+            $today        = Carbon::today();
+            $neededByDate = Carbon::parse($item->needed_by_date);
+
+            $item->quantity_required    = $this->enToMmNumber(number_format($item->quantity_required, 0));
+            $item->expected_price_range = $this->enToMmNumber(number_format($item->expected_price_range, 0));
+
+            $item->is_needed_date_expired = $neededByDate->lt($today);
+
+            $item->alreadyShipment = Shipment::where(
+                'buyer_order_id',
+                $item->id
+            )->exists();
+
             return $item;
         });
 
@@ -411,44 +476,108 @@ class BuyerOrderController extends Controller
             )
             ->firstOrFail();
 
+        $today        = Carbon::today();
+        $neededByDate = Carbon::parse($buyerOrders->needed_by_date);
+
+        $is_needed_date_expired = $neededByDate->lt($today);
+
         // dd($buyerOrders->toArray());
 
         return view(
             'buyer.buyerOrder.edit',
             compact(
                 'crop_name',
-                'buyerOrders'
+                'buyerOrders',
+                'is_needed_date_expired'
             )
         );
     }
 
     public function update(Request $request, $id)
     {
-        $this->CheckData($request);
+        // dd($request->all());
 
-        $batch = Batch::find($request->batch_id);
+        $buyerOrder = BuyerOrder::where('id', $id)
+            ->select('needed_by_date')
+            ->firstOrFail();
 
-        if (! $batch) {
+        $today = Carbon::today();
 
-            Alert::error(
-                'အော်ဒါပြင်၍ မရပါ',
-                'ရွေးချယ်ထားသော Batch မရှိပါ။'
+        $neededByDate = Carbon::parse(
+            $buyerOrder->needed_by_date
+        );
+
+        $is_needed_date_expired = $neededByDate->lt($today);
+
+        $this->UpdateCheckData($request, $is_needed_date_expired);
+
+        if ($is_needed_date_expired) {
+
+            BuyerOrder::where('id', $id)
+                ->update([
+                    'needed_by_date' => $request->needed_by_date,
+                ]);
+
+            Alert::success(
+                'အောင်မြင်ပါသည်',
+                'လိုအပ်သည့်ရက်ကို အောင်မြင်စွာ ပြင်ဆင်ပြီးပါပြီ။'
             );
 
-            return back()->withInput();
+            return to_route('buyer-order#list');
         }
 
-        if ($request->quantity_required > $batch->total_quantity) {
-
-            Alert::error(
-                'အော်ဒါပြင်၍ မရပါ',
-                'လိုအပ်သောပမာဏသည် Batch တွင်ရှိသော ပမာဏထက် များနေပါသည်။'
-            );
-
-            return back()->withInput();
-        }
+        // dd($request->all());
 
         $data = $this->updateGetData($request);
+
+        $purchase = Purchase::join(
+            'farmer__crops',
+            'purchases.farmer_crops_id',
+            '=',
+            'farmer__crops.id'
+        )
+            ->where('farmer__crops.crop_id', $request->crop_id)
+            ->whereNotNull('purchases.purchased_at')
+            ->orderByDesc('purchases.purchased_at')
+            ->select(
+                'purchases.purchased_at'
+            )
+            ->first();
+
+/*
+    |--------------------------------------------------------------------------
+    | If Purchase Found
+    |--------------------------------------------------------------------------
+    */
+
+        if ($purchase) {
+
+            $purchasedAt = Carbon::parse(
+                $purchase->purchased_at
+            );
+
+            $neededByDate = Carbon::parse(
+                $request->needed_by_date
+            );
+
+            /*
+        | needed_by_date must be
+        | equal to OR greater than purchased_at
+        */
+
+            if ($neededByDate->lt($purchasedAt)) {
+
+                Alert::error(
+                    'မအောင်မြင်ပါ',
+                    'လိုအပ်သည့်ရက်သည် အဝယ်ဒိုင်မှ ဝယ်ယူထားသောရက်ထက် စော၍မရပါ။'
+                );
+
+                return back()
+                    ->withInput();
+            }
+        }
+
+        // dd($data);
 
         BuyerOrder::where(
             'id',
@@ -468,12 +597,11 @@ class BuyerOrderController extends Controller
     private function updateGetData(Request $request)
     {
         return [
-            'batch_id'             => $request->batch_id,
             'crop_id'              => $request->crop_id,
             'quantity_required'    => $request->quantity_required,
             'unit'                 => $request->unit,
             'expected_price_range' => $request->expected_price_range,
-            'quality_requirement'  => $request->grade_name,
+            'quality_requirement'  => $request->quality_requirement,
             'address'              => $request->address,
             'township'             => $request->township,
             'state_region'         => $request->state_region,
@@ -481,6 +609,60 @@ class BuyerOrderController extends Controller
             'longitude'            => $request->longitude,
             'needed_by_date'       => $request->needed_by_date,
         ];
+    }
+
+    private function UpdateCheckData(Request $request, $is_needed_date_expired)
+    {
+        if ($is_needed_date_expired) {
+
+            return $request->validate([
+                'needed_by_date' => [
+                    'required',
+                    'date',
+                    'after_or_equal:today',
+                ],
+            ], [
+                'needed_by_date.required'       =>
+                'လိုအပ်သည့်ရက်ကို ထည့်ပေးပါ။',
+
+                'needed_by_date.date'           =>
+                'မှန်ကန်သော ရက်စွဲဖြစ်ရပါမည်။',
+
+                'needed_by_date.after_or_equal' =>
+                'လိုအပ်သည့်ရက်သည် ယနေ့ သို့မဟုတ် ယနေ့နောက်ပိုင်း ဖြစ်ရပါမည်။',
+            ]);
+        }
+
+        return $request->validate([
+
+            'crop_id'              => 'required|integer',
+
+            'quantity_required'    =>
+            'required|numeric|min:0.001',
+
+            'unit'                 =>
+            'required|string',
+
+            'expected_price_range' =>
+            'nullable|numeric|min:0',
+
+            'quality_requirement'  =>
+            'nullable|string',
+
+            'address'              => 'required|string|max:1000',
+            'township'             => 'required|string|max:255',
+            'state_region'         => 'required|string|max:255',
+
+            'latitude'             =>
+            'required|numeric|between:-90,90',
+
+            'longitude'            =>
+            'required|numeric|between:-180,180',
+
+            'needed_by_date'       =>
+            'nullable|date',
+
+        ]);
     }
 
     private function CheckData(Request $request)
@@ -533,8 +715,6 @@ class BuyerOrderController extends Controller
 
             'crop_id'              =>
             $request->crop_id,
-
-            'batch_id'             => $request->batch_id,
 
             'quantity_required'    =>
             $request->quantity_required,

@@ -29,7 +29,7 @@
 
         <div class="card bg-white rounded-10 border border-white mb-4">
             <div class="d-flex justify-content-end align-items-center flex-wrap gap-3 p-20">
-                <form action="" method="get">
+                <form action="{{ route('quality_grade#list') }}" method="get">
                     <div class="input-group">
                         <input type="text" name="searchKey" value="{{ request('searchKey') }}" class=" form-control"
                             placeholder="Enter Search Key...">
@@ -37,7 +37,8 @@
                         </button>
                     </div>
                 </form>
-                <a href="{{ route('quality_grade#directPage') }}" class="btn btn-info fs-16 fw-normal text-white" style="line-height: 30px">သီးနှံအရည်အသွေးအဆင့် <br> အသစ်ထည့်သွင်းရန်</a>
+                <a href="{{ route('quality_grade#directPage') }}" class="btn btn-info fs-16 fw-normal text-white"
+                    style="line-height: 30px">သီးနှံအရည်အသွေးအဆင့် <br> အသစ်ထည့်သွင်းရန်</a>
             </div>
             <div class="default-table-area mx-minus-1 table-to-do-list">
                 <div class="table-responsive">
@@ -69,7 +70,7 @@
                                             {{ $item->name }}
                                         </td>
                                         <td class="text-secondary">
-                                            {{ $item->grade_name }}
+                                            Grade{{ $item->grade_name }}
                                         </td>
                                         <td class="text-secondary">
                                             {{ $item->max_moisture }}%
@@ -81,8 +82,7 @@
                                         <td>
                                             <div class="d-flex justify-content-end" style="gap: 12px;">
                                                 <div class=" d-flex justify-content-center">
-                                                    <a href="{{ route('quality_grade#edit', $item->id) }}"
-                                                        class="mx-1"><i
+                                                    <a href="{{ route('quality_grade#edit', $item->id) }}" class="mx-1"><i
                                                             class="fa-solid fa-pen-to-square text-primary fs-4"></i></a>
                                                     <button class="mx-1 border-0 bg-transparent"
                                                         onclick="DeleteData({{ $item->id }})"><i
@@ -94,7 +94,8 @@
                                 @endforeach
                             @else
                                 <tr>
-                                    <td colspan="6" class=" text-primary text-center">သီးနှံအရည်အသွေးအဆင့် သတ်မှတ်ချက်များ မရှိသေးပါ</td>
+                                    <td colspan="6" class=" text-primary text-center">သီးနှံအရည်အသွေးအဆင့်
+                                        သတ်မှတ်ချက်များ မရှိသေးပါ</td>
                                 </tr>
                             @endif
 

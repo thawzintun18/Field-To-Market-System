@@ -34,7 +34,7 @@
             </nav>
         </div>
 
-        <div class="card bg-white p-20 rounded-10 border border-white mb-4">
+        {{-- <div class="card bg-white p-20 rounded-10 border border-white mb-4">
             <h3> {{ $purchase->name }} သီးနှံအတွက် အရည်အသွေးစစ်ဆေးမှုထည့်မည်</h3>
             <div class="row mt-3">
                 <div class="row">
@@ -133,6 +133,278 @@
                 </div>
 
             </div>
+        </div> --}}
+
+
+
+
+        <div class="card quality-check-card p-20 mb-4">
+
+            <div class="quality-check-content">
+
+                <!-- =====================================
+                     PAGE TITLE
+                ====================================== -->
+                <div class="quality-check-title">
+
+                    <div class="quality-title-icon">
+                        <i class="fa-solid fa-microscope"></i>
+                    </div>
+
+                    <div>
+                        <h3>
+                            {{ $purchase->name }} သီးနှံအတွက် အရည်အသွေးစစ်ဆေးမှုထည့်မည်
+                        </h3>
+
+                        <p>
+                            သီးနှံ၏ အစိုဓာတ်နှင့် အညစ်အကြေးပါဝင်မှုကို စစ်ဆေးထည့်သွင်းပါ
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="row mt-3">
+
+                    <!-- =====================================
+                         QUALITY STANDARD TABLE
+                    ====================================== -->
+                    <div class="col-md-7">
+
+                        <div class="card quality-standard-card">
+
+                            <div class="quality-table-header">
+
+                                <div class="quality-table-icon">
+                                    <i class="fa-solid fa-chart-column"></i>
+                                </div>
+
+                                <div>
+                                    <h5>အရည်အသွေးစံနှုန်း</h5>
+
+                                    <span>
+                                        သတ်မှတ်ထားသော Quality Grade များ
+                                    </span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="quality-table-wrapper">
+
+                                <div class="table-responsive">
+
+                                    <table class="table align-middle w-100 quality-table">
+
+                                        <thead>
+                                            <tr>
+
+                                                <th class="fw-medium" scope="col">
+                                                    <i class="fa-solid fa-medal me-1"></i>
+                                                    အရည်အသွေးအဆင့်
+                                                </th>
+
+                                                <th class="fw-medium" scope="col">
+                                                    <i class="fa-solid fa-droplet me-1"></i>
+                                                    အများဆုံး အစိုဓာတ် (%)
+                                                </th>
+
+                                                <th class="fw-medium text-start" scope="col">
+                                                    <i class="fa-solid fa-filter me-1"></i>
+                                                    အများဆုံး အညစ်အကြေးပါ၀င်မှု (%)
+                                                </th>
+
+                                            </tr>
+                                        </thead>
+
+
+                                        <tbody>
+
+                                            @foreach ($quality_grade as $item)
+                                                <tr>
+
+                                                    <td class="border-0">
+
+                                                        <span class="grade-badge">
+
+                                                            <i class="fa-solid fa-star"></i>
+
+                                                            Grade {{ $item->grade_name }}
+
+                                                        </span>
+
+                                                    </td>
+
+                                                    <td class="text-body border-0">
+
+                                                        <span class="percentage-value moisture">
+
+                                                            <i class="fa-solid fa-droplet"></i>
+
+                                                            {{ $item->max_moisture }}%
+
+                                                        </span>
+
+                                                    </td>
+
+                                                    <td class="border-0">
+
+                                                        <span class="percentage-value impurity">
+
+                                                            <i class="fa-solid fa-filter"></i>
+
+                                                            {{ $item->max_impurity }}%
+
+                                                        </span>
+
+                                                    </td>
+
+                                                </tr>
+                                            @endforeach
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =====================================
+                         QUALITY CHECK FORM
+                    ====================================== -->
+                    <div class="col-md-5">
+
+                        <div class="card quality-form-card">
+
+                            <div class="quality-form-header">
+
+                                <div class="quality-form-icon">
+                                    <i class="fa-solid fa-vial"></i>
+                                </div>
+
+                                <div>
+                                    <h5>အရည်အသွေးစစ်ဆေးမှု</h5>
+
+                                    <span>
+                                        စစ်ဆေးရရှိသော တန်ဖိုးများထည့်ပါ
+                                    </span>
+                                </div>
+
+                            </div>
+
+
+                            <form action="{{ route('quality_check#create') }}" method="post">
+
+                                @csrf
+
+                                <input type="hidden" name="purchase_id" value="{{ $purchase->id }}">
+
+
+                                <!-- Moisture -->
+                                <div class="quality-input-group">
+
+                                    <div class="quality-input-label">
+
+                                        <i class="fa-solid fa-droplet"></i>
+
+                                        <span>
+                                            အစိုဓာတ် (%)
+                                        </span>
+
+                                    </div>
+
+                                    <div class="form-floating">
+
+                                        <input
+                                            class="form-control quality-input @error('moisture_percentage') is-invalid @enderror"
+                                            name="moisture_percentage" value="{{ old('moisture_percentage') }}"
+                                            id="floatingInput1" placeholder="Event name" type="text" />
+
+                                        <label for="floatingInput1">
+                                            အစိုဓာတ်ထည့်ရန်
+                                        </label>
+
+                                        @error('moisture_percentage')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                        @enderror
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Impurity -->
+                                <div class="quality-input-group">
+
+                                    <div class="quality-input-label">
+
+                                        <i class="fa-solid fa-filter"></i>
+
+                                        <span>
+                                            အညစ်အကြေးပါ၀င်မှု (%)
+                                        </span>
+
+                                    </div>
+
+                                    <div class="form-floating">
+
+                                        <input
+                                            class="form-control quality-input @error('impurity_percentage') is-invalid @enderror"
+                                            name="impurity_percentage" value="{{ old('impurity_percentage') }}"
+                                            id="floatingInput1" placeholder="Event name" type="text" />
+
+                                        <label for="floatingInput1">
+                                            အညစ်အကြေးပါ၀င်မှုထည့်ရန်
+                                        </label>
+
+                                        @error('impurity_percentage')
+                                            <div class="invalid-feedback">
+                                                {{ $message }}
+                                            </div>
+                                        @enderror
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Submit -->
+                                <div class="quality-button-area">
+
+                                    <div class="d-flex justify-content-center">
+
+                                        <button id="submitBtn" class="btn quality-submit-btn fw-normal text-white"
+                                            type="submit">
+
+                                            <i class="fa-solid fa-circle-check"></i>
+
+                                            အရည်အသွေးအဆင့် ထည့်သွင်းမည်
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
+
     </div>
 @endsection

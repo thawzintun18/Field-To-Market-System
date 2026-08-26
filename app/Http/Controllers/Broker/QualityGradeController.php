@@ -147,11 +147,25 @@ class QualityGradeController extends Controller
 
         $qualityGrade = Quality_Grade::leftJoin('crops', 'quality__grades.crop_id', 'crops.id')
             ->select('quality__grades.*', 'crops.name')
+            ->when(
+                request('searchKey'),
+                function ($query) {
+                    $query->whereAny(
+                        [
+                            'quality__grades.max_moisture',
+                            'quality__grades.max_impurity',
+                            'quality__grades.grade_name',
+                            'crops.name'],
+                        'like',
+                        '%' . request('searchKey') . '%'
+                    );
+                }
+            )
             ->paginate(5);
 
         $qualityGrade->getCollection()->transform(function ($item) {
-            $item->max_moisture = $this->enToMmNumber( number_format($item->max_moisture , 0) );
-            $item->max_impurity = $this->enToMmNumber( number_format($item->max_impurity , 0) );
+            $item->max_moisture = $this->enToMmNumber(number_format($item->max_moisture, 0));
+            $item->max_impurity = $this->enToMmNumber(number_format($item->max_impurity, 0));
 
             return $item;
         });

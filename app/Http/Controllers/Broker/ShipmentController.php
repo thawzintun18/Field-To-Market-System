@@ -6,6 +6,7 @@ use App\Models\Batch;
 use App\Models\BuyerOrder;
 use App\Models\Buying_Station;
 use App\Models\Driver;
+use App\Models\DriverPaymentMethod;
 use App\Models\FuelPrice;
 use App\Models\OrderShipment;
 use App\Models\Shipment;

@@ -29,7 +29,7 @@
 
         <div class="card bg-white rounded-10 border border-white mb-4">
             <div class="d-flex justify-content-end align-items-center flex-wrap gap-3 p-20">
-                <form action="" method="get">
+                <form action="{{ route('quality_check#list') }}" method="get">
                     <div class="input-group">
                         <input type="text" name="searchKey" value="{{ request('searchKey') }}" class=" form-control"
                             placeholder="Enter Search Key...">
@@ -101,7 +101,8 @@
                                         <td>
                                             <div class="d-flex justify-content-end" style="gap: 12px;">
                                                 <div class=" d-flex justify-content-center">
-                                                    <a href="{{ route('quality_check#edit', $item->quality_check_id) }}" class="mx-1"><i
+                                                    <a href="{{ route('quality_check#edit', $item->quality_check_id) }}"
+                                                        class="mx-1"><i
                                                             class="fa-solid fa-pen-to-square text-primary fs-4"></i></a>
                                                     <button class="mx-1 border-0 bg-transparent"
                                                         onclick="DeleteData({{ $item->quality_check_id }})"><i

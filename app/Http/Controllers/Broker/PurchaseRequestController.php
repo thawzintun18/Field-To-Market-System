@@ -32,6 +32,16 @@ class PurchaseRequestController extends Controller
                 LIMIT 1
             ) as unit
         "))
+            ->when(
+                request('searchKey'),
+                function ($query) {
+                    $query->whereAny(
+                        ['farmer__crops.total_quantity', 'users.name', 'farmers.farm_size_acre', 'crops.name'],
+                        'like',
+                        '%' . request('searchKey') . '%'
+                    );
+                }
+            )
             ->paginate(5);
 
         $farmer_crop->getCollection()->transform(function ($item) {
@@ -246,6 +256,19 @@ class PurchaseRequestController extends Controller
                 LIMIT 1
             ) as unit
         ")
+            )
+            ->when(
+                request('searchKey'),
+                function ($query) {
+                    $query->whereAny(
+                        [
+                            'purchase__requests.offered_price',
+                            'purchase__requests.requested_quantity'
+                            , 'users.name', 'crops.name'],
+                        'like',
+                        '%' . request('searchKey') . '%'
+                    );
+                }
             )
             ->paginate(5);
 
