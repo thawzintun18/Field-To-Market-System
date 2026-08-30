@@ -49,6 +49,15 @@
             border-radius: 10px;
             border: 1px solid #ddd;
         }
+
+        .shipment-table thead th {
+            white-space: nowrap;
+            vertical-align: middle;
+            padding: 15px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #344054;
+        }
     </style>
 </head>
 

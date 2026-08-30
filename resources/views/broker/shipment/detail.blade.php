@@ -609,9 +609,20 @@
                                     <div class="bg-light rounded-3 p-3 d-flex align-items-center">
 
                                         <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center"
-                                            style="width: 50px; height: 50px;">
+                                            >
 
-                                            <i class="fa-solid fa-user fs-5"></i>
+                                            @if ($shipment->profile && file_exists(public_path('DriverImages/' . $shipment->profile)))
+
+                                                <img src="{{ asset('DriverImages/' . $shipment->profile) }}"
+                                                    alt="Profile"
+                                                    class="rounded-circle"
+                                                    style="width: 32px; height: 32px; object-fit: cover;">
+
+                                            @else
+
+                                                <i class="fa-solid fa-user fs-5" style="width: 50px; height: 50px;"></i>
+
+                                            @endif
 
                                         </div>
 

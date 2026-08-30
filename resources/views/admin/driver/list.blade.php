@@ -1,2372 +1,2571 @@
 @extends('admin.layout.main')
 
 @section('css')
-    <style>
-        /* =========================================================
-                                   DRIVER MANAGEMENT PAGE
-                                ========================================================= */
+<style>
+    /* =========================================================
+    DRIVER MANAGEMENT
+    ========================================================= */
 
-        .driver-page {
-            min-height: 100vh;
+    .driver-management-page {
+        background: #f7faf8;
+    }
 
-            background:
-                radial-gradient(circle at 10% 10%,
-                    rgba(13, 110, 253, .08),
-                    transparent 30%),
-                radial-gradient(circle at 90% 20%,
-                    rgba(25, 135, 84, .08),
-                    transparent 30%),
-                linear-gradient(135deg,
-                    #f5f9ff 0%,
-                    #f8fbff 50%,
-                    #f5faf7 100%);
 
-            animation: pageFadeIn .6s ease;
+    /* =========================================================
+    PAGE HEADER
+    ========================================================= */
+
+    .driver-page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .header-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: linear-gradient(135deg, #198754, #43b581);
+        color: #fff;
+
+        font-size: 21px;
+
+        box-shadow: 0 8px 20px rgba(25, 135, 84, .18);
+    }
+
+    .page-title {
+        margin: 0;
+        font-size: 23px;
+        font-weight: 800;
+        color: #1f2937;
+    }
+
+    .page-subtitle {
+        margin: 3px 0 0;
+        font-size: 14px;
+        color: #7a8793;
+    }
+
+
+    /* =========================================================
+    SUMMARY CARDS
+    ========================================================= */
+
+    .summary-card {
+        position: relative;
+
+        min-height: 120px;
+
+        padding: 20px;
+
+        border-radius: 18px;
+
+        display: flex;
+        align-items: center;
+
+        gap: 14px;
+
+        background: #fff;
+
+        border: 1px solid #edf1ee;
+
+        box-shadow: 0 6px 22px rgba(26, 53, 39, .055);
+
+        overflow: hidden;
+
+        transition: .25s ease;
+    }
+
+    .summary-card::after {
+        content: "";
+
+        position: absolute;
+
+        width: 75px;
+        height: 75px;
+
+        border-radius: 50%;
+
+        right: -30px;
+        bottom: -35px;
+
+        background: currentColor;
+
+        opacity: .05;
+    }
+
+    .summary-card:hover {
+        transform: translateY(-3px);
+
+        box-shadow: 0 12px 28px rgba(26, 53, 39, .09);
+    }
+
+    .summary-icon {
+        width: 47px;
+        height: 47px;
+
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 14px;
+
+        font-size: 18px;
+    }
+
+    .summary-content {
+        min-width: 0;
+    }
+
+    .summary-label {
+        display: block;
+
+        font-size: 12px;
+        font-weight: 700;
+
+        color: #6b7280;
+
+        margin-bottom: 3px;
+    }
+
+    .summary-number {
+        margin: 0;
+
+        font-size: 25px;
+        font-weight: 800;
+
+        color: #1f2937;
+
+        line-height: 1.2;
+    }
+
+    .summary-content small {
+        display: block;
+
+        margin-top: 3px;
+
+        font-size: 11px;
+        color: #8a949d;
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+
+    /* Summary Colors */
+
+    .summary-total {
+        color: #198754;
+    }
+
+    .summary-total .summary-icon {
+        background: #e9f7ef;
+        color: #198754;
+    }
+
+    .summary-pending {
+        color: #f59e0b;
+    }
+
+    .summary-pending .summary-icon {
+        background: #fff7df;
+        color: #f59e0b;
+    }
+
+    .summary-approved {
+        color: #198754;
+    }
+
+    .summary-approved .summary-icon {
+        background: #e9f7ef;
+        color: #198754;
+    }
+
+    .summary-rejected {
+        color: #dc3545;
+    }
+
+    .summary-rejected .summary-icon {
+        background: #fdecec;
+        color: #dc3545;
+    }
+
+    .summary-suspended {
+        color: #6b7280;
+    }
+
+    .summary-suspended .summary-icon {
+        background: #f0f2f4;
+        color: #6b7280;
+    }
+
+    .summary-online {
+        color: #0d9488;
+    }
+
+    .summary-online .summary-icon {
+        background: #e7f8f5;
+        color: #0d9488;
+    }
+
+
+    /* =========================================================
+    ALERT
+    ========================================================= */
+
+    .modern-alert {
+        border: none;
+
+        border-radius: 13px;
+
+        padding: 13px 17px;
+
+        font-size: 14px;
+
+        box-shadow: 0 5px 18px rgba(0, 0, 0, .04);
+    }
+
+
+    /* =========================================================
+    FILTER
+    ========================================================= */
+
+    .modern-filter-card {
+        border: 1px solid #edf1ee;
+        border-radius: 18px;
+
+        background: #fff;
+
+        box-shadow: 0 6px 22px rgba(26, 53, 39, .045);
+    }
+
+    .modern-filter-card .card-body {
+        padding: 22px;
+    }
+
+    .filter-label {
+        display: block;
+
+        margin-bottom: 8px;
+
+        font-size: 13px;
+        font-weight: 700;
+
+        color: #374151;
+    }
+
+    .filter-label i {
+        color: #198754;
+        margin-right: 5px;
+    }
+
+    .search-input-wrapper {
+        position: relative;
+    }
+
+    .search-input-wrapper > i {
+        position: absolute;
+
+        left: 14px;
+        top: 50%;
+
+        transform: translateY(-50%);
+
+        color: #9aa4ad;
+
+        font-size: 14px;
+
+        z-index: 2;
+    }
+
+    .search-input-wrapper .form-control {
+        padding-left: 40px;
+    }
+
+    .modern-filter-card .form-control,
+    .modern-select {
+        height: 45px;
+
+        border-radius: 11px;
+
+        border: 1px solid #dfe7e2;
+
+        font-size: 13px;
+
+        box-shadow: none;
+    }
+
+    .modern-filter-card .form-control:focus,
+    .modern-select:focus {
+        border-color: #198754;
+
+        box-shadow: 0 0 0 3px rgba(25, 135, 84, .09);
+    }
+
+    .filter-submit {
+        height: 45px;
+
+        border-radius: 11px;
+
+        background: #198754;
+
+        border: none;
+
+        color: #fff;
+
+        font-size: 14px;
+        font-weight: 700;
+
+        transition: .2s ease;
+    }
+
+    .filter-submit:hover {
+        background: #157347;
+
+        color: #fff;
+
+        transform: translateY(-1px);
+    }
+
+
+    /* =========================================================
+    DRIVER GRID
+    ========================================================= */
+
+    .driver-grid {
+        display: grid;
+
+        grid-template-columns:
+            repeat(auto-fill, minmax(390px, 1fr));
+
+        gap: 20px;
+    }
+
+
+    /* =========================================================
+    DRIVER CARD
+    ========================================================= */
+
+    .driver-card {
+        background: #fff;
+
+        border: 1px solid #e8eee9;
+
+        border-radius: 20px;
+
+        overflow: hidden;
+
+        box-shadow:
+            0 7px 25px rgba(28, 50, 38, .055);
+
+        transition: .25s ease;
+    }
+
+    .driver-card:hover {
+        transform: translateY(-4px);
+
+        border-color: #d8e8dd;
+
+        box-shadow:
+            0 14px 34px rgba(28, 50, 38, .09);
+    }
+
+
+    /* =========================================================
+    CARD TOP
+    ========================================================= */
+
+    .driver-card-top {
+        padding: 20px;
+
+        display: flex;
+
+        align-items: flex-start;
+        justify-content: space-between;
+
+        gap: 12px;
+    }
+
+    .driver-profile {
+        display: flex;
+
+        align-items: center;
+
+        gap: 13px;
+
+        min-width: 0;
+    }
+
+    .driver-avatar {
+        width: 58px;
+        height: 58px;
+
+        flex-shrink: 0;
+
+        border-radius: 17px;
+
+        overflow: hidden;
+
+        background: #edf7f0;
+
+        border: 3px solid #edf7f0;
+    }
+
+    .driver-avatar img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+    }
+
+    .avatar-placeholder {
+        width: 100%;
+        height: 100%;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        color: #198754;
+
+        font-size: 22px;
+    }
+
+    .driver-name-section {
+        min-width: 0;
+    }
+
+    .driver-name-section h5 {
+        margin: 0;
+
+        color: #202a25;
+
+        font-size: 16px;
+        font-weight: 800;
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .driver-name-section > span {
+        display: block;
+
+        margin-top: 3px;
+
+        color: #8a949d;
+
+        font-size: 11px;
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        max-width: 190px;
+    }
+
+    .driver-id-badge {
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 3px;
+
+        margin-top: 6px;
+
+        padding: 3px 8px;
+
+        border-radius: 7px;
+
+        background: #f3f6f4;
+
+        color: #75817a;
+
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+
+    /* =========================================================
+    ONLINE STATUS
+    ========================================================= */
+
+    .online-badge {
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 6px;
+
+        padding: 6px 10px;
+
+        border-radius: 30px;
+
+        font-size: 10px;
+        font-weight: 700;
+
+        white-space: nowrap;
+    }
+
+    .online-badge.online {
+        color: #138a54;
+        background: #eaf8f0;
+    }
+
+    .online-badge.offline {
+        color: #8a949d;
+        background: #f1f3f4;
+    }
+
+    .status-dot {
+        width: 7px;
+        height: 7px;
+
+        border-radius: 50%;
+
+        background: currentColor;
+    }
+
+    .online .status-dot {
+        box-shadow: 0 0 0 4px rgba(25, 135, 84, .10);
+    }
+
+
+    /* =========================================================
+    DRIVER STATUS
+    ========================================================= */
+
+    .driver-status-section {
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 10px;
+
+        padding: 0 20px 17px;
+    }
+
+    .status-item {
+        min-width: 0;
+
+        padding: 11px;
+
+        border-radius: 12px;
+
+        background: #f8faf9;
+
+        border: 1px solid #eef2ef;
+    }
+
+    .status-label {
+        display: block;
+
+        margin-bottom: 6px;
+
+        font-size: 10px;
+        font-weight: 700;
+
+        color: #89938d;
+    }
+
+    .status-badge {
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 5px;
+
+        max-width: 100%;
+
+        padding: 5px 8px;
+
+        border-radius: 7px;
+
+        font-size: 10px;
+        font-weight: 700;
+
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        color: #b77900;
+        background: #fff5d9;
+    }
+
+    .status-approved {
+        color: #16834f;
+        background: #e7f7ee;
+    }
+
+    .status-rejected {
+        color: #c73443;
+        background: #fdecef;
+    }
+
+    .status-suspended {
+        color: #626b73;
+        background: #eef0f2;
+    }
+
+
+    /* Payment Status */
+
+    .payment-approved {
+        color: #087f75;
+        background: #e5f7f4;
+    }
+
+    .payment-pending {
+        color: #b77900;
+        background: #fff5d9;
+    }
+
+    .payment-rejected {
+        color: #c73443;
+        background: #fdecef;
+    }
+
+    .payment-none {
+        color: #7b858d;
+        background: #eef1f2;
+    }
+
+
+    /* =========================================================
+    DRIVER INFORMATION
+    ========================================================= */
+
+    .driver-information {
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        border-top: 1px solid #eef2ef;
+
+        border-bottom: 1px solid #eef2ef;
+    }
+
+    .driver-info-item {
+        min-width: 0;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        padding: 13px 18px;
+
+        border-bottom: 1px solid #f0f3f1;
+    }
+
+    .driver-info-item:nth-child(odd) {
+        border-right: 1px solid #eef2ef;
+    }
+
+    .driver-info-item:nth-child(3),
+    .driver-info-item:nth-child(4) {
+        border-bottom: none;
+    }
+
+    .info-icon {
+        width: 34px;
+        height: 34px;
+
+        flex-shrink: 0;
+
+        border-radius: 10px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        font-size: 13px;
+    }
+
+    .info-icon.phone {
+        color: #198754;
+        background: #eaf7ef;
+    }
+
+    .info-icon.nrc {
+        color: #6366f1;
+        background: #eeedff;
+    }
+
+    .info-icon.license {
+        color: #d97706;
+        background: #fff3df;
+    }
+
+    .info-icon.vehicle {
+        color: #0d9488;
+        background: #e5f7f4;
+    }
+
+    .info-content {
+        min-width: 0;
+    }
+
+    .info-content span {
+        display: block;
+
+        font-size: 9px;
+
+        color: #929c96;
+
+        margin-bottom: 2px;
+    }
+
+    .info-content strong {
+        display: block;
+
+        color: #37423c;
+
+        font-size: 11px;
+        font-weight: 700;
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .info-content small {
+        display: block;
+
+        margin-top: 1px;
+
+        font-size: 9px;
+
+        color: #8d9791;
+    }
+
+
+    /* =========================================================
+    PAYMENT ACCOUNT
+    ========================================================= */
+
+    .payment-account-box {
+        margin: 15px 18px;
+
+        padding: 14px;
+
+        border-radius: 14px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #f5fbf7,
+                #f8fcfa
+            );
+
+        border: 1px solid #dfeee4;
+    }
+
+    .payment-header {
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 10px;
+    }
+
+    .payment-heading {
+        display: flex;
+
+        align-items: center;
+
+        gap: 9px;
+    }
+
+    .payment-icon {
+        width: 36px;
+        height: 36px;
+
+        border-radius: 10px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        background: #dff3e7;
+
+        color: #198754;
+
+        font-size: 14px;
+    }
+
+    .payment-heading strong {
+        display: block;
+
+        color: #344139;
+
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .payment-heading small {
+        display: block;
+
+        color: #8b958f;
+
+        font-size: 9px;
+
+        margin-top: 1px;
+    }
+
+
+    /* Payment confirmation labels */
+
+    .payment-confirmed,
+    .payment-waiting,
+    .payment-denied {
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 4px;
+
+        padding: 5px 8px;
+
+        border-radius: 7px;
+
+        font-size: 9px;
+        font-weight: 800;
+    }
+
+    .payment-confirmed {
+        background: #e4f7ec;
+        color: #16834f;
+    }
+
+    .payment-waiting {
+        background: #fff4d7;
+        color: #ad7400;
+    }
+
+    .payment-denied {
+        background: #fdebed;
+        color: #c73443;
+    }
+
+
+    /* Payment details */
+
+    .payment-details {
+        display: grid;
+
+        grid-template-columns: 1fr 1.2fr;
+
+        gap: 10px;
+
+        margin-top: 12px;
+
+        padding-top: 11px;
+
+        border-top: 1px dashed #d8e7dc;
+    }
+
+    .payment-method span,
+    .payment-number span {
+        display: block;
+
+        font-size: 9px;
+
+        color: #8b958f;
+
+        margin-bottom: 3px;
+    }
+
+    .payment-method strong,
+    .payment-number strong {
+        display: block;
+
+        font-size: 11px;
+
+        color: #344139;
+
+        font-weight: 800;
+    }
+
+    .payment-number strong {
+        letter-spacing: .4px;
+    }
+
+
+    /* Empty Payment */
+
+    .payment-empty {
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 7px;
+
+        margin-top: 11px;
+        padding-top: 11px;
+
+        border-top: 1px dashed #d8e7dc;
+
+        color: #9aa39d;
+
+        font-size: 10px;
+    }
+
+    .payment-empty i {
+        font-size: 14px;
+    }
+
+
+    /* =========================================================
+    FOOTER
+    ========================================================= */
+
+    .driver-card-footer {
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 10px;
+
+        padding: 14px 18px;
+
+        background: #fbfcfb;
+    }
+
+    .driver-reference {
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 5px;
+
+        color: #8a9490;
+
+        font-size: 9px;
+        font-weight: 700;
+    }
+
+    .driver-reference i {
+        color: #198754;
+    }
+
+
+    .driver-actions {
+        display: flex;
+
+        align-items: center;
+
+        gap: 7px;
+    }
+
+    .driver-actions form {
+        margin: 0;
+    }
+
+    .action-btn {
+        border: none;
+
+        border-radius: 9px;
+
+        padding: 7px 10px;
+
+        font-size: 10px;
+        font-weight: 700;
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 5px;
+
+        transition: .2s ease;
+    }
+
+    .action-btn:hover {
+        transform: translateY(-1px);
+    }
+
+    .action-btn.approve {
+        background: #e4f7ec;
+        color: #16834f;
+    }
+
+    .action-btn.approve:hover {
+        background: #198754;
+        color: #fff;
+    }
+
+    .action-btn.reject {
+        background: #fdebed;
+        color: #c73443;
+    }
+
+    .action-btn.reject:hover {
+        background: #dc3545;
+        color: #fff;
+    }
+
+    .action-btn.suspend {
+        background: #fff3dc;
+        color: #b77900;
+    }
+
+    .action-btn.suspend:hover {
+        background: #f59e0b;
+        color: #fff;
+    }
+
+    .action-btn.activate {
+        background: #e4f7ec;
+        color: #16834f;
+    }
+
+    .action-btn.activate:hover {
+        background: #198754;
+        color: #fff;
+    }
+
+
+    /* =========================================================
+    EMPTY STATE
+    ========================================================= */
+
+    .driver-empty-state {
+        grid-column: 1 / -1;
+
+        text-align: center;
+
+        padding: 70px 20px;
+
+        background: #fff;
+
+        border: 1px dashed #dce5df;
+
+        border-radius: 18px;
+    }
+
+    .empty-icon {
+        width: 65px;
+        height: 65px;
+
+        margin: 0 auto 15px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 18px;
+
+        background: #edf7f0;
+
+        color: #198754;
+
+        font-size: 25px;
+    }
+
+    .driver-empty-state h5 {
+        margin-bottom: 5px;
+
+        color: #37423c;
+
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .driver-empty-state p {
+        margin: 0;
+
+        color: #929c96;
+
+        font-size: 12px;
+    }
+
+
+    /* =========================================================
+    PAGINATION
+    ========================================================= */
+
+    .driver-pagination {
+        display: flex;
+
+        justify-content: center;
+
+        margin-top: 25px;
+    }
+
+    .driver-pagination .pagination {
+        margin: 0;
+    }
+
+    .driver-pagination .page-link {
+        border: none;
+
+        margin: 0 3px;
+
+        border-radius: 9px;
+
+        color: #5f6b64;
+
+        font-size: 12px;
+    }
+
+    .driver-pagination .page-item.active .page-link {
+        background: #198754;
+        color: #fff;
+    }
+
+
+    /* =========================================================
+    RESPONSIVE
+    ========================================================= */
+
+    @media (max-width: 1199px) {
+
+        .driver-grid {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
         }
-
-
-        /* =========================================================
-                                   PAGE HEADER
-                                ========================================================= */
-
-        .driver-header {
-            position: relative;
-
-            overflow: hidden;
-
-            padding: 24px 28px;
-
-            border-radius: 18px;
-
-            background:
-                linear-gradient(135deg,
-                    rgba(255, 255, 255, .95),
-                    rgba(244, 248, 255, .9));
-
-            border: 1px solid rgba(255, 255, 255, .8);
-
-            box-shadow:
-                0 10px 35px rgba(0, 0, 0, .06);
-
-            transition: all .35s ease;
-        }
-
-
-        .driver-header:hover {
-
-            transform: translateY(-2px);
-
-            box-shadow:
-                0 15px 40px rgba(13, 110, 253, .10);
-
-        }
-
-
-        .driver-header::after {
-
-            content: "";
-
-            position: absolute;
-
-            width: 160px;
-            height: 160px;
-
-            right: -60px;
-            top: -70px;
-
-            border-radius: 50%;
-
-            background:
-                rgba(13, 110, 253, .08);
-
-            animation:
-                floatingCircle 5s ease-in-out infinite;
-
-        }
-
-
-        .driver-title-icon {
-
-            width: 48px;
-            height: 48px;
-
-            display: inline-flex;
-
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 14px;
-
-            background:
-                linear-gradient(135deg,
-                    #0d6efd,
-                    #4dabf7);
-
-            color: white;
-
-            box-shadow:
-                0 8px 20px rgba(13, 110, 253, .25);
-
-            animation:
-                iconPulse 3s infinite;
-
-        }
-
-
-        /* =========================================================
-                                   COMMON CARD
-                                ========================================================= */
-
-        .modern-card {
-
-            border: 0 !important;
-
-            border-radius: 18px !important;
-
-            background:
-                rgba(255, 255, 255, .92) !important;
-
-            box-shadow:
-                0 8px 30px rgba(0, 0, 0, .055);
-
-            transition:
-                transform .35s ease,
-                box-shadow .35s ease;
-
-            overflow: hidden;
-
-        }
-
-
-        .modern-card:hover {
-
-            transform: translateY(-4px);
-
-            box-shadow:
-                0 15px 40px rgba(0, 0, 0, .09);
-
-        }
-
-
-        /* =========================================================
-                                   SUMMARY CARDS
-                                ========================================================= */
 
         .summary-card {
-
-            position: relative;
-
-            min-height: 145px;
-
-            padding: 20px;
-
-            border-radius: 18px;
-
-            background:
-                rgba(255, 255, 255, .95);
-
-            border:
-                1px solid rgba(255, 255, 255, .8);
-
-            box-shadow:
-                0 8px 25px rgba(0, 0, 0, .055);
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 15px;
-
-            overflow: hidden;
-
-            transition:
-                transform .35s ease,
-                box-shadow .35s ease;
-
-            animation:
-                summaryFadeIn .6s ease both;
-
-        }
-
-
-        .summary-card:hover {
-
-            transform:
-                translateY(-7px);
-
-            box-shadow:
-                0 15px 35px rgba(0, 0, 0, .10);
-
-        }
-
-
-        .summary-card::after {
-
-            content: "";
-
-            position: absolute;
-
-            width: 90px;
-            height: 90px;
-
-            right: -35px;
-            bottom: -35px;
-
-            border-radius: 50%;
-
-            background: currentColor;
-
-            opacity: .06;
-
-            transition:
-                transform .4s ease;
-
-        }
-
-
-        .summary-card:hover::after {
-
-            transform:
-                scale(1.5);
-
-        }
-
-
-        .summary-icon {
-
-            width: 52px;
-            height: 52px;
-
-            min-width: 52px;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 15px;
-
-            font-size: 20px;
-
-            transition:
-                transform .35s ease;
-
-        }
-
-
-        .summary-card:hover .summary-icon {
-
-            transform:
-                rotate(-7deg) scale(1.1);
-
-        }
-
-
-        .summary-content {
-
-            position: relative;
-
-            z-index: 2;
-
-        }
-
-
-        .summary-label {
-
-            display: block;
-
-            font-size: 12px;
-
-            font-weight: 600;
-
-            color: #6c757d;
-
-            margin-bottom: 3px;
-
-        }
-
-
-        .summary-number {
-
-            margin: 0;
-
-            font-size: 27px;
-
-            font-weight: 700;
-
-            line-height: 1.2;
-
-        }
-
-
-        .summary-content small {
-
-            color: #adb5bd;
-
-            font-size: 11px;
-
-        }
-
-
-        /* Summary Colors */
-
-        .summary-total {
-            color: #0d6efd;
-        }
-
-        .summary-total .summary-icon {
-
-            background: #e7f1ff;
-
-            color: #0d6efd;
-
-        }
-
-
-        .summary-pending {
-            color: #997404;
-        }
-
-        .summary-pending .summary-icon {
-
-            background: #fff3cd;
-
-            color: #997404;
-
-        }
-
-
-        .summary-approved {
-            color: #146c43;
-        }
-
-        .summary-approved .summary-icon {
-
-            background: #d1e7dd;
-
-            color: #146c43;
-
-        }
-
-
-        .summary-rejected {
-            color: #b02a37;
-        }
-
-        .summary-rejected .summary-icon {
-
-            background: #f8d7da;
-
-            color: #b02a37;
-
-        }
-
-
-        .summary-suspended {
-            color: #495057;
-        }
-
-        .summary-suspended .summary-icon {
-
-            background: #e9ecef;
-
-            color: #495057;
-
-        }
-
-
-        .summary-online {
-            color: #198754;
-        }
-
-        .summary-online .summary-icon {
-
-            background: #d1e7dd;
-
-            color: #198754;
-
-        }
-
-
-        /* Summary Stagger Animation */
-
-        .summary-card:nth-child(1) {
-            animation-delay: .05s;
-        }
-
-        .summary-card:nth-child(2) {
-            animation-delay: .10s;
-        }
-
-        .summary-card:nth-child(3) {
-            animation-delay: .15s;
-        }
-
-        .summary-card:nth-child(4) {
-            animation-delay: .20s;
-        }
-
-        .summary-card:nth-child(5) {
-            animation-delay: .25s;
-        }
-
-        .summary-card:nth-child(6) {
-            animation-delay: .30s;
-        }
-
-
-        /* =========================================================
-                                   FILTER
-                                ========================================================= */
-
-        .filter-card {
-
-            position: relative;
-
-        }
-
-
-        .filter-card::before {
-
-            content: "";
-
-            position: absolute;
-
-            left: 0;
-            top: 0;
-
-            width: 100%;
-            height: 4px;
-
-            background:
-                linear-gradient(90deg,
-                    #0d6efd,
-                    #20c997,
-                    #0d6efd);
-
-            background-size: 200% 100%;
-
-            animation:
-                gradientMove 4s linear infinite;
-
-        }
-
-
-        .form-control,
-        .form-select {
-
-            border-radius: 11px;
-
-            border:
-                1px solid #dee2e6;
-
-            padding:
-                10px 13px;
-
-            transition:
-                border-color .25s ease,
-                box-shadow .25s ease,
-                transform .25s ease;
-
-        }
-
-
-        .form-control:hover,
-        .form-select:hover {
-
-            border-color:
-                #9ec5fe;
-
-        }
-
-
-        .form-control:focus,
-        .form-select:focus {
-
-            border-color:
-                #0d6efd;
-
-            box-shadow:
-                0 0 0 4px rgba(13, 110, 253, .10);
-
-            transform:
-                translateY(-1px);
-
-        }
-
-
-        /* =========================================================
-                                   FILTER BUTTON
-                                ========================================================= */
-
-        .filter-btn {
-
-            border-radius: 11px;
-
-            border: 0;
-
-            background:
-                linear-gradient(135deg,
-                    #0d6efd,
-                    #4dabf7);
-
-            box-shadow:
-                0 7px 18px rgba(13, 110, 253, .20);
-
-            transition:
-                transform .25s ease,
-                box-shadow .25s ease;
-
-        }
-
-
-        .filter-btn:hover {
-
-            transform:
-                translateY(-3px);
-
-            box-shadow:
-                0 12px 25px rgba(13, 110, 253, .30);
-
-        }
-
-
-        .filter-btn:active {
-
-            transform:
-                translateY(0);
-
-        }
-
-
-        /* =========================================================
-                                   ALERT
-                                ========================================================= */
-
-        .modern-alert {
-
-            border: 0;
-
-            border-radius: 14px;
-
-            box-shadow:
-                0 8px 25px rgba(0, 0, 0, .05);
-
-            animation:
-                alertSlideDown .5s ease;
-
-        }
-
-
-        /* =========================================================
-                                   TABLE
-                                ========================================================= */
-
-        .driver-table {
-
-            border-collapse:
-                separate;
-
-            border-spacing:
-                0 5px;
-
-        }
-
-
-        .driver-table thead th {
-
-            border: 0;
-
-            padding:
-                16px 14px;
-
-            background:
-                linear-gradient(135deg,
-                    #f8f9fa,
-                    #eef4ff);
-
-            color:
-                #495057;
-
-            font-size:
-                13px;
-
-            font-weight:
-                600;
-
-            letter-spacing:
-                .2px;
-
-        }
-
-
-        .driver-table tbody tr {
-
-            background:
-                white;
-
-            transition:
-                transform .25s ease,
-                box-shadow .25s ease,
-                background .25s ease;
-
-            animation:
-                rowFadeIn .5s ease both;
-
-        }
-
-
-        .driver-table tbody tr:hover {
-
-            background:
-                #f8fbff;
-
-            transform:
-                scale(1.003);
-
-            box-shadow:
-                0 7px 22px rgba(13, 110, 253, .07);
-
-        }
-
-
-        .driver-table tbody td {
-
-            padding:
-                15px 14px;
-
-            border-top:
-                1px solid #f1f3f5;
-
-            border-bottom:
-                1px solid #f1f3f5;
-
-        }
-
-
-        .driver-table tbody tr td:first-child {
-
-            border-left:
-                1px solid #f1f3f5;
-
-            border-radius:
-                12px 0 0 12px;
-
-        }
-
-
-        .driver-table tbody tr td:last-child {
-
-            border-right:
-                1px solid #f1f3f5;
-
-            border-radius:
-                0 12px 12px 0;
-
-        }
-
-
-        /* =========================================================
-                                   DRIVER AVATAR
-                                ========================================================= */
-
-        .driver-avatar {
-
-            width: 42px;
-            height: 42px;
-
-            flex-shrink: 0;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 13px;
-
-            background:
-                linear-gradient(135deg,
-                    #0d6efd,
-                    #6ea8fe);
-
-            color:
-                white;
-
-            font-weight:
-                700;
-
-            box-shadow:
-                0 5px 15px rgba(13, 110, 253, .18);
-
-            transition:
-                transform .3s ease;
-
-        }
-
-
-        .driver-table tr:hover .driver-avatar {
-
-            transform:
-                rotate(-5deg) scale(1.08);
-
-        }
-
-
-        /* =========================================================
-                                   STATUS BADGES
-                                ========================================================= */
-
-        .status-badge {
-
-            display:
-                inline-flex;
-
-            align-items:
-                center;
-
-            gap:
-                6px;
-
-            padding:
-                7px 11px;
-
-            border-radius:
-                50px;
-
-            font-size:
-                12px;
-
-            font-weight:
-                600;
-
-            transition:
-                transform .25s ease;
-
-        }
-
-
-        .status-badge:hover {
-
-            transform:
-                translateY(-2px);
-
-        }
-
-
-        .status-pending {
-
-            background:
-                #fff3cd;
-
-            color:
-                #997404;
-
-        }
-
-
-        .status-approved {
-
-            background:
-                #d1e7dd;
-
-            color:
-                #146c43;
-
-        }
-
-
-        .status-rejected {
-
-            background:
-                #f8d7da;
-
-            color:
-                #b02a37;
-
-        }
-
-
-        .status-suspended {
-
-            background:
-                #e2e3e5;
-
-            color:
-                #41464b;
-
-        }
-
-
-        .status-online {
-
-            background:
-                #d1e7dd;
-
-            color:
-                #146c43;
-
-        }
-
-
-        .status-offline {
-
-            background:
-                #e9ecef;
-
-            color:
-                #6c757d;
-
-        }
-
-
-        .status-dot {
-
-            width:
-                7px;
-
-            height:
-                7px;
-
-            border-radius:
-                50%;
-
-            background:
-                currentColor;
-
-        }
-
-
-        .online-dot {
-
-            animation:
-                onlinePulse 1.8s infinite;
-
-        }
-
-
-        /* =========================================================
-                                   ACTION BUTTONS
-                                ========================================================= */
-
-        .action-btn {
-
-            border-radius:
-                9px;
-
-            transition:
-                transform .25s ease,
-                box-shadow .25s ease;
-
-        }
-
-
-        .action-btn:hover {
-
-            transform:
-                translateY(-3px);
-
-            box-shadow:
-                0 6px 15px rgba(0, 0, 0, .12);
-
-        }
-
-
-        .action-btn:active {
-
-            transform:
-                translateY(0);
-
-        }
-
-
-        /* =========================================================
-                                   PAGINATION
-                                ========================================================= */
-
-        .pagination {
-
-            gap:
-                5px;
-
-        }
-
-
-        .pagination .page-link {
-
-            border:
-                0;
-
-            border-radius:
-                9px !important;
-
-            color:
-                #495057;
-
-            transition:
-                background .25s ease,
-                transform .25s ease;
-
-        }
-
-
-        .pagination .page-link:hover {
-
-            background:
-                #e9f2ff;
-
-            color:
-                #0d6efd;
-
-            transform:
-                translateY(-2px);
-
-        }
-
-
-        .pagination .active .page-link {
-
-            background:
-                linear-gradient(135deg,
-                    #0d6efd,
-                    #4dabf7);
-
-            color:
-                white;
-
-            box-shadow:
-                0 5px 15px rgba(13, 110, 253, .20);
-
-        }
-
-
-        /* =========================================================
-                                   EMPTY STATE
-                                ========================================================= */
-
-        .empty-state {
-
-            padding:
-                60px 20px;
-
-        }
-
-
-        .empty-icon {
-
-            width:
-                75px;
-
-            height:
-                75px;
-
-            margin:
-                auto;
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
-
-            border-radius:
-                50%;
-
-            background:
-                #f1f3f5;
-
-            color:
-                #adb5bd;
-
-            font-size:
-                28px;
-
-            animation:
-                floatingIcon 3s ease-in-out infinite;
-
-        }
-
-
-        /* =========================================================
-                                   ANIMATIONS
-                                ========================================================= */
-
-        @keyframes pageFadeIn {
-
-            from {
-
-                opacity:
-                    0;
-
-                transform:
-                    translateY(15px);
-
-            }
-
-            to {
-
-                opacity:
-                    1;
-
-                transform:
-                    translateY(0);
-
-            }
-
-        }
-
-
-        @keyframes summaryFadeIn {
-
-            from {
-
-                opacity:
-                    0;
-
-                transform:
-                    translateY(20px);
-
-            }
-
-            to {
-
-                opacity:
-                    1;
-
-                transform:
-                    translateY(0);
-
-            }
-
-        }
-
-
-        @keyframes rowFadeIn {
-
-            from {
-
-                opacity:
-                    0;
-
-                transform:
-                    translateY(8px);
-
-            }
-
-            to {
-
-                opacity:
-                    1;
-
-                transform:
-                    translateY(0);
-
-            }
-
-        }
-
-
-        @keyframes alertSlideDown {
-
-            from {
-
-                opacity:
-                    0;
-
-                transform:
-                    translateY(-15px);
-
-            }
-
-            to {
-
-                opacity:
-                    1;
-
-                transform:
-                    translateY(0);
-
-            }
-
-        }
-
-
-        @keyframes floatingCircle {
-
-            0%,
-            100% {
-
-                transform:
-                    translateY(0);
-
-            }
-
-            50% {
-
-                transform:
-                    translateY(15px);
-
-            }
-
-        }
-
-
-        @keyframes floatingIcon {
-
-            0%,
-            100% {
-
-                transform:
-                    translateY(0);
-
-            }
-
-            50% {
-
-                transform:
-                    translateY(-7px);
-
-            }
-
-        }
-
-
-        @keyframes iconPulse {
-
-            0%,
-            100% {
-
-                box-shadow:
-                    0 8px 20px rgba(13, 110, 253, .25);
-
-            }
-
-            50% {
-
-                box-shadow:
-                    0 8px 28px rgba(13, 110, 253, .40);
-
-            }
-
-        }
-
-
-        @keyframes onlinePulse {
-
-            0% {
-
-                box-shadow:
-                    0 0 0 0 rgba(25, 135, 84, .45);
-
-            }
-
-            70% {
-
-                box-shadow:
-                    0 0 0 7px rgba(25, 135, 84, 0);
-
-            }
-
-            100% {
-
-                box-shadow:
-                    0 0 0 0 rgba(25, 135, 84, 0);
-
-            }
-
-        }
-
-
-        @keyframes gradientMove {
-
-            0% {
-
-                background-position:
-                    0% 50%;
-
-            }
-
-            100% {
-
-                background-position:
-                    200% 50%;
-
-            }
-
-        }
-
-
-        /* =========================================================
-                                   RESPONSIVE
-                                ========================================================= */
-
-        @media (max-width: 768px) {
-
-            .driver-header {
-
-                padding:
-                    20px;
-
-            }
-
-            .driver-table {
-
-                min-width:
-                    1000px;
-
-            }
-
-            .filter-btn {
-
-                margin-top:
-                    5px;
-
-            }
-
-        }
-
-
-        @media (max-width: 576px) {
-
-            .summary-card {
-
-                min-height:
-                    125px;
-
-                padding:
-                    16px;
-
-            }
-
-            .summary-icon {
-
-                width:
-                    45px;
-
-                height:
-                    45px;
-
-                min-width:
-                    45px;
-
-            }
-
-            .summary-number {
-
-                font-size:
-                    23px;
-
-            }
-
-        }
-
-
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-
-                animation-duration:
-                    .01ms !important;
-
-                animation-iteration-count:
-                    1 !important;
-
-                transition-duration:
-                    .01ms !important;
-
-            }
-
-        }
-
-
-        /* ================================
-           Driver Table Wrapper
-        ================================= */
-
-        .driver-table-wrapper {
-            width: 100%;
-            overflow-x: auto;
-            overflow-y: hidden;
-            -webkit-overflow-scrolling: touch;
-        }
-
-
-        /* ================================
-           Main Table
-        ================================= */
-
-        .driver-table {
-            width: 100%;
-            min-width: 1450px;
-            table-layout: auto;
-            white-space: nowrap;
-        }
-
-
-        /* ================================
-           Table Header
-        ================================= */
-
-        .driver-table thead th {
-
-            white-space: nowrap;
-
-            vertical-align: middle;
-
-            padding: 14px 12px;
-
-            font-size: 14px;
-
-            font-weight: 700;
-
-        }
-
-
-        /* ================================
-           Table Body
-        ================================= */
-
-        .driver-table tbody td {
-
-            white-space: nowrap;
-
-            vertical-align: middle;
-
-            padding: 14px 12px;
-
-        }
-
-
-        /* ================================
-           Column Width
-        ================================= */
-
-        .driver-id-col {
-            width: 60px;
+            min-height: 112px;
         }
 
-        .driver-name-col {
-            min-width: 230px;
-        }
-
-        .driver-phone-col {
-            min-width: 150px;
-        }
-
-        .driver-nrc-col {
-            min-width: 160px;
-        }
+    }
 
-        .driver-license-col {
-            min-width: 180px;
-        }
 
-        .driver-vehicle-col {
-            min-width: 190px;
-        }
+    @media (max-width: 767px) {
 
-        .driver-status-col {
-            min-width: 170px;
+        .driver-grid {
+            grid-template-columns: 1fr;
         }
 
-        .driver-online-col {
-            min-width: 150px;
+        .driver-card {
+            border-radius: 17px;
         }
 
-        .driver-action-col {
-            min-width: 230px;
+        .driver-card-top {
+            padding: 17px;
         }
-
 
-        /* ================================
-           Driver Information
-        ================================= */
-
-        .driver-info {
-            min-width: 210px;
+        .driver-status-section {
+            padding: 0 17px 15px;
         }
-
 
-        .driver-text {
-            min-width: 0;
+        .driver-information {
+            grid-template-columns: 1fr;
         }
 
-
-        .driver-text small,
-        .driver-text div {
-            white-space: nowrap;
+        .driver-info-item {
+            border-right: none !important;
+            border-bottom: 1px solid #eef2ef !important;
         }
-
-
-        /* ================================
-           Avatar
-        ================================= */
-
-        .driver-avatar {
-            width: 42px;
-            height: 42px;
-
-            min-width: 42px;
-
-            display: flex;
 
-            align-items: center;
-
-            justify-content: center;
-
-            border-radius: 50%;
-
-            font-weight: 700;
-
-            font-size: 16px;
+        .driver-info-item:last-child {
+            border-bottom: none !important;
         }
-
-
-        /* ================================
-           Status
-        ================================= */
-
-        .status-badge-custom {
-
-            display: inline-flex;
 
-            align-items: center;
-
-            justify-content: center;
-
-            white-space: nowrap;
-
-            min-width: max-content;
-
-            padding: 7px 10px;
-
-            line-height: 1.2;
-
+        .payment-account-box {
+            margin: 13px 15px;
         }
-
-
-        /* ================================
-           Online Status
-        ================================= */
 
-        .status-badge {
-
-            display: inline-flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            gap: 5px;
-
-            white-space: nowrap;
-
-            min-width: max-content;
-
+        .driver-card-footer {
+            align-items: stretch;
+            flex-direction: column;
         }
-
-
-        /* ================================
-           Action Buttons
-        ================================= */
 
         .driver-actions {
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            min-width: max-content;
-
+            width: 100%;
         }
-
 
         .driver-actions form {
-
-            margin: 0;
-
-            flex-shrink: 0;
-
+            flex: 1;
         }
 
-
-        .driver-actions .btn {
-
-            white-space: nowrap;
-
-            min-width: max-content;
-
+        .action-btn {
+            width: 100%;
+            justify-content: center;
         }
 
+    }
 
-        /* ================================
-           Badge
-        ================================= */
 
-        .driver-table .badge {
+    @media (max-width: 575px) {
 
-            white-space: nowrap;
-
-            display: inline-flex;
-
-            align-items: center;
-
+        .page-title {
+            font-size: 19px;
         }
 
-
-        /* ================================
-           Mobile / Small Screen
-        ================================= */
-
-        @media (max-width: 1200px) {
-
-            .driver-table {
-                min-width: 1450px;
-            }
-
+        .header-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 13px;
         }
 
-
-        @media (max-width: 768px) {
-
-            .driver-table {
-                min-width: 1400px;
-            }
-
-            .driver-table thead th,
-            .driver-table tbody td {
-                padding: 12px 10px;
-            }
-
+        .driver-status-section {
+            grid-template-columns: 1fr;
         }
-    </style>
+
+        .payment-details {
+            grid-template-columns: 1fr;
+        }
+
+        .driver-card-top {
+            align-items: flex-start;
+        }
+
+        .online-badge {
+            font-size: 9px;
+            padding: 5px 8px;
+        }
+
+        .driver-avatar {
+            width: 52px;
+            height: 52px;
+        }
+
+    }
+
+/* =========================================================
+   PAYMENT ACTIONS
+========================================================= */
+
+.payment-actions {
+    margin-top: 12px;
+
+    padding-top: 12px;
+
+    border-top: 1px dashed #d8e7dc;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.payment-action-label {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    color: #7c8881;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.payment-action-label i {
+    color: #198754;
+
+    font-size: 12px;
+}
+
+.payment-action-buttons {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+}
+
+.payment-action-buttons form {
+    margin: 0;
+}
+
+.payment-action-btn {
+    border: none;
+
+    padding: 7px 10px;
+
+    border-radius: 8px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    transition: .2s ease;
+}
+
+.payment-action-btn:hover {
+    transform: translateY(-1px);
+}
+
+.payment-action-btn.approve {
+    color: #16834f;
+
+    background: #e4f7ec;
+}
+
+.payment-action-btn.approve:hover {
+    color: #fff;
+
+    background: #198754;
+}
+
+.payment-action-btn.reject {
+    color: #c73443;
+
+    background: #fdebed;
+}
+
+.payment-action-btn.reject:hover {
+    color: #fff;
+
+    background: #dc3545;
+}
+
+
+/* =========================================================
+   PAYMENT STATUS - NONE
+========================================================= */
+
+.payment-none {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 5px 8px;
+
+    border-radius: 7px;
+
+    color: #7b858d;
+
+    background: #eef1f2;
+
+    font-size: 9px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   PAYMENT APPROVED MESSAGE
+========================================================= */
+
+.payment-approved-message,
+.payment-rejected-message {
+    margin-top: 11px;
+
+    padding-top: 10px;
+
+    border-top: 1px dashed #d8e7dc;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.payment-approved-message {
+    color: #16834f;
+}
+
+.payment-approved-message i {
+    font-size: 12px;
+}
+
+.payment-rejected-message {
+    color: #c73443;
+}
+
+.payment-rejected-message i {
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   EMPTY PAYMENT
+========================================================= */
+
+.payment-empty {
+    margin-top: 11px;
+
+    padding-top: 11px;
+
+    border-top: 1px dashed #d8e7dc;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.payment-empty-icon {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #eef1f2;
+
+    color: #8d9791;
+
+    font-size: 13px;
+}
+
+.payment-empty strong {
+    display: block;
+
+    color: #727d76;
+
+    font-size: 10px;
+
+    margin-bottom: 2px;
+}
+
+.payment-empty span {
+    display: block;
+
+    color: #9aa39d;
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   MOBILE PAYMENT ACTION
+========================================================= */
+
+@media (max-width: 575px) {
+
+    .payment-actions {
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+    .payment-action-buttons {
+        width: 100%;
+    }
+
+    .payment-action-buttons form {
+        flex: 1;
+    }
+
+    .payment-action-btn {
+        width: 100%;
+    }
+
+}
+</style>
 @endsection
 @section('content')
-    <div class="container-fluid py-4 driver-page">
 
-        {{-- =====================================================
+<div class="container-fluid py-4 driver-management-page">
+
+    {{-- =====================================================
         PAGE HEADER
     ====================================================== --}}
+    <div class="driver-page-header mb-4">
 
-        <div class="driver-header mb-4">
+        <div class="header-left">
 
-            <div class="d-flex align-items-center">
+            <div class="header-icon">
+                <i class="fa-solid fa-id-card"></i>
+            </div>
 
-                <div class="driver-title-icon me-3">
+            <div>
+                <h4 class="page-title">
+                    Driver Management
+                </h4>
 
-                    <i class="fa-solid fa-id-card"></i>
-
-                </div>
-
-                <div>
-
-                    <h4 class="fw-bold mb-1">
-
-                        Driver Management
-
-                    </h4>
-
-                    <p class="text-muted mb-0">
-
-                        ယာဉ်မောင်းများကို စီမံခန့်ခွဲခြင်း
-
-                    </p>
-
-                </div>
-
+                <p class="page-subtitle">
+                    ယာဉ်မောင်းများကို စီမံခန့်ခွဲခြင်း
+                </p>
             </div>
 
         </div>
 
+    </div>
 
-        {{-- =====================================================
+
+    {{-- =====================================================
         SUMMARY CARDS
     ====================================================== --}}
+    <div class="row g-3 mb-4">
 
-        <div class="row g-3 mb-4">
+        {{-- Total --}}
+        <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="summary-card summary-total">
 
+                <div class="summary-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
 
-            {{-- Total --}}
-            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="summary-content">
 
-                <div class="summary-card summary-total">
+                    <span class="summary-label">
+                        Driver စုစုပေါင်း
+                    </span>
 
-                    <div class="summary-icon">
+                    <h3 class="summary-number">
+                        {{ enToMmNumber($driverSummary['total']) }}
+                    </h3>
 
-                        <i class="fa-solid fa-users"></i>
-
-                    </div>
-
-                    <div class="summary-content">
-
-                        <span class="summary-label">
-
-                            Driver စုစုပေါင်း
-
-                        </span>
-
-                        <h3 class="summary-number">
-
-                            {{ enToMmNumber($driverSummary['total']) }}
-
-                        </h3>
-
-                        <small>
-
-                            မှတ်ပုံတင်ထားသော ယာဉ်မောင်းများ
-
-                        </small>
-
-                    </div>
+                    <small>
+                        မှတ်ပုံတင်ထားသော ယာဉ်မောင်းများ
+                    </small>
 
                 </div>
 
             </div>
-
-
-            {{-- Pending --}}
-            <div class="col-xl-2 col-md-4 col-sm-6">
-
-                <div class="summary-card summary-pending">
-
-                    <div class="summary-icon">
-
-                        <i class="fa-solid fa-clock"></i>
-
-                    </div>
-
-                    <div class="summary-content">
-
-                        <span class="summary-label">
-
-                            စောင့်ဆိုင်းနေသည်
-
-                        </span>
-
-                        <h3 class="summary-number">
-
-                            {{ enToMmNumber($driverSummary['pending']) }}
-
-                        </h3>
-
-                        <small>
-
-                            အတည်ပြုရန် စောင့်ဆိုင်းခြင်းများ
-
-                        </small>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- Approved --}}
-            <div class="col-xl-2 col-md-4 col-sm-6">
-
-                <div class="summary-card summary-approved">
-
-                    <div class="summary-icon">
-
-                        <i class="fa-solid fa-circle-check"></i>
-
-                    </div>
-
-                    <div class="summary-content">
-
-                        <span class="summary-label">
-
-                            အတည်ပြုပြီး
-
-                        </span>
-
-                        <h3 class="summary-number">
-
-                            {{-- {{ enToMmNumber($driverSummary['approved']) }} --}}
-
-                        </h3>
-
-                        <small>
-
-                            အသုံးပြုခွင့်ရ ယာဉ်မောင်းများ
-
-                        </small>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- Rejected --}}
-            <div class="col-xl-2 col-md-4 col-sm-6">
-
-                <div class="summary-card summary-rejected">
-
-                    <div class="summary-icon">
-
-                        <i class="fa-solid fa-circle-xmark"></i>
-
-                    </div>
-
-                    <div class="summary-content">
-
-                        <span class="summary-label">
-
-                            ပယ်ချထားသည်
-
-                        </span>
-
-                        <h3 class="summary-number">
-
-                            {{ enToMmNumber($driverSummary['rejected']) }}
-
-                        </h3>
-
-                        <small>
-
-                            ပယ်ချထားသော ယာဉ်မောင်းများ
-
-                        </small>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- Suspended --}}
-            <div class="col-xl-2 col-md-4 col-sm-6">
-
-                <div class="summary-card summary-suspended">
-
-                    <div class="summary-icon">
-
-                        <i class="fa-solid fa-ban"></i>
-
-                    </div>
-
-                    <div class="summary-content">
-
-                        <span class="summary-label">
-
-                            ယာယီရပ်ဆိုင်းထားသည်
-
-                        </span>
-
-                        <h3 class="summary-number">
-
-                            {{ enToMmNumber($driverSummary['suspended']) }}
-
-                        </h3>
-
-                        <small>
-
-                            ယာယီရပ်ဆိုင်းထားသော ယာဉ်မောင်းများ
-
-                        </small>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- Online --}}
-            <div class="col-xl-2 col-md-4 col-sm-6">
-
-                <div class="summary-card summary-online">
-
-                    <div class="summary-icon">
-
-                        <i class="fa-solid fa-signal"></i>
-
-                    </div>
-
-                    <div class="summary-content">
-
-                        <span class="summary-label">
-
-                            လက်ရှိ အွန်လိုင်း
-
-                        </span>
-
-                        <h3 class="summary-number">
-
-                            {{ enToMmNumber($driverSummary['online']) }}
-
-                        </h3>
-
-                        <small>
-
-                            လက်ရှိ အွန်လိုင်းဖြစ်နေသော ယာဉ်မောင်းများ
-
-                        </small>
-
-                    </div>
-
-                </div>
-
-            </div>
-
         </div>
 
 
-        {{-- =====================================================
-        ALERT
+        {{-- Pending --}}
+        <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="summary-card summary-pending">
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div class="summary-content">
+
+                    <span class="summary-label">
+                        စောင့်ဆိုင်းနေသည်
+                    </span>
+
+                    <h3 class="summary-number">
+                        {{ enToMmNumber($driverSummary['pending']) }}
+                    </h3>
+
+                    <small>
+                        အတည်ပြုရန် စောင့်ဆိုင်းခြင်းများ
+                    </small>
+
+                </div>
+
+            </div>
+        </div>
+
+
+        {{-- Approved --}}
+        <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="summary-card summary-approved">
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div class="summary-content">
+
+                    <span class="summary-label">
+                        အတည်ပြုပြီး
+                    </span>
+
+                    <h3 class="summary-number">
+                        {{ enToMmNumber($driverSummary['approved']) }}
+                    </h3>
+
+                    <small>
+                        အသုံးပြုခွင့်ရ ယာဉ်မောင်းများ
+                    </small>
+
+                </div>
+
+            </div>
+        </div>
+
+
+        {{-- Rejected --}}
+        <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="summary-card summary-rejected">
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </div>
+
+                <div class="summary-content">
+
+                    <span class="summary-label">
+                        ပယ်ချထားသည်
+                    </span>
+
+                    <h3 class="summary-number">
+                        {{ enToMmNumber($driverSummary['rejected']) }}
+                    </h3>
+
+                    <small>
+                        ပယ်ချထားသော ယာဉ်မောင်းများ
+                    </small>
+
+                </div>
+
+            </div>
+        </div>
+
+
+        {{-- Suspended --}}
+        <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="summary-card summary-suspended">
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-ban"></i>
+                </div>
+
+                <div class="summary-content">
+
+                    <span class="summary-label">
+                        ယာယီရပ်ဆိုင်း
+                    </span>
+
+                    <h3 class="summary-number">
+                        {{ enToMmNumber($driverSummary['suspended']) }}
+                    </h3>
+
+                    <small>
+                        ယာယီရပ်ဆိုင်းထားသော ယာဉ်မောင်းများ
+                    </small>
+
+                </div>
+
+            </div>
+        </div>
+
+
+        {{-- Online --}}
+        <div class="col-xl-2 col-md-4 col-sm-6">
+            <div class="summary-card summary-online">
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-signal"></i>
+                </div>
+
+                <div class="summary-content">
+
+                    <span class="summary-label">
+                        လက်ရှိ အွန်လိုင်း
+                    </span>
+
+                    <h3 class="summary-number">
+                        {{ enToMmNumber($driverSummary['online']) }}
+                    </h3>
+
+                    <small>
+                        လက်ရှိ အွန်လိုင်းဖြစ်နေသော ယာဉ်မောင်းများ
+                    </small>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    {{-- =====================================================
+        ALERTS
     ====================================================== --}}
 
-        @if (session('success'))
-            <div class="alert alert-success alert-dismissible fade show modern-alert">
+    @if (session('success'))
 
-                <i class="fa-solid fa-circle-check me-2"></i>
+        <div class="alert alert-success alert-dismissible fade show modern-alert">
 
-                {{ session('success') }}
+            <i class="fa-solid fa-circle-check me-2"></i>
 
-                <button type="button" class="btn-close" data-bs-dismiss="alert">
-                </button>
+            {{ session('success') }}
 
-            </div>
-        @endif
+            <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+            </button>
 
+        </div>
 
-        @if (session('error'))
-            <div class="alert alert-danger alert-dismissible fade show modern-alert">
-
-                <i class="fa-solid fa-circle-exclamation me-2"></i>
-
-                {{ session('error') }}
-
-                <button type="button" class="btn-close" data-bs-dismiss="alert">
-                </button>
-
-            </div>
-        @endif
+    @endif
 
 
-        {{-- =====================================================
+    @if (session('error'))
+
+        <div class="alert alert-danger alert-dismissible fade show modern-alert">
+
+            <i class="fa-solid fa-circle-exclamation me-2"></i>
+
+            {{ session('error') }}
+
+            <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+            </button>
+
+        </div>
+
+    @endif
+
+
+    {{-- =====================================================
         FILTER
     ====================================================== --}}
 
-        <div class="card modern-card filter-card mb-4">
+    <div class="card modern-filter-card mb-4">
 
-            <div class="card-body p-4">
+        <div class="card-body">
 
-                <form method="GET" action="{{ route('admin#driver#list') }}">
+            <form method="GET"
+                action="{{ route('admin#driver#list') }}">
 
-                    <div class="row g-3">
+                <div class="row g-3">
 
+                    {{-- Search --}}
+                    <div class="col-lg-5">
 
-                        {{-- Search --}}
-                        <div class="col-md-5">
+                        <label class="filter-label">
 
-                            <label class="form-label fw-semibold">
+                            <i class="fa-solid fa-magnifying-glass"></i>
 
-                                <i class="fa-solid fa-magnifying-glass text-primary me-1"></i>
+                            ရှာဖွေရန်
 
-                                ရှာဖွေရန်
+                        </label>
 
-                            </label>
+                        <div class="search-input-wrapper">
 
-                            <input type="text" name="search" class="form-control"
-                                placeholder="အမည်၊ ဖုန်းနံပါတ်၊ မှတ်ပုံတင်၊ လိုင်စင်..." value="{{ request('search') }}">
+                            <i class="fa-solid fa-search"></i>
 
-                        </div>
-
-
-                        {{-- Status --}}
-                        <div class="col-md-4">
-
-                            <label class="form-label fw-semibold">
-
-                                <i class="fa-solid fa-filter text-primary me-1"></i>
-
-                                အခြေအနေ
-
-                            </label>
-
-                            <select name="status" class="form-select">
-
-                                <option value="">
-
-                                    အခြေအနေအားလုံး
-
-                                </option>
-
-                                <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>
-
-                                    စောင့်ဆိုင်းနေသည်
-
-                                </option>
-
-                                <option value="approved" {{ request('status') == 'approved' ? 'selected' : '' }}>
-
-                                    အတည်ပြုပြီး
-
-                                </option>
-
-                                <option value="rejected" {{ request('status') == 'rejected' ? 'selected' : '' }}>
-
-                                    ပယ်ချထားသည်
-
-                                </option>
-
-                                <option value="suspended" {{ request('status') == 'suspended' ? 'selected' : '' }}>
-
-                                    ယာယီရပ်ဆိုင်းထားသည်
-
-                                </option>
-
-                            </select>
-
-                        </div>
-
-
-                        {{-- Filter Button --}}
-                        <div class="col-md-3 d-flex align-items-end">
-
-                            <button type="submit" class="btn btn-primary filter-btn w-100">
-
-                                <i class="fa-solid fa-filter me-1"></i>
-
-                                စစ်ထုတ်ရန်
-
-                            </button>
+                            <input
+                                type="text"
+                                name="search"
+                                class="form-control"
+                                placeholder="အမည်၊ ဖုန်းနံပါတ်၊ မှတ်ပုံတင်၊ လိုင်စင်..."
+                                value="{{ request('search') }}">
 
                         </div>
 
                     </div>
 
-                </form>
 
-            </div>
+                    {{-- Status --}}
+                    <div class="col-lg-4">
+
+                        <label class="filter-label">
+
+                            <i class="fa-solid fa-filter"></i>
+
+                            အခြေအနေ
+
+                        </label>
+
+                        <select name="status"
+                            class="form-select modern-select">
+
+                            <option value="">
+                                အခြေအနေအားလုံး
+                            </option>
+
+                            <option value="pending"
+                                {{ request('status') == 'pending' ? 'selected' : '' }}>
+                                စောင့်ဆိုင်းနေသည်
+                            </option>
+
+                            <option value="approved"
+                                {{ request('status') == 'approved' ? 'selected' : '' }}>
+                                အတည်ပြုပြီး
+                            </option>
+
+                            <option value="rejected"
+                                {{ request('status') == 'rejected' ? 'selected' : '' }}>
+                                ပယ်ချထားသည်
+                            </option>
+
+                            <option value="suspended"
+                                {{ request('status') == 'suspended' ? 'selected' : '' }}>
+                                ယာယီရပ်ဆိုင်းထားသည်
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    {{-- Button --}}
+                    <div class="col-lg-3 d-flex align-items-end">
+
+                        <button type="submit"
+                            class="btn filter-submit w-100">
+
+                            <i class="fa-solid fa-filter me-2"></i>
+
+                            စစ်ထုတ်ရန်
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
 
         </div>
 
+    </div>
 
-        {{-- =====================================================
-        DRIVER TABLE
+
+    {{-- =====================================================
+        DRIVER CARDS
     ====================================================== --}}
 
-        <div class="card modern-card">
+    <div class="driver-grid">
 
-            <div class="card-body p-0">
+        @forelse($drivers as $driver)
 
-                <div class="table-responsive">
+            <div class="driver-card">
 
-                    {{-- Driver Table --}}
-                    <div class="table-responsive driver-table-wrapper">
+                {{-- =================================================
+                    CARD TOP
+                ================================================== --}}
+                <div class="driver-card-top">
 
-                        <table class="table driver-table align-middle mb-0">
+                    <div class="driver-profile">
 
-                            <thead>
-                                <tr>
+                        <div class="driver-avatar">
 
-                                    <th class="px-3 text-center driver-id-col">
-                                        #
-                                    </th>
+                            @if ($driver->profile)
 
-                                    <th class="driver-name-col">
-                                        ယာဉ်မောင်း
-                                    </th>
+                                <img
+                                    src="{{ asset('DriverImages/' . $driver->profile) }}"
+                                    alt="{{ $driver->name }}">
 
-                                    <th class="driver-phone-col">
-                                        ဖုန်းနံပါတ်
-                                    </th>
+                            @else
 
-                                    <th class="driver-nrc-col">
-                                        မှတ်ပုံတင်အမှတ်
-                                    </th>
+                                <div class="avatar-placeholder">
 
-                                    <th class="driver-license-col">
-                                        ယာဉ်မောင်းလိုင်စင်
-                                    </th>
+                                    <i class="fa-solid fa-user"></i>
 
-                                    <th class="driver-vehicle-col">
-                                        ယာဉ်အချက်အလက်
-                                    </th>
+                                </div>
 
-                                    <th class="driver-status-col text-center">
-                                        အခြေအနေ
-                                    </th>
-
-                                    <th class="driver-online-col text-center">
-                                        အွန်လိုင်းအခြေအနေ
-                                    </th>
-
-                                    <th class="driver-action-col text-center">
-                                        လုပ်ဆောင်ချက်
-                                    </th>
-
-                                </tr>
-                            </thead>
-
-
-                            <tbody>
-
-                                @forelse($drivers as $driver)
-                                    <tr>
-
-                                        {{-- ID --}}
-                                        <td class="px-3 fw-semibold text-muted text-center">
-
-                                            {{ enToMmNumber($driver->id) }}
-
-                                        </td>
-
-
-                                        {{-- Driver --}}
-                                        <td>
-
-                                            <div class="d-flex align-items-center driver-info">
-
-                                                <div class="driver-avatar me-3 flex-shrink-0">
-
-                                                    {{ strtoupper(substr($driver->name, 0, 1)) }}
-
-                                                </div>
-
-                                                <div class="driver-text">
-
-                                                    <div class="fw-semibold text-nowrap">
-
-                                                        {{ $driver->name }}
-
-                                                    </div>
-
-                                                    <small class="text-muted text-nowrap">
-
-                                                        {{ $driver->email }}
-
-                                                    </small>
-
-                                                </div>
-
-                                            </div>
-
-                                        </td>
-
-
-                                        {{-- Phone --}}
-                                        <td>
-
-                                            <span class="text-nowrap">
-
-                                                <i class="fa-solid fa-phone text-muted me-1"></i>
-
-                                                {{ $driver->phone }}
-
-                                            </span>
-
-                                        </td>
-
-
-                                        {{-- NRC --}}
-                                        <td>
-
-                                            <span class="text-muted text-nowrap">
-
-                                                {{ $driver->nrc }}
-
-                                            </span>
-
-                                        </td>
-
-
-                                        {{-- License --}}
-                                        <td>
-
-                                            <span class="badge bg-light text-dark border text-nowrap">
-
-                                                <i class="fa-solid fa-id-card me-1"></i>
-
-                                                {{ $driver->license_number }}
-
-                                            </span>
-
-                                        </td>
-
-
-                                        {{-- Vehicle --}}
-                                        <td>
-
-                                            <div class="fw-semibold text-nowrap">
-
-                                                <i class="fa-solid fa-car text-primary me-1"></i>
-
-                                                {{ $driver->vehicle_brand }}
-
-                                                {{ $driver->vehicle_model }}
-
-                                            </div>
-
-                                            <small class="text-muted text-nowrap">
-
-                                                {{ $driver->vehicle_type }}
-
-                                            </small>
-
-                                        </td>
-
-
-                                        {{-- Status --}}
-                                        <td class="text-center">
-
-                                            @switch($driver->status)
-                                                @case('pending')
-                                                    <span class="badge bg-warning text-dark status-badge-custom">
-
-                                                        <i class="fa-solid fa-clock me-1"></i>
-
-                                                        စောင့်ဆိုင်းနေသည်
-
-                                                    </span>
-                                                @break
-
-                                                @case('approved')
-                                                    <span class="badge bg-success status-badge-custom">
-
-                                                        <i class="fa-solid fa-circle-check me-1"></i>
-
-                                                        အတည်ပြုပြီး
-
-                                                    </span>
-                                                @break
-
-                                                @case('rejected')
-                                                    <span class="badge bg-danger status-badge-custom">
-
-                                                        <i class="fa-solid fa-circle-xmark me-1"></i>
-
-                                                        ပယ်ချထားသည်
-
-                                                    </span>
-                                                @break
-
-                                                @case('suspended')
-                                                    <span class="badge bg-secondary status-badge-custom">
-
-                                                        <i class="fa-solid fa-ban me-1"></i>
-
-                                                        ယာယီရပ်ဆိုင်းထားသည်
-
-                                                    </span>
-                                                @break
-                                            @endswitch
-
-                                        </td>
-
-
-                                        {{-- Online --}}
-                                        <td class="text-center">
-
-                                            @if ($driver->is_online)
-                                                <span class="status-badge status-online text-nowrap">
-
-                                                    <span class="status-dot online-dot"></span>
-
-                                                    အွန်လိုင်း
-
-                                                </span>
-                                            @else
-                                                <span class="status-badge status-offline text-nowrap">
-
-                                                    <span class="status-dot"></span>
-
-                                                    အော့ဖ်လိုင်း
-
-                                                </span>
-                                            @endif
-
-                                        </td>
-
-
-                                        {{-- Action --}}
-                                        <td class="text-center">
-
-                                            <div class="driver-actions">
-
-                                                {{-- Pending --}}
-                                                @if ($driver->status === 'pending')
-                                                    <div class="d-flex gap-1 justify-content-center flex-nowrap">
-
-                                                        {{-- Approve --}}
-                                                        <form method="POST"
-                                                            action="{{ route('admin#driver#approve', $driver->id) }}">
-
-                                                            @csrf
-                                                            @method('PATCH')
-
-                                                            <button type="submit"
-                                                                class="btn btn-sm btn-success text-nowrap"
-                                                                onclick="return confirm('ဒီ Driver ကို Approve လုပ်မလား?')">
-
-                                                                <i class="fa-solid fa-check me-1"></i>
-
-                                                                အတည်ပြုရန်
-
-                                                            </button>
-
-                                                        </form>
-
-
-                                                        {{-- Reject --}}
-                                                        <form method="POST"
-                                                            action="{{ route('admin#driver#reject', $driver->id) }}">
-
-                                                            @csrf
-                                                            @method('PATCH')
-
-                                                            <button type="submit"
-                                                                class="btn btn-sm btn-danger text-nowrap"
-                                                                onclick="return confirm('ဒီ Driver ကို Reject လုပ်မလား?')">
-
-                                                                <i class="fa-solid fa-xmark me-1"></i>
-
-                                                                ပယ်ချရန်
-
-                                                            </button>
-
-                                                        </form>
-
-                                                    </div>
-
-
-                                                    {{-- Rejected --}}
-                                                @elseif($driver->status === 'rejected')
-                                                    <form method="POST"
-                                                        action="{{ route('admin#driver#approve', $driver->id) }}">
-
-                                                        @csrf
-                                                        @method('PATCH')
-
-                                                        <button type="submit" class="btn btn-sm btn-success text-nowrap"
-                                                            onclick="return confirm('ဒီ Rejected Driver ကို ပြန် Approve လုပ်မလား?')">
-
-                                                            <i class="fa-solid fa-rotate-right me-1"></i>
-
-                                                            တစ်ဖန်အတည်ပြုမည်
-
-                                                        </button>
-
-                                                    </form>
-
-
-                                                    {{-- Approved --}}
-                                                @elseif($driver->status === 'approved')
-                                                    <form method="POST"
-                                                        action="{{ route('admin#driver#suspend', $driver->id) }}">
-
-                                                        @csrf
-                                                        @method('PATCH')
-
-                                                        <button type="submit" class="btn btn-sm btn-warning text-nowrap"
-                                                            onclick="return confirm('ဒီ Driver ကို Suspend လုပ်မလား?')">
-
-                                                            <i class="fa-solid fa-ban me-1"></i>
-
-                                                            ယာယီရပ်ဆိုင်းရန်
-
-                                                        </button>
-
-                                                    </form>
-
-
-                                                    {{-- Suspended --}}
-                                                @elseif($driver->status === 'suspended')
-                                                    <form method="POST"
-                                                        action="{{ route('admin#driver#unsuspend', $driver->id) }}">
-
-                                                        @csrf
-                                                        @method('PATCH')
-
-                                                        <button type="submit" class="btn btn-sm btn-primary text-nowrap"
-                                                            onclick="return confirm('ဒီ Driver ကို ပြန်လည်အသုံးပြုခွင့်ပေးမလား?')">
-
-                                                            <i class="fa-solid fa-unlock me-1"></i>
-
-                                                            ပြန်ဖွင့်ရန်
-
-                                                        </button>
-
-                                                    </form>
-                                                @endif
-
-                                            </div>
-
-                                        </td>
-
-                                    </tr>
-
-
-                                    @empty
-
-                                        <tr>
-
-                                            <td colspan="9" class="text-center">
-
-                                                <div class="empty-state">
-
-                                                    <div class="empty-icon mb-3">
-
-                                                        <i class="fa-solid fa-users-slash"></i>
-
-                                                    </div>
-
-                                                    <h6 class="fw-bold text-dark">
-
-                                                        ယာဉ်မောင်း မရှိသေးပါ
-
-                                                    </h6>
-
-                                                    <p class="text-muted mb-0">
-
-                                                        လက်ရှိရှာဖွေမှုအရ ယာဉ်မောင်း မတွေ့ပါ။
-
-                                                    </p>
-
-                                                </div>
-
-                                            </td>
-
-                                        </tr>
-                                    @endforelse
-
-                                </tbody>
-
-                            </table>
+                            @endif
 
                         </div>
 
 
+                        <div class="driver-name-section">
 
+                            <h5>
+                                {{ $driver->name }}
+                            </h5>
+
+                            <span>
+                                {{ $driver->email }}
+                            </span>
+
+                            <div class="driver-id-badge">
+
+                                <i class="fa-solid fa-hashtag"></i>
+
+                                {{ enToMmNumber($driver->id) }}
+
+                            </div>
+
+                        </div>
 
                     </div>
 
 
-                    {{-- =================================================
-            PAGINATION
-        ================================================== --}}
+                    {{-- Online --}}
+                    @if ($driver->is_online)
 
-                    @if ($drivers->hasPages())
-                        <div class="card-footer bg-white border-0 py-3">
+                        <span class="online-badge online">
 
-                            {{ $drivers->links() }}
+                            <span class="status-dot"></span>
 
-                        </div>
+                            အွန်လိုင်း
+
+                        </span>
+
+                    @else
+
+                        <span class="online-badge offline">
+
+                            <span class="status-dot"></span>
+
+                            အော့ဖ်လိုင်း
+
+                        </span>
+
                     @endif
 
                 </div>
 
+
+                {{-- =================================================
+                    STATUS SECTION
+                ================================================== --}}
+                <div class="driver-status-section">
+
+                    {{-- Driver Status --}}
+                    <div class="status-item">
+
+                        <span class="status-label">
+                            Driver Status
+                        </span>
+
+                        @switch($driver->status)
+
+                            @case('pending')
+
+                                <span class="status-badge status-pending">
+
+                                    <i class="fa-solid fa-clock"></i>
+
+                                    စောင့်ဆိုင်းနေသည်
+
+                                </span>
+
+                            @break
+
+                            @case('approved')
+
+                                <span class="status-badge status-approved">
+
+                                    <i class="fa-solid fa-circle-check"></i>
+
+                                    အတည်ပြုပြီး
+
+                                </span>
+
+                            @break
+
+                            @case('rejected')
+
+                                <span class="status-badge status-rejected">
+
+                                    <i class="fa-solid fa-circle-xmark"></i>
+
+                                    ပယ်ချထားသည်
+
+                                </span>
+
+                            @break
+
+                            @case('suspended')
+
+                                <span class="status-badge status-suspended">
+
+                                    <i class="fa-solid fa-ban"></i>
+
+                                    ယာယီရပ်ဆိုင်း
+
+                                </span>
+
+                            @break
+
+                        @endswitch
+
+                    </div>
+
+
+                    {{-- Payment Method Status --}}
+                    <div class="status-item">
+
+                        <span class="status-label">
+                            Payment Method
+                        </span>
+
+                        {{-- @if ($driver->payment_method_status === 'Approved')
+
+                            <span class="status-badge payment-approved">
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                                အတည်ပြုပြီး
+
+                            </span>
+
+                        @elseif($driver->payment_method_status === 'Pending')
+
+                            <span class="status-badge payment-pending">
+
+                                <i class="fa-solid fa-hourglass-half"></i>
+
+                                စစ်ဆေးရန်လို
+
+                            </span>
+
+                        @elseif($driver->payment_method_status === 'Rejected')
+
+                            <span class="status-badge payment-rejected">
+
+                                <i class="fa-solid fa-circle-xmark"></i>
+
+                                ပယ်ချထားသည်
+
+                            </span>
+
+                        @else
+
+                            <span class="status-badge payment-none">
+
+                                <i class="fa-solid fa-minus"></i>
+
+                                မရှိသေးပါ
+
+                            </span>
+
+                        @endif --}}
+
+                    </div>
+
+                </div>
+
+
+                {{-- =================================================
+                    DRIVER INFORMATION
+                ================================================== --}}
+                <div class="driver-information">
+
+                    {{-- Phone --}}
+                    <div class="driver-info-item">
+
+                        <div class="info-icon phone">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+
+                        <div class="info-content">
+
+                            <span>ဖုန်းနံပါတ်</span>
+
+                            <strong>
+                                {{ enToMmNumber($driver->phone) }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    {{-- NRC --}}
+                    <div class="driver-info-item">
+
+                        <div class="info-icon nrc">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+
+                        <div class="info-content">
+
+                            <span>မှတ်ပုံတင်အမှတ်</span>
+
+                            <strong>
+                                {{ $driver->nrc }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    {{-- License --}}
+                    <div class="driver-info-item">
+
+                        <div class="info-icon license">
+                            <i class="fa-solid fa-address-card"></i>
+                        </div>
+
+                        <div class="info-content">
+
+                            <span>ယာဉ်မောင်းလိုင်စင်</span>
+
+                            <strong>
+                                {{ $driver->license_number }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    {{-- Vehicle --}}
+                    <div class="driver-info-item">
+
+                        <div class="info-icon vehicle">
+                            <i class="fa-solid fa-truck"></i>
+                        </div>
+
+                        <div class="info-content">
+
+                            <span>ယာဉ်အချက်အလက်</span>
+
+                            <strong>
+
+                                {{ $driver->vehicle_brand }}
+                                {{ $driver->vehicle_model }}
+
+                            </strong>
+
+                            <small>
+                                {{ $driver->vehicle_type }}
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {{-- =================================================
+                    PAYMENT ACCOUNT
+                ================================================== --}}
+
+<div class="payment-account-box">
+
+    {{-- =====================================================
+        PAYMENT HEADER
+    ====================================================== --}}
+    <div class="payment-header">
+
+        <div class="payment-heading">
+
+            <div class="payment-icon">
+                <i class="fa-solid fa-wallet"></i>
             </div>
-        @endsection
+
+            <div>
+
+                <strong>
+                    ငွေပေးချေမှုအကောင့်
+                </strong>
+
+                <small>
+                    Payment Account
+                </small>
+
+            </div>
+
+        </div>
+
+
+        {{-- Payment Status --}}
+        @if ($driver->payment_method_status === 'Approved')
+
+            <span class="payment-confirmed">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Confirmed
+
+            </span>
+
+        @elseif ($driver->payment_method_status === 'Pending')
+
+            <span class="payment-waiting">
+
+                <i class="fa-solid fa-clock"></i>
+
+                Pending
+
+            </span>
+
+        @elseif ($driver->payment_method_status === 'Rejected')
+
+            <span class="payment-denied">
+
+                <i class="fa-solid fa-circle-xmark"></i>
+
+                Rejected
+
+            </span>
+
+        @else
+
+            <span class="payment-none">
+
+                <i class="fa-solid fa-minus-circle"></i>
+
+                မရှိသေးပါ
+
+            </span>
+
+        @endif
+
+    </div>
+
+
+    {{-- =====================================================
+        PAYMENT DETAILS
+    ====================================================== --}}
+    @if (!empty($driver->payment_method_type))
+
+        <div class="payment-details">
+
+            {{-- Payment Method --}}
+            <div class="payment-method">
+
+                <span>
+                    Payment Method
+                </span>
+
+                <strong>
+                    {{ $driver->payment_method_type }}
+                </strong>
+
+            </div>
+
+
+            {{-- Account Number --}}
+            <div class="payment-number">
+
+                <span>
+                    Account Number
+                </span>
+
+                <strong>
+                    {{ $driver->payment_account_number }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        {{-- =================================================
+            ADMIN PAYMENT ACTION
+        ================================================== --}}
+        @if (
+            $driver->payment_method_status === 'Pending' &&
+            !empty($driver->payment_method_id)
+        )
+
+            <div class="payment-actions">
+
+                <div class="payment-action-label">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <span>
+                        Admin စစ်ဆေးရန်
+                    </span>
+
+                </div>
+
+
+                <div class="payment-action-buttons">
+
+                    {{-- Approve --}}
+                    <form method="POST"
+                        action="{{ route(
+                            'admin#driver#payment#approve',
+                            $driver->payment_method_id
+                        ) }}">
+
+                        @csrf
+                        @method('PATCH')
+
+                        <button type="submit"
+                            class="payment-action-btn approve"
+                            onclick="return confirm('ဒီ Payment Method ကို အတည်ပြုမလား?')">
+
+                            <i class="fa-solid fa-check"></i>
+
+                            အတည်ပြုရန်
+
+                        </button>
+
+                    </form>
+
+
+                    {{-- Reject --}}
+                    <form method="POST"
+                        action="{{ route(
+                            'admin#driver#payment#reject',
+                            $driver->payment_method_id
+                        ) }}">
+
+                        @csrf
+                        @method('PATCH')
+
+                        <button type="submit"
+                            class="payment-action-btn reject"
+                            onclick="return confirm('ဒီ Payment Method ကို ပယ်ချမလား?')">
+
+                            <i class="fa-solid fa-xmark"></i>
+
+                            ပယ်ချရန်
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        @elseif ($driver->payment_method_status === 'Approved')
+
+            {{-- Approved Message --}}
+            <div class="payment-approved-message">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span>
+                    ငွေပေးချေမှုအကောင့်ကို Admin မှ အတည်ပြုပြီးပါပြီ။
+                </span>
+
+            </div>
+
+        @elseif ($driver->payment_method_status === 'Rejected')
+
+            {{-- Rejected Message --}}
+            <div class="payment-rejected-message">
+
+                <i class="fa-solid fa-circle-exclamation"></i>
+
+                <span>
+                    ငွေပေးချေမှုအကောင့်ကို Admin မှ ပယ်ချထားပါသည်။
+                </span>
+
+            </div>
+
+        @endif
+
+
+    @else
+
+        {{-- =================================================
+            NO PAYMENT METHOD
+        ================================================== --}}
+        <div class="payment-empty">
+
+            <div class="payment-empty-icon">
+
+                <i class="fa-regular fa-credit-card"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    Payment Method မရှိသေးပါ
+                </strong>
+
+                <span>
+                    Driver မှ ငွေပေးချေမှုအကောင့် ထည့်သွင်းထားခြင်းမရှိသေးပါ။
+                </span>
+
+            </div>
+
+        </div>
+
+    @endif
+
+</div>
+
+
+
+                {{-- =================================================
+                    ACTIONS
+                ================================================== --}}
+                <div class="driver-card-footer">
+
+                    <span class="driver-reference">
+
+                        <i class="fa-solid fa-fingerprint"></i>
+
+                        Driver #{{ enToMmNumber($driver->id) }}
+
+                    </span>
+
+
+                    <div class="driver-actions">
+
+                        {{-- Pending --}}
+                        @if ($driver->status === 'pending')
+
+                            <form method="POST"
+                                action="{{ route('admin#driver#approve', $driver->id) }}">
+
+                                @csrf
+                                @method('PATCH')
+
+                                <button type="submit"
+                                    class="action-btn approve"
+                                    onclick="return confirm('ဒီ Driver ကို Approve လုပ်မလား?')">
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                    အတည်ပြုရန်
+
+                                </button>
+
+                            </form>
+
+
+                            <form method="POST"
+                                action="{{ route('admin#driver#reject', $driver->id) }}">
+
+                                @csrf
+                                @method('PATCH')
+
+                                <button type="submit"
+                                    class="action-btn reject"
+                                    onclick="return confirm('ဒီ Driver ကို Reject လုပ်မလား?')">
+
+                                    <i class="fa-solid fa-xmark"></i>
+
+                                    ပယ်ချရန်
+
+                                </button>
+
+                            </form>
+
+
+                        {{-- Rejected --}}
+                        @elseif($driver->status === 'rejected')
+
+                            <form method="POST"
+                                action="{{ route('admin#driver#approve', $driver->id) }}">
+
+                                @csrf
+                                @method('PATCH')
+
+                                <button type="submit"
+                                    class="action-btn approve"
+                                    onclick="return confirm('ဒီ Rejected Driver ကို ပြန် Approve လုပ်မလား?')">
+
+                                    <i class="fa-solid fa-rotate-right"></i>
+
+                                    ပြန်အတည်ပြုမည်
+
+                                </button>
+
+                            </form>
+
+
+                        {{-- Approved --}}
+                        @elseif($driver->status === 'approved')
+
+                            <form method="POST"
+                                action="{{ route('admin#driver#suspend', $driver->id) }}">
+
+                                @csrf
+                                @method('PATCH')
+
+                                <button type="submit"
+                                    class="action-btn suspend"
+                                    onclick="return confirm('ဒီ Driver ကို Suspend လုပ်မလား?')">
+
+                                    <i class="fa-solid fa-ban"></i>
+
+                                    ယာယီရပ်ဆိုင်းရန်
+
+                                </button>
+
+                            </form>
+
+
+                        {{-- Suspended --}}
+                        @elseif($driver->status === 'suspended')
+
+                            <form method="POST"
+                                action="{{ route('admin#driver#unsuspend', $driver->id) }}">
+
+                                @csrf
+                                @method('PATCH')
+
+                                <button type="submit"
+                                    class="action-btn activate"
+                                    onclick="return confirm('ဒီ Driver ကို ပြန်လည်အသုံးပြုခွင့်ပေးမလား?')">
+
+                                    <i class="fa-solid fa-unlock"></i>
+
+                                    ပြန်ဖွင့်ရန်
+
+                                </button>
+
+                            </form>
+
+                        @endif
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        @empty
+
+            <div class="driver-empty-state">
+
+                <div class="empty-icon">
+
+                    <i class="fa-solid fa-users-slash"></i>
+
+                </div>
+
+                <h5>
+                    ယာဉ်မောင်း မရှိသေးပါ
+                </h5>
+
+                <p>
+                    လက်ရှိရှာဖွေမှုအရ ယာဉ်မောင်း မတွေ့ပါ။
+                </p>
+
+            </div>
+
+        @endforelse
+
+    </div>
+
+
+    {{-- =====================================================
+        PAGINATION
+    ====================================================== --}}
+    @if ($drivers->hasPages())
+
+        <div class="driver-pagination">
+
+            {{ $drivers->links() }}
+
+        </div>
+
+    @endif
+
+</div>
+
+@endsection

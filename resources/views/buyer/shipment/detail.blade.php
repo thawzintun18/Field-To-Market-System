@@ -166,7 +166,16 @@
                                     0)
                                 ) }}
 
-                                {{ $shipment->unit }}
+                                {{-- {{ $shipment->unit }} --}}
+                                @if ($shipment->unit == 'basket')
+                                    တင်း
+                                @elseif ($shipment->unit == 'viss')
+                                    ပိဿာ
+                                @elseif ($shipment->unit == 'kg')
+                                    ကီလိုဂရမ်
+                                @elseif ($shipment->unit == 'ton')
+                                    တန်
+                                @endif
 
                             </div>
 
@@ -186,7 +195,7 @@
                                     0)
                                 ) }}
 
-                                km
+                                ကီလိုမီတာ
 
                             </div>
 
@@ -206,7 +215,7 @@
                                     0)
                                 ) }}
 
-                                MMK
+                                ကျပ်
 
                             </div>
 

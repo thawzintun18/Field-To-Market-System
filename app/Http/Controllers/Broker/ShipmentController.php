@@ -464,7 +464,7 @@ class ShipmentController extends Controller
 
             ->where(
                 'status',
-                'Approved'
+                'active'
             )
 
             ->first();
@@ -617,7 +617,8 @@ class ShipmentController extends Controller
                 'drivers.load_capacity',
                 'drivers.status',
                 'users.name',
-                'drivers.phone'
+                'drivers.phone',
+                'users.profile'
             )
 
             ->where(
@@ -796,7 +797,8 @@ class ShipmentController extends Controller
                 'drivers.load_capacity',
 
                 // Driver Name
-                'driver_users.name as driver_name'
+                'driver_users.name as driver_name',
+                'driver_users.profile as profile'
             )
 
             ->where('shipments.id', $id)

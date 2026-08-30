@@ -12,6 +12,16 @@ Route::group(['prefix' => 'driver', 'middleware' => 'DriverMiddleware'], functio
     Route::patch('/offline', [DriverController::class, 'goOffline'])->name('driver#offline');    // Offline
     Route::get('profile', [DriverController::class, 'profile'])->name('driver#profile');
 
+     // Driver Profile Edit Page
+    Route::get('/profileEdit/edit', [DriverController::class, 'editProfile'])->name('driver#editProfile');
+    // Update Driver Profile
+    Route::put('/profile', [DriverController::class, 'updateProfile'])->name('driver#updateProfile');
+
+
+    Route::get('passwordDirect', [DriverController::class, 'passwordDirect'])->name('driver#passwordDirect');
+    Route::post('passwordChange', [DriverController::class, 'passwordChange'])->name('driver#passwordChange');
+
+
     Route::get('/dashboard', [DriverController::class, 'dashboard'])->name('driver#dashboard');    // Dashboard
 
     Route::group(['prefix' => 'shipment'], function(){

@@ -82,17 +82,17 @@
 
 
                                 {{-- Status --}}
-                                @if ($item->status == 'approved')
+                                @if ($item->status == 'Approved')
                                     <span class="badge bg-success">
                                         <i class="fa-solid fa-check me-1"></i>
                                         Approved
                                     </span>
-                                @elseif ($item->status == 'pending')
+                                @elseif ($item->status == 'Pending')
                                     <span class="badge bg-warning text-dark">
                                         <i class="fa-solid fa-clock me-1"></i>
                                         Pending
                                     </span>
-                                @elseif ($item->status == 'rejected')
+                                @elseif ($item->status == 'Rejected')
                                     <span class="badge bg-danger">
                                         <i class="fa-solid fa-xmark me-1"></i>
                                         Rejected

@@ -1,5 +1,4 @@
 @extends('broker.layout.main')
-
 @section('content')
     <div class="container">
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 mt-1">
@@ -201,7 +200,7 @@
 
                 <div class="table-responsive">
 
-                    <table class="table table-hover align-middle mb-0">
+                    <table class="table table-hover align-middle mb-0 shipment-table">
 
                         <thead class="table-light">
 
@@ -273,10 +272,10 @@
                                         <div class="d-flex align-items-center">
 
                                             <div class="rounded-circle
-                                                        bg-success bg-opacity-10
-                                                        text-success
-                                                        d-flex align-items-center
-                                                        justify-content-center me-2"
+                                                            bg-success bg-opacity-10
+                                                            text-success
+                                                            d-flex align-items-center
+                                                            justify-content-center me-2"
                                                 style="width:38px; height:38px;">
 
                                                 <i class="fa-solid fa-seedling"></i>
@@ -378,7 +377,7 @@
                                         <span class="text-muted small">
                                             <i
                                                 class="fa-solid fa-location-dot
-                                                      text-danger me-1"></i>
+                                                        text-danger me-1"></i>
 
                                             {{ $shipment->from_location ?? '-' }}
                                         </span>
@@ -392,7 +391,7 @@
                                         <span class="text-muted small">
                                             <i
                                                 class="fa-solid fa-location-dot
-                                                      text-success me-1"></i>
+                                                        text-success me-1"></i>
 
                                             {{ $shipment->to_location ?? '-' }}
                                         </span>
@@ -518,10 +517,8 @@
                                         <div class=" d-flex justify-content-center">
                                             <div>
                                                 {{-- View Shipment --}}
-                                                <a href="{{ route(
-                                                        'broker#shipment#detail',
-                                                        $shipment->id
-                                                    ) }}" class="btn btn-outline-primary btn-sm" title="View Shipment">
+                                                <a href="{{ route('broker#shipment#detail', $shipment->id) }}"
+                                                    class="btn btn-outline-primary btn-sm" title="View Shipment">
 
                                                     <i class="fa-solid fa-eye"></i>
 
@@ -531,18 +528,15 @@
 
                                             <div class=" ms-1">
                                                 @if ($shipment->status === 'rejected')
-
-                                                <a
-                                                    href="{{ route('broker#driverList', [
+                                                    <a href="{{ route('broker#driverList', [
                                                         'buyerOrderId' => $shipment->buyer_order_id,
-                                                        'shipmentId'   => $shipment->id,
+                                                        'shipmentId' => $shipment->id,
                                                     ]) }}"
-                                                    class="btn btn-warning btn-sm">
-                                                    ReAssign
+                                                        class="btn btn-warning btn-sm">
+                                                        ReAssign
 
-                                                </a>
-
-                                            @endif
+                                                    </a>
+                                                @endif
                                             </div>
                                         </div>
 
@@ -560,7 +554,7 @@
 
                                                 <i
                                                     class="fa-solid fa-truck
-                                                      fa-3x mb-3 opacity-50"></i>
+                                                    fa-3x mb-3 opacity-50"></i>
 
                                                 <h6 class="fw-semibold">
                                                     Shipment မရှိသေးပါ

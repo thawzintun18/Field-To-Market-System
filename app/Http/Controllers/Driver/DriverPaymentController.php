@@ -76,7 +76,7 @@ class DriverPaymentController extends Controller
             'method_type'    => $request->method_type,
             'account_name'   => $request->account_name,
             'account_number' => $request->account_number,
-            'status'         => 'pending',
+            'status'         => 'Pending',
             'created_at'     => now(),
             'updated_at'     => now(),
         ]);
@@ -97,7 +97,7 @@ class DriverPaymentController extends Controller
         $driver = DB::table('drivers')
             ->where('user_id', $userId)
             ->first();
-        
+
         $paymentMethod = DB::table('driver_payment_methods')
             ->where('id', $id)
             ->where('driver_id', $driver->id)
@@ -131,7 +131,7 @@ class DriverPaymentController extends Controller
                     ->ignore($request->id),
             ],
         ]);
-        
+
         $userId = Auth::id();
 
         $driver = DB::table('drivers')
@@ -157,7 +157,7 @@ class DriverPaymentController extends Controller
                 'account_number' => $request->account_number,
 
                 // Edited account needs re-approval
-                'status'         => 'pending',
+                'status'         => 'Pending',
 
                 'updated_at'     => now(),
             ]);

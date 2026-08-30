@@ -1,5 +1,27 @@
 @extends('admin.layout.main')
+@section('css')
+    <style>
+        .primary-action {
+            color: #ffffff;
 
+            background: linear-gradient(135deg,
+                    #315c72,
+                    #3a8f8c);
+
+            box-shadow:
+                0 5px 15px rgba(49, 92, 114, 0.16);
+        }
+
+        .primary-action:hover {
+            color: #ffffff;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 20px rgba(49, 92, 114, 0.22);
+        }
+    </style>
+@endsection
 @section('content')
     <div class="container">
         <div class="page-header">
@@ -94,14 +116,25 @@
 
                                 </div>
 
+                                <div class="broker-actions">
+                                    <a href="{{ route('admin#brokerShipmentList', [
+                                                    'user_id' => $item->owner_user_id,
+                                                    'broker_id' => $item->station_id
+                                                ]) }}"
+                                        class="broker-action-btn primary-action">
+                                        <i class="ti ti-truck"></i>
+                                        <span>ကုမ္ပဏီထံသို့ပို့ဆောင်မှုမှတ်တမ်းများ</span>
+                                    </a>
+                                </div>
+
 
                             </div>
                         </div>
                 </div> @empty {{-- ============================ EMPTY STATE ============================= --}} <div class="col-12">
                         <div class="broker-empty">
                             <div class="broker-empty-icon"> <i class="ti ti-building-store"></i> </div>
-                            <h5> Broker Account မရှိသေးပါ </h5>
-                            <p> လက်ရှိတွင် ဝယ်ယူရေးဒိုင် Account မရှိသေးပါ။ </p>
+                            <h5> ပွဲစားအကောင့်များ မရှိသေးပါ </h5>
+                            <p> လက်ရှိတွင် ဝယ်ယူရေးဒိုင် အကောင့်များ မရှိသေးပါ။ </p>
                         </div>
                     </div>
                 @endforelse

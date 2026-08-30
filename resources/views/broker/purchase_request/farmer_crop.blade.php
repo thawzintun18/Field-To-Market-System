@@ -47,6 +47,9 @@
                                     စိုက်ပျိုးသူအမည်
                                 </th>
                                 <th class="fw-medium" scope="col">
+                                    ဖုန်းနံပါတ်
+                                </th>
+                                <th class="fw-medium" scope="col">
                                     စိုက်ပျိုးမြေဧက
                                 </th>
                                 <th class="fw-medium" scope="col">
@@ -69,6 +72,9 @@
                                     <tr>
                                         <td class="text-body">
                                             {{ $item->farmer_name }}
+                                        </td>
+                                        <td class="text-body">
+                                            {{ $item->farmer_phone }}
                                         </td>
                                         <td class="text-body">
                                             {{ $item->farm_size_acre }} ဧက

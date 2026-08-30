@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\DriverPaymentMethod;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -38,10 +39,17 @@ class AdminDriverController extends Controller
 
         $query = DB::table('drivers')
             ->leftJoin('users', 'drivers.user_id', '=', 'users.id')
+            ->leftJoin('driver_payment_methods', 'drivers.id', '=', 'driver_payment_methods.driver_id')
             ->select(
                 'drivers.*',
+                'driver_payment_methods.id as payment_method_id',
+                'driver_payment_methods.status as payment_method_status',
+                'driver_payment_methods.method_type as payment_method_type',
+                'driver_payment_methods.account_number as payment_account_number',
+                // 'driver_payment_methods.account_name as payment_account_number',
                 'users.name',
-                'users.email'
+                'users.email',
+                'users.profile'
             );
 
         // Status Filter
@@ -226,6 +234,56 @@ class AdminDriverController extends Controller
         return back()->with(
             'success',
             'Driver ကို အောင်မြင်စွာ Unsuspend လုပ်ပြီးပါပြီ။'
+        );
+    }
+
+    public function PaymentApprove($id)
+    {
+        $paymentMethod = DriverPaymentMethod::findOrFail($id);
+
+        $paymentMethod->update([
+            'status' => 'Approved',
+        ]);
+
+        return back()->with(
+            'success',
+            'Driver ၏ ငွေပေးချေမှုအကောင့်ကို အတည်ပြုပြီးပါပြီ။'
+        );
+    }
+
+
+    /**
+     * Reject Driver Payment Method
+     */
+    public function PaymentReject($id)
+    {
+        $paymentMethod = DriverPaymentMethod::findOrFail($id);
+
+        $paymentMethod->update([
+            'status' => 'Rejected',
+        ]);
+
+        return back()->with(
+            'success',
+            'Driver ၏ ငွေပေးချေမှုအကောင့်ကို ပယ်ချပြီးပါပြီ။'
+        );
+    }
+
+
+    /**
+     * Reset Payment Method to Pending
+     */
+    public function PaymentPending($id)
+    {
+        $paymentMethod = DriverPaymentMethod::findOrFail($id);
+
+        $paymentMethod->update([
+            'status' => 'Pending',
+        ]);
+
+        return back()->with(
+            'success',
+            'Driver ၏ ငွေပေးချေမှုအကောင့်ကို ပြန်လည်စစ်ဆေးရန် Pending သို့ ပြောင်းပြီးပါပြီ။'
         );
     }
 }

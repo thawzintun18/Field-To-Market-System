@@ -22,43 +22,152 @@
   document.addEventListener('scroll', toggleScrolled);
   window.addEventListener('load', toggleScrolled);
 
-  /**
-   * Mobile nav toggle
-   */
-  const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
+/**
+ * Mobile nav toggle
+ */
+const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
 
-  function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
+function mobileNavToogle() {
+
+    document.querySelector('body')
+        .classList.toggle('mobile-nav-active');
+
     mobileNavToggleBtn.classList.toggle('bi-list');
     mobileNavToggleBtn.classList.toggle('bi-x');
-  }
-  if (mobileNavToggleBtn) {
+}
+
+if (mobileNavToggleBtn) {
     mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
-  }
+}
 
-  /**
-   * Hide mobile nav on same-page/hash links
-   */
-  document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
-      if (document.querySelector('.mobile-nav-active')) {
-        mobileNavToogle();
-      }
-    });
 
-  });
+/**
+ * Hide mobile nav on normal menu links
+ *
+ * Profile dropdown link မပါအောင်
+ */
+document.querySelectorAll('#navmenu a').forEach(navmenu => {
 
-  /**
-   * Toggle mobile nav dropdowns
-   */
-  document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
     navmenu.addEventListener('click', function(e) {
-      e.preventDefault();
-      this.parentNode.classList.toggle('active');
-      this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
-      e.stopImmediatePropagation();
+
+        /*
+         * Profile dropdown ဖြစ်ရင်
+         * mobile menu မပိတ်ပါနဲ့
+         */
+        if (this.classList.contains('profile-dropdown-toggle')) {
+            return;
+        }
+
+        if (document.querySelector('.mobile-nav-active')) {
+            mobileNavToogle();
+        }
+
     });
-  });
+
+});
+
+
+/**
+ * Profile Dropdown
+ */
+const profileDropdownToggle =
+    document.querySelector('.profile-dropdown-toggle');
+
+const profileDropdown =
+    document.querySelector('.profile-dropdown');
+
+
+if (profileDropdownToggle && profileDropdown) {
+
+    profileDropdownToggle.addEventListener('click', function(e) {
+
+        e.preventDefault();
+
+        e.stopPropagation();
+
+        profileDropdown.classList.toggle('profile-dropdown-open');
+
+    });
+
+}
+
+
+/**
+ * Close profile dropdown
+ * when clicking outside
+ */
+document.addEventListener('click', function(e) {
+
+    if (
+        profileDropdown &&
+        !profileDropdown.contains(e.target)
+    ) {
+
+        profileDropdown.classList.remove(
+            'profile-dropdown-open'
+        );
+
+    }
+
+});
+
+
+/**
+ * Close mobile menu after selecting
+ * profile dropdown item
+ */
+if (profileDropdown) {
+
+    profileDropdown
+        .querySelectorAll('.profile-dropdown-item')
+        .forEach(item => {
+
+            item.addEventListener('click', function() {
+
+                profileDropdown.classList.remove(
+                    'profile-dropdown-open'
+                );
+
+                if (
+                    document.querySelector(
+                        '.mobile-nav-active'
+                    )
+                ) {
+
+                    mobileNavToogle();
+
+                }
+
+            });
+
+        });
+
+}
+
+
+/**
+ * Original navigation dropdowns
+ */
+document
+    .querySelectorAll('.navmenu .toggle-dropdown')
+    .forEach(navmenu => {
+
+        navmenu.addEventListener('click', function(e) {
+
+            e.preventDefault();
+
+            this.parentNode.classList.toggle('active');
+
+            this.parentNode
+                .nextElementSibling
+                .classList.toggle('dropdown-active');
+
+            e.stopImmediatePropagation();
+
+        });
+
+    });
+
 
   /**
    * Preloader

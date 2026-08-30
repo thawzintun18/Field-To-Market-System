@@ -133,6 +133,7 @@
             box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
             transform: translateY(-2px);
         }
+
     </style>
 </head>
 
@@ -144,8 +145,8 @@
             <div class="container d-flex justify-content-center justify-content-md-between">
                 <div class="contact-info d-flex align-items-center">
                     <i class="bi bi-envelope d-flex align-items-center"><a href="{{ route('farmer#dashboard') }}">
-                            {{ Auth::user()->email }} </a></i>
-                    <i class="bi bi-phone d-flex align-items-center ms-4"><span>+1 5589 55488 55</span></i>
+                            {{ Auth::user()->name }} </a></i>
+                    <i class="bi bi-phone d-flex align-items-center ms-4"><span>{{ Auth::user()->phone }}</span></i>
                 </div>
             </div>
         </div><!-- End Top Bar -->
@@ -160,105 +161,128 @@
                 </a>
 
                 <nav id="navmenu" class="navmenu">
-                    <ul>
-                        <li><a href="{{ route('farmer#dashboard') }}"
-                                class="{{ request()->routeIs('farmer#dashboard') ? 'active' : '' }}">ပင်မစာမျက်နှာ</a>
-                        </li>
-                        <li><a href="{{ route('farmer#list') }}"
-                                class="{{ request()->routeIs('farmer#list') ? 'active' : '' }}">စိုက်ပျိုးမြေများ</a>
-                        </li>
-                        <li><a href="{{ route('farmer-crop#list') }}"
-                                class="{{ request()->routeIs('farmer-crop#list') ? 'active' : '' }}">သီးနှံစိုက်ပျိုးမှု</a>
-                        </li>
-                        <li><a href="{{ route('farmer_purchase_request#list') }}"
-                                class="{{ request()->routeIs('farmer_purchase_request#list') ? 'active' : '' }}">အဝယ်ဒိုင်တောင်းဆိုချက်များ</a>
-                        </li>
-                        <li><a href="{{ route('farmer_purchase#list') }}"
-                                class="{{ request()->routeIs('farmer_purchase#list') ? 'active' : '' }}">ရောင်းချမှုမှတ်တမ်းများ</a>
-                        </li>
-                        <li>
-                            {{-- <form action=" {{ route('logout') }} " method="post">
-                                @csrf
-                                <button class=" btn btn-success ms-3 rounded-5 px-3">ထွက်မည်</button>
-                            </form> --}}
-                        <li class="nav-item dropdown ms-3">
-                            <a href="#"
-                                class="nav-link dropdown-toggle d-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-light shadow-sm"
-                                id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
 
-                                <img src="{{ Auth::user()->profile ? asset('FarmerProfileImg/' . Auth::user()->profile) : asset('Image/default.jpg') }}"
-                                    class="rounded-circle border border-2 border-success shadow" width="45"
-                                    height="45" style="object-fit: cover;">
+    <ul>
 
-                                <div class="text-start d-none d-lg-block">
-                                    <div class="fw-bold text-dark" style="font-size:15px;">
-                                        {{ Auth::user()->name ?? 'လယ်သမား' }}
-                                    </div>
-                                    <small class="text-muted">Farmer Account</small>
-                                </div>
-                            </a>
+        <li>
+            <a href="{{ route('farmer#dashboard') }}"
+                class="{{ request()->routeIs('farmer#dashboard') ? 'active' : '' }}">
+                ပင်မစာမျက်နှာ
+            </a>
+        </li>
 
-                            <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 mt-3 p-2"
-                                aria-labelledby="userDropdown" style="min-width:260px;">
+        <li>
+            <a href="{{ route('farmer#list') }}"
+                class="{{ request()->routeIs('farmer#list') ? 'active' : '' }}">
+                စိုက်ပျိုးမြေများ
+            </a>
+        </li>
 
-                                <li class="text-center pb-3 border-bottom">
-                                    <img src="{{ asset(Auth::user()->profile == null ? 'default/profile.jpg' : 'FarmerProfileImg/' . Auth::user()->profile) }}"
-                                        class="rounded-circle border border-3 border-success mb-2" width="70"
-                                        height="70" style="object-fit:cover;">
+        <li>
+            <a href="{{ route('farmer-crop#list') }}"
+                class="{{ request()->routeIs('farmer-crop#list') ? 'active' : '' }}">
+                သီးနှံစိုက်ပျိုးမှု
+            </a>
+        </li>
 
-                                    <h6 class="mb-0 fw-bold">
-                                        {{ Auth::user()->name ?? 'လယ်သမား' }}
-                                    </h6>
+        <li>
+            <a href="{{ route('farmer_purchase_request#list') }}"
+                class="{{ request()->routeIs('farmer_purchase_request#list') ? 'active' : '' }}">
+                အဝယ်ဒိုင်တောင်းဆိုချက်များ
+            </a>
+        </li>
 
-                                    <small class="text-muted">
-                                        {{ Auth::user()->email }}
-                                    </small>
-                                </li>
+        <li>
+            <a href="{{ route('farmer_purchase#list') }}"
+                class="{{ request()->routeIs('farmer_purchase#list') ? 'active' : '' }}">
+                ရောင်းချမှုမှတ်တမ်းများ
+            </a>
+        </li>
 
-                                <li class="mt-2">
-                                    <a href="{{ route('farmerProfile#detail') }}"
-                                        class="dropdown-item rounded-3 py-2">
-                                        ကိုယ်ရေးအချက်အလက်
-                                        <i class="bi bi-person-circle text-success me-2"></i>
-                                    </a>
-                                </li>
 
-                                <li class="mt-2">
-                                    <a href="{{ route('farmerProfile#passwordDirect') }}"
-                                        class="dropdown-item rounded-3 py-2">
-                                        စကားဝှက်ပြောင်းမည်
-                                        <i class="bi bi-key text-success me-2"></i>
-                                    </a>
-                                </li>
+        {{-- ================================
+             FARMER PROFILE DROPDOWN
+        ================================= --}}
+        <li class="profile-dropdown">
 
-                                <li>
-                                    <a href="{{ route('farmer#paymentList') }}" class="dropdown-item rounded-3 py-2">
-                                        ငွေလက်ခံအကောင့်များ
-                                        <i class="bi bi-wallet2 text-primary me-2"></i>
-                                    </a>
-                                </li>
+            <a href="#"
+                class="profile-dropdown-toggle">
 
-                                <li>
-                                    <hr class="dropdown-divider">
-                                </li>
+                <img src="{{ Auth::user()->profile
+                    ? asset('FarmerProfileImg/' . Auth::user()->profile)
+                    : asset('Image/default.jpg') }}"
+                    width="40"
+                    height="40"
+                    class="rounded-circle">
 
-                                <li>
-                                    <form action="{{ route('logout') }}" method="POST">
-                                        @csrf
-                                        <button class="btn btn-danger w-100 rounded-pill">
-                                            <i class="bi bi-box-arrow-right me-2"></i>
-                                            ထွက်မည်
-                                        </button>
-                                    </form>
-                                </li>
+                <span>
+                    {{ Auth::user()->name ?? 'လယ်သမား' }}
+                </span>
 
-                            </ul>
-                        </li>
-                        </li>
+                <i class="bi bi-chevron-down"></i>
 
-                    </ul>
-                    <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-                </nav>
+            </a>
+
+
+            <ul class="profile-dropdown-menu">
+
+                <li>
+                    <a href="{{ route('farmerProfile#detail') }}"
+                        class="profile-dropdown-item">
+                        <span>ကိုယ်ရေးအချက်အလက်</span>
+                        <i class="bi bi-person-circle"></i>
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ route('farmerProfile#passwordDirect') }}"
+                        class="profile-dropdown-item">
+                        <span>စကားဝှက်ပြောင်းမည်</span>
+                        <i class="bi bi-key"></i>
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ route('farmer#paymentList') }}"
+                        class="profile-dropdown-item">
+                        <span>ငွေလက်ခံအကောင့်များ</span>
+                        <i class="bi bi-wallet2"></i>
+                    </a>
+                </li>
+
+
+                <li class="profile-logout">
+
+                    <form action="{{ route('logout') }}"
+                        method="POST">
+
+                        @csrf
+
+                        <button type="submit">
+
+                            <i class="bi bi-box-arrow-right"></i>
+
+                            ထွက်မည်
+
+                        </button>
+
+                    </form>
+
+                </li>
+
+            </ul>
+
+        </li>
+
+    </ul>
+
+
+    {{-- Mobile Toggle --}}
+    <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+
+</nav>
 
             </div>
 
@@ -288,6 +312,7 @@
     </div>
 
     <!-- Vendor JS Files -->
+    {{-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> --}}
     {{-- <script src=" {{ asset('farmer/assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }} "></script> --}}
     <script src=" {{ asset('farmer/assets/vendor/php-email-form/validate.js') }} "></script>
     <script src=" {{ asset('farmer/assets/vendor/aos/aos.js') }} "></script>
@@ -333,6 +358,7 @@
 
             reader.readAsDataURL(event.target.files[0])
         }
+
     </script>
 
     @yield('DeleteData')

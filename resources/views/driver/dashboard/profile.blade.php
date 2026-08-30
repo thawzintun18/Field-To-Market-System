@@ -131,6 +131,111 @@
             }
 
         }
+
+        /* =========================================================
+           EDIT PROFILE BUTTON
+        ========================================================= */
+
+        .edit-profile-btn {
+            min-height: 50px;
+
+            display: inline-flex;
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 7px 13px 7px 8px;
+
+            border-radius: 12px;
+
+            text-decoration: none;
+
+            color: #ffffff;
+
+            background: linear-gradient(135deg,
+                    #344e63,
+                    #3d8f8a);
+
+            box-shadow:
+                0 6px 16px rgba(52, 78, 99, 0.15);
+
+            font-size: 15px;
+            font-weight: 700;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .edit-profile-btn:hover {
+            color: #ffffff;
+
+            transform: translateY(-2px);
+
+            background: linear-gradient(135deg,
+                    #2d4659,
+                    #347f7b);
+
+            box-shadow:
+                0 10px 22px rgba(52, 78, 99, 0.22);
+        }
+
+
+        /* Icon Box */
+
+        .edit-profile-icon {
+            width: 36px;
+            height: 36px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 9px;
+
+            color: #ffffff;
+
+            background: rgba(255, 255, 255, 0.14);
+
+            font-size: 15px;
+        }
+
+
+        /* Text */
+
+        .edit-profile-text {
+            line-height: 1.4;
+        }
+
+
+        /* Arrow */
+
+        .edit-profile-arrow {
+            margin-left: 4px;
+
+            font-size: 13px;
+
+            transition: transform 0.25s ease;
+        }
+
+        .edit-profile-btn:hover .edit-profile-arrow {
+            transform: translateX(4px);
+        }
+
+
+        /* Mobile */
+
+        @media (max-width: 576px) {
+
+            .edit-profile-btn {
+                width: 100%;
+
+                justify-content: flex-start;
+
+                font-size: 14px;
+            }
+        }
     </style>
 @endsection
 @section('content')
@@ -170,15 +275,21 @@
                         {{-- Profile Icon --}}
                         <div class="mb-3">
 
-                            <div class="rounded-circle mx-auto
-                                    d-flex align-items-center
-                                    justify-content-center
-                                    bg-primary bg-opacity-10"
-                                style="width: 110px; height: 110px;">
+                            @if ($driver->profile && file_exists(public_path('DriverImages/' . $driver->profile)))
+                                <img src="{{ asset('DriverImages/' . $driver->profile) }}" alt="Profile"
+                                    class="rounded-circle mx-auto d-block"
+                                    style="width: 110px; height: 110px; object-fit: cover;">
+                            @else
+                                <div class="rounded-circle mx-auto
+                                            d-flex align-items-center
+                                            justify-content-center
+                                            bg-primary bg-opacity-10"
+                                    style="width: 110px; height: 110px;">
 
-                                <i class="fa-solid fa-user-tie text-primary" style="font-size: 48px;"></i>
+                                    <i class="fa-solid fa-user-tie text-primary" style="font-size: 48px;"></i>
 
-                            </div>
+                                </div>
+                            @endif
 
                         </div>
 
@@ -274,7 +385,6 @@
 
                             </div>
 
-
                             {{-- Location --}}
                             <div class="profile-info-item d-flex align-items-start">
 
@@ -289,12 +399,28 @@
                                     </small>
 
                                     <span class="fw-semibold">
-                                        {{ $driver->township ?? '-' }},
+                                        {{ $driver->township ?? '-' }}/
                                         {{ $driver->state_region ?? '-' }}
                                     </span>
 
                                 </div>
 
+                            </div>
+
+                            <div class="profile-info-item d-flex align-items-start m-3">
+                                <a href="{{ route('driver#editProfile') }}" class="edit-profile-btn">
+
+                                    <span class="edit-profile-icon">
+                                        <i class="fa-solid fa-user-pen"></i>
+                                    </span>
+
+                                    <span class="edit-profile-text">
+                                        ကိုယ်ရေးအချက်အလက်ပြင်ဆင်ရန်
+                                    </span>
+
+                                    <i class="fa-solid fa-arrow-right edit-profile-arrow"></i>
+
+                                </a>
                             </div>
 
                         </div>

@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('quality__checks', function (Blueprint $table) {
             $table->id();
             $table->integer('purchase_id')->nullable();
-            $table->decimal('moisture_percentage')->nullable();
-            $table->decimal('impurity_percentage')->nullable();
+            $table->decimal('moisture_percentage', 5, 2)->nullable();
+            $table->decimal('impurity_percentage', 5, 2)->nullable();
             $table->integer('assigned_grade_id')->nullable();
             $table->timestamps();
         });

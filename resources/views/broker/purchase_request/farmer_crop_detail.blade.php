@@ -34,104 +34,6 @@
             </nav>
         </div>
 
-        {{-- <div class="card bg-white rounded-10 border border-white mb-4">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-6 col-12">
-                        <img src="{{ asset('FarmerImages/' . $farmer_crop[0]->image) }}" class="rounded-10" width="100%"
-                            height="200px" />
-                    </div>
-                    <div class="col-md-6 col-12">
-
-                        <div class="row my-3">
-                            <div class="col-md-5 col-6">
-                                <p class=" text-dark fs-4">စိုက်ပျိုးသူအမည်</p>
-                            </div>
-                            <div class="col-md-7 col-6">
-                                <p class=" text-dark fs-4"> {{ $farmer_crop[0]->farmer_name }} </p>
-                            </div>
-                        </div>
-                        <div class="row my-4">
-                            <div class="col-md-5 col-6">
-                                <p class=" text-dark fs-4">စိုက်ပျိုးမြေဧက</p>
-                            </div>
-                            <div class="col-md-7 col-6">
-                                <p class=" text-dark fs-4"> {{ $farmer_crop[0]->farm_size_acre }} ဧက </p>
-                            </div>
-                        </div>
-                        <div class="row my-4">
-                            <div class="col-md-5 col-6">
-                                <p class=" text-dark fs-4">စိုက်ပျိုးသီးနှံ</p>
-                            </div>
-                            <div class="col-md-7 col-6">
-                                <p class=" text-dark fs-4">{{ $farmer_crop[0]->name }}</p>
-                            </div>
-                        </div>
-                        <div class="row my-4">
-                            <div class="col-md-5 col-6">
-                                <p class=" text-dark fs-4">စုစုပေါင်းအထွက်နှုန်း</p>
-                            </div>
-                            <div class="col-md-7 col-6">
-                                <p class=" text-dark fs-4">{{ $farmer_crop[0]->total_quantity }}
-                                    @if ($farmer_crop[0]->unit == 'basket')
-                                        တင်း
-                                    @elseif ($farmer_crop[0]->unit == 'viss')
-                                        ပိဿာ
-                                    @elseif ($farmer_crop[0]->unit == 'kg')
-                                        ကီလိုဂရမ်
-                                    @elseif ($farmer_crop[0]->unit == 'ton')
-                                        တန်
-                                    @endif
-                                </p>
-                            </div>
-                        </div>
-                        <div class="row my-4">
-                            <div class="col-md-5 col-6">
-                                <p class=" text-dark fs-4">လတ္တီကျု</p>
-                            </div>
-                            <div class="col-md-7 col-6">
-                                <p class=" text-dark fs-4">{{ $farmer_crop[0]->latitude }} ° N</p>
-                            </div>
-                        </div>
-                        <div class="row my-4">
-                            <div class="col-md-5 col-6">
-                                <p class=" text-dark fs-4">လောင်ဂျီကျု</p>
-                            </div>
-                            <div class="col-md-7 col-6">
-                                <p class=" text-dark fs-4">{{ $farmer_crop[0]->longitude }} ° E</p>
-                            </div>
-                        </div>
-                        <div class="row my-4">
-                            <div class="col-md-5 col-6">
-                                <p class=" text-dark fs-4">စိုက်ပျိုးသည့်ရက်စွဲ</p>
-                            </div>
-                            <div class="col-md-7 col-6">
-                                <p class=" text-dark fs-4">{{ $farmer_crop[0]->planting_date }}</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row my-4">
-                    <div class="col-md-6 d-flex justify-content-center">
-                        <p class=" text-dark fs-4">တိုင်းဒေသကြီး</p>
-                    </div>
-                    <div class="col-md-6">
-                        <p class=" text-dark fs-4 text-md-start text-center mt-md-0 mt-3"
-                            style="text-align: justify; line-height: 30px;">{{ $farmer_crop[0]->region }}</p>
-                    </div>
-                </div>
-                <div class="row my-4">
-                    <div class="col-md-6 d-flex justify-content-center">
-                        <p class=" text-dark fs-4">စိုက်ပျိုးမြေ၏နေရာ</p>
-                    </div>
-                    <div class="col-md-6">
-                        <p class=" text-dark fs-4 text-md-start text-center mt-md-0 mt-3"
-                            style="text-align: justify; line-height: 30px;">{{ $farmer_crop[0]->address }}</p>
-                    </div>
-                </div>
-            </div>
-        </div> --}}
-
         <div class="farmer-detail-page">
 
             <div class="container-fluid py-4">
@@ -217,8 +119,12 @@
                                     <span class="profile-role">
                                         <i class="fa-solid fa-wheat-awn"></i>
                                         စိုက်ပျိုးသူ
+
                                     </span>
 
+                                    <h5>
+                                        {{ $farmer_crop[0]->farmer_phone }}
+                                    </h5>
                                 </div>
 
                             </div>

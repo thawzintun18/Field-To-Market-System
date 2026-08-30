@@ -1,250 +1,517 @@
 @extends('admin.layout.main')
 @section('css')
-    {{-- =========================================================
-    CSS
-========================================================= --}}
     <style>
-        /* ========================================
-                PAGE HEADER
-            ======================================== */
+        :root {
+            --primary: #315c72;
+            --primary-dark: #24495c;
+
+            --teal: #3a8f8c;
+            --mint: #e7f5f2;
+
+            --gold: #c9953b;
+            --gold-light: #fbf4e5;
+
+            --purple: #7566a8;
+            --purple-light: #f1eef9;
+
+            --rose: #bd7182;
+            --rose-light: #f9eef1;
+
+            --blue: #5683a6;
+            --blue-light: #edf4f8;
+
+            --text-dark: #263640;
+            --text-normal: #52636c;
+            --text-muted: #7c8b92;
+
+            --border: #e4eaed;
+            --card-bg: #ffffff;
+            --page-bg: #f7f9fa;
+        }
+
+
+        /* =========================================================
+       PAGE HEADER
+    ========================================================= */
 
         .buyer-page-header {
+            background: #ffffff;
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+            padding: 22px 25px;
 
             display: flex;
             align-items: center;
             justify-content: space-between;
 
-            padding: 22px 26px;
-
-            border-radius: 20px;
-
-            background:
-                linear-gradient(135deg,
-                    #ffffff 0%,
-                    #f8faff 50%,
-                    #eef4ff 100%);
-
-            border: 1px solid #e5eaf3;
-
-            box-shadow:
-                0 8px 30px rgba(35, 54, 80, 0.06);
-
+            box-shadow: 0 5px 25px rgba(39, 58, 68, 0.06);
         }
 
-
         .buyer-page-header>div:first-child {
-
             display: flex;
             align-items: center;
             gap: 15px;
-
         }
 
-
         .buyer-title-icon {
+            width: 56px;
+            height: 56px;
 
-            width: 52px;
-            height: 52px;
+            border-radius: 16px;
 
             display: flex;
             align-items: center;
             justify-content: center;
 
-            border-radius: 16px;
+            color: #fff;
 
-            color: white;
+            font-size: 27px;
 
-            font-size: 25px;
-
-            background:
-                linear-gradient(135deg,
-                    #667eea,
-                    #764ba2);
+            background: linear-gradient(135deg,
+                    #315c72,
+                    #3a8f8c);
 
             box-shadow:
-                0 8px 20px rgba(102, 126, 234, .25);
-
+                0 8px 18px rgba(49, 92, 114, 0.18);
         }
 
+        .buyer-page-header h4 {
+            color: var(--text-dark);
+
+            font-size: 21px;
+
+            font-weight: 700;
+        }
+
+        .buyer-page-header p {
+            color: var(--text-muted);
+
+            font-size: 15px;
+        }
 
         .buyer-count {
-
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
 
             padding: 10px 16px;
 
-            border-radius: 30px;
+            border-radius: 12px;
 
-            background: #fff;
+            color: var(--primary);
 
-            border: 1px solid #e5eaf3;
+            background: var(--blue-light);
 
-            color: #596780;
+            border: 1px solid #dbe8ef;
 
-            font-weight: 600;
+            font-size: 15px;
 
+            font-weight: 700;
+        }
+
+        .buyer-count i {
+            font-size: 20px;
         }
 
 
-        /* ========================================
-                BUYER CARD
-            ======================================== */
+        /* =========================================================
+       CARD
+    ========================================================= */
 
         .buyer-card {
-
             position: relative;
 
-            overflow: hidden;
-
-            min-height: 100%;
+            height: 100%;
 
             padding: 22px;
 
-            border-radius: 24px;
+            overflow: hidden;
 
-            background: rgba(255, 255, 255, .92);
+            background: var(--card-bg);
 
-            border: 1px solid rgba(225, 231, 241, .9);
+            border: 1px solid var(--border);
+
+            border-radius: 20px;
 
             box-shadow:
-                0 10px 30px rgba(30, 45, 70, .07);
+                0 6px 24px rgba(40, 55, 65, 0.055);
 
             transition:
-                transform .35s ease,
-                box-shadow .35s ease,
-                border-color .35s ease;
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
 
-            animation: buyerCardIn .65s ease both;
+            animation: cardShow 0.5s ease both;
 
             animation-delay: var(--delay);
-
         }
-
 
         .buyer-card:hover {
+            transform: translateY(-5px);
 
-            transform: translateY(-9px);
-
-            border-color: rgba(102, 126, 234, .35);
+            border-color: #cad9df;
 
             box-shadow:
-                0 22px 50px rgba(50, 70, 120, .15);
-
+                0 15px 35px rgba(40, 55, 65, 0.11);
         }
 
-
-        @keyframes buyerCardIn {
-
+        @keyframes cardShow {
             from {
-
                 opacity: 0;
-
-                transform:
-                    translateY(25px) scale(.97);
-
+                transform: translateY(12px);
             }
 
             to {
-
                 opacity: 1;
-
-                transform:
-                    translateY(0) scale(1);
-
+                transform: translateY(0);
             }
-
         }
 
 
-        /* ========================================
-                DECORATIVE CIRCLES
-            ======================================== */
+        /* =========================================================
+       DECORATIVE CIRCLES
+    ========================================================= */
 
         .buyer-bg-circle {
-
             position: absolute;
 
             border-radius: 50%;
 
             pointer-events: none;
-
-            transition: transform .6s ease;
-
         }
-
 
         .circle-one {
+            width: 130px;
+            height: 130px;
 
-            width: 150px;
-            height: 150px;
+            right: -70px;
+            top: -70px;
 
-            right: -75px;
-            top: -75px;
-
-            background:
-                linear-gradient(135deg,
-                    rgba(102, 126, 234, .12),
-                    rgba(118, 75, 162, .04));
-
+            background: rgba(58, 143, 140, 0.055);
         }
-
 
         .circle-two {
+            width: 90px;
+            height: 90px;
 
-            width: 100px;
-            height: 100px;
+            left: -45px;
+            bottom: -45px;
 
-            left: -50px;
-            bottom: -50px;
-
-            background:
-                linear-gradient(135deg,
-                    rgba(0, 198, 255, .08),
-                    rgba(0, 114, 255, .03));
-
+            background: rgba(117, 102, 168, 0.045);
         }
 
 
-        .buyer-card:hover .circle-one {
-
-            transform: scale(1.3);
-
-        }
-
-
-        .buyer-card:hover .circle-two {
-
-            transform: scale(1.2);
-
-        }
-
-
-        /* ========================================
-                CARD TOP
-            ======================================== */
+        /* =========================================================
+       CARD TOP
+    ========================================================= */
 
         .buyer-card-top {
-
             position: relative;
-
             z-index: 2;
 
             display: flex;
             align-items: center;
 
-            gap: 13px;
+            gap: 14px;
 
             margin-bottom: 20px;
+        }
 
+        .buyer-avatar {
+            width: 62px;
+            height: 62px;
+
+            flex-shrink: 0;
+
+            border-radius: 17px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+
+            color: var(--primary);
+
+            background: linear-gradient(135deg,
+                    #edf4f8,
+                    #e5f4f1);
+
+            border: 1px solid #dbe8ec;
+
+            box-shadow:
+                0 5px 15px rgba(49, 92, 114, 0.08);
+        }
+
+        .buyer-avatar i {
+            font-size: 31px;
+        }
+
+        .buyer-avatar img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+        .buyer-main-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .buyer-main-info h5 {
+            margin-bottom: 4px !important;
+
+            color: var(--text-dark);
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+        }
+
+        .buyer-type {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            color: var(--teal);
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+        .buyer-type i {
+            font-size: 15px;
         }
 
 
-        .buyer-avatar {
+        /* =========================================================
+       STATUS
+    ========================================================= */
 
-            width: 58px;
-            height: 58px;
+        .buyer-status-badge {
+            flex-shrink: 0;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding: 7px 11px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: currentColor;
+        }
+
+
+        /* Pending */
+
+        .status-pending {
+            color: #a87520;
+
+            background: #fbf4e5;
+
+            border: 1px solid #f1e3c5;
+        }
+
+
+        /* Active */
+
+        .status-active {
+            color: #398276;
+
+            background: #e7f5f2;
+
+            border: 1px solid #cfe9e5;
+        }
+
+
+        /* Approved */
+
+        .status-approved {
+            color: #4e7d62;
+
+            background: #eaf4ed;
+
+            border: 1px solid #d5e7da;
+        }
+
+
+        /* Suspended */
+
+        .status-suspended {
+            color: #aa7650;
+
+            background: #faf0e8;
+
+            border: 1px solid #f0ddd0;
+        }
+
+
+        /* Rejected */
+
+        .status-rejected {
+            color: #ad6475;
+
+            background: #f9eef1;
+
+            border: 1px solid #efd9df;
+        }
+
+
+        /* Closed */
+
+        .status-closed {
+            color: #727d83;
+
+            background: #f0f2f3;
+
+            border: 1px solid #e0e4e6;
+        }
+
+
+        /* =========================================================
+       BUSINESS BOX
+    ========================================================= */
+
+        .buyer-business-box {
+            position: relative;
+            z-index: 2;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 14px 15px;
+
+            margin-bottom: 18px;
+
+            border-radius: 14px;
+
+            background: linear-gradient(135deg,
+                    #f4f8fa,
+                    #f0f7f6);
+
+            border: 1px solid #e1ebed;
+        }
+
+        .business-icon {
+            width: 43px;
+            height: 43px;
+
+            flex-shrink: 0;
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #fff;
+
+            background: linear-gradient(135deg,
+                    #315c72,
+                    #3a8f8c);
+
+            font-size: 21px;
+        }
+
+        .buyer-business-box span {
+            display: block;
+
+            color: var(--text-muted);
+
+            font-size: 13px;
+
+            margin-bottom: 3px;
+        }
+
+        .buyer-business-box strong {
+            display: block;
+
+            color: var(--primary-dark);
+
+            font-size: 16px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================================
+       INFORMATION GRID
+    ========================================================= */
+
+        .buyer-info-grid {
+            position: relative;
+            z-index: 2;
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 12px;
+
+            margin-bottom: 18px;
+        }
+
+        .buyer-info-item {
+            min-width: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 11px;
+
+            border-radius: 13px;
+
+            background: #fcfdfd;
+
+            border: 1px solid #edf0f2;
+
+            transition: 0.25s ease;
+        }
+
+        .buyer-info-item:hover {
+            background: #f8fafb;
+
+            border-color: #dce5e9;
+        }
+
+        .info-icon {
+            width: 38px;
+            height: 38px;
 
             flex-shrink: 0;
 
@@ -252,174 +519,76 @@
             align-items: center;
             justify-content: center;
 
-            overflow: hidden;
+            border-radius: 10px;
 
-            border-radius: 18px;
-
-            color: #fff;
-
-            font-size: 25px;
-
-            background:
-                linear-gradient(135deg,
-                    #667eea,
-                    #764ba2);
-
-            box-shadow:
-                0 8px 20px rgba(102, 126, 234, .25);
-
-            transition: transform .35s ease;
-
+            font-size: 18px;
         }
 
 
-        .buyer-card:hover .buyer-avatar {
+        /* Owner - Blue */
 
-            transform:
-                rotate(-5deg) scale(1.08);
+        .owner-icon {
+            color: #5683a6;
 
+            background: #edf4f8;
         }
 
 
-        .buyer-avatar img {
+        /* Phone - Teal */
 
-            width: 100%;
-            height: 100%;
+        .phone-icon {
+            color: #3a8f8c;
 
-            object-fit: cover;
-
+            background: #e7f5f2;
         }
 
 
-        .buyer-main-info {
+        /* Email - Purple */
 
-            min-width: 0;
+        .email-icon {
+            color: #7566a8;
 
-            flex: 1;
-
+            background: #f1eef9;
         }
 
 
-        .buyer-main-info h5 {
+        /* License - Gold */
 
-            font-size: 16px;
+        .license-icon {
+            color: #b1812e;
 
-            font-weight: 700;
-
-            color: #26344d;
-
-            white-space: nowrap;
-
-            overflow: hidden;
-
-            text-overflow: ellipsis;
-
+            background: #fbf4e5;
         }
 
 
-        .buyer-type {
+        .buyer-info-item small {
+            display: block;
 
-            display: inline-flex;
-
-            align-items: center;
-
-            gap: 4px;
+            color: var(--text-muted);
 
             font-size: 12px;
 
-            color: #7a879d;
+            margin-bottom: 3px;
+        }
 
+        .buyer-info-item strong {
+            display: block;
+
+            color: #3c4c54;
+
+            font-size: 14px;
+
+            font-weight: 650;
+
+            line-height: 1.4;
         }
 
 
-        /* ========================================
-                STATUS BADGE
-            ======================================== */
+        /* =========================================================
+       LOCATION
+    ========================================================= */
 
-        .buyer-status-badge {
-
-            position: absolute;
-
-            top: -2px;
-            right: 0;
-
-            display: flex;
-            align-items: center;
-
-            gap: 5px;
-
-            padding: 5px 9px;
-
-            border-radius: 20px;
-
-            font-size: 10px;
-
-            font-weight: 700;
-
-            white-space: nowrap;
-
-        }
-
-
-        .status-dot {
-
-            width: 6px;
-            height: 6px;
-
-            border-radius: 50%;
-
-            background: currentColor;
-
-        }
-
-
-        .status-pending {
-
-            color: #a66a00;
-            background: #fff4d6;
-
-        }
-
-
-        .status-active,
-        .status-approved {
-
-            color: #16834c;
-            background: #e5f8ee;
-
-        }
-
-
-        .status-suspended {
-
-            color: #a45b00;
-            background: #fff0dc;
-
-        }
-
-
-        .status-rejected {
-
-            color: #c63838;
-            background: #ffe9e9;
-
-        }
-
-
-        .status-closed {
-
-            color: #697386;
-            background: #edf0f4;
-
-        }
-
-
-        /* ========================================
-                BUSINESS BOX
-            ======================================== */
-
-        .buyer-business-box {
-
+        .buyer-location {
             position: relative;
             z-index: 2;
 
@@ -429,387 +598,153 @@
 
             gap: 12px;
 
-            padding: 13px;
+            padding: 13px 14px;
 
             margin-bottom: 18px;
 
-            border-radius: 15px;
+            border-radius: 13px;
 
-            background:
-                linear-gradient(135deg,
-                    #f5f7ff,
-                    #f9f6ff);
+            background: #fbf7f9;
 
-            border: 1px solid #eceafd;
-
-            transition: all .3s ease;
-
+            border: 1px solid #f0e4e8;
         }
 
+        .location-icon {
+            width: 42px;
+            height: 42px;
 
-        .buyer-card:hover .buyer-business-box {
-
-            transform: translateX(3px);
-
-            background:
-                linear-gradient(135deg,
-                    #eef2ff,
-                    #f5edff);
-
-        }
-
-
-        .business-icon {
-
-            width: 38px;
-            height: 38px;
+            flex-shrink: 0;
 
             display: flex;
             align-items: center;
             justify-content: center;
-
-            flex-shrink: 0;
 
             border-radius: 11px;
 
-            color: #667eea;
+            color: var(--rose);
 
-            background: #fff;
+            background: var(--rose-light);
 
-            font-size: 18px;
-
+            font-size: 21px;
         }
 
-
-        .buyer-business-box span {
-
+        .buyer-location small {
             display: block;
 
-            font-size: 11px;
+            color: var(--text-muted);
 
-            color: #8792a7;
+            font-size: 12px;
 
-            margin-bottom: 2px;
+            margin-bottom: 3px;
+        }
 
+        .buyer-location p {
+            margin: 0;
+
+            color: #46565d;
+
+            font-size: 14px;
+
+            font-weight: 600;
         }
 
 
-        .buyer-business-box strong {
-
-            display: block;
-
-            font-size: 13px;
-
-            color: #35415a;
-
-        }
-
-
-        /* ========================================
-                INFO GRID
-            ======================================== */
-
-        .buyer-info-grid {
-
-            display: grid;
-
-            grid-template-columns: repeat(2, 1fr);
-
-            gap: 10px;
-
-            margin-bottom: 16px;
-
-        }
-
-
-        .buyer-info-item {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 9px;
-
-            min-width: 0;
-
-            padding: 10px;
-
-            border-radius: 13px;
-
-            background: #fafbfc;
-
-            transition: all .3s ease;
-
-        }
-
-
-        .buyer-info-item:hover {
-
-            background: #f3f5fb;
-
-            transform: translateY(-2px);
-
-        }
-
-
-        .info-icon {
-
-            width: 31px;
-            height: 31px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            flex-shrink: 0;
-
-            border-radius: 9px;
-
-            font-size: 15px;
-
-        }
-
-
-        .owner-icon {
-
-            color: #667eea;
-            background: #ecefff;
-
-        }
-
-
-        .phone-icon {
-
-            color: #16a36a;
-            background: #e5f8ef;
-
-        }
-
-
-        .email-icon {
-
-            color: #e06b00;
-            background: #fff1df;
-
-        }
-
-
-        .license-icon {
-
-            color: #9257c7;
-            background: #f3eaff;
-
-        }
-
-
-        .buyer-info-item small {
-
-            display: block;
-
-            font-size: 10px;
-
-            color: #929bad;
-
-            margin-bottom: 2px;
-
-        }
-
-
-        .buyer-info-item strong {
-
-            display: block;
-
-            font-size: 11px;
-
-            color: #37435a;
-
-            white-space: nowrap;
-
-            overflow: hidden;
-
-            text-overflow: ellipsis;
-
-        }
-
-
-        /* ========================================
-                LOCATION
-            ======================================== */
-
-        .buyer-location {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 10px;
-
-            padding: 11px 12px;
+        /* =========================================================
+       STATUS CONTROL
+    ========================================================= */
+
+        .buyer-status-control {
+            position: relative;
+            z-index: 2;
+
+            padding: 14px;
 
             margin-bottom: 17px;
 
-            border-radius: 13px;
+            border-radius: 14px;
 
-            background:
-                linear-gradient(90deg,
-                    #f5fbff,
-                    #f8fbff);
+            background: #f8fafb;
 
-            border: 1px solid #e8f1f8;
-
+            border: 1px solid #e5ebee;
         }
-
-
-        .location-icon {
-
-            width: 34px;
-            height: 34px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            flex-shrink: 0;
-
-            border-radius: 10px;
-
-            color: #0d8fdc;
-
-            background: #e5f5ff;
-
-            font-size: 17px;
-
-        }
-
-
-        .buyer-location small {
-
-            display: block;
-
-            color: #8b96a8;
-
-            font-size: 10px;
-
-        }
-
-
-        .buyer-location p {
-
-            margin: 2px 0 0;
-
-            color: #405069;
-
-            font-size: 12px;
-
-            font-weight: 600;
-
-        }
-
-
-        /* ========================================
-                STATUS CONTROL
-            ======================================== */
-
-        .buyer-status-control {
-
-            padding: 12px;
-
-            margin-bottom: 15px;
-
-            border-radius: 15px;
-
-            background: #f8f9fb;
-
-            border: 1px solid #edf0f4;
-
-        }
-
 
         .status-control-title {
-
-            margin-bottom: 7px;
-
-            font-size: 11px;
-
-            font-weight: 700;
-
-            color: #69758a;
-
+            margin-bottom: 8px;
         }
 
-
         .status-control-title span {
-
             display: flex;
 
             align-items: center;
 
-            gap: 5px;
+            gap: 6px;
 
+            color: #42535b;
+
+            font-size: 14px;
+
+            font-weight: 700;
         }
-
 
         .status-control-title i {
+            color: var(--teal);
 
-            font-size: 15px;
-
+            font-size: 18px;
         }
 
-
         .buyer-status-select {
+            min-height: 44px;
 
-            height: 38px;
-
-            border: 1px solid #dfe4ec;
+            padding: 9px 13px;
 
             border-radius: 10px;
 
-            font-size: 12px;
+            border: 1px solid #d6e0e4;
+
+            background: #ffffff;
+
+            color: #46565d;
+
+            font-size: 14px;
 
             font-weight: 600;
 
-            color: #4d5970;
-
-            background-color: #fff;
+            box-shadow: none;
 
             cursor: pointer;
 
-            transition: all .25s ease;
-
+            transition: 0.25s ease;
         }
 
+        .buyer-status-select:hover {
+            border-color: #aebfc6;
+        }
 
-        .buyer-status-select:hover,
         .buyer-status-select:focus {
-
-            border-color: #667eea;
+            border-color: var(--teal);
 
             box-shadow:
-                0 0 0 3px rgba(102, 126, 234, .08);
-
+                0 0 0 3px rgba(58, 143, 140, 0.12);
         }
 
 
-        /* ========================================
-                ACTION BUTTONS
-            ======================================== */
+        /* =========================================================
+       ACTION BUTTONS
+    ========================================================= */
 
         .buyer-actions {
-
             position: relative;
-
-            z-index: 3;
+            z-index: 2;
 
             display: flex;
 
             flex-direction: column;
 
-            gap: 8px;
-
+            gap: 9px;
         }
 
-
         .buyer-action {
+            min-height: 47px;
 
             display: flex;
 
@@ -817,128 +752,105 @@
 
             gap: 9px;
 
-            padding: 11px 13px;
+            padding: 11px 14px;
 
-            border-radius: 12px;
+            border-radius: 11px;
 
             text-decoration: none;
 
-            font-size: 12px;
+            font-size: 14px;
 
             font-weight: 700;
 
-            transition:
-                transform .3s ease,
-                box-shadow .3s ease,
-                background .3s ease;
-
+            transition: all 0.25s ease;
         }
 
+        .buyer-action i:first-child {
+            font-size: 19px;
+        }
 
         .buyer-action .arrow-icon {
-
             margin-left: auto;
 
-            transition: transform .3s ease;
+            font-size: 17px;
 
+            transition: 0.25s ease;
         }
-
 
         .buyer-action:hover .arrow-icon {
-
             transform: translateX(4px);
-
         }
 
+
+        /* =========================================================
+       PRIMARY BUTTON
+    ========================================================= */
 
         .primary-action {
+            color: #ffffff;
 
-            color: #fff;
-
-            background:
-                linear-gradient(135deg,
-                    #667eea,
-                    #764ba2);
+            background: linear-gradient(135deg,
+                    #315c72,
+                    #3a8f8c);
 
             box-shadow:
-                0 6px 15px rgba(102, 126, 234, .18);
-
+                0 5px 15px rgba(49, 92, 114, 0.16);
         }
-
 
         .primary-action:hover {
+            color: #ffffff;
 
-            color: #fff;
-
-            transform: translateX(3px);
+            transform: translateY(-2px);
 
             box-shadow:
-                0 10px 22px rgba(102, 126, 234, .28);
-
+                0 8px 20px rgba(49, 92, 114, 0.22);
         }
 
+
+        /* =========================================================
+       SECONDARY BUTTON
+    ========================================================= */
 
         .secondary-action {
+            color: #7566a8;
 
-            color: #536079;
+            background: #f5f2fa;
 
-            background: #f4f6f9;
-
-            border: 1px solid #e9edf2;
-
+            border: 1px solid #e4dff0;
         }
-
 
         .secondary-action:hover {
+            color: #665796;
 
-            color: #667eea;
+            background: #eeeaf7;
 
-            transform: translateX(3px);
+            border-color: #d5cee7;
 
-            background: #eef1ff;
-
-            border-color: #dce1ff;
-
+            transform: translateY(-2px);
         }
 
 
-        /* ========================================
-                EMPTY STATE
-            ======================================== */
+        /* =========================================================
+       EMPTY STATE
+    ========================================================= */
 
         .buyer-empty {
-
-            padding: 70px 20px;
+            padding: 65px 25px;
 
             text-align: center;
 
-            border-radius: 24px;
+            background: #ffffff;
 
-            background:
-                linear-gradient(135deg,
-                    #fafbff,
-                    #f5f7fc);
+            border: 1px dashed #d7e1e5;
 
-            border: 1px dashed #d9deea;
-
+            border-radius: 20px;
         }
-
-
-        .empty-animation {
-
-            display: flex;
-
-            justify-content: center;
-
-            margin-bottom: 18px;
-
-        }
-
 
         .empty-circle {
-
             width: 82px;
             height: 82px;
+
+            margin: 0 auto 18px;
 
             display: flex;
             align-items: center;
@@ -946,113 +858,90 @@
 
             border-radius: 50%;
 
-            color: #667eea;
+            color: var(--purple);
 
-            font-size: 32px;
+            background: var(--purple-light);
 
-            background:
-                linear-gradient(135deg,
-                    #eef1ff,
-                    #f5edff);
-
-            animation: emptyFloat 2.5s ease-in-out infinite;
-
+            font-size: 38px;
         }
-
-
-        @keyframes emptyFloat {
-
-            0%,
-            100% {
-
-                transform: translateY(0);
-
-            }
-
-            50% {
-
-                transform: translateY(-8px);
-
-            }
-
-        }
-
 
         .buyer-empty h5 {
+            margin-bottom: 8px;
 
-            color: #3e4a61;
+            color: var(--text-dark);
+
+            font-size: 19px;
 
             font-weight: 700;
-
         }
-
 
         .buyer-empty p {
-
-            color: #8b95a7;
-
-            font-size: 13px;
-
             margin-bottom: 0;
 
+            color: var(--text-muted);
+
+            font-size: 15px;
         }
 
 
-        /* ========================================
-                RESPONSIVE
-            ======================================== */
+        /* =========================================================
+       RESPONSIVE
+    ========================================================= */
 
-        @media (max-width: 575px) {
+        @media (max-width: 767px) {
 
             .buyer-page-header {
+                padding: 18px;
 
                 align-items: flex-start;
 
-                gap: 15px;
-
                 flex-direction: column;
 
+                gap: 15px;
             }
 
+            .buyer-title-icon {
+                width: 49px;
+                height: 49px;
+
+                font-size: 23px;
+            }
+
+            .buyer-page-header h4 {
+                font-size: 19px;
+            }
+
+            .buyer-page-header p {
+                font-size: 14px;
+            }
 
             .buyer-count {
-
                 width: 100%;
 
                 justify-content: center;
-
             }
-
 
             .buyer-card {
-
                 padding: 18px;
-
             }
 
-
-            .buyer-info-grid {
-
-                grid-template-columns: 1fr;
-
+            .buyer-main-info h5 {
+                font-size: 16px;
             }
-
 
             .buyer-status-badge {
+                padding: 6px 8px;
 
-                position: static;
-
-                margin-left: auto;
-
+                font-size: 11px;
             }
 
+            .buyer-info-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 @endsection
 @section('content')
-    {{-- =========================================================
-    ADMIN - BUYER ACCOUNT LIST
-========================================================= --}}
     <div class="container-fluid py-4">
 
         <div class="page-header">
@@ -1392,7 +1281,8 @@
                         <div class="buyer-actions">
 
                             {{-- Account Detail  --}}
-                            <a href="{{ route('buyer#accountDetail', $item->user_id) }}" class="buyer-action primary-action">
+                            <a href="{{ route('buyer#accountDetail', $item->user_id) }}"
+                                class="buyer-action primary-action">
 
                                 <i class="ti ti-user-search"></i>
 

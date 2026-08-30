@@ -34,6 +34,9 @@ Route::group(['prefix' => 'admin', 'middleware' => 'AdminMiddleware'], function 
         Route::get('purchaseList/{user_id}/{broker_id}', [BrokerController::class, 'purchaseList'])->name('broker#purchaseList');
         Route::get('warehouseList/{user_id}/{broker_id}', [BrokerController::class, 'warehouseList'])->name('broker#warehouseList');
         Route::get('buyerOrderList/{user_id}/{broker_id}', [BrokerController::class, 'buyerOrderList'])->name('broker#buyerOrderList');
+        Route::get('buyerOrderDetail/{user_id}/{broker_id}/{buyer_order_id}',[BrokerController::class, 'buyerOrderDetail'])->name('broker#buyerOrderDetail');
+        Route::get('brokerShipmentList/{user_id}/{broker_id}',[BrokerController::class, 'brokerShipmentList'])->name('admin#brokerShipmentList');
+        Route::get('brokerShipmentDetail/{user_id}/{broker_id}/{shipment_id}',[BrokerController::class, 'brokerShipmentDetail'])->name('admin#brokerShipmentDetail');
         Route::get('paymentMethod/{user_id}', [BrokerController::class, 'paymentMethod'])->name('broker#paymentMethod');
         Route::post('paymentSelect', [BrokerController::class, 'paymentSelect'])->name('broker#paymentSelect');
         Route::get('batchList/{user_id}/{broker_id}/{warehouse_id}', [BrokerController::class, 'batchList'])->name('broker#batchList');
@@ -51,6 +54,7 @@ Route::group(['prefix' => 'admin', 'middleware' => 'AdminMiddleware'], function 
         Route::get('/account-detail/{user_id}',[BuyerController::class, 'accountDetail'])->name('buyer#accountDetail');;
         // Buyer Order List
         Route::get('/orders/{buyer_id}',[BuyerController::class, 'orderList'])->name('buyer#orderList');
+        Route::get('order-detail/{id}',[BuyerController::class, 'orderDetail'])->name('buyer#orderDetail');
     });
 
     Route::group(['prefix' => 'driver'], function(){
@@ -64,6 +68,9 @@ Route::group(['prefix' => 'admin', 'middleware' => 'AdminMiddleware'], function 
         Route::patch('{id}/suspend', [AdminDriverController::class, 'suspend'])->name('admin#driver#suspend');
         // Unsuspend Driver
         Route::patch('{id}/unsuspend', [AdminDriverController::class, 'unsuspend'])->name('admin#driver#unsuspend');
+        Route::patch('/driver-payment/{id}/approve',[AdminDriverController::class, 'PaymentApprove'])->name('admin#driver#payment#approve');
+        Route::patch('/driver-payment/{id}/reject',[AdminDriverController::class, 'PaymentReject'])->name('admin#driver#payment#reject');
+        Route::patch('/driver-payment/{id}/pending',[AdminDriverController::class, 'PaymentPending'])->name('admin#driver#payment#pending');
     });
 
     Route::group(['prefix' => 'profile'], function () {

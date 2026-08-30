@@ -36,6 +36,7 @@
                                 <th>လိုအပ်သော ပမာဏ</th>
                                 <th>မျှော်မှန်းဈေးနှုန်း</th>
                                 <th>အခြေအနေ</th>
+                                <th>QR Code</th>
                                 <th>လုပ်ဆောင်ချက်</th>
                             </tr>
 
@@ -87,6 +88,9 @@
                                             @elseif ($item->is_needed_date_expired)
                                                 အော်ဒါပို့ဆောင်လိုက်ပါသည်
                                             @endif
+                                        </td>
+                                        <td class="text-secondary">
+                                            {!! QrCode::size(70)->generate(route('buyer-order#detail', $item->id)) !!}
                                         </td>
                                         <td>
                                             <a href="{{ route('buyer-order#detail', $item->id) }}" class=" mx-1"><i

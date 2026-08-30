@@ -23,7 +23,7 @@ class PurchaseRequestController extends Controller
         $farmer_crop = Farmer_Crop::join('farmers', 'farmer__crops.farmer_id', '=', 'farmers.id')
             ->join('users', 'farmers.user_id', '=', 'users.id')
             ->join('crops', 'farmer__crops.crop_id', 'crops.id')
-            ->select('farmer__crops.*', 'users.name as farmer_name', 'users.id as user_id', 'farmers.farm_size_acre', 'crops.name',
+            ->select('farmer__crops.*', 'users.name as farmer_name','users.phone as farmer_phone', 'users.id as user_id', 'farmers.farm_size_acre', 'crops.name',
                 DB::raw("
             (
                 SELECT unit
@@ -46,6 +46,7 @@ class PurchaseRequestController extends Controller
 
         $farmer_crop->getCollection()->transform(function ($item) {
             $item->farmer_total_quantity = $item->total_quantity;
+            $item->farmer_phone = $this->enToMmNumber($item->farmer_phone);
             $item->farm_size_acre        = $this->enToMmNumber($item->farm_size_acre);
             $item->total_quantity        = $this->enToMmNumber($item->total_quantity);
             return $item;
@@ -61,7 +62,7 @@ class PurchaseRequestController extends Controller
         $farmer_crop = Farmer_Crop::join('farmers', 'farmer__crops.farmer_id', '=', 'farmers.id')
             ->join('users', 'farmers.user_id', '=', 'users.id')
             ->join('crops', 'farmer__crops.crop_id', 'crops.id')
-            ->select('farmer__crops.*', 'users.name as farmer_name', 'users.email', 'users.id as user_id', 'users.latitude as userLatitude', 'users.longitude as userLongitude'
+            ->select('farmer__crops.*', 'users.name as farmer_name','users.phone as farmer_phone', 'users.email', 'users.id as user_id', 'users.latitude as userLatitude', 'users.longitude as userLongitude'
                 , 'users.address as userAddress', 'users.township as userTownship', 'users.state_region as userStateRegion', 'users.profile as userImage',
                 'farmers.address as farmerAddress', 'farmers.township as farmerTownship', 'farmers.state_region as farmerStateRegion', 'farmers.latitude as farmerLatitude', 'farmers.longitude as farmerLongitude', 'farmers.image as farmImage', 'farmers.farm_size_acre', 'crops.name',
                 DB::raw("
@@ -78,6 +79,7 @@ class PurchaseRequestController extends Controller
                 $item->userLatitudeMM    = $this->enToMmNumber($item->userLatitude);
                 $item->userLongitudeMM   = $this->enToMmNumber($item->userLongitude);
                 $item->farmerLatitudeMM  = $this->enToMmNumber($item->farmerLatitude);
+                $item->farmer_phone = $this->enToMmNumber($item->farmer_phone);
                 $item->farmerLongitudeMM = $this->enToMmNumber($item->farmerLongitude);
 
                 $item->farm_size_acre = $this->enToMmNumber($item->farm_size_acre);

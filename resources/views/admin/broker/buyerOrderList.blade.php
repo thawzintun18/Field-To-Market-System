@@ -197,7 +197,7 @@
                                 ],
 
                                 'processing' => [
-                                    'label' => 'Broker စလုပ်နေပြီ',
+                                    'label' => 'ပွဲစား စလုပ်နေပြီ',
                                     'class' => 'order-status-processing',
                                     'icon' => 'ti-loader',
                                 ],
@@ -523,9 +523,9 @@
                          INVOICE BUTTON
                     ================================================== --}}
 
-                            <div class="buyer-order-action">
+                            <div class="buyer-order-action d-md-flex">
 
-                                <a href="{{ route('broker#invoiceList' , [$user_id, $broker_id , $item->buyer_order_id]) }}" class="invoice-btn">
+                                <a href="{{ route('broker#invoiceList' , [$user_id, $broker_id , $item->buyer_order_id]) }}" class="invoice-btn m-2">
 
                                     <span class="invoice-btn-icon">
 
@@ -535,6 +535,26 @@
 
                                     <span>
                                         ငွေတောင်းခံလွှာစာရင်း ကြည့်ရန်
+                                    </span>
+
+                                    <i class="ti ti-arrow-right invoice-arrow"></i>
+
+                                </a>
+
+                                <a href="{{ route('broker#buyerOrderDetail', [
+                                            'user_id' => $user_id,
+                                            'broker_id' => $broker_id,
+                                            'buyer_order_id' => $buyerOrders[0]->buyer_order_id
+                                        ]) }}" class="invoice-btn m-2">
+
+                                    <span class="invoice-btn-icon">
+
+                                        <i class="ti ti-eye m-2"></i>
+
+                                    </span>
+
+                                    <span>
+                                        အော်ဒါအသေးစိတ် ကြည့်ရန်
                                     </span>
 
                                     <i class="ti ti-arrow-right invoice-arrow"></i>

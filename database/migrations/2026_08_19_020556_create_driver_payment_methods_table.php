@@ -28,7 +28,11 @@ return new class extends Migration
             $table->string('account_number')->nullable();
 
             // Admin approval status
-            $table->string('status')->default('Pending');
+            $table->enum('status', [
+                'Pending',
+                'Approved',
+                'Rejected'
+            ])->default('Pending');
 
             $table->timestamps();
         });

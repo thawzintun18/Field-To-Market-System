@@ -43,7 +43,7 @@
                                 </small>
 
                                 <h3 class="fw-bold mb-0">
-                                    {{ $histories->count() }}
+                                    {{ enToMmNumber($histories->count()) }}
                                 </h3>
 
                             </div>
@@ -82,10 +82,10 @@
 
                                 <h4 class="fw-bold mb-0">
 
-                                    {{ number_format($histories->sum('distance_km'), 2) }}
+                                    {{ enToMmNumber(number_format($histories->sum('distance_km'), 2)) }}
 
                                     <small class="fs-6">
-                                        km
+                                        ကီလိုမီတာ
                                     </small>
 
                                 </h4>
@@ -125,10 +125,10 @@
 
                                 <h4 class="fw-bold text-success mb-0">
 
-                                    {{ number_format($histories->sum('delivery_fee')) }}
+                                    {{ enToMmNumber(number_format($histories->sum('delivery_fee'))) }}
 
                                     <small class="fs-6">
-                                        Ks
+                                        ကျပ်
                                     </small>
 
                                 </h4>
@@ -164,7 +164,7 @@
 
                     <i class="fa-solid fa-list text-primary me-2"></i>
 
-                    Delivery History
+                    ပို့ဆောင်မှုမှတ်တမ်း
 
                 </h5>
 
@@ -182,7 +182,7 @@
                             <div class="col-lg-2 mb-3 mb-lg-0">
 
                                 <small class="text-muted d-block">
-                                    Shipment
+                                    ပို့ဆောင်မှု
                                 </small>
 
                                 <span class="fw-bold">
@@ -229,9 +229,18 @@
 
                                 <span class="fw-semibold">
 
-                                    {{ number_format($item->quantity_shipped, 2) }}
+                                    {{ enToMmNumber(number_format($item->quantity_shipped, 0)) }}
 
-                                    {{ $item->unit }}
+                                    {{-- {{ $item->unit }} --}}
+                                    @if ($item->unit == 'basket')
+                                                တင်း
+                                            @elseif ($item->unit == 'viss')
+                                                ပိဿာ
+                                            @elseif ($item->unit == 'kg')
+                                                ကီလိုဂရမ်
+                                            @elseif ($item->unit == 'ton')
+                                                တန်
+                                            @endif
 
                                 </span>
 
@@ -267,9 +276,9 @@
 
                                 <span class="fw-bold text-success">
 
-                                    {{ number_format($item->delivery_fee ?? 0) }}
+                                    {{ enToMmNumber(number_format($item->delivery_fee ?? 0)) }}
 
-                                    Ks
+                                    ကျပ်
 
                                 </span>
 
@@ -277,11 +286,11 @@
 
                                     @if ($item->delivery_fee_status == 'paid')
                                         <span class="badge bg-success">
-                                            Paid
+                                            ငွေပေးချေပြီး
                                         </span>
                                     @else
                                         <span class="badge bg-warning text-dark">
-                                            Unpaid
+                                            ငွေမပေးချေရသေး
                                         </span>
                                     @endif
 

@@ -13,20 +13,20 @@ return new class extends Migration
     {
         Schema::create('shipment_rejection_histories', function (Blueprint $table) {
 
-    $table->id();
+            $table->id();
 
-    $table->foreignId('shipment_id')
-        ->constrained('shipments')
-        ->cascadeOnDelete();
+            $table->foreignId('shipment_id')
+                ->constrained('shipments')
+                ->cascadeOnDelete();
 
-    $table->foreignId('driver_id')
-        ->constrained('drivers')
-        ->cascadeOnDelete();
+            $table->foreignId('driver_id')
+                ->constrained('drivers')
+                ->cascadeOnDelete();
 
-    $table->text('reason')->nullable();
+            $table->text('reason')->nullable();
 
-    $table->timestamps();
-});
+            $table->timestamps();
+        });
     }
 
     /**

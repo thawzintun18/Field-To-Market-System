@@ -39,13 +39,13 @@
                                         stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path>
                                 </svg>
                             </a>
-                        </div><!--//col-->
-                        <div class="search-mobile-trigger d-sm-none col">
+                        </div>
+                        {{-- <div class="search-mobile-trigger d-sm-none col">
                             <i class="search-mobile-trigger-icon fa-solid fa-magnifying-glass"></i>
-                        </div><!--//col-->
+                        </div> --}}
 
                         <div class="app-utilities col-auto">
-                            <div class="app-utility-item app-notifications-dropdown dropdown">
+                            {{-- <div class="app-utility-item app-notifications-dropdown dropdown">
                                 <a class="dropdown-toggle no-toggle-arrow" id="notifications-dropdown-toggle"
                                     data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false"
                                     title="Notifications">
@@ -148,31 +148,37 @@
                                     </div>
 
                                 </div><!--//dropdown-menu-->
-                            </div><!--//app-utility-item-->
-                            <div class="app-utility-item">
-                                <a href="settings.html" title="Settings">
-                                    <!--//Bootstrap Icons: https://icons.getbootstrap.com/ -->
-                                    <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-gear icon"
-                                        fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd"
-                                            d="M8.837 1.626c-.246-.835-1.428-.835-1.674 0l-.094.319A1.873 1.873 0 0 1 4.377 3.06l-.292-.16c-.764-.415-1.6.42-1.184 1.185l.159.292a1.873 1.873 0 0 1-1.115 2.692l-.319.094c-.835.246-.835 1.428 0 1.674l.319.094a1.873 1.873 0 0 1 1.115 2.693l-.16.291c-.415.764.42 1.6 1.185 1.184l.292-.159a1.873 1.873 0 0 1 2.692 1.116l.094.318c.246.835 1.428.835 1.674 0l.094-.319a1.873 1.873 0 0 1 2.693-1.115l.291.16c.764.415 1.6-.42 1.184-1.185l-.159-.291a1.873 1.873 0 0 1 1.116-2.693l.318-.094c.835-.246.835-1.428 0-1.674l-.319-.094a1.873 1.873 0 0 1-1.115-2.692l.16-.292c.415-.764-.42-1.6-1.185-1.184l-.291.159A1.873 1.873 0 0 1 8.93 1.945l-.094-.319zm-2.633-.283c.527-1.79 3.065-1.79 3.592 0l.094.319a.873.873 0 0 0 1.255.52l.292-.16c1.64-.892 3.434.901 2.54 2.541l-.159.292a.873.873 0 0 0 .52 1.255l.319.094c1.79.527 1.79 3.065 0 3.592l-.319.094a.873.873 0 0 0-.52 1.255l.16.292c.893 1.64-.902 3.434-2.541 2.54l-.292-.159a.873.873 0 0 0-1.255.52l-.094.319c-.527 1.79-3.065 1.79-3.592 0l-.094-.319a.873.873 0 0 0-1.255-.52l-.292.16c-1.64.893-3.433-.902-2.54-2.541l.159-.292a.873.873 0 0 0-.52-1.255l-.319-.094c-1.79-.527-1.79-3.065 0-3.592l.319-.094a.873.873 0 0 0 .52-1.255l-.16-.292c-.892-1.64.902-3.433 2.541-2.54l.292.159a.873.873 0 0 0 1.255-.52l.094-.319z" />
-                                        <path fill-rule="evenodd"
-                                            d="M8 5.754a2.246 2.246 0 1 0 0 4.492 2.246 2.246 0 0 0 0-4.492zM4.754 8a3.246 3.246 0 1 1 6.492 0 3.246 3.246 0 0 1-6.492 0z" />
-                                    </svg>
-                                </a>
-                            </div><!--//app-utility-item-->
+                            </div> --}}
+
+
+
 
                             <div class="app-utility-item app-user-dropdown dropdown">
+                                <a class="" id="" data-bs-toggle="" href="#" role="button"
+                                    aria-expanded="false">{{ Auth::user()->name }}</a>
+
                                 <a class="dropdown-toggle" id="user-dropdown-toggle" data-bs-toggle="dropdown"
-                                    href="#" role="button" aria-expanded="false"><img
-                                        src="{{asset('driver/assets/images/profiles/profile.jpg')}}" alt="user profile"></a>
+                                    href="#" role="button" aria-expanded="false">
+
+                                    @php
+                                        $profile = Auth::user()->profile ?? null;
+                                    @endphp
+
+                                    <img src="{{ $profile && file_exists(public_path('DriverImages/' . $profile))
+                                            ? asset('DriverImages/' . $profile)
+                                            : asset('driver/assets/images/profiles/profile.jpg') }}"
+                                            alt="user profile"
+                                            class="rounded-4">
+
+                                </a>
                                 <ul class="dropdown-menu" aria-labelledby="user-dropdown-toggle">
                                     <li><a class="dropdown-item"
                                             href="{{ route('driver#profile') }}">အကောင့်အချက်အလက်</a></li>
                                     <li><a class="dropdown-item"
                                             href="{{ route('driver#paymentMethodList') }}">ငွေပေးချေမှုစနစ်များ</a>
                                     </li>
-                                    <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('driver#passwordDirect') }}">စကားဝှက်
+                                            ပြောင်းလဲရန်</a></li>
                                     <li>
                                         <hr class="dropdown-divider">
                                     </li>
@@ -188,7 +194,7 @@
                                     </li>
                                 </ul>
                             </div><!--//app-user-dropdown-->
-                        </div><!--//app-utilities-->
+                        </div>
                     </div><!--//row-->
                 </div><!--//app-header-content-->
             </div><!--//container-fluid-->
@@ -264,7 +270,7 @@
 
 
 
-                        <li class="nav-item has-submenu">
+                        {{-- <li class="nav-item has-submenu">
                             <!--//Bootstrap Icons: https://icons.getbootstrap.com/ -->
                             <a class="nav-link submenu-toggle" href="#" data-bs-toggle="collapse"
                                 data-bs-target="#submenu-1" aria-expanded="false" aria-controls="submenu-1">
@@ -298,7 +304,7 @@
                                             href="settings.html">Settings</a></li>
                                 </ul>
                             </div>
-                        </li><!--//nav-item-->
+                        </li>
                         <li class="nav-item has-submenu">
                             <!--//Bootstrap Icons: https://icons.getbootstrap.com/ -->
                             <a class="nav-link submenu-toggle" href="#" data-bs-toggle="collapse"
@@ -332,10 +338,8 @@
                                     </li>
                                 </ul>
                             </div>
-                        </li><!--//nav-item-->
-
-
-                        <li class="nav-item">
+                        </li> --}}
+                        {{-- <li class="nav-item">
                             <!--//Bootstrap Icons: https://icons.getbootstrap.com/ -->
                             <a class="nav-link" href="charts.html">
                                 <span class="nav-icon">
@@ -347,10 +351,9 @@
                                     </svg>
                                 </span>
                                 <span class="nav-link-text">Charts</span>
-                            </a><!--//nav-link-->
-                        </li><!--//nav-item-->
-
-                        <li class="nav-item">
+                            </a>
+                        </li> --}}
+                        {{-- <li class="nav-item">
                             <!--//Bootstrap Icons: https://icons.getbootstrap.com/ -->
                             <a class="nav-link" href="help.html">
                                 <span class="nav-icon">
@@ -364,10 +367,10 @@
                                     </svg>
                                 </span>
                                 <span class="nav-link-text">Help</span>
-                            </a><!--//nav-link-->
-                        </li><!--//nav-item-->
-                    </ul><!--//app-menu-->
-                </nav><!--//app-nav-->
+                            </a>
+                        </li> --}}
+                    </ul>
+                </nav>
 
             </div><!--//sidepanel-inner-->
         </div><!--//app-sidepanel-->
@@ -395,6 +398,7 @@
     <!-- Page Specific JS -->
     <script src=" {{ asset('driver/assets/js/app.js') }} "></script>
 
+    @yield('js')
 </body>
 
 </html>

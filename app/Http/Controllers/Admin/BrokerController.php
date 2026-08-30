@@ -9,8 +9,9 @@ use App\Models\BrokerPaymentMethod;
 use App\Models\BuyerOrder;
 use App\Models\Buying_Station;
 use App\Models\Invoice;
-use App\Models\PurchasePayment;
 use App\Models\Purchase_Request;
+use App\Models\PurchasePayment;
+use App\Models\Shipment;
 use App\Models\Warehouse;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -392,30 +393,30 @@ class BrokerController extends Controller
                 return $item;
             });
 
-// ==========================================
-// Total Paid
-// ==========================================
+        // ==========================================
+        // Total Paid
+        // ==========================================
 
         $totalPaid = PurchasePayment::where(
             'purchase_id',
             $purchase_id
         )->sum('paid_amount');
 
-// ==========================================
-// Total Amount
-// ==========================================
+        // ==========================================
+        // Total Amount
+        // ==========================================
 
         $totalAmount = $paymentList->first()->total_amount ?? 0;
 
-// ==========================================
-// Remaining Amount
-// ==========================================
+        // ==========================================
+        // Remaining Amount
+        // ==========================================
 
         $remainingAmount = $totalAmount - $totalPaid;
 
-// ==========================================
-// Myanmar Number
-// ==========================================
+        // ==========================================
+        // Myanmar Number
+        // ==========================================
 
         $totalAmountMM = $this->enToMmNumber(number_format((float) $totalAmount, 0));
 
@@ -503,10 +504,411 @@ class BrokerController extends Controller
                 return $item;
             });
 
-        // dd($buyerOrders->toarray());
+        // dd($buyerOrders[0]->buyer_order_id);
 
         return view('admin.broker.buyerOrderList', compact('buyerOrders', 'user_id', 'broker_id'));
 
+    }
+
+    public function buyerOrderDetail($user_id, $broker_id, $buyer_order_id)
+    {
+        $buyerOrder = BuyerOrder::leftJoin(
+            'buyers',
+            'buyer_orders.buyer_id',
+            '=',
+            'buyers.id'
+        )
+            ->leftJoin(
+                'buying__stations',
+                'buyer_orders.broker_id',
+                '=',
+                'buying__stations.id'
+            )
+            ->leftJoin(
+                'crops',
+                'buyer_orders.crop_id',
+                '=',
+                'crops.id'
+            )
+            ->where('buyer_orders.id', $buyer_order_id)
+            ->where('buying__stations.owner_user_id', $user_id)
+            ->select(
+                'buying__stations.station_name as broker_name',
+
+                'buyer_orders.id as buyer_order_id',
+
+                // Buyer
+                'buyers.id as buyer_id',
+                'buyers.business_name',
+                'buyers.license_no',
+                'buyers.phone',
+                'buyers.address as buyer_address',
+                'buyers.township as buyer_township',
+                'buyers.state_region as buyer_state_region',
+
+                // Crop
+                'crops.name as crop_name',
+
+                // Order
+                'buyer_orders.quality_requirement',
+                'buyer_orders.quantity_required',
+                'buyer_orders.unit',
+                'buyer_orders.expected_price_range',
+                'buyer_orders.status',
+
+                // Delivery Location
+                'buyer_orders.address',
+                'buyer_orders.township',
+                'buyer_orders.state_region',
+                'buyer_orders.latitude',
+                'buyer_orders.longitude',
+
+                'buyer_orders.needed_by_date',
+                'buyer_orders.created_at'
+            )
+            ->firstOrFail();
+
+        // Number formatting
+        $buyerOrder->quantity_required = $this->enToMmNumber(
+            number_format($buyerOrder->quantity_required, 0)
+        );
+
+        $buyerOrder->expected_price_range = $this->enToMmNumber(
+            number_format($buyerOrder->expected_price_range, 0)
+        );
+
+        return view(
+            'admin.broker.buyerOrderDetail',
+            compact(
+                'buyerOrder',
+                'user_id',
+                'broker_id'
+            )
+        );
+    }
+
+    public function brokerShipmentList($user_id, $broker_id)
+    {
+        $shipments = Shipment::leftJoin(
+            'buyer_orders',
+            'shipments.buyer_order_id',
+            '=',
+            'buyer_orders.id'
+        )
+            ->leftJoin(
+                'buying__stations',
+                'buyer_orders.broker_id',
+                '=',
+                'buying__stations.id'
+            )
+            ->leftJoin(
+                'buyers',
+                'buyer_orders.buyer_id',
+                '=',
+                'buyers.id'
+            )
+            ->leftJoin(
+                'crops',
+                'buyer_orders.crop_id',
+                '=',
+                'crops.id'
+            )
+            ->leftJoin(
+                'drivers',
+                'shipments.driver_id',
+                '=',
+                'drivers.id'
+            )
+            ->leftJoin(
+                'users',
+                'drivers.user_id',
+                '=',
+                'users.id'
+            )
+            ->where(
+                'buying__stations.owner_user_id',
+                $user_id
+            )
+            ->where(
+                'buying__stations.id',
+                $broker_id
+            )
+            ->select(
+
+                'shipments.id as shipment_id',
+
+                // Buyer Order
+                'buyer_orders.id as buyer_order_id',
+                'buyer_orders.quantity_required',
+                'buyer_orders.unit',
+
+                // Buyer
+                'buyers.business_name',
+
+                // Crop
+                'crops.name as crop_name',
+
+                // Driver
+                'users.name as driver_name',
+                'drivers.id as driver_id',
+                'drivers.phone as driver_phone',
+                'drivers.vehicle_number',
+                'drivers.vehicle_type',
+
+                // Shipment
+                'shipments.quantity_shipped',
+                'shipments.distance_km',
+                'shipments.from_location',
+                'shipments.to_location',
+                'shipments.delivery_fee',
+                'shipments.delivery_fee_status',
+                'shipments.status',
+                'shipments.rejection_reason',
+                'shipments.created_at'
+
+            )
+            ->orderByDesc('shipments.created_at')
+            ->get()
+            ->map(function ($item) {
+
+                $item->quantity_shipped = $this->enToMmNumber(
+                    number_format($item->quantity_shipped, 0)
+                );
+
+                $item->distance_km = $this->enToMmNumber(
+                    number_format($item->distance_km, 2)
+                );
+
+                $item->delivery_fee = $this->enToMmNumber(
+                    number_format($item->delivery_fee, 0)
+                );
+
+                return $item;
+            });
+
+        return view(
+            'admin.broker.shipmentList',
+            compact(
+                'shipments',
+                'user_id',
+                'broker_id'
+            )
+        );
+    }
+
+    public function brokerShipmentDetail($user_id, $broker_id, $shipment_id)
+    {
+        // =====================================================
+        // SHIPMENT DETAIL
+        // =====================================================
+
+        $shipment = Shipment::leftJoin(
+            'buyer_orders',
+            'shipments.buyer_order_id',
+            '=',
+            'buyer_orders.id'
+        )
+            ->leftJoin(
+                'buying__stations',
+                'buyer_orders.broker_id',
+                '=',
+                'buying__stations.id'
+            )
+            ->leftJoin(
+                'buyers',
+                'buyer_orders.buyer_id',
+                '=',
+                'buyers.id'
+            )
+            ->leftJoin(
+                'crops',
+                'buyer_orders.crop_id',
+                '=',
+                'crops.id'
+            )
+            ->leftJoin(
+                'drivers',
+                'shipments.driver_id',
+                '=',
+                'drivers.id'
+            )
+            ->leftJoin(
+                'users',
+                'drivers.user_id',
+                '=',
+                'users.id'
+            )
+            ->where('shipments.id', $shipment_id)
+            ->where('buying__stations.id', $broker_id)
+            ->where('buying__stations.owner_user_id', $user_id)
+            ->select(
+
+                // Shipment
+                'shipments.id as shipment_id',
+                'shipments.buyer_order_id',
+                'shipments.quantity_shipped',
+                'shipments.distance_km',
+                'shipments.from_location',
+                'shipments.to_location',
+                'shipments.delivery_fee',
+                'shipments.delivery_fee_status',
+                'shipments.status',
+                'shipments.rejection_reason',
+                'shipments.created_at',
+
+                // Buyer Order
+                'buyer_orders.quantity_required',
+                'buyer_orders.unit',
+                'buyer_orders.quality_requirement',
+                'buyer_orders.address as delivery_address',
+                'buyer_orders.township as delivery_township',
+                'buyer_orders.state_region as delivery_state_region',
+                'buyer_orders.latitude as delivery_latitude',
+                'buyer_orders.longitude as delivery_longitude',
+                'buyer_orders.needed_by_date',
+
+                // Buyer
+                'buyers.id as buyer_id',
+                'buyers.business_name',
+                'buyers.license_no',
+                'buyers.phone as buyer_phone',
+
+                // Crop
+                'crops.name as crop_name',
+
+                // Broker
+                'buying__stations.station_name as broker_name',
+
+                // Driver
+                'drivers.id as driver_id',
+                'users.name as driver_name',
+                'drivers.phone as driver_phone',
+                'drivers.vehicle_number',
+                'drivers.vehicle_type',
+                'drivers.vehicle_brand',
+                'drivers.vehicle_model',
+                'drivers.load_capacity',
+                'drivers.fuel_type',
+                'drivers.fuel_consumption'
+
+            )
+            ->firstOrFail();
+
+
+        // =====================================================
+        // FORMAT NUMBERS
+        // =====================================================
+
+        $shipment->quantity_shipped = $this->enToMmNumber(
+            number_format($shipment->quantity_shipped ?? 0, 0)
+        );
+
+        $shipment->quantity_required = $this->enToMmNumber(
+            number_format($shipment->quantity_required ?? 0, 0)
+        );
+
+        $shipment->distance_km = $this->enToMmNumber(
+            number_format($shipment->distance_km ?? 0, 2)
+        );
+
+        $shipment->delivery_fee = $this->enToMmNumber(
+            number_format($shipment->delivery_fee ?? 0, 0)
+        );
+
+
+        // =====================================================
+        // SHIPMENT ITEMS
+        // =====================================================
+
+        $shipmentItems = ShipmentItem::leftJoin(
+            'batches',
+            'shipment_items.batch_id',
+            '=',
+            'batches.id'
+        )
+            ->leftJoin(
+                'warehouses',
+                'shipment_items.warehouse_id',
+                '=',
+                'warehouses.id'
+            )
+            ->where(
+                'shipment_items.shipment_id',
+                $shipment_id
+            )
+            ->select(
+
+                'shipment_items.id',
+
+                'shipment_items.quantity',
+                'shipment_items.unit',
+
+                'shipment_items.batch_id',
+                'batches.batch_code',
+
+                'shipment_items.warehouse_id',
+                'warehouses.name as warehouse_name'
+
+            )
+            ->get()
+            ->map(function ($item) {
+
+                $item->quantity = $this->enToMmNumber(
+                    number_format($item->quantity, 0)
+                );
+
+                return $item;
+            });
+
+
+        // =====================================================
+        // REJECTION HISTORY
+        // =====================================================
+
+        $rejectionHistories = ShipmentRejectionHistory::leftJoin(
+            'drivers',
+            'shipment_rejection_histories.driver_id',
+            '=',
+            'drivers.id'
+        )
+            ->leftJoin(
+                'users',
+                'drivers.user_id',
+                '=',
+                'users.id'
+            )
+            ->where(
+                'shipment_rejection_histories.shipment_id',
+                $shipment_id
+            )
+            ->select(
+
+                'shipment_rejection_histories.id',
+
+                'shipment_rejection_histories.reason',
+                'shipment_rejection_histories.created_at',
+
+                'users.name as driver_name',
+
+                'drivers.vehicle_number'
+
+            )
+            ->orderByDesc(
+                'shipment_rejection_histories.created_at'
+            )
+            ->get();
+
+
+        return view(
+            'admin.broker.shipmentDetail',
+            compact(
+                'shipment',
+                'shipmentItems',
+                'rejectionHistories',
+                'user_id',
+                'broker_id'
+            )
+        );
     }
 
     //batchList

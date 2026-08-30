@@ -395,8 +395,8 @@
             // Default Location - Mandalay
             // ============================================================
 
-            const defaultLatitude = 21.9588;
-            const defaultLongitude = 96.0891;
+            const defaultLatitude = 20.1496;
+        const defaultLongitude = 94.9120;
 
 
             // ============================================================

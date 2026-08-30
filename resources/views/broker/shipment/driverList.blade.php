@@ -190,9 +190,7 @@
 
             <div class="card-body">
 
-                <form
-                    action="{{ route('broker#driverList', $buyerOrder->id) }}"
-                    method="GET">
+                <form action="{{ route('broker#driverList', $buyerOrder->id) }}" method="GET">
 
                     <div class="row align-items-end">
 
@@ -224,8 +222,7 @@
                             </button>
 
 
-                            <a href="{{ route('broker#driverList', $buyerOrder->id) }}"
-                                class="btn btn-light border">
+                            <a href="{{ route('broker#driverList', $buyerOrder->id) }}" class="btn btn-light border">
 
                                 Reset
 
@@ -258,16 +255,11 @@
 
                         <div class="col-md-1 text-center">
 
-                            @if ($item->vehicle_image)
-                                <img src="{{ asset('DriverImages/' . $item->vehicle_image) }}" class="rounded-circle"
+                                <img src="{{ $item->profile && file_exists(public_path('DriverImages/' . $item->profile))
+                                    ? asset('DriverImages/' . $item->profile)
+                                    : asset('default/profile.jpg') }}"
+                                    class="rounded-circle"
                                     style="width:55px;height:55px;object-fit:cover;">
-                            @else
-                                <div class="rounded-circle bg-light d-inline-flex
-                                    align-items-center justify-content-center"
-                                    style="width:55px;height:55px;">
-                                    <i class="fa-solid fa-user-tie fs-4 text-primary"></i>
-                                </div>
-                            @endif
 
                         </div>
 

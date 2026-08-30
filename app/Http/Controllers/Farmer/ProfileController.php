@@ -32,26 +32,48 @@ class ProfileController extends Controller
 
         if ($request->hasFile('profile')) {
 
-            if (Auth::user()->profile == null) {
+            $file = $request->file('profile');
 
-                if ($request->hasFile('profile')) {
-                    $fileName = uniqid() . $request->file('profile')->getClientOriginalName();
-                    $request->file('profile')->move(public_path() . '/FarmerProfileImg/', $fileName);
-                    $data['profile'] = $fileName;
+            // Old profile image delete from both folders
+            if (Auth::user()->profile) {
+
+                $farmerOldPath = public_path(
+                    'FarmerProfileImg/' . Auth::user()->profile
+                );
+
+                $driverOldPath = public_path(
+                    'DriverImages/' . Auth::user()->profile
+                );
+
+                if (file_exists($farmerOldPath)) {
+                    unlink($farmerOldPath);
                 }
 
-            } else {
-
-                unlink(public_path('FarmerProfileImg/' . Auth::user()->profile));
-
-                if ($request->hasFile('profile')) {
-                    $fileName = uniqid() . $request->file('profile')->getClientOriginalName();
-                    $request->file('profile')->move(public_path() . '/FarmerProfileImg/', $fileName);
-                    $data['profile'] = $fileName;
+                if (file_exists($driverOldPath)) {
+                    unlink($driverOldPath);
                 }
             }
 
+            // Generate file name
+            $fileName = uniqid() . '_' . $file->getClientOriginalName();
+
+            // Move uploaded file to FarmerProfileImg
+            $file->move(
+                public_path('FarmerProfileImg'),
+                $fileName
+            );
+
+            // Copy same image to DriverImages
+            copy(
+                public_path('FarmerProfileImg/' . $fileName),
+                public_path('DriverImages/' . $fileName)
+            );
+
+            // Save filename only
+            $data['profile'] = $fileName;
+
         } else {
+
             $data['profile'] = Auth::user()->profile;
         }
 

@@ -188,7 +188,6 @@
 
                                         <i class="fa-solid fa-location-dot text-danger me-1"></i>
 
-                                        {{ $shipment->address }} /
                                         {{ $shipment->township }} /
                                         {{ $shipment->state_region }}
 
