@@ -1847,8 +1847,17 @@
                         <span>ပို့ဆောင်သည့်ပမာဏ</span>
 
                         <strong>
-                            {{ $shipment->quantity_shipped }}
-                            {{ $shipment->unit ?? '' }}
+                            {{ enToMmNumber(number_format($shipment->quantity_shipped ?? 0, 0)) }}
+                            {{-- {{ $shipment->unit ?? '' }} --}}
+                            @if ($shipment->unit == 'basket')
+                                တင်း
+                            @elseif ($shipment->unit == 'viss')
+                                ပိဿာ
+                            @elseif ($shipment->unit == 'kg')
+                                ကီလိုဂရမ်
+                            @elseif ($shipment->unit == 'ton')
+                                တန်
+                            @endif
                         </strong>
 
                     </div>
@@ -1867,7 +1876,7 @@
                         <span>ခရီးအကွာအဝေး</span>
 
                         <strong>
-                            {{ $shipment->distance_km }} KM
+                            {{ enToMmNumber(number_format($shipment->distance_km, 2)) }} ကီလိုမီတာ
                         </strong>
 
                     </div>
@@ -1886,7 +1895,7 @@
                         <span>ပို့ဆောင်ခ</span>
 
                         <strong>
-                            {{ $shipment->delivery_fee }} ကျပ်
+                            {{ enToMmNumber(number_format($shipment->delivery_fee)) }} ကျပ်
                         </strong>
 
                     </div>
@@ -2004,9 +2013,17 @@
 
                                 <strong>
 
-                                    {{ $shipment->quantity_required }}
-
-                                    {{ $shipment->unit ?? '' }}
+                                    {{ enToMmNumber(number_format($shipment->quantity_shipped ?? 0, 0)) }}
+                                    {{-- {{ $shipment->unit ?? '' }} --}}
+                                    @if ($shipment->unit == 'basket')
+                                        တင်း
+                                    @elseif ($shipment->unit == 'viss')
+                                        ပိဿာ
+                                    @elseif ($shipment->unit == 'kg')
+                                        ကီလိုဂရမ်
+                                    @elseif ($shipment->unit == 'ton')
+                                        တန်
+                                    @endif
 
                                 </strong>
 
@@ -2284,13 +2301,22 @@
                                             <td>
 
                                                 <strong>
-                                                    {{ $item->quantity }}
+                                                    {{ enToMmNumber($item->quantity) }}
+
                                                 </strong>
 
                                             </td>
 
                                             <td>
-                                                {{ $item->unit ?? '-' }}
+                                                @if ($item->unit == 'basket')
+                                                    တင်း
+                                                @elseif ($item->unit == 'viss')
+                                                    ပိဿာ
+                                                @elseif ($item->unit == 'kg')
+                                                    ကီလိုဂရမ်
+                                                @elseif ($item->unit == 'ton')
+                                                    တန်
+                                                @endif
                                             </td>
 
                                         </tr>

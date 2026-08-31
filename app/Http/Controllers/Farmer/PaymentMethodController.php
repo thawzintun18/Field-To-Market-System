@@ -13,7 +13,7 @@ class PaymentMethodController extends Controller
 {
     // list page
     public function list(){
-        $payments = FarmerPaymentMethod::get();
+        $payments = FarmerPaymentMethod::where('user_id', Auth::user()->id )->get();
         return view('farmer.paymentMethod.list', compact('payments'));
     }
 

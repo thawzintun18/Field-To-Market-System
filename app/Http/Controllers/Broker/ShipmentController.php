@@ -186,61 +186,6 @@ class ShipmentController extends Controller
 
     }
 
-    // public function deliFreePayment($shipment_id)
-    // {
-    //     $shipment = Shipment::leftJoin(
-    //         'buyer_orders',
-    //         'shipments.buyer_order_id',
-    //         '=',
-    //         'buyer_orders.id'
-    //     )
-    //         ->leftJoin(
-    //             'drivers',
-    //             'shipments.driver_id',
-    //             '=',
-    //             'drivers.id'
-    //         )
-    //         ->leftJoin(
-    //             'users',
-    //             'drivers.user_id',
-    //             '=',
-    //             'users.id'
-    //         )
-    //         ->where('shipments.id', $shipment_id)
-    //         ->select(
-    //             'shipments.id as shipment_id',
-    //             'shipments.delivery_fee',
-    //             'shipments.quantity_shipped',
-    //             'shipments.distance_km',
-    //             'shipments.from_location',
-    //             'shipments.to_location',
-    //             'shipments.status',
-
-    //             'buyer_orders.id as buyer_order_id',
-    //             'buyer_orders.address',
-    //             'buyer_orders.township',
-    //             'buyer_orders.state_region',
-
-    //             'users.name as driver_name',
-    //             'drivers.phone as driver_phone',
-    //             'drivers.vehicle_number'
-    //         )
-    //         ->firstOrFail();
-
-    //     // Driver နဲ့သက်ဆိုင်တဲ့ Payment Methods
-    //     $paymentMethods = Driver_Payment_Method::where(
-    //         'driver_id',
-    //         $shipment->driver_id
-    //     )
-    //         ->where('status', 'Approved')
-    //         ->get();
-
-    //     return view(
-    //         'broker.orderShipment.deliveryFeePayment',
-    //         compact('shipment', 'paymentMethods')
-    //     );
-    // }
-
     public function deliveryFeePage($id)
     {
         $shipment = DB::table('shipments')
@@ -366,22 +311,22 @@ class ShipmentController extends Controller
 
         }
 
-        $alreadyPaid = DB::table('shipment_payments')
-            ->where(
-                'shipment_id',
-                $shipment->id
-            )
-            ->exists();
+        // $alreadyPaid = DB::table('shipment_payments')
+        //     ->where(
+        //         'shipment_id',
+        //         $shipment->id
+        //     )
+        //     ->exists();
 
-        if ($alreadyPaid) {
+        // if ($alreadyPaid) {
 
-            return back()
-                ->with(
-                    'error',
-                    'ဒီ Shipment အတွက် ပို့ဆောင်ခ ပေးချေပြီးသား ဖြစ်ပါသည်။'
-                );
+        //     return back()
+        //         ->with(
+        //             'error',
+        //             'ဒီ Shipment အတွက် ပို့ဆောင်ခ ပေးချေပြီးသား ဖြစ်ပါသည်။'
+        //         );
 
-        }
+        // }
 
         $validated = $request->validate(
 
@@ -464,7 +409,7 @@ class ShipmentController extends Controller
 
             ->where(
                 'status',
-                'active'
+                'Approved'
             )
 
             ->first();

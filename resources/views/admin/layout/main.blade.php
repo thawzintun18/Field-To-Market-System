@@ -171,8 +171,17 @@
                         <a class="pc-head-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown"
                             href="#" role="button" aria-haspopup="false" data-bs-auto-close="outside"
                             aria-expanded="false">
-                            <img src=" {{ Auth::user()->profile ? asset('AdminProfileImg/' . Auth::user()->profile) : asset('Image/default.jpg') }} "
-                                alt="user-image" class="user-avtar">
+                            <img src="{{ Auth::user()->profile
+                                ? asset('AdminProfileImg/' . Auth::user()->profile)
+                                : asset('Image/default.jpg') }}"
+                                alt="user-image"
+                                class="user-avtar"
+                                style="
+                                    width: 25px;
+                                    height: 25px;
+                                    object-fit: cover;
+                                    border-radius: 50%;
+                                ">
                             <span> {{ Auth::user()->name }} </span>
                         </a>
                         <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">

@@ -1568,11 +1568,19 @@
                                         <div class="quantity-cell">
 
                                             <strong>
-                                                {{ $shipment->quantity_shipped ?? '-' }}
+                                                {{ enToMmNumber(number_format($shipment->quantity_shipped, 0)) ?? '-' }}
                                             </strong>
 
                                             <span>
-                                                ပမာဏ
+                                                @if ($shipments[0]->unit == 'basket')
+                                                    တင်း
+                                                @elseif ($shipments[0]->unit == 'viss')
+                                                    ပိဿာ
+                                                @elseif ($shipments[0]->unit == 'kg')
+                                                    ကီလိုဂရမ်
+                                                @elseif ($shipments[0]->unit == 'ton')
+                                                    တန်
+                                                @endif
                                             </span>
 
                                         </div>
@@ -1588,7 +1596,8 @@
                                             <i class="ti ti-route"></i>
 
                                             <strong>
-                                                {{ $shipment->distance_km ?? '-' }}
+                                                {{ enToMmNumber(number_format($shipment->distance_km, 2)) ?? '-' }}
+
                                             </strong>
 
                                             <span>
@@ -1606,7 +1615,7 @@
                                         <div class="fee-cell">
 
                                             <strong>
-                                                {{ $shipment->delivery_fee ?? '-' }}
+                                                {{ enToMmNumber(number_format($shipment->delivery_fee)) ?? '-' }}
                                             </strong>
 
                                             <span>

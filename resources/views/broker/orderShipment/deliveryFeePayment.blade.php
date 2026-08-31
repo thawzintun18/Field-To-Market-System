@@ -202,7 +202,7 @@
 
 
                         {{-- Payment Form --}}
-                        <form action="" method="POST">
+                        <form action="{{ route('broker#shipment#storeDeliveryFeePayment', $shipment->id) }}" method="POST">
 
                             @csrf
 

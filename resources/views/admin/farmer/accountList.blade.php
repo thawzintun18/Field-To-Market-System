@@ -55,6 +55,10 @@
                             @endforeach
                         </tbody>
                     </table>
+                    <div
+                        class="d-flex justify-content-center justify-content-sm-end align-items-center text-center flex-wrap gap-2 showing-wrap pt-15 p-20">
+                        <span>{{ $accountList->links() }}</span>
+                    </div>
                 </div>
             </div>
         </div>

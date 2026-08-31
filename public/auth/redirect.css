@@ -1,0 +1,752 @@
+
+/* =========================================================
+   ROLE SCROLL AREA
+========================================================= */
+
+.role-scroll-area {
+    height: 300px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 6px;
+
+    scroll-behavior: smooth;
+}
+
+.role-scroll-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.role-scroll-area::-webkit-scrollbar-track {
+    background: rgba(255,255,255,.08);
+    border-radius: 20px;
+}
+
+.role-scroll-area::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,.35);
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   ROLE CARD
+========================================================= */
+
+.role-card {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 22px;
+
+    min-height: 135px;
+
+    border: 1px solid rgba(255,255,255,.18);
+
+    background: rgba(255,255,255,.08);
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.18);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+
+    animation: roleCardIn .55s ease both;
+}
+
+
+/* Stagger animation */
+
+.role-card:nth-child(1) {
+    animation-delay: .05s;
+}
+
+.role-card:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.role-card:nth-child(3) {
+    animation-delay: .19s;
+}
+
+.role-card:nth-child(4) {
+    animation-delay: .26s;
+}
+
+
+@keyframes roleCardIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+.role-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 18px 40px rgba(0,0,0,.25);
+
+    border-color:
+        rgba(255,255,255,.38);
+}
+
+
+/* =========================================================
+   BACKGROUND GLOW
+========================================================= */
+
+.role-card-bg {
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+
+    right: -70px;
+    top: -90px;
+
+    opacity: .28;
+
+    filter: blur(3px);
+
+    transition:
+        transform .5s ease,
+        opacity .5s ease;
+}
+
+.role-card:hover .role-card-bg {
+
+    transform: scale(1.35);
+
+    opacity: .4;
+}
+
+
+/* Different background */
+
+.farmer-role {
+    background:
+        linear-gradient(
+            110deg,
+            rgba(25,135,84,.28),
+            rgba(18,72,45,.22)
+        );
+}
+
+.farmer-role .role-card-bg {
+    background: #3ddc97;
+}
+
+
+.broker-role {
+    background:
+        linear-gradient(
+            110deg,
+            rgba(13,148,136,.28),
+            rgba(12,70,65,.22)
+        );
+}
+
+.broker-role .role-card-bg {
+    background: #2dd4bf;
+}
+
+
+.buyer-role {
+    background:
+        linear-gradient(
+            110deg,
+            rgba(79,70,229,.25),
+            rgba(38,35,110,.22)
+        );
+}
+
+.buyer-role .role-card-bg {
+    background: #818cf8;
+}
+
+
+.driver-role {
+    background:
+        linear-gradient(
+            110deg,
+            rgba(234,137,40,.25),
+            rgba(110,61,14,.22)
+        );
+}
+
+.driver-role .role-card-bg {
+    background: #fbbf24;
+}
+
+
+/* =========================================================
+   CARD CONTENT
+========================================================= */
+
+.role-card-content {
+
+    position: relative;
+    z-index: 2;
+
+    min-height: 135px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 15px 18px;
+}
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.role-image-wrap {
+
+    position: relative;
+
+    width: 118px;
+    height: 105px;
+
+    flex-shrink: 0;
+
+    padding: 4px;
+
+    border-radius: 18px;
+
+    background: rgba(255,255,255,.18);
+
+    box-shadow:
+        0 7px 20px rgba(0,0,0,.15);
+
+    transition: .35s ease;
+}
+
+.role-card:hover .role-image-wrap {
+
+    transform:
+        scale(1.04)
+        rotate(-1deg);
+
+}
+
+.role-image {
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 14px;
+
+    transition:
+        transform .45s ease;
+}
+
+.role-card:hover .role-image {
+
+    transform: scale(1.07);
+
+}
+
+
+/* Floating icon */
+
+.role-image-icon {
+
+    position: absolute;
+
+    right: -8px;
+    bottom: -8px;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    color: #fff;
+
+    background: rgba(0,0,0,.5);
+
+    border: 2px solid rgba(255,255,255,.6);
+
+    backdrop-filter: blur(8px);
+
+    font-size: 13px;
+
+    transition: .3s ease;
+}
+
+.role-card:hover .role-image-icon {
+
+    transform:
+        rotate(10deg)
+        scale(1.1);
+
+}
+
+
+/* =========================================================
+   ROLE INFO
+========================================================= */
+
+.role-info {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.role-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 4px 9px;
+
+    margin-bottom: 6px;
+
+    border-radius: 20px;
+
+    color: rgba(255,255,255,.9);
+
+    background: rgba(255,255,255,.12);
+
+    border: 1px solid rgba(255,255,255,.16);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: .3px;
+
+}
+
+.role-badge i {
+
+    font-size: 9px;
+
+}
+
+.role-title {
+
+    margin: 0 0 6px;
+
+    color: #fff;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    line-height: 1.35;
+
+}
+
+.role-description {
+
+    margin: 0;
+
+    max-width: 470px;
+
+    color: rgba(255,255,255,.78);
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.role-actions {
+
+    width: 175px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 8px;
+
+}
+
+
+/* =========================================================
+   DELETE BUTTON
+========================================================= */
+
+.delete-role-btn {
+
+    height: 36px;
+
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    border: 1px solid rgba(255,255,255,.25);
+
+    border-radius: 10px;
+
+    color: #fff;
+
+    background: rgba(220,53,69,.22);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    transition:
+        background .25s ease,
+        transform .25s ease,
+        border-color .25s ease;
+}
+
+.delete-role-btn:hover {
+
+    color: #fff;
+
+    background: rgba(220,53,69,.72);
+
+    border-color: rgba(255,255,255,.45);
+
+    transform: translateX(-3px);
+
+}
+
+.delete-role-btn i {
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================================
+   ENTER BUTTON
+========================================================= */
+
+.enter-role-btn {
+
+    position: relative;
+
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 0 12px;
+
+    overflow: hidden;
+
+    border-radius: 11px;
+
+    color: #fff !important;
+
+    text-decoration: none;
+
+    border: 1px solid rgba(255,255,255,.32);
+
+    background: rgba(255,255,255,.14);
+
+    backdrop-filter: blur(6px);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        box-shadow .3s ease;
+}
+
+.enter-role-btn::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.22),
+            transparent
+        );
+
+    transition: left .5s ease;
+
+}
+
+.enter-role-btn:hover::before {
+
+    left: 100%;
+
+}
+
+.enter-role-btn:hover {
+
+    color: #fff;
+
+    transform: translateY(-2px);
+
+    background: rgba(255,255,255,.25);
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.18);
+
+}
+
+.enter-role-btn i {
+
+    transition: transform .3s ease;
+
+}
+
+.enter-role-btn:hover i {
+
+    transform: translateX(4px);
+
+}
+
+
+/* Individual button accent */
+
+.farmer-btn:hover {
+    background: rgba(25,135,84,.65);
+}
+
+.broker-btn:hover {
+    background: rgba(13,148,136,.65);
+}
+
+.buyer-btn:hover {
+    background: rgba(79,70,229,.65);
+}
+
+.driver-btn:hover {
+    background: rgba(234,137,40,.65);
+}
+
+
+/* =========================================================
+   PENDING BUTTON / MESSAGE
+========================================================= */
+
+.pending-role-btn {
+
+    min-height: 40px;
+
+    padding: 7px 10px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    text-align: center;
+
+    border-radius: 11px;
+
+    color: #fff;
+
+    background: rgba(255,193,7,.18);
+
+    border: 1px solid rgba(255,193,7,.35);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    line-height: 1.5;
+
+}
+
+.pending-role-btn i {
+
+    flex-shrink: 0;
+
+    color: #ffd76a;
+
+    animation: pendingRotate 2s linear infinite;
+
+}
+
+
+@keyframes pendingRotate {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .role-card-content {
+
+        flex-wrap: wrap;
+
+    }
+
+    .role-info {
+
+        flex: 1;
+
+    }
+
+    .role-actions {
+
+        width: 100%;
+
+        flex-direction: row;
+
+    }
+
+    .role-actions > * {
+
+        flex: 1;
+
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .role-scroll-area {
+
+        height: 420px;
+
+    }
+
+    .role-card {
+
+        border-radius: 18px;
+
+    }
+
+    .role-card-content {
+
+        padding: 14px;
+
+        gap: 13px;
+
+    }
+
+    .role-image-wrap {
+
+        width: 85px;
+        height: 80px;
+
+    }
+
+    .role-image-icon {
+
+        width: 29px;
+        height: 29px;
+
+        font-size: 11px;
+
+    }
+
+    .role-title {
+
+        font-size: 14px;
+
+    }
+
+    .role-description {
+
+        font-size: 10px;
+
+        line-height: 1.6;
+
+    }
+
+    .role-badge {
+
+        font-size: 8px;
+
+    }
+
+    .role-actions {
+
+        width: 100%;
+
+        flex-direction: column;
+
+    }
+
+    .delete-role-btn,
+    .enter-role-btn {
+
+        width: 100%;
+
+    }
+
+}
+

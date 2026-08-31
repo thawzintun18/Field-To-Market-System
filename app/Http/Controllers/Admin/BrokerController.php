@@ -12,6 +12,8 @@ use App\Models\Invoice;
 use App\Models\Purchase_Request;
 use App\Models\PurchasePayment;
 use App\Models\Shipment;
+use App\Models\ShipmentItem;
+use App\Models\ShipmentRejectionHistory;
 use App\Models\Warehouse;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -668,23 +670,24 @@ class BrokerController extends Controller
 
             )
             ->orderByDesc('shipments.created_at')
-            ->get()
-            ->map(function ($item) {
+            ->get();
+            // ->map(function ($item) {
 
-                $item->quantity_shipped = $this->enToMmNumber(
-                    number_format($item->quantity_shipped, 0)
-                );
+            //     $item->quantity_shipped = $this->enToMmNumber(
+            //         number_format($item->quantity_shipped, 2)
+            //     );
 
-                $item->distance_km = $this->enToMmNumber(
-                    number_format($item->distance_km, 2)
-                );
+            //     $item->distance_km = $this->enToMmNumber(
+            //         number_format($item->distance_km, 2)
+            //     );
 
-                $item->delivery_fee = $this->enToMmNumber(
-                    number_format($item->delivery_fee, 0)
-                );
+            //     $item->delivery_fee = $this->enToMmNumber(
+            //         number_format($item->delivery_fee, 2)
+            //     );
 
-                return $item;
-            });
+            //     return $item;
+            // });
+            // dd($shipments[0]->unit);
 
         return view(
             'admin.broker.shipmentList',
@@ -799,21 +802,21 @@ class BrokerController extends Controller
         // FORMAT NUMBERS
         // =====================================================
 
-        $shipment->quantity_shipped = $this->enToMmNumber(
-            number_format($shipment->quantity_shipped ?? 0, 0)
-        );
+        // $shipment->quantity_shipped = $this->enToMmNumber(
+        //     number_format($shipment->quantity_shipped ?? 0, 0)
+        // );
 
-        $shipment->quantity_required = $this->enToMmNumber(
-            number_format($shipment->quantity_required ?? 0, 0)
-        );
+        // $shipment->quantity_required = $this->enToMmNumber(
+        //     number_format($shipment->quantity_required ?? 0, 0)
+        // );
 
-        $shipment->distance_km = $this->enToMmNumber(
-            number_format($shipment->distance_km ?? 0, 2)
-        );
+        // $shipment->distance_km = $this->enToMmNumber(
+        //     number_format($shipment->distance_km ?? 0, 2)
+        // );
 
-        $shipment->delivery_fee = $this->enToMmNumber(
-            number_format($shipment->delivery_fee ?? 0, 0)
-        );
+        // $shipment->delivery_fee = $this->enToMmNumber(
+        //     number_format($shipment->delivery_fee ?? 0, 0)
+        // );
 
 
         // =====================================================
